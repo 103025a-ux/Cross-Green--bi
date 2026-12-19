@@ -185,13 +185,13 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
 
   <details class="how" id="importBox">
     <summary>商品很多？從 Excel／CSV 匯入</summary>
-    <p class="small mute">第一列放欄位名稱，只有「商品名稱、售價、進貨成本」是必填，其他欄位可省略。可用逗號或 Tab 分隔，從試算表直接複製貼上也可以。匯入的商品會加在現有商品後面。</p>
+    <p class="small mute">第一列放欄位名稱，只有「商品名稱、售價」是必填，其他欄位可省略。可用逗號或 Tab 分隔，從試算表直接複製貼上也可以。匯入的商品會加在現有商品後面。</p>
     <div class="row">
       <label class="btn" for="csvFile" style="display:inline-flex;align-items:center">選擇 CSV 檔</label>
       <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
       <button id="tplBtn">下載範本</button>
     </div>
-    <textarea id="pasteTxt" style="margin-top:10px" placeholder="商品名稱	類別	售價	進貨成本	月銷量"></textarea>
+    <textarea id="pasteTxt" style="margin-top:10px" placeholder="商品名稱	類別	售價	生產成本	月銷量"></textarea>
     <div class="row" style="margin-top:8px"><button class="pri" id="pasteGo">匯入貼上的資料</button><span class="small" id="pasteMsg"></span></div>
   </details>
 
@@ -209,7 +209,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
 
   <details class="how">
     <summary>怎麼算的？</summary>
-    <p>每賣一件賺 = 售價 − 進貨成本 − 包材 − 運費 − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
+    <p>每賣一件賺 = 售價 − 生產成本 − 包材 − 運費 − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
     <p>毛利率 = 每賣一件賺 ÷ 售價。一個月賺 = 每賣一件賺 × 月銷量。月碳排 = 單件碳排 × 月銷量。</p>
     <p><b>毒藥商品</b>：月銷量在你所有商品的前一半，每件卻在虧，賣越多虧越多。<b>賺很少</b>：毛利率低於 15%。</p>
     <p>類別預設值（沒填時使用）：<span id="defTxt"></span></p>
@@ -269,7 +269,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
     <div class="row" style="justify-content:space-between"><label class="f" for="qty">要寄幾件？</label><b id="qtyV" style="font-size:20px"></b></div>
     <input type="range" id="qty" min="50" max="3000" step="50" value="500">
     <div class="ships" id="ships"></div>
-    <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅與進口稅以進貨成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
+    <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅與進口稅以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
   </div>
   </div>
   <div class="nav2"><button data-go="3">← 回第 3 步</button><button class="pri" id="copyAll">複製整份體檢摘要</button></div>
@@ -316,7 +316,7 @@ const kg=v=>`${Math.round(v).toLocaleString()} kg`;
 function calc(p,sc){
   sc=sc||{price:0,ad:0,ship:0};
   const price=p.price*(1+sc.price/100),ad=Math.max(0,p.ad+sc.ad),ship=p.ship*(1+sc.ship/100);
-  const parts=[['進貨成本',p.cogs],['包材',p.pack],['運費',ship],['平台抽成',price*p.fee/100],['廣告費',price*ad/100],['退貨損失',price*p.ret/100]];
+  const parts=[['生產成本',p.cogs],['包材',p.pack],['運費',ship],['平台抽成',price*p.fee/100],['廣告費',price*ad/100],['退貨損失',price*p.ret/100]];
   const unit=price-parts.reduce((a,b)=>a+b[1],0);
   return {price,unit,margin:price?unit/price*100:0,month:unit*p.qty,rev:price*p.qty,co2m:p.co2*p.qty,parts};
 }
@@ -387,7 +387,7 @@ function cardHtml(p,i){
    <div class="full"><label for="f-${p.id}-cat">類別</label><select id="f-${p.id}-cat" data-k="cat" data-id="${p.id}">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
    <div class="n3">
     <div><label for="f-${p.id}-price">售價</label><input id="f-${p.id}-price" data-k="price" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.price)}" placeholder="元"></div>
-    <div><label for="f-${p.id}-cogs">進貨成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="元"></div>
+    <div><label for="f-${p.id}-cogs">生產成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="每件"></div>
     <div><label for="f-${p.id}-qty">月銷量</label><input id="f-${p.id}-qty" data-k="qty" data-id="${p.id}" type="number" inputmode="numeric" min="0" value="${esc(p.qty)}" placeholder="件"></div>
    </div>
   </div>
@@ -430,7 +430,7 @@ $('scDrop').addEventListener('change',()=>{S.sc.drop=$('scDrop').checked;renderS
 $('scReset').addEventListener('click',()=>{S.sc={price:0,ad:0,ship:0,drop:false};syncInputs();renderS1(false);save()});
 
 /* CSV／貼上匯入 */
-const HEAD={name:['商品名稱','名稱','品名','name','product'],cat:['類別','分類','category'],price:['售價','價格','price'],cogs:['進貨成本','成本','cogs','cost'],qty:['月銷量','銷量','qty','units'],pack:['包材','packaging'],ship:['運費','shipping'],fee:['平台抽成%','平台抽成','抽成','fee'],ad:['廣告費%','廣告費','廣告','ads','ad'],ret:['退貨率%','退貨率','return'],co2:['單件碳排kg','單件碳排','碳排','co2'],w:['重量g','重量','weight'],mat:['材質','成分','material'],tags:['特殊屬性','屬性','tags']};
+const HEAD={name:['商品名稱','名稱','品名','name','product'],cat:['類別','分類','category'],price:['售價','價格','price'],cogs:['生產成本','製造成本','進貨成本','成本','cogs','cost'],qty:['月銷量','銷量','qty','units'],pack:['包材','packaging'],ship:['運費','shipping'],fee:['平台抽成%','平台抽成','抽成','fee'],ad:['廣告費%','廣告費','廣告','ads','ad'],ret:['退貨率%','退貨率','return'],co2:['單件碳排kg','單件碳排','碳排','co2'],w:['重量g','重量','weight'],mat:['材質','成分','material'],tags:['特殊屬性','屬性','tags']};
 function parseCSV(txt){
   txt=txt.replace(/^\uFEFF/,'').trim();const first=txt.split('\n')[0];
   const delim=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?'\t':',';
@@ -461,7 +461,7 @@ function addImported(arr){
 }
 $('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const a=parseCSV(await f.text());addImported(a);toast(`已匯入 ${a.length} 個商品`);$('importBox').open=false}catch(err){toast(err.message,4000)}e.target.value=''});
 $('pasteGo').addEventListener('click',()=>{try{const a=parseCSV($('pasteTxt').value);addImported(a);$('pasteMsg').textContent=`已匯入 ${a.length} 個商品`;$('pasteTxt').value=''}catch(err){$('pasteMsg').textContent=err.message}});
-const TPL='商品名稱,類別,售價,進貨成本,月銷量,包材,運費,平台抽成%,廣告費%,退貨率%,重量g,單件碳排kg,材質,特殊屬性\n竹纖維毛巾組,紡織,890,300,520,,,,,,,,竹漿嫘縈70% 棉30%,宣稱天然環保\n';
+const TPL='商品名稱,類別,售價,生產成本,月銷量,包材,運費,平台抽成%,廣告費%,退貨率%,重量g,單件碳排kg,材質,特殊屬性\n竹纖維毛巾組,紡織,890,300,520,,,,,,,,竹漿嫘縈70% 棉30%,宣稱天然環保\n';
 $('tplBtn').addEventListener('click',async()=>{
   const dl=await window.claude?.use?.('downloads').catch(()=>null);
   if(dl){try{await dl.save({filename:'crossgreen-商品範本.csv',data:new Blob(['\uFEFF'+TPL],{type:'text/csv'})});return}catch(e){}}
