@@ -63,7 +63,7 @@ section.step{display:none;padding:26px 0 40px}section.step.on{display:block}
 .kpi .d{font-size:14px;font-weight:700}
 .up{color:var(--grn)}.dn{color:var(--red)}.kpi.hot .up,.kpi.hot .dn,.kpi.hot .mute{color:#d6f5e2}
 .pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:800;white-space:nowrap}
-.p-pur{background:light-dark(#efe6fb,#2a1f3d);color:light-dark(#6b3fb3,#c9a8f5)}.p-sky{background:light-dark(#dcf0f8,#12303d);color:var(--sky)}.lab.t-S{border-top-color:var(--sky)}.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
+.src{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--sky);min-height:32px;padding:4px 0}.p-pur{background:light-dark(#efe6fb,#2a1f3d);color:light-dark(#6b3fb3,#c9a8f5)}.p-sky{background:light-dark(#dcf0f8,#12303d);color:var(--sky)}.lab.t-S{border-top-color:var(--sky)}.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
 .plist{display:grid;gap:10px;margin-top:12px}
 .prod{border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line)}
 .prod.poison{border-left:6px solid var(--red)}
@@ -181,7 +181,9 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
   <div class="row" style="margin-top:12px">
     <button class="pri" id="addBtn">＋ 新增商品</button>
     <button id="clearBtn">清空全部</button>
+    <button id="xlsBtn1">匯出 Excel</button>
   </div>
+  <p class="small" style="margin-top:8px"><span class="pill p-gry" id="syncTag">自動儲存在這台裝置</span></p>
 
   <details class="how" id="importBox">
     <summary>商品很多？從 Excel／CSV 匯入</summary>
@@ -236,12 +238,13 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
 
 <section class="step" id="s3">
   <h2>第 3 步：看能申請哪些認證標章</h2>
-  <div class="io">輸入：第 2 步選的商品＋目標國家 → 輸出：適合的綠標與其他認證（品質、社會責任、清真等）、還缺什麼文件、一封可以直接寄的英文詢問信草稿。</div>
+  <div class="io">輸入：第 2 步選的商品＋目標國家 → 輸出：適合的綠標、台灣本土標章與其他認證（品質、社會責任、清真等）、還缺什麼文件、一封可以直接寄的英文詢問信草稿。</div>
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
   <div class="chips" id="ltype" style="margin-top:12px"></div>
   <div class="labels" id="labels"></div>
+  <p class="small mute" style="margin-top:10px">費用是第一次取得認證的參考行情，包含規費、檢測與稽核，不含顧問費；多數認證每年還有年費或追蹤稽核。實際金額請以驗證機構報價為準。</p>
   <div id="labDetail"></div>
   </div>
   <div class="nav2"><button data-go="2">← 回第 2 步</button><button class="pri" data-go="4">下一步：產出上架文案和運費 →</button></div>
@@ -273,10 +276,17 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
     <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅與進口稅以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
   </div>
   </div>
-  <div class="nav2"><button data-go="3">← 回第 3 步</button><button class="pri" id="copyAll">複製整份體檢摘要</button></div>
+  <div class="card" style="margin-top:22px">
+    <h3>匯出出口體檢報告</h3>
+    <p class="mute small">PDF 報告包含全店毛利、這個商品在 6 個市場的合規分數、紅黃綠燈清單與官方來源、推薦認證、運費比較和上架文案，可以直接拿給老闆或顧問看。</p>
+    <div class="row"><button class="pri" id="pdfBtn">匯出 PDF 體檢報告</button><button id="xlsBtn">匯出 Excel</button><button id="copyAll">複製文字摘要</button></div>
+    <p class="small" id="expMsg"></p>
+  </div>
+  <div class="nav2"><button data-go="3">← 回第 3 步</button><span></span></div>
 </section>
 </main>
 
+<dialog id="repDlg" style="max-width:min(860px,96vw);padding:0"><div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>報告預覽</b><span class="small mute">這個檢視不能下載檔案，可以截圖，或用 Claude 開啟後再下載。</span><button id="repClose">關閉</button></div><div id="repView" style="overflow:auto;max-height:75vh;background:#e9efe9;padding:10px"></div></dialog>
 <footer><div class="wrap">CrossGreen BI · 跨境合規與綠標體檢 · 所有數字為估算。</div></footer>
 
 <dialog id="tour"><div class="tourn" id="tourN"></div><h2 id="tourT" style="margin:6px 0 10px"></h2><p id="tourB"></p><div class="row" style="justify-content:flex-end;margin-top:18px"><button id="tourClose">關閉</button><button class="pri" id="tourNext">下一張</button></div></dialog>
@@ -301,18 +311,22 @@ const DEF={
  電子:{pack:40,ship:80,fee:12,ad:12,ret:6,w:300,co2:3},
  其他:{pack:30,ship:70,fee:12,ad:10,ret:4,w:400,co2:1}};
 /* 各類別的包材耗材（名稱、每件成本、預設是否使用） */
+/* 各類別包材耗材：[名稱, 基本單價, 每 100g 加價, 預設是否使用]。單價為台灣包材行小批量參考行情（元），再依月銷量打折 */
 const CONS={
- 紡織:[['吊牌',3,1],['洗標／成分標',2,1],['OPP 袋或夾鏈袋',3,1],['紙盒',15,1],['出貨紙箱',8,1],['防潮乾燥包',1,0]],
- 保養品:[['封膜／收縮膜',2,1],['外盒',12,1],['說明書（多語）',2,1],['防漏袋',2,1],['氣泡袋',4,1],['出貨紙箱',8,1],['試用包',6,0]],
- 食品:[['真空袋／鋁箔袋',6,1],['乾燥劑或脫氧劑',2,1],['禮盒',20,1],['外文成分標籤貼紙',1,1],['緩衝材',4,1],['出貨紙箱',10,1],['保冷劑＋保冷袋',18,0]],
- 居家:[['氣泡布',6,1],['蜂巢紙或緩衝紙',8,1],['內盒',18,1],['易碎貼紙',1,1],['出貨紙箱',12,1]],
- 電子:[['防靜電袋',3,1],['內盒',20,1],['說明書／保固卡',4,1],['緩衝材',6,1],['出貨紙箱',8,1],['電池標示貼紙',1,0]],
- 其他:[['包裝袋',4,1],['紙盒',12,1],['緩衝材',5,1],['出貨紙箱',8,1]]};
+ 紡織:[['吊牌（含繩）',2.5,0,1],['洗標／成分標',1.5,0,1],['OPP 袋或夾鏈袋',1.5,.3,1],['紙盒',12,2,1],['出貨紙箱',6,1.5,1],['防潮乾燥包',.8,0,0]],
+ 保養品:[['封膜／收縮膜',1.5,0,1],['外盒',8,1,1],['說明書（多語）',1.2,0,1],['防漏袋',1,0,1],['氣泡袋',2.5,.5,1],['出貨紙箱',6,1.5,1],['試用包',5,0,0]],
+ 食品:[['真空袋／鋁箔袋',3,1,1],['乾燥劑或脫氧劑',.8,0,1],['禮盒',18,3,1],['外文成分標籤貼紙',.8,0,1],['緩衝材',2,.8,1],['出貨紙箱',7,1.5,1],['保冷劑＋保冷袋',12,3,0]],
+ 居家:[['氣泡布',3,1.2,1],['蜂巢紙或緩衝紙',4,1.5,1],['內盒',10,2.5,1],['易碎貼紙',.6,0,1],['出貨紙箱',8,2,1]],
+ 電子:[['防靜電袋',1.5,0,1],['內盒',14,2,1],['說明書／保固卡',2,0,1],['緩衝材',3,1,1],['出貨紙箱',7,1.5,1],['電池標示貼紙',.5,0,0]],
+ 其他:[['包裝袋',2,.3,1],['紙盒',10,2,1],['緩衝材',3,1,1],['出貨紙箱',7,1.5,1]]};
 const consOn=(p,n,d)=>p.cons&&n in p.cons?p.cons[n]:!!d;
-const consSum=p=>(CONS[p.cat]||CONS.其他).reduce((a,[n,c,d])=>a+(consOn(p,n,d)?c:0),0);
+const bulk=q=>q>=2000?.75:q>=1000?.85:q>=300?1:1.3;
+const bulkTxt=q=>q>=2000?'月銷 2,000 件以上，批量價約 75 折':q>=1000?'月銷 1,000 件以上，批量價約 85 折':q>=300?'月銷 300 件以上，一般批量價':'月銷不到 300 件，小量叫貨約貴 3 成';
+const itemCost=(p,b,per)=>{const w=val(p,'w'),q=+p.qty||0;return Math.round((b+per*w/100)*bulk(q)*10)/10};
+const consSum=p=>Math.round((CONS[p.cat]||CONS.其他).reduce((a,[n,b,per,d])=>a+(consOn(p,n,d)?itemCost(p,b,per):0),0));
 const ADV=[['pack','包材耗材合計（元）'],['ship','國內運費（元）'],['fee','平台抽成 %'],['ad','廣告費 %'],['ret','退貨率 %'],['w','重量（g）'],['co2','單件碳排（kg）']];
 const uid=()=>Math.random().toString(36).slice(2,9);
-const blank=()=>({id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',ing:'',tags:[],feat:'',copy:{},cons:{}});
+const blank=()=>({o:Date.now()+Math.random(),id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',ing:'',tags:[],feat:'',copy:{},cons:{}});
 
 let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},label:null,qty:500,brandEn:'',contact:'',company:''};
 
@@ -392,6 +406,7 @@ function resHtml(raw){
   <div class="bars" style="width:100%">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>
   ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
 }
+function consHtml(p){return `<label>包材耗材（${esc(p.cat)}常用，勾選的會算進成本；上面「包材耗材合計」有填就以填的為準）</label><div class="tags" style="margin-top:4px">${(CONS[p.cat]||CONS.其他).map(([n,b,per,df])=>`<label><input type="checkbox" data-cons="${esc(n)}" data-id="${p.id}" ${consOn(p,n,df)?'checked':''}> ${esc(n)} <span class="mute">NT$${itemCost(p,b,per)}</span></label>`).join('')}</div><span class="small mute">單價依重量和${bulkTxt(+p.qty||0)}估算（台灣包材行參考行情）。</span>`}
 function cardHtml(p,i){
   const d={...(DEF[p.cat]||DEF.其他),pack:consSum(p)},ingCat=p.cat==='食品'||p.cat==='保養品';
   return `<div class="prod" id="c-${p.id}">
@@ -409,7 +424,7 @@ function cardHtml(p,i){
   <details class="more"><summary>更多費用與商品屬性（可不填）</summary>
    <div class="erow" style="padding:0">
     <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(p[k]??'')}" placeholder="預設 ${d[k]}"></div>`).join('')}</div>
-    <div class="full"><label>包材耗材（${esc(p.cat)}常用，勾選的會算進成本；上面「包材耗材合計」有填就以填的為準）</label><div class="tags" style="margin-top:4px">${(CONS[p.cat]||CONS.其他).map(([n,c,df])=>`<label><input type="checkbox" data-cons="${esc(n)}" data-id="${p.id}" ${consOn(p,n,df)?'checked':''}> ${esc(n)} <span class="mute">NT$${c}</span></label>`).join('')}</div></div>
+    <div class="full" id="cons-${p.id}">${consHtml(p)}</div>
     <div class="full"><label for="f-${p.id}-mat">材質</label><input id="f-${p.id}-mat" data-k="mat" data-id="${p.id}" value="${esc(p.mat)}" placeholder="例如：竹漿嫘縈70%、棉30%"></div>
     <div class="tags">${TAGS.map(t=>`<label><input type="checkbox" data-tag="${t}" data-id="${p.id}" ${(p.tags||[]).includes(t)?'checked':''}> ${t==='宣稱天然環保'?'文案有「天然／環保」':'含'+t.replace(/^含/,'')}</label>`).join('')}</div>
    </div>
@@ -421,25 +436,26 @@ function renderS1(full){
   else S.products.forEach(p=>{const r=$('r-'+p.id);if(r)r.innerHTML=resHtml(p)});
   S.products.forEach(p=>{const c=$('c-'+p.id);if(c){const e=ready(p)&&isPoison(E(p));c.classList.toggle('poison',e)}});
   renderKpis();
-  $('defTxt').textContent=CATS.map(c=>`${c}：包材耗材 ${consSum({cat:c})}、運費 ${DEF[c].ship}、抽成 ${DEF[c].fee}%、廣告 ${DEF[c].ad}%、退貨 ${DEF[c].ret}%`).join('；');
+  $('defTxt').textContent=CATS.map(c=>`${c}：包材耗材約 ${consSum({cat:c,qty:500})}、運費 ${DEF[c].ship}、抽成 ${DEF[c].fee}%、廣告 ${DEF[c].ad}%、退貨 ${DEF[c].ret}%`).join('；');
 }
 const P=id=>S.products.find(p=>p.id===id);
 $('plist').addEventListener('input',e=>{
   const t=e.target;if(!t.dataset.id)return;const p=P(t.dataset.id);if(!p)return;
-  if(t.dataset.cons!=null){p.cons=p.cons||{};p.cons[t.dataset.cons]=t.checked;const el=$(`f-${p.id}-pack`);if(el)el.placeholder='預設 '+consSum(p)}
-  else if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag)}
-  else if(t.dataset.k){p[t.dataset.k]=t.value;if(t.dataset.k==='cat'){renderS1(true);save();$(`f-${p.id}-cat`)?.focus();return}}
+  if(t.dataset.cons!=null){p.cons=p.cons||{};p.cons[t.dataset.cons]=t.checked;dbPush(p);const el=$(`f-${p.id}-pack`);if(el)el.placeholder='預設 '+consSum(p)}
+  else if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag);dbPush(p)}
+  else if(t.dataset.k){p[t.dataset.k]=t.value;dbPush(p);if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
+    if(t.dataset.k==='qty'||t.dataset.k==='w'){const el=$(`f-${p.id}-pack`);if(el)el.placeholder='預設 '+consSum(p);const cb=$(`cons-${p.id}`);if(cb)cb.innerHTML=consHtml(p)}}
   renderS1(false);save();
 });
 $('plist').addEventListener('click',e=>{
   const d=e.target.closest('[data-del]');if(!d)return;
-  S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
+  dbDel(d.dataset.del);S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
   fixSel();renderS1(true);save();toast('已刪除');
 });
 $('addBtn').addEventListener('click',()=>{const b=blank();const last=S.products[S.products.length-1];if(last)b.cat=last.cat;S.products.push(b);renderS1(true);save();$(`f-${b.id}-name`).focus()});
 let clr=0;$('clearBtn').addEventListener('click',()=>{
   if(!clr){clr=1;$('clearBtn').textContent='再按一次確認清空';setTimeout(()=>{clr=0;$('clearBtn').textContent='清空全部'},3000);return}
-  clr=0;$('clearBtn').textContent='清空全部';S.products=[blank()];S.ok={};S.label=null;fixSel();renderS1(true);save();toast('已清空');
+  clr=0;$('clearBtn').textContent='清空全部';S.products.forEach(p=>dbDel(p.id));S.products=[blank()];S.ok={};S.label=null;fixSel();renderS1(true);save();toast('已清空');
 });
 for(const id of['scPrice','scAd','scShip'])$(id).addEventListener('input',()=>{S.sc[{scPrice:'price',scAd:'ad',scShip:'ship'}[id]]=+$(id).value;renderS1(false);save()});
 $('scDrop').addEventListener('change',()=>{S.sc.drop=$('scDrop').checked;renderS1(false);save()});
@@ -473,7 +489,7 @@ function parseCSV(txt){
 }
 function addImported(arr){
   S.products=S.products.filter(p=>p.name.trim()||p.price!=='');
-  S.products.push(...arr);fixSel();renderS1(true);save();
+  S.products.push(...arr);arr.forEach(dbPush);fixSel();renderS1(true);save();
 }
 $('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const a=parseCSV(await f.text());addImported(a);toast(`已匯入 ${a.length} 個商品`);$('importBox').open=false}catch(err){toast(err.message,4000)}e.target.value=''});
 $('pasteGo').addEventListener('click',()=>{try{const a=parseCSV($('pasteTxt').value);addImported(a);$('pasteMsg').textContent=`已匯入 ${a.length} 個商品`;$('pasteTxt').value=''}catch(err){$('pasteMsg').textContent=err.message}});
@@ -612,6 +628,20 @@ function evalRules(p,c){
   return {R,cnt,score,cost,wk,lv};
 }
 
+
+/* 法規檢查項目的官方來源 */
+const SRC={
+ dg:'https://www.iata.org/en/programs/cargo/dgr/',
+ 'jp-fiber':'https://www.caa.go.jp/policies/policy/representation/household_goods/','jp-pmd':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/','jp-food':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/yunyu_kanshi/index.html','jp-pse':'https://www.meti.go.jp/policy/consumer/seian/denan/','jp-fc':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kigu/index.html','jp-epr':'https://www.env.go.jp/recycle/yoki/','jp-claim':'https://www.caa.go.jp/policies/policy/representation/fair_labeling/',
+ 'eu-gpsr':'https://eur-lex.europa.eu/eli/reg/2023/988/oj','eu-tex':'https://eur-lex.europa.eu/eli/reg/2011/1007/oj','eu-cos':'https://eur-lex.europa.eu/eli/reg/2009/1223/oj','eu-food':'https://eur-lex.europa.eu/eli/reg/2011/1169/oj','eu-ce':'https://eur-lex.europa.eu/eli/dir/2014/53/oj','eu-fc':'https://eur-lex.europa.eu/eli/reg/2004/1935/oj','eu-epr':'https://eur-lex.europa.eu/eli/reg/2025/40/oj','eu-claim':'https://eur-lex.europa.eu/eli/dir/2024/825/oj',
+ 'us-duty':'https://www.cbp.gov/trade/basic-import-export/e-commerce','us-tex':'https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts','us-mocra':'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra','us-fda':'https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/registration-food-facilities-and-other-submissions','us-fcc':'https://www.fcc.gov/engineering-technology/laboratory-division/general/equipment-authorization','us-fc':'https://www.p65warnings.ca.gov/','us-claim':'https://www.ftc.gov/news-events/topics/truth-advertising/green-guides',
+ 'kr-pccc':'https://unipass.customs.go.kr/','kr-kc':'https://www.rra.go.kr/','kr-cos':'https://www.mfds.go.kr/','kr-food':'https://impfood.mfds.go.kr/','kr-tex':'https://www.safetykorea.kr/','kr-fc':'https://www.mfds.go.kr/','kr-epr':'https://www.me.go.kr/','kr-claim':'https://www.me.go.kr/',
+ 'cn-cbec':'http://www.customs.gov.cn/','cn-ccc':'https://www.cnca.gov.cn/','cn-cos':'https://www.nmpa.gov.cn/','cn-food':'https://cifer.singlewindow.cn/','cn-tex':'https://openstd.samr.gov.cn/','cn-fc':'https://openstd.samr.gov.cn/','cn-claim':'https://www.samr.gov.cn/',
+ 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)','sg-cos':'https://www.hsa.gov.sg/cosmetic-products','sg-food':'https://www.sfa.gov.sg/','sg-imda':'https://www.imda.gov.sg/','sg-claim':'https://www.cccs.gov.sg/'};
+const SRC_ING={保養品:{JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
+ 食品:{JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
+const SRC_ALG={JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'};
+const srcOf=(r,c,p)=>r.id==='ing-alg'?SRC_ALG[c]:r.id.startsWith('ing-')?SRC_ING[p.cat]?.[c]:SRC[r.id];
 function curP(){const L=list();return L.find(p=>p.id===S.sel)||L[0]}
 function fixSel(){const L=list();if(!L.some(p=>p.id===S.sel))S.sel=L[0]?.id||null}
 function renderS2(){
@@ -623,7 +653,7 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)} → ${CTY[S.cty]}</b>：合規分數</div><div class="row" style="margin:6px 0"><span class="big">${Ev.score}</span><span class="mute">/ 100</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.score}%"></i></div><p style="margin:0">${verdict}${Ev.cost||Ev.wk?` 把剩下的問題補好，估計要花 ${nt(Ev.cost)} 起、約 ${Ev.wk} 週。`:''}</p>`;
-  $('checks').innerHTML=Ev.R.map(r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`}).join('');
+  $('checks').innerHTML=Ev.R.map(r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a>`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`}).join('');
 }
 $('prodSel').addEventListener('change',()=>{S.sel=$('prodSel').value;S.label=null;renderS2();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(b){S.cty=b.dataset.cty;S.label=null;render(true);save()}});
@@ -631,47 +661,48 @@ $('checks').addEventListener('change',e=>{const t=e.target.closest('[data-ok]');
 
 /* ---------- step 3 ---------- */
 const LABELS=[
-{t:'E',id:'cpf',name:'Amazon Climate Pledge Friendly',mk:['JP','EU','US'],cats:CATS,desc:'不是單獨的證書：用你已取得的第三方認證（如 OEKO-TEX、FSC、Carbon Trust）在 Amazon 商品頁取得綠標曝光，適合先攻電商通路。',cost:[45000,120000],wk:[6,12],docs:['至少一項 Amazon 認可的第三方認證','Amazon 賣家帳號與商品 ASIN','認證證書上的品名要和上架品名一致'],why:p=>'用你接下來申請的認證，一次拿到 Amazon 綠標曝光'},
-{t:'E',id:'oeko',name:'OEKO-TEX STANDARD 100',mk:ALL,cats:['紡織'],desc:'檢測紡織品是否含有害物質，日本、歐美買家最熟悉的紡織安全標章，也被 Amazon 綠標認可。',cost:[60000,150000],wk:[4,8],docs:['材質組成與供應商清單','染料、助劑的安全資料','送樣品到授權實驗室檢測'],why:p=>'紡織品最常見的入門標章'},
-{t:'E',id:'gots',name:'GOTS 全球有機紡織品標準',mk:ALL,cats:['紡織'],desc:'至少 70% 有機天然纖維，且整條供應鏈都要稽核。',cost:[120000,300000],wk:[12,24],docs:['有機原料證書（TC）','每一道加工廠的稽核','化學品清單'],fit:p=>/有機|organic/i.test(p.mat)?3:1,why:p=>/有機/.test(p.mat)?'材質有有機纖維':'材質不是有機纖維，較難通過'},
-{t:'E',id:'fsc',name:'FSC 森林認證',mk:ALL,cats:['紡織','居家','電子','其他'],desc:'證明木材、竹材、紙材來自負責任管理的森林。要整條產銷監管鏈（CoC）。',cost:[80000,200000],wk:[8,16],docs:['原料供應商的 FSC 證書','產銷監管鏈（CoC）稽核','包材也要能追溯'],fit:p=>/竹|木|紙|檜/.test(p.mat)?3:0,why:p=>'材質含竹、木或紙'},
-{t:'E',id:'eu',name:'EU Ecolabel 歐盟生態標章',mk:['EU'],cats:['紡織','保養品','居家'],desc:'歐盟官方生態標章，涵蓋整個生命週期的環境標準，歐洲消費者辨識度最高。',cost:[50000,150000],wk:[12,20],docs:['產品配方或材質的完整資料','符合該品類標準的檢測報告','向歐盟成員國主管機關申請'],why:p=>'歐盟官方標章'},
-{t:'E',id:'eco',name:'エコマーク（日本生態標章）',mk:['JP'],cats:['紡織','居家','其他','電子'],desc:'日本環境協會的生態標章，日本消費者和企業採購很常看。',cost:[40000,120000],wk:[8,16],docs:['符合認定基準的材質證明','工廠的環境管理資料','日文申請文件'],why:p=>'日本在地辨識度高'},
-{t:'E',id:'bio',name:'USDA BioPreferred 生物基標章',mk:['US'],cats:['紡織','保養品','居家','電子','其他'],desc:'證明產品含一定比例的植物來源成分，用碳 14 檢測。',cost:[50000,100000],wk:[6,12],docs:['送樣做 ASTM D6866 生物基含量檢測','產品成分比例說明'],fit:p=>/竹|植物|茶籽|苦茶|藤|木|玉米/.test(p.mat)?3:1,why:p=>/竹|植物|茶籽|苦茶|藤|木|玉米/.test(p.mat)?'材質為植物來源':'需確認植物來源比例'},
-{t:'E',id:'ct',name:'Carbon Trust 碳足跡標籤',mk:ALL,cats:CATS,desc:'計算並驗證產品的碳足跡，第 1 步算出的碳排數字可以當起點。也被 Amazon 綠標認可。',cost:[150000,350000],wk:[10,16],docs:['原料、製程、運輸的活動數據','第 1 步的單件碳排與月銷量','第三方查證'],why:p=>`你的單件碳排約 ${p.co2} kg CO₂e，已有起點數據`},
-{t:'E',id:'cosmos',name:'COSMOS Organic／Natural',mk:ALL,cats:['保養品'],desc:'歐洲主導的天然、有機化妝品標準，日本和歐美通路都認得。',cost:[100000,250000],wk:[12,20],docs:['完整配方與原料證書','製造廠稽核','包材符合規範'],why:p=>'保養品最常見的天然有機標章'},
-{t:'E',id:'lb',name:'Leaping Bunny 無動物實驗',mk:ALL,cats:['保養品'],desc:'國際公認的無動物實驗標章，歐美消費者很在意。',cost:[20000,60000],wk:[6,10],docs:['所有原料供應商的無動物實驗聲明','供應商監控制度'],why:p=>'費用低、消費者有感'},
-{t:'E',id:'ra',name:'Rainforest Alliance 雨林聯盟',mk:ALL,cats:['食品'],desc:'茶、咖啡、可可最常見的永續農業標章。',cost:[80000,200000],wk:[12,24],docs:['茶園或農場的認證','產銷監管鏈證書'],fit:p=>/茶|咖啡|可可/.test(p.name+p.mat)?3:0,why:p=>'茶葉類商品適用'},
-{t:'F',id:'jas',name:'有機 JAS',mk:['JP'],cats:['食品'],desc:'在日本用「有機」「オーガニック」字樣販售食品，必須有有機 JAS 或同等認證。',cost:[60000,150000],wk:[10,20],docs:['台灣有機驗證證書','日本進口商的有機 JAS 格付','產銷履歷'],fit:p=>/有機/.test(p.name+p.mat)?3:0,why:p=>'商品名稱有「有機」，在日本要用這個字就必須認證'}
+{t:'E',id:'cpf',name:'Amazon Climate Pledge Friendly',mk:['JP','EU','US'],cats:CATS,desc:'不是單獨的證書：用你已取得的第三方認證（如 OEKO-TEX、FSC、Carbon Trust）在 Amazon 商品頁取得綠標曝光，適合先攻電商通路。',cost:[60000,300000],wk:[6,12],docs:['至少一項 Amazon 認可的第三方認證','Amazon 賣家帳號與商品 ASIN','認證證書上的品名要和上架品名一致'],why:p=>'用你接下來申請的認證，一次拿到 Amazon 綠標曝光'},
+{t:'E',id:'oeko',name:'OEKO-TEX STANDARD 100',mk:ALL,cats:['紡織'],desc:'檢測紡織品是否含有害物質，日本、歐美買家最熟悉的紡織安全標章，也被 Amazon 綠標認可。',cost:[80000,200000],wk:[4,8],docs:['材質組成與供應商清單','染料、助劑的安全資料','送樣品到授權實驗室檢測'],why:p=>'紡織品最常見的入門標章'},
+{t:'E',id:'gots',name:'GOTS 全球有機紡織品標準',mk:ALL,cats:['紡織'],desc:'至少 70% 有機天然纖維，且整條供應鏈都要稽核。',cost:[150000,400000],wk:[12,24],docs:['有機原料證書（TC）','每一道加工廠的稽核','化學品清單'],fit:p=>/有機|organic/i.test(p.mat)?3:1,why:p=>/有機/.test(p.mat)?'材質有有機纖維':'材質不是有機纖維，較難通過'},
+{t:'E',id:'fsc',name:'FSC 森林認證',mk:ALL,cats:['紡織','居家','電子','其他'],desc:'證明木材、竹材、紙材來自負責任管理的森林。要整條產銷監管鏈（CoC）。',cost:[100000,250000],wk:[8,16],docs:['原料供應商的 FSC 證書','產銷監管鏈（CoC）稽核','包材也要能追溯'],fit:p=>/竹|木|紙|檜/.test(p.mat)?3:0,why:p=>'材質含竹、木或紙'},
+{t:'E',id:'eu',name:'EU Ecolabel 歐盟生態標章',mk:['EU'],cats:['紡織','保養品','居家'],desc:'歐盟官方生態標章，涵蓋整個生命週期的環境標準，歐洲消費者辨識度最高。',cost:[80000,300000],wk:[12,20],docs:['產品配方或材質的完整資料','符合該品類標準的檢測報告','向歐盟成員國主管機關申請'],why:p=>'歐盟官方標章'},
+{t:'E',id:'eco',name:'エコマーク（日本生態標章）',mk:['JP'],cats:['紡織','居家','其他','電子'],desc:'日本環境協會的生態標章，日本消費者和企業採購很常看。',cost:[60000,200000],wk:[8,16],docs:['符合認定基準的材質證明','工廠的環境管理資料','日文申請文件'],why:p=>'日本在地辨識度高'},
+{t:'E',id:'bio',name:'USDA BioPreferred 生物基標章',mk:['US'],cats:['紡織','保養品','居家','電子','其他'],desc:'證明產品含一定比例的植物來源成分，用碳 14 檢測。',cost:[60000,150000],wk:[6,12],docs:['送樣做 ASTM D6866 生物基含量檢測','產品成分比例說明'],fit:p=>/竹|植物|茶籽|苦茶|藤|木|玉米/.test(p.mat)?3:1,why:p=>/竹|植物|茶籽|苦茶|藤|木|玉米/.test(p.mat)?'材質為植物來源':'需確認植物來源比例'},
+{t:'E',id:'ct',name:'Carbon Trust 碳足跡標籤',mk:ALL,cats:CATS,desc:'計算並驗證產品的碳足跡，第 1 步算出的碳排數字可以當起點。也被 Amazon 綠標認可。',cost:[200000,600000],wk:[10,16],docs:['原料、製程、運輸的活動數據','第 1 步的單件碳排與月銷量','第三方查證'],why:p=>`你的單件碳排約 ${p.co2} kg CO₂e，已有起點數據`},
+{t:'E',id:'cosmos',name:'COSMOS Organic／Natural',mk:ALL,cats:['保養品'],desc:'歐洲主導的天然、有機化妝品標準，日本和歐美通路都認得。',cost:[150000,350000],wk:[12,20],docs:['完整配方與原料證書','製造廠稽核','包材符合規範'],why:p=>'保養品最常見的天然有機標章'},
+{t:'E',id:'lb',name:'Leaping Bunny 無動物實驗',mk:ALL,cats:['保養品'],desc:'國際公認的無動物實驗標章，歐美消費者很在意。',cost:[10000,60000],wk:[6,10],docs:['所有原料供應商的無動物實驗聲明','供應商監控制度'],why:p=>'費用低、消費者有感'},
+{t:'E',id:'ra',name:'Rainforest Alliance 雨林聯盟',mk:ALL,cats:['食品'],desc:'茶、咖啡、可可最常見的永續農業標章。',cost:[100000,300000],wk:[12,24],docs:['茶園或農場的認證','產銷監管鏈證書'],fit:p=>/茶|咖啡|可可/.test(p.name+p.mat)?3:0,why:p=>'茶葉類商品適用'},
+{t:'F',id:'jas',name:'有機 JAS',mk:['JP'],cats:['食品'],desc:'在日本用「有機」「オーガニック」字樣販售食品，必須有有機 JAS 或同等認證。',cost:[100000,250000],wk:[10,20],docs:['台灣有機驗證證書','日本進口商的有機 JAS 格付','產銷履歷'],fit:p=>/有機/.test(p.name+p.mat)?3:0,why:p=>'商品名稱有「有機」，在日本要用這個字就必須認證'}
 ,
-{t:'E',id:'cn10',name:'中國環境標誌（十環）',mk:['CN'],cats:['紡織','保養品','居家','電子','其他'],desc:'中國生態環境部主管的環境標誌，大陸消費者和政府採購最認得。',cost:[60000,150000],wk:[8,16],docs:['產品符合該類別技術要求的檢測報告','工廠現場檢查','簡體中文申請文件'],why:p=>'中國在地辨識度最高的綠標'},
-{t:'E',id:'kreco',name:'韓國環境標誌（환경표지）',mk:['KR'],cats:['紡織','保養品','居家','電子','其他'],desc:'韓國環境產業技術院核發，韓國電商和公家採購常見。',cost:[50000,130000],wk:[8,14],docs:['符合認證基準的檢測報告','材質與製程資料','韓文申請文件'],why:p=>'韓國在地綠標，也能用來支持綠色宣稱'},
-{t:'E',id:'sggl',name:'Singapore Green Label',mk:['SG'],cats:['紡織','保養品','居家','電子','其他'],desc:'新加坡環境理事會的生態標章，東南亞多國互相承認。',cost:[40000,100000],wk:[6,12],docs:['產品成分或材質資料','相關檢測報告','英文申請文件'],why:p=>'新加坡與東南亞通路認得'},
-{t:'E',id:'iso14001',name:'ISO 14001 環境管理系統',mk:ALL,cats:CATS,desc:'驗證工廠或公司的環境管理制度，不是貼在商品上的標章，但大型買家常要求。',cost:[100000,250000],wk:[12,24],docs:['環境政策與目標','污染、廢棄物與能源管理程序','內部稽核與管理審查紀錄'],fit:p=>1,why:p=>'針對工廠，B2B 買家常要求'},
-{t:'S',id:'bsci',name:'amfori BSCI／SMETA 社會責任稽核',mk:ALL,cats:['紡織','居家','電子','其他'],desc:'檢查工廠的勞動條件、工時、薪資與職業安全，歐美品牌和通路下單前常要求。',cost:[40000,100000],wk:[4,8],docs:['員工名冊、薪資與工時紀錄','職業安全衛生紀錄','由認可稽核機構到廠稽核'],fit:p=>['EU','US'].includes(S.cty)?3:2,why:p=>['EU','US'].includes(S.cty)?'歐美買家下單前最常要求的社會責任稽核':'想接國際品牌訂單時用得到'},
-{t:'S',id:'fair',name:'Fairtrade 公平貿易',mk:ALL,cats:['食品','紡織'],desc:'保障原料農民的收購價與權益，茶、咖啡、可可、棉花最常見。',cost:[60000,180000],wk:[12,24],docs:['原料來自 Fairtrade 認證的生產者','產銷監管鏈紀錄'],fit:p=>/茶|咖啡|可可|巧克力|棉/.test(p.name+p.mat+(p.ing||''))?2:1,why:p=>/茶|咖啡|可可|巧克力|棉/.test(p.name+p.mat+(p.ing||''))?'原料屬於公平貿易常見品項':'原料要來自公平貿易生產者才適用'},
-{t:'G',id:'bcorp',name:'B Corp 共益企業',mk:ALL,cats:CATS,desc:'評估整間公司的治理、員工、社區、環境與客戶影響，是 ESG 裡辨識度很高的企業認證。',cost:[50000,200000],wk:[24,52],docs:['B Impact Assessment 線上評估達 80 分','公司章程加入利害關係人條款','年費依營收計算'],fit:p=>1,why:p=>'對公司整體 ESG 表現的認證，適合當品牌故事'},
-{t:'G',id:'iso9001',name:'ISO 9001 品質管理系統',mk:ALL,cats:CATS,desc:'證明公司有穩定的品質管理流程，是外銷 B2B 最基本的門票。',cost:[80000,200000],wk:[8,16],docs:['品質手冊與程序文件','進料、製程、出貨檢驗紀錄','內部稽核紀錄'],why:p=>'外銷與代工最常被問到的品質認證'},
-{t:'G',id:'gmp',name:'ISO 22716 化妝品 GMP',mk:ALL,cats:['保養品'],desc:'化妝品製造的良好作業規範。歐盟、東南亞的經銷商常要求，台灣化粧品工廠也要符合 GMP。',cost:[80000,200000],wk:[8,16],docs:['製造廠的 GMP 文件與紀錄','原料與成品檢驗紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'保養品外銷時經銷商最常要的製造認證'},
-{t:'F',id:'haccp',name:'HACCP／ISO 22000／FSSC 22000',mk:ALL,cats:['食品'],desc:'食品安全管理系統。日韓美歐的進口商和超市通路多半要求供應商至少有 HACCP。',cost:[80000,250000],wk:[8,16],docs:['危害分析與重要管制點計畫','衛生管理與追溯紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'食品外銷通路最常要求的食品安全認證'},
-{t:'G',id:'mit',name:'MIT 微笑標章',mk:ALL,cats:CATS,desc:'經濟部的台灣製產品驗證，證明主要製程在台灣完成，強調台灣製造時很有說服力。',cost:[20000,60000],wk:[4,8],docs:['製程說明與在台生產證明','工廠登記資料','產品檢驗報告'],why:p=>'費用低，能強化「台灣製造」的品牌故事'},
-{t:'R',id:'halal',name:'清真 Halal 認證',mk:ALL,cats:['食品','保養品'],desc:'穆斯林消費者需要的認證，新加坡、馬來西亞、印尼等東南亞市場很重要。',cost:[30000,100000],wk:[6,12],docs:['全成分與原料來源證明（不可含豬、酒精等）','生產線清潔與區隔紀錄','台灣清真推廣協會等機構稽核'],fit:p=>/豬|酒精|酒|lard|pork|明膠/.test(p.ing||'')?1:S.cty==='SG'?3:1,why:p=>/豬|酒精|酒|lard|pork|明膠/.test(p.ing||'')?'成分含豬、酒精或明膠，要先改配方':S.cty==='SG'?'新加坡和東南亞穆斯林市場需要':'想開拓東南亞或中東市場時用得到'},
-{t:'R',id:'vegan',name:'Vegan 純素認證',mk:ALL,cats:['食品','保養品'],desc:'證明產品不含動物成分，也沒有動物實驗，歐美年輕消費者很在意。',cost:[20000,60000],wk:[4,8],docs:['全成分與原料供應商聲明','無動物實驗聲明'],fit:p=>/乳|奶|蛋|蜂|明膠|膠原|魚|肉|豬|牛|雞|羊毛脂|蝸牛/.test(p.ing||'')?0:2,why:p=>'成分沒有發現動物來源，可以考慮'},
-{t:'F',id:'cas',name:'CAS 台灣優良農產品',mk:ALL,cats:['食品'],desc:'農業部推動的台灣優良農產品標章，證明原料是台灣在地農產、加工衛生合格。適合強調台灣原料的加工食品。',cost:[20000,60000],wk:[6,12],docs:['主原料為國產農產品的證明','工廠衛生與品管文件','產品抽驗報告'],fit:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?3:2,why:p=>'強調「台灣原料」最直接的官方標章'},
-{t:'F',id:'tap',name:'TAP 產銷履歷',mk:ALL,cats:['食品'],desc:'台灣農產品產銷履歷，從農場到加工每一步都能追溯，掃 QR code 就看得到生產紀錄。',cost:[15000,50000],wk:[8,16],docs:['農場與加工場的產銷紀錄','依台灣良好農業規範（TGAP）生產','第三方驗證機構稽核'],fit:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?3:1,why:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?'原料是農產品，可以做到全程追溯':'適合以單一農產品為主的商品'},
-{t:'F',id:'twog',name:'台灣有機驗證',mk:ALL,cats:['食品','保養品'],desc:'依台灣有機農業促進法驗證。美國、日本、加拿大等和台灣有有機同等性協議，可以接軌當地有機標示。',cost:[30000,80000],wk:[12,24],docs:['有機農場或原料的驗證證書','加工與分裝場驗證','產品標示審查'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:1,why:p=>/有機/.test(p.name+p.mat+(p.ing||''))?'商品有有機原料，先拿台灣驗證再接軌國外':'原料要是有機的才適用'},
-{t:'F',id:'usdaorg',name:'USDA Organic 美國有機',mk:['US'],cats:['食品','保養品'],desc:'美國農業部有機標章。台美有機同等性協議下，台灣有機驗證的產品可以申請使用。',cost:[30000,100000],wk:[8,16],docs:['台灣有機驗證證書','同等性協議要求的出口證明','英文有機標示'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:1,why:p=>'在美國賣「Organic」一定要有這個'},
-{t:'F',id:'euorg',name:'EU 有機標章（歐盟葉子標）',mk:['EU'],cats:['食品'],desc:'在歐盟用「organic」「bio」字樣販售食品，必須取得歐盟有機認證。',cost:[60000,150000],wk:[12,24],docs:['歐盟認可驗證機構的稽核','原料與加工的有機證明','進口證書（COI）'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:0,why:p=>'在歐盟賣有機食品一定要有'},
-{t:'F',id:'cnorg',name:'中國有機產品認證',mk:['CN'],cats:['食品'],desc:'在中國大陸標示「有機」必須取得國家認監委的有機產品認證，國外的有機證書不能直接沿用。',cost:[80000,200000],wk:[16,30],docs:['中國認可機構到場檢查','產地環境與土壤檢測','有機碼與標誌申請'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:0,why:p=>'在中國標「有機」一定要有'},
-{t:'F',id:'brc',name:'BRCGS 食品安全',mk:ALL,cats:['食品'],desc:'英國零售商協會的食品安全標準，歐洲連鎖超市和大型進口商常指定要這張。',cost:[120000,300000],wk:[12,24],docs:['HACCP 計畫與食品安全管理系統','工廠硬體與衛生條件','認可機構年度稽核'],fit:p=>S.cty==='EU'?3:1,why:p=>S.cty==='EU'?'歐洲超市通路最常指定':'想進歐洲超市時用得到'},
-{t:'C',id:'goldenpin',name:'金點設計獎',mk:ALL,cats:CATS,desc:'台灣設計研究院主辦，華人及亞洲市場辨識度高的設計獎，得獎可以使用金點標誌行銷。',cost:[5000,20000],wk:[12,24],docs:['產品照片與設計說明','已上市或即將上市的證明','報名費與得獎標誌使用費'],why:p=>'台灣品牌在亞洲最有說服力的設計獎'},
-{t:'C',id:'gmark',name:'日本 Good Design Award（G Mark）',mk:ALL,cats:CATS,desc:'日本設計振興會主辦，日本消費者看到 G Mark 就知道是好設計。',cost:[30000,90000],wk:[16,28],docs:['產品實物審查','設計說明（日文或英文）','報名費、審查費與標誌使用費'],fit:p=>S.cty==='JP'?3:2,why:p=>S.cty==='JP'?'日本市場最認得的設計標章':'亞洲知名設計獎'},
-{t:'C',id:'reddot',name:'Red Dot 紅點設計獎',mk:ALL,cats:CATS,desc:'德國主辦的國際設計獎，歐美通路和買家很熟悉。',cost:[15000,80000],wk:[12,20],docs:['產品照片與設計說明（英文）','報名費與得獎後的標誌授權費'],fit:p=>['EU','US'].includes(S.cty)?3:2,why:p=>'國際知名度最高的設計獎之一'},
-{t:'C',id:'ifd',name:'iF 設計獎',mk:ALL,cats:CATS,desc:'德國 iF 國際設計論壇主辦，和紅點並列國際兩大設計獎。',cost:[15000,70000],wk:[12,20],docs:['產品照片與設計說明（英文）','報名費與得獎後的標誌授權費'],why:p=>'和紅點並列的國際設計獎'},
-{t:'C',id:'craft',name:'台灣優良工藝品評鑑',mk:ALL,cats:['紡織','居家','其他','食品'],desc:'國立台灣工藝研究發展中心辦理，通過可以使用優良工藝品標章，證明是台灣在地工藝。',cost:[3000,10000],wk:[8,16],docs:['作品實物送審','工藝技法與材料說明','創作者或工坊資料'],fit:p=>/手作|手工|陶|藍染|竹|木|編織|漆/.test(p.name+p.mat)?3:1,why:p=>/手作|手工|陶|藍染|竹|木|編織|漆/.test(p.name+p.mat)?'手作工藝品最適合的台灣官方標章':'商品要有工藝技法才適用'},
-{t:'C',id:'gi',name:'產地證明標章（地理標示）',mk:ALL,cats:['食品'],desc:'像「阿里山高山茶」「池上米」這類經智慧財產局註冊的產地標章，證明商品真的來自該產地。',cost:[5000,20000],wk:[4,8],docs:['向標章權人（地方政府或農會）申請使用','產地與品質符合標章規範的證明'],fit:p=>/阿里山|梨山|池上|關廟|大湖|三星|鹿谷|坪林|東方美人|文山/.test(p.name+(p.ing||''))?3:1,why:p=>'原料來自知名產地時，能大幅提升價格'},
-{t:'R',id:'kosher',name:'Kosher 猶太潔食',mk:ALL,cats:['食品','保養品'],desc:'猶太教飲食規範的認證，美國超市有很多商品都有，非猶太消費者也把它當成品質保證。',cost:[50000,150000],wk:[8,16],docs:['全成分與原料來源證明','生產線與設備清潔紀錄','拉比（Rabbi）到廠稽核'],fit:p=>/豬|肉|蝦|蟹|貝|蚵|魷|lard|pork/.test(p.ing||'')?0:S.cty==='US'?3:1,why:p=>S.cty==='US'?'美國超市通路很常見，消費者當成品質保證':'主要在美國和以色列市場有用'},
-{t:'R',id:'veg',name:'台灣素食標示（全素／蛋奶素／五辛素）',mk:ALL,cats:['食品'],desc:'台灣依佛教飲食習慣分全素、蛋素、奶素、蛋奶素、植物五辛素，海外華人與佛教徒消費者很認得。',cost:[0,10000],wk:[1,3],docs:['全成分確認不含動物性原料（依素別）','五辛（蔥、蒜、韭、蕎、興渠）確認','包裝上的素別標示'],fit:p=>/豬|肉|蝦|蟹|貝|蚵|魷|lard|pork/.test(p.ing||'')?0:2,why:p=>'對海外華人和佛教徒消費者是重要的購買依據'}];
+{t:'E',id:'cn10',name:'中國環境標誌（十環）',mk:['CN'],cats:['紡織','保養品','居家','電子','其他'],desc:'中國生態環境部主管的環境標誌，大陸消費者和政府採購最認得。',cost:[80000,200000],wk:[8,16],docs:['產品符合該類別技術要求的檢測報告','工廠現場檢查','簡體中文申請文件'],why:p=>'中國在地辨識度最高的綠標'},
+{t:'E',id:'kreco',name:'韓國環境標誌（환경표지）',mk:['KR'],cats:['紡織','保養品','居家','電子','其他'],desc:'韓國環境產業技術院核發，韓國電商和公家採購常見。',cost:[60000,180000],wk:[8,14],docs:['符合認證基準的檢測報告','材質與製程資料','韓文申請文件'],why:p=>'韓國在地綠標，也能用來支持綠色宣稱'},
+{t:'E',id:'sggl',name:'Singapore Green Label',mk:['SG'],cats:['紡織','保養品','居家','電子','其他'],desc:'新加坡環境理事會的生態標章，東南亞多國互相承認。',cost:[40000,120000],wk:[6,12],docs:['產品成分或材質資料','相關檢測報告','英文申請文件'],why:p=>'新加坡與東南亞通路認得'},
+{t:'E',id:'iso14001',name:'ISO 14001 環境管理系統',mk:ALL,cats:CATS,desc:'驗證工廠或公司的環境管理制度，不是貼在商品上的標章，但大型買家常要求。',cost:[150000,400000],wk:[12,24],docs:['環境政策與目標','污染、廢棄物與能源管理程序','內部稽核與管理審查紀錄'],fit:p=>1,why:p=>'針對工廠，B2B 買家常要求'},
+{t:'S',id:'bsci',name:'amfori BSCI／SMETA 社會責任稽核',mk:ALL,cats:['紡織','居家','電子','其他'],desc:'檢查工廠的勞動條件、工時、薪資與職業安全，歐美品牌和通路下單前常要求。',cost:[60000,150000],wk:[4,8],docs:['員工名冊、薪資與工時紀錄','職業安全衛生紀錄','由認可稽核機構到廠稽核'],fit:p=>['EU','US'].includes(S.cty)?3:2,why:p=>['EU','US'].includes(S.cty)?'歐美買家下單前最常要求的社會責任稽核':'想接國際品牌訂單時用得到'},
+{t:'S',id:'fair',name:'Fairtrade 公平貿易',mk:ALL,cats:['食品','紡織'],desc:'保障原料農民的收購價與權益，茶、咖啡、可可、棉花最常見。',cost:[100000,250000],wk:[12,24],docs:['原料來自 Fairtrade 認證的生產者','產銷監管鏈紀錄'],fit:p=>/茶|咖啡|可可|巧克力|棉/.test(p.name+p.mat+(p.ing||''))?2:1,why:p=>/茶|咖啡|可可|巧克力|棉/.test(p.name+p.mat+(p.ing||''))?'原料屬於公平貿易常見品項':'原料要來自公平貿易生產者才適用'},
+{t:'G',id:'bcorp',name:'B Corp 共益企業',mk:ALL,cats:CATS,desc:'評估整間公司的治理、員工、社區、環境與客戶影響，是 ESG 裡辨識度很高的企業認證。',cost:[60000,200000],wk:[24,52],docs:['B Impact Assessment 線上評估達 80 分','公司章程加入利害關係人條款','年費依營收計算'],fit:p=>1,why:p=>'對公司整體 ESG 表現的認證，適合當品牌故事'},
+{t:'G',id:'iso9001',name:'ISO 9001 品質管理系統',mk:ALL,cats:CATS,desc:'證明公司有穩定的品質管理流程，是外銷 B2B 最基本的門票。',cost:[120000,300000],wk:[8,16],docs:['品質手冊與程序文件','進料、製程、出貨檢驗紀錄','內部稽核紀錄'],why:p=>'外銷與代工最常被問到的品質認證'},
+{t:'G',id:'gmp',name:'ISO 22716 化妝品 GMP',mk:ALL,cats:['保養品'],desc:'化妝品製造的良好作業規範。歐盟、東南亞的經銷商常要求，台灣化粧品工廠也要符合 GMP。',cost:[150000,400000],wk:[8,16],docs:['製造廠的 GMP 文件與紀錄','原料與成品檢驗紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'保養品外銷時經銷商最常要的製造認證'},
+{t:'F',id:'haccp',name:'HACCP／ISO 22000／FSSC 22000',mk:ALL,cats:['食品'],desc:'食品安全管理系統。日韓美歐的進口商和超市通路多半要求供應商至少有 HACCP。',cost:[100000,300000],wk:[8,16],docs:['危害分析與重要管制點計畫','衛生管理與追溯紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'食品外銷通路最常要求的食品安全認證'},
+{t:'T',id:'mit',name:'MIT 微笑標章',mk:ALL,cats:CATS,desc:'經濟部的台灣製產品驗證，證明主要製程在台灣完成，強調台灣製造時很有說服力。',cost:[10000,40000],wk:[4,8],docs:['製程說明與在台生產證明','工廠登記資料','產品檢驗報告'],why:p=>'費用低，能強化「台灣製造」的品牌故事'},
+{t:'R',id:'halal',name:'清真 Halal 認證',mk:ALL,cats:['食品','保養品'],desc:'穆斯林消費者需要的認證，新加坡、馬來西亞、印尼等東南亞市場很重要。',cost:[30000,120000],wk:[6,12],docs:['全成分與原料來源證明（不可含豬、酒精等）','生產線清潔與區隔紀錄','台灣清真推廣協會等機構稽核'],fit:p=>/豬|酒精|酒|lard|pork|明膠/.test(p.ing||'')?1:S.cty==='SG'?3:1,why:p=>/豬|酒精|酒|lard|pork|明膠/.test(p.ing||'')?'成分含豬、酒精或明膠，要先改配方':S.cty==='SG'?'新加坡和東南亞穆斯林市場需要':'想開拓東南亞或中東市場時用得到'},
+{t:'R',id:'vegan',name:'Vegan 純素認證',mk:ALL,cats:['食品','保養品'],desc:'證明產品不含動物成分，也沒有動物實驗，歐美年輕消費者很在意。',cost:[20000,80000],wk:[4,8],docs:['全成分與原料供應商聲明','無動物實驗聲明'],fit:p=>/乳|奶|蛋|蜂|明膠|膠原|魚|肉|豬|牛|雞|羊毛脂|蝸牛/.test(p.ing||'')?0:2,why:p=>'成分沒有發現動物來源，可以考慮'},
+{t:'T',id:'cas',name:'CAS 台灣優良農產品',mk:ALL,cats:['食品'],desc:'農業部推動的台灣優良農產品標章，證明原料是台灣在地農產、加工衛生合格。適合強調台灣原料的加工食品。',cost:[30000,100000],wk:[6,12],docs:['主原料為國產農產品的證明','工廠衛生與品管文件','產品抽驗報告'],fit:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?3:2,why:p=>'強調「台灣原料」最直接的官方標章'},
+{t:'T',id:'tap',name:'TAP 產銷履歷',mk:ALL,cats:['食品'],desc:'台灣農產品產銷履歷，從農場到加工每一步都能追溯，掃 QR code 就看得到生產紀錄。',cost:[20000,60000],wk:[8,16],docs:['農場與加工場的產銷紀錄','依台灣良好農業規範（TGAP）生產','第三方驗證機構稽核'],fit:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?3:1,why:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?'原料是農產品，可以做到全程追溯':'適合以單一農產品為主的商品'},
+{t:'T',id:'twog',name:'台灣有機驗證',mk:ALL,cats:['食品','保養品'],desc:'依台灣有機農業促進法驗證。美國、日本、加拿大等和台灣有有機同等性協議，可以接軌當地有機標示。',cost:[30000,100000],wk:[12,24],docs:['有機農場或原料的驗證證書','加工與分裝場驗證','產品標示審查'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:1,why:p=>/有機/.test(p.name+p.mat+(p.ing||''))?'商品有有機原料，先拿台灣驗證再接軌國外':'原料要是有機的才適用'},
+{t:'F',id:'usdaorg',name:'USDA Organic 美國有機',mk:['US'],cats:['食品','保養品'],desc:'美國農業部有機標章。台美有機同等性協議下，台灣有機驗證的產品可以申請使用。',cost:[60000,150000],wk:[8,16],docs:['台灣有機驗證證書','同等性協議要求的出口證明','英文有機標示'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:1,why:p=>'在美國賣「Organic」一定要有這個'},
+{t:'F',id:'euorg',name:'EU 有機標章（歐盟葉子標）',mk:['EU'],cats:['食品'],desc:'在歐盟用「organic」「bio」字樣販售食品，必須取得歐盟有機認證。',cost:[80000,200000],wk:[12,24],docs:['歐盟認可驗證機構的稽核','原料與加工的有機證明','進口證書（COI）'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:0,why:p=>'在歐盟賣有機食品一定要有'},
+{t:'F',id:'cnorg',name:'中國有機產品認證',mk:['CN'],cats:['食品'],desc:'在中國大陸標示「有機」必須取得國家認監委的有機產品認證，國外的有機證書不能直接沿用。',cost:[150000,350000],wk:[16,30],docs:['中國認可機構到場檢查','產地環境與土壤檢測','有機碼與標誌申請'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:0,why:p=>'在中國標「有機」一定要有'},
+{t:'F',id:'brc',name:'BRCGS 食品安全',mk:ALL,cats:['食品'],desc:'英國零售商協會的食品安全標準，歐洲連鎖超市和大型進口商常指定要這張。',cost:[250000,600000],wk:[12,24],docs:['HACCP 計畫與食品安全管理系統','工廠硬體與衛生條件','認可機構年度稽核'],fit:p=>S.cty==='EU'?3:1,why:p=>S.cty==='EU'?'歐洲超市通路最常指定':'想進歐洲超市時用得到'},
+{t:'T',id:'craft',name:'台灣優良工藝品評鑑',mk:ALL,cats:['紡織','居家','其他','食品'],desc:'國立台灣工藝研究發展中心辦理，通過可以使用優良工藝品標章，證明是台灣在地工藝。',cost:[0,5000],wk:[8,16],docs:['作品實物送審','工藝技法與材料說明','創作者或工坊資料'],fit:p=>/手作|手工|陶|藍染|竹|木|編織|漆/.test(p.name+p.mat)?3:1,why:p=>/手作|手工|陶|藍染|竹|木|編織|漆/.test(p.name+p.mat)?'手作工藝品最適合的台灣官方標章':'商品要有工藝技法才適用'},
+{t:'T',id:'gi',name:'產地證明標章（地理標示）',mk:ALL,cats:['食品'],desc:'像「阿里山高山茶」「池上米」這類經智慧財產局註冊的產地標章，證明商品真的來自該產地。',cost:[0,20000],wk:[4,8],docs:['向標章權人（地方政府或農會）申請使用','產地與品質符合標章規範的證明'],fit:p=>/阿里山|梨山|池上|關廟|大湖|三星|鹿谷|坪林|東方美人|文山/.test(p.name+(p.ing||''))?3:1,why:p=>'原料來自知名產地時，能大幅提升價格'},
+{t:'R',id:'kosher',name:'Kosher 猶太潔食',mk:ALL,cats:['食品','保養品'],desc:'猶太教飲食規範的認證，美國超市有很多商品都有，非猶太消費者也把它當成品質保證。',cost:[80000,250000],wk:[8,16],docs:['全成分與原料來源證明','生產線與設備清潔紀錄','拉比（Rabbi）到廠稽核'],fit:p=>/豬|肉|蝦|蟹|貝|蚵|魷|lard|pork/.test(p.ing||'')?0:S.cty==='US'?3:1,why:p=>S.cty==='US'?'美國超市通路很常見，消費者當成品質保證':'主要在美國和以色列市場有用'},
+{t:'R',id:'veg',name:'台灣素食標示（全素／蛋奶素／五辛素）',mk:ALL,cats:['食品'],desc:'台灣依佛教飲食習慣分全素、蛋素、奶素、蛋奶素、植物五辛素，海外華人與佛教徒消費者很認得。',cost:[0,5000],wk:[1,3],docs:['全成分確認不含動物性原料（依素別）','五辛（蔥、蒜、韭、蕎、興渠）確認','包裝上的素別標示'],fit:p=>/豬|肉|蝦|蟹|貝|蚵|魷|lard|pork/.test(p.ing||'')?0:2,why:p=>'對海外華人和佛教徒消費者是重要的購買依據'},
+{t:'T',id:'twgreen',name:'環保標章（台灣綠色標章）',mk:ALL,cats:['紡織','保養品','居家','電子','其他'],desc:'環境部核發的台灣官方環保標章（綠色地球標誌），政府綠色採購優先採購，也能支持「環保」宣稱。',cost:[20000,80000],wk:[8,16],docs:['符合該產品類別環保標章規格標準的檢測報告','工廠符合環保法規證明','向環境部綠色生活資訊網線上申請'],why:p=>'台灣官方綠標，國內通路與政府採購都認得'},
+{t:'T',id:'twcfp',name:'台灣碳足跡標籤',mk:ALL,cats:CATS,desc:'環境部的產品碳足跡標籤，依 ISO 14067 盤查並經第三方查證後，標示每件商品的碳排量。',cost:[150000,400000],wk:[12,24],docs:['依 ISO 14067 或 PCR 完成碳足跡盤查','第三方查證聲明書','向環境部申請碳標籤'],why:p=>`第 1 步算出每件約 ${p.co2} kg CO₂e，可以當盤查起點`},
+{t:'T',id:'tqf',name:'TQF 台灣優良食品',mk:ALL,cats:['食品'],desc:'台灣優良食品發展協會的驗證（前身為 GMP 食品），驗證工廠與產品的品質管理，台灣通路很認得。',cost:[100000,300000],wk:[12,24],docs:['工廠品質管理制度文件','產品檢驗報告','驗證機構到廠稽核'],fit:p=>2,why:p=>'台灣食品工廠最常見的品質驗證'},
+{t:'T',id:'hf',name:'健康食品（小綠人）',mk:ALL,cats:['食品'],desc:'衛福部核可的健康食品標章，商品才能宣稱特定保健功效。需要做安全評估與功效試驗，時間長、費用高。',cost:[1500000,5000000],wk:[52,150],docs:['安全評估與毒性試驗報告','保健功效評估試驗（動物或人體）','衛福部查驗登記'],fit:p=>1,why:p=>'只有想宣稱保健功效時才需要，投入很大'},
+{t:'T',id:'energy',name:'節能標章',mk:ALL,cats:['電子'],desc:'經濟部能源署的節能標章，證明能源效率優於國家標準，適用充電器、電源供應器等產品。',cost:[30000,100000],wk:[6,12],docs:['能源效率測試報告','產品規格資料','向能源署線上申請'],fit:p=>2,why:p=>'電子產品的台灣官方節能證明'}];
 function labelsFor(p,c,all){
   return LABELS.filter(l=>l.mk.includes(c)&&l.cats.includes(p.cat)&&(all||!S.ltype||S.ltype==='all'||l.t===S.ltype)).map(l=>{
     let f=l.fit?l.fit(p):2;
@@ -681,7 +712,7 @@ function labelsFor(p,c,all){
     return {...l,f};
   }).filter(l=>l.f>0).sort((a,b)=>b.f-a.f||a.cost[0]-b.cost[0]);
 }
-const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],C:['文化創意','p-pur'],R:['宗教與飲食','p-gry']};
+const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],T:['台灣本土標章','p-pur'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
 
 function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b> → <b>${CTY[S.cty]}</b><button data-go="2">換商品或國家（第 2 步）</button>`}
@@ -690,7 +721,7 @@ function renderS3(){
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   if(!L.some(l=>l.id===S.label))S.label=L[0]?.id||null;
-  $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
   const l=L.find(x=>x.id===S.label);
   if(!l){$('labDetail').innerHTML='';return}
   $('labDetail').innerHTML=`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
@@ -783,8 +814,8 @@ function renderS4(){
 const has=(p,t)=>(p.tags||[]).includes(t);
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
 $('brandEn').addEventListener('input',()=>{S.brandEn=$('brandEn').value;save()});
-$('feat').addEventListener('input',()=>{const r=P(curP().id);r.feat=$('feat').value;save()});
-for(const id of['outTitle','outBullets'])$(id).addEventListener('input',()=>{const r=P(curP().id);r.copy=r.copy||{};r.copy[S.cty]={t:$('outTitle').value,b:$('outBullets').value};save()});
+$('feat').addEventListener('input',()=>{const r=P(curP().id);r.feat=$('feat').value;save();dbPush(r)});
+for(const id of['outTitle','outBullets'])$(id).addEventListener('input',()=>{const r=P(curP().id);r.copy=r.copy||{};r.copy[S.cty]={t:$('outTitle').value,b:$('outBullets').value};save();dbPush(r)});
 $('cpTitle').addEventListener('click',()=>copy($('outTitle').value||$('outTitle').placeholder,'標題已複製'));
 $('cpBullets').addEventListener('click',()=>copy($('outBullets').value,'賣點已複製'));
 
@@ -812,7 +843,7 @@ Reply with only JSON: {"title":"...","bullets":["...","..."]}`;
     const j=await sample.json(prompt,{signal:ctl.signal,cache:false});
     if(!j||typeof j.title!=='string'||!Array.isArray(j.bullets))throw {code:'invalid_json'};
     const mark=S.cty==='JP'?'・':'• ';
-    raw.copy=raw.copy||{};raw.copy[S.cty]={t:j.title,b:j.bullets.map(x=>mark+String(x)).join('\n')};
+    raw.copy=raw.copy||{};raw.copy[S.cty]={t:j.title,b:j.bullets.map(x=>mark+String(x)).join('\n')};dbPush(raw);
     save();$('aiMsg').textContent='完成，可以直接在框裡修改。';renderS4();
   }catch(e){
     const m={cancelled:'已停止。',not_granted:'你沒有允許使用 AI，請直接在框裡輸入文案。',rate_limited:'用量太多，請稍後再試。',invalid_json:'AI 回覆格式不對，請再按一次。'}[e?.code]||'AI 暫時無法使用，請稍後再試，或直接在框裡輸入。';
@@ -835,10 +866,141 @@ ${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2
   copy(txt,'摘要已複製');
 });
 
+/* ---------- 雲端同步（共用資料） ---------- */
+let db=null,dbReady=false,dbWritable=true,pendingRemote=null;
+const wq={},wt={};
+function setSync(s){
+  const m={local:['自動儲存在這台裝置','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這台裝置','p-amb'],ok:['☁ 已自動儲存到雲端，有權限的人看到同一份資料','p-grn'],readonly:['你只能查看共用資料，修改只會存在這台裝置','p-amb']}[s];
+  const t=$('syncTag');if(t){t.textContent=m[0];t.className='pill '+m[1]}
+}
+const hasData=p=>!!(p.name&&p.name.trim())||(p.price!==''&&p.price!=null);
+const clean=p=>JSON.parse(JSON.stringify(p));
+function dbPush(p){
+  if(!db||!dbReady||!dbWritable||!p||!hasData(p))return;
+  clearTimeout(wt[p.id]);
+  wt[p.id]=setTimeout(()=>{
+    const id=p.id;
+    wq[id]=(wq[id]||Promise.resolve()).then(()=>{const cur=S.products.find(x=>x.id===id);if(!cur)return;return db.collection('products').doc(id).set(clean(cur))}).catch(e=>{
+      if(e?.code==='invalid_argument'){dbWritable=false;setSync('readonly')}
+      else if(e?.code==='quota_exceeded')toast('雲端空間已滿，新的資料只存在這台裝置',4000);
+    });
+  },700);
+}
+function dbDel(id){
+  if(!db||!dbReady||!dbWritable)return;clearTimeout(wt[id]);
+  wq[id]=(wq[id]||Promise.resolve()).then(()=>db.collection('products').doc(id).delete()).catch(()=>{});
+}
+function applyRemote(remote){
+  if(document.activeElement&&$('plist').contains(document.activeElement)){pendingRemote=remote;return}
+  pendingRemote=null;
+  remote.sort((a,b)=>(a.o||0)-(b.o||0));
+  const blanks=S.products.filter(p=>!hasData(p)&&!remote.some(r=>r.id===p.id));
+  const next=[...remote,...blanks];
+  if(JSON.stringify(next)===JSON.stringify(S.products))return;
+  S.products=next.length?next:[blank()];
+  fixSel();render(true);save();
+}
+$('plist').addEventListener('focusout',()=>setTimeout(()=>{if(pendingRemote&&!$('plist').contains(document.activeElement))applyRemote(pendingRemote)},50));
+(async()=>{
+  db=await window.claude?.use?.('db').catch(()=>null);
+  if(!db){setSync('local');return}
+  setSync('loading');
+  const timer=setTimeout(()=>{if(!dbReady)setSync('slow')},10000);
+  db.collection('products').onSnapshot(snap=>{
+    const remote=snap.docs.map(d=>{const x=JSON.parse(JSON.stringify(d.data()||{}));x.id=d.id;return x}).filter(x=>x&&typeof x.name==='string');
+    if(!dbReady){
+      if(snap.metadata.fromCache)return;
+      dbReady=true;clearTimeout(timer);setSync(dbWritable?'ok':'readonly');
+      if(!remote.length){S.products.filter(hasData).forEach(dbPush);return}
+    }
+    applyRemote(remote);
+  },e=>{clearTimeout(timer);setSync('local')});
+})();
+
+/* ---------- 匯出 ---------- */
+const libs={};
+const load=src=>libs[src]||(libs[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete libs[src];rej(new Error('load'))};document.head.appendChild(s)}));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const LVT={red:'紅燈',amb:'黃燈',grn:'綠燈'};
+async function saveFile(name,data,msgEl){
+  const dl=await window.claude?.use?.('downloads').catch(()=>null);
+  if(!dl)return false;
+  try{await dl.save({filename:name,data});msgEl&&(msgEl.textContent='已存檔：'+name);return true}
+  catch(e){msgEl&&(msgEl.textContent=e?.code==='declined'?'已取消下載。':'下載失敗，請再試一次。');return true}
+}
+async function exportXlsx(msgEl){
+  if(!list().length){toast('請先在第 1 步填好商品');return}
+  msgEl&&(msgEl.textContent='產生 Excel 中…');
+  try{await load('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}catch{msgEl&&(msgEl.textContent='Excel 工具載入失敗，請檢查網路後再試。');return}
+  const X=window.XLSX,wb=X.utils.book_new();
+  const prod=list().map(p=>{const r=calc(p);return {'商品名稱':p.name,'類別':p.cat,'售價':p.price,'生產成本':p.cogs,'包材耗材':p.pack,'國內運費':p.ship,'平台抽成%':p.fee,'廣告費%':p.ad,'退貨率%':p.ret,'月銷量':p.qty,'每件賺':Math.round(r.unit),'毛利率%':+r.margin.toFixed(1),'一個月賺':Math.round(r.month),'月碳排kg':Math.round(r.co2m),'狀態':status(p,r)[0],'材質':p.mat||'','成分':p.ing||''}});
+  const reg=[];list().forEach(p=>Object.keys(CTY).forEach(c=>{const Ev=evalRules(p,c);Ev.R.forEach(r=>reg.push({'商品':p.name,'國家':CTY[c],'合規分數':Ev.score,'項目':r.name,'燈號':LVT[Ev.lv(r)],'說明':r.desc,'改善建議':r.fix,'估計費用':r.cost,'估計週數':r.wk,'官方來源':srcOf(r,c,p)||''}))}));
+  const p=curP(),cert=labelsFor(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
+  const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'運費':Math.round(m.ship),'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
+  for(const [n,rows] of [['商品毛利',prod],['法規檢查（6國）',reg],['認證建議',cert],['運費比較',sh]]){const ws=X.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(k=>({wch:Math.min(40,Math.max(8,k.length*2+2,...rows.map(r=>String(r[k]??'').length+2)))}));X.utils.book_append_sheet(wb,ws,n)}
+  const buf=X.write(wb,{type:'array',bookType:'xlsx'});
+  const ok=await saveFile(`CrossGreen-體檢-${today()}.xlsx`,new Blob([buf]),msgEl);
+  if(!ok)msgEl&&(msgEl.textContent='這個檢視不能下載檔案，請用 Claude 開啟這個頁面後再匯出。');
+}
+function reportHtml(){
+  const p=curP(),t=totals(null),Ev=evalRules(p,S.cty),r=calc(p),M=ships(p,S.cty,S.qty);
+  const dot=l=>`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${{red:'#d93a2b',amb:'#e7a614',grn:'#2aa35b'}[l]};margin-right:6px"></span>`;
+  const th='style="text-align:left;padding:6px 8px;background:#e6f2ea;font-size:12px"',td='style="padding:6px 8px;border-bottom:1px solid #dde7e0;font-size:12px;vertical-align:top"';
+  const cert=labelsFor(p,S.cty,1).slice(0,8),copyT=P(p.id)?.copy?.[S.cty];
+  return `<div style="width:794px;background:#fff;color:#14261d;font-family:'Noto Sans TC',Manrope,sans-serif;line-height:1.55">
+  <div style="background:linear-gradient(135deg,#0d3b2b,#1d8a4e);color:#fff;padding:30px 40px">
+   <div style="font-weight:800;color:#bfe8cf">CrossGreen BI</div>
+   <div style="font-size:30px;font-weight:900;margin:4px 0">出口體檢報告</div>
+   <div>${esc(p.name)} → ${CTY[S.cty]}　·　${today()}</div></div>
+  <div style="padding:24px 40px">
+   <h2 style="font-size:18px;color:#0f5c3a;margin:0 0 10px">一、全店毛利</h2>
+   <div style="display:flex;gap:10px;margin-bottom:12px">${[['月營收',nt(t.rev)],['月實賺',nt(t.prof)],['平均毛利率',pct(t.margin)],['月碳排',kg(t.co2)+' CO₂e']].map(([a,b])=>`<div style="flex:1;background:#f0f7f2;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#4d675a">${a}</div><div style="font-size:18px;font-weight:800">${b}</div></div>`).join('')}</div>
+   <table style="width:100%;border-collapse:collapse"><tr><th ${th}>商品</th><th ${th}>售價</th><th ${th}>每件賺</th><th ${th}>毛利率</th><th ${th}>一個月賺</th><th ${th}>狀態</th></tr>
+   ${list().map(x=>{const q=calc(x);return `<tr><td ${td}>${esc(x.name)}</td><td ${td}>NT$${Math.round(x.price)}</td><td ${td}>${nt(q.unit)}</td><td ${td}>${pct(q.margin)}</td><td ${td}>${nt(q.month)}</td><td ${td}>${status(x,q)[0]}</td></tr>`}).join('')}</table>
+   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">二、${esc(p.name)} 在各市場的合規分數</h2>
+   <div style="display:flex;gap:8px">${Object.keys(CTY).map(c=>{const e=evalRules(p,c);return `<div style="flex:1;border:1px solid #d0e3d6;border-radius:10px;padding:8px;text-align:center${c===S.cty?';background:#e6f2ea':''}"><div style="font-size:12px">${CTY[c]}</div><div style="font-size:20px;font-weight:800">${e.score}</div><div style="font-size:10px;color:#4d675a">紅${e.cnt.red} 黃${e.cnt.amb} 綠${e.cnt.grn}</div></div>`}).join('')}</div>
+   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">三、${CTY[S.cty]}法規檢查（${Ev.score}/100）</h2>
+   ${Ev.R.map(x=>{const s=srcOf(x,S.cty,p);return `<div style="padding:8px 0;border-bottom:1px solid #dde7e0;font-size:12.5px"><div style="font-weight:800">${dot(Ev.lv(x))}${esc(x.name)}</div><div style="color:#4d675a">${esc(x.desc)}</div><div><b>改善建議：</b>${esc(x.fix)}${x.cost||x.wk?`（約 ${nt(x.cost)}、${x.wk} 週）`:''}</div>${s&&x.id!=='ing-none'?`<div style="color:#1b7fa6;font-size:11px">來源：${esc(s)}</div>`:''}</div>`}).join('')}
+   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">四、推薦認證</h2>
+   <table style="width:100%;border-collapse:collapse"><tr><th ${th}>認證</th><th ${th}>分類</th><th ${th}>適配度</th><th ${th}>參考費用</th><th ${th}>時間</th></tr>
+   ${cert.map(l=>`<tr><td ${td}>${esc(l.name)}</td><td ${td}>${LT[l.t][0]}</td><td ${td}>${FIT[l.f][0].replace('適配度 ','')}</td><td ${td}>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</td><td ${td}>${l.wk[0]}–${l.wk[1]} 週</td></tr>`).join('')}</table>
+   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">五、運費比較（${S.qty.toLocaleString()} 件寄${CTY[S.cty]}）</h2>
+   <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>全部</th><th ${th}>天數</th><th ${th}>每件碳排</th></tr>
+   ${M.map(m=>`<tr><td ${td}>${m.n}${m.tags.length?`（${m.tags.join('、')}）`:''}</td><td ${td}>NT$${Math.round(m.unit)}</td><td ${td}>${nt(m.total)}</td><td ${td}>${m.t}</td><td ${td}>${m.co2.toFixed(2)} kg</td></tr>`).join('')}</table>
+   ${copyT&&copyT.t?`<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">六、${LANG[S.cty]}上架文案</h2><div style="font-weight:800;font-size:13px">${esc(copyT.t)}</div><div style="white-space:pre-wrap;font-size:12.5px">${esc(copyT.b)}</div>`:''}
+   <p style="font-size:10.5px;color:#6b7f74;margin-top:24px;border-top:1px solid #dde7e0;padding-top:10px">本報告由 CrossGreen BI 依使用者輸入資料與公式估算產生。金額、碳排、關稅、法規判斷與認證費用皆為參考值，不構成法律意見或正式報價；出口前請向主管機關、驗證機構與物流商確認。</p>
+  </div></div>`;
+}
+async function exportPdf(msgEl){
+  if(!list().length){toast('請先在第 1 步填好商品');return}
+  const btn=$('pdfBtn');btn.disabled=true;msgEl.textContent='產生報告中…（約 5–15 秒）';
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;z-index:-1';box.innerHTML=reportHtml();document.body.appendChild(box);
+  try{
+    const dl=await window.claude?.use?.('downloads').catch(()=>null);
+    if(!dl){$('repView').innerHTML=box.innerHTML;$('repDlg').showModal();msgEl.textContent='這個檢視不能下載檔案，已開啟報告預覽。';return}
+    await Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+    try{await document.fonts?.ready}catch{}
+    const cv=await window.html2canvas(box.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true});
+    const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+    const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),sliceH=Math.floor(cv.width*ph/pw);
+    for(let y=0,i=0;y<cv.height;y+=sliceH,i++){
+      const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(sliceH,cv.height-y);
+      c.getContext('2d').drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);
+      if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,pw,c.height*pw/cv.width);
+    }
+    await saveFile(`出口體檢報告-${curP().name.slice(0,20)}-${CTY[S.cty]}-${today()}.pdf`,pdf.output('blob'),msgEl);
+  }catch(e){msgEl.textContent='報告產生失敗，請再試一次。'}
+  finally{box.remove();btn.disabled=false}
+}
+$('pdfBtn').addEventListener('click',()=>exportPdf($('expMsg')));
+$('xlsBtn').addEventListener('click',()=>exportXlsx($('expMsg')));
+$('xlsBtn1').addEventListener('click',()=>exportXlsx({set textContent(v){toast(v,3000)}}));
+$('repClose').addEventListener('click',()=>$('repDlg').close());
+
 /* ---------- misc ---------- */
 let tt;function toast(m,ms=1800){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?msg:'無法自動複製，請長按文字手動複製')}}
-const TOUR=[['第 1 步：算毛利','直接在頁面上填商品的名稱、類別、售價、成本和月銷量。其他費用先用類別的常見值，想更準再展開修改。紅邊的「毒藥商品」是賣越多虧越多的商品。'],['第 2 步：查法規','選一個想賣出國的商品和國家，得到紅黃綠燈清單和改善建議。處理好就打勾，分數會更新。'],['第 3 步：申請認證','依商品類別、成分和國家推薦適合的綠標，以及品質、社會責任、清真等認證，用 E／S／G 分類篩選，列出缺的文件，並產生一封英文詢問信。'],['第 4 步：上架出貨','寫幾個中文特色，按一下讓 AI 寫出日文或英文的上架標題和賣點，再比較空運、海運、郵政三種寄法的每件成本和碳排。']];
+const TOUR=[['第 1 步：算毛利','直接在頁面上填商品的名稱、類別、售價、成本和月銷量。其他費用先用類別的常見值，想更準再展開修改。紅邊的「毒藥商品」是賣越多虧越多的商品。'],['第 2 步：查法規','選一個想賣出國的商品和國家，得到紅黃綠燈清單和改善建議。處理好就打勾，分數會更新。'],['第 3 步：申請認證','依商品類別、成分和國家推薦綠標、台灣本土標章，以及品質、社會責任、清真等認證，分類篩選，列出缺的文件和參考費用，並產生一封英文詢問信。'],['第 4 步：上架出貨','寫幾個中文特色，按一下讓 AI 寫出當地語言的上架文案，比較三種寄法的成本和碳排，最後匯出 PDF 體檢報告或 Excel。']];
 let ti=0;function showTour(){const[t,b]=TOUR[ti];$('tourN').textContent=`${ti+1} / ${TOUR.length}`;$('tourT').textContent=t;$('tourB').textContent=b;$('tourNext').textContent=ti<TOUR.length-1?'下一張':'開始填商品'}
 $('tourBtn').addEventListener('click',()=>{ti=0;showTour();$('tour').showModal()});
 $('tourNext').addEventListener('click',()=>{if(ti<TOUR.length-1){ti++;showTour()}else{$('tour').close();go(1)}});
