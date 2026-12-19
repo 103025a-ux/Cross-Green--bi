@@ -226,6 +226,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <p class="mute">紅燈＝不改不能賣，黃燈＝要補文件或改標籤，綠燈＝沒問題。處理好的項目可以打勾，分數會跟著更新。</p>
+  <div class="card" id="mxBox" style="margin-top:14px"></div>
   <label class="f" for="prodSel" style="margin-top:16px">要賣到國外的商品</label>
   <select id="prodSel"></select>
   <label class="f" style="margin-top:16px">想賣去哪個國家？</label>
@@ -676,6 +677,7 @@ function curP(){const L=list();return L.find(p=>p.id===S.sel)||L[0]}
 function fixSel(){const L=list();if(!L.some(p=>p.id===S.sel))S.sel=L[0]?.id||null}
 function renderS2(){
   const L=list();
+  renderMatrix();
   $('prodSel').innerHTML=L.map(p=>`<option value="${p.id}" ${p.id===S.sel?'selected':''}>${esc(p.name)}（${esc(p.cat)}）</option>`).join('');
   $('ctyChips').innerHTML=Object.entries(CTY).map(([k,v])=>`<button data-cty="${k}" class="${k===S.cty?'on':''}" aria-pressed="${k===S.cty}">${v}</button>`).join('');
   const p=curP(),Ev=evalRules(p,S.cty);
@@ -685,6 +687,46 @@ function renderS2(){
   <div class="meter"><i style="width:${Ev.score}%"></i></div><p style="margin:0">${verdict}${Ev.cost||Ev.wk?` 把剩下的問題補好，估計要花 ${nt(Ev.cost)} 起、約 ${Ev.wk} 週。`:''}</p>`;
   $('checks').innerHTML=Ev.R.map(r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a>`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`}).join('');
 }
+/* ---------- 出口優先矩陣 ---------- */
+const MXX=60,MXY=15;/* 合規分數門檻、毛利率門檻（%）：毛利率 15% 和第 1 步「賺很少」的標準一致 */
+function mxQuad(s,m){return s>=MXX?(m>=MXY?['先出口','#1d8a4e','合規和獲利都達標，可以先小量試賣']:['先調成本','#c98a00','法規問題不大，但毛利太薄，先調售價、包材或物流']):(m>=MXY?['先補法規','#1b7fa6','有賺錢，先把紅黃燈補齊再出口']:['暫緩','#c8321f','法規和獲利都要先改善'])}
+function mxData(c){
+  return list().map(p=>{const e=evalRules(p,c),r=calc(p);let best=null;
+    ALL.filter(x=>x!=='TW').forEach(x=>{const s=evalRules(p,x).score;if(!best||s>best[1])best=[x,s]});
+    return {p,s:e.score,m:r.margin,rev:r.rev,best,q:mxQuad(e.score,r.margin),pri:Math.round(e.score*.5+Math.max(0,Math.min(100,(r.margin+20)/80*100))*.5)}}).sort((a,b)=>b.pri-a.pri);
+}
+function mxSvg(pts,sel){
+  const W=360,Ht=260,pl=40,pr=12,pt=12,pb=34,iw=W-pl-pr,ih=Ht-pt-pb,y0=-20,y1=60;
+  const X=s=>pl+s/100*iw,Y=m=>pt+(1-(Math.max(y0,Math.min(y1,m))-y0)/(y1-y0))*ih,mr=Math.max(...pts.map(x=>x.rev),1);
+  const q=(x,y,w,h,col,t,ax,ay,an)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}" fill-opacity=".09"/><text x="${ax}" y="${ay}" text-anchor="${an}" font-size="12" font-weight="800" fill="${col}">${t}</text>`;
+  const xm=X(MXX),ym=Y(MXY);
+  return `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto;max-width:560px;display:block;margin:8px auto" role="img" aria-label="出口優先矩陣：橫軸合規分數，縱軸毛利率">
+   ${q(xm,pt,pl+iw-xm,ym-pt,'#1d8a4e','先出口',pl+iw-6,pt+16,'end')}${q(pl,pt,xm-pl,ym-pt,'#1b7fa6','先補法規',pl+6,pt+16,'start')}
+   ${q(xm,ym,pl+iw-xm,pt+ih-ym,'#c98a00','先調成本',pl+iw-6,pt+ih-8,'end')}${q(pl,ym,xm-pl,pt+ih-ym,'#c8321f','暫緩',pl+6,pt+ih-8,'start')}
+   <g style="font-size:10px;fill:var(--mute)">${[0,20,40,60,80,100].map(v=>`<text x="${X(v)}" y="${pt+ih+14}" text-anchor="middle">${v}</text>`).join('')}${[-20,0,20,40,60].map(v=>`<text x="${pl-6}" y="${Y(v)+3}" text-anchor="end">${v}%</text>`).join('')}
+   <text x="${pl+iw/2}" y="${Ht-4}" text-anchor="middle">合規分數 →</text><text transform="translate(11 ${pt+ih/2}) rotate(-90)" text-anchor="middle">毛利率 →</text></g>
+   <line x1="${xm}" y1="${pt}" x2="${xm}" y2="${pt+ih}" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${pl}" y1="${ym}" x2="${pl+iw}" y2="${ym}" stroke="var(--mute)" stroke-dasharray="4 4"/>
+   <rect x="${pl}" y="${pt}" width="${iw}" height="${ih}" fill="none" stroke="var(--line)"/>
+   ${(()=>{const placed=[],hit=(x,y,w)=>placed.some(b=>Math.abs(b.x-x)<(b.w+w)/2+2&&Math.abs(b.y-y)<13);
+    return pts.map(d=>{const cx=X(d.s),cy=Y(d.m),r=6+10*Math.sqrt(d.rev/mr),on=d.p.id===sel,nm=d.p.name.slice(0,6),w=nm.length*11;
+     let lx=cx,ly=cy-r-4,an='middle';
+     for(const [x,y,a] of [[cx,cy-r-4,'middle'],[cx,cy+r+12,'middle'],[cx+r+4+w/2,cy+4,'middle'],[cx-r-4-w/2,cy+4,'middle']]){if(!hit(x,y,w)&&x-w/2>=0&&x+w/2<=W){lx=x;ly=y;an=a;break}}
+     placed.push({x:lx,y:ly,w});
+     return `<g data-mx="${d.p.id}" tabindex="0" role="button" aria-label="${esc(d.p.name)}：合規 ${d.s} 分，毛利率 ${pct(d.m)}，${d.q[0]}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${d.q[1]}" fill-opacity=".85" stroke="${on?'var(--ink)':'#fff'}" stroke-width="${on?3:1.5}"/><text x="${lx}" y="${ly}" text-anchor="${an}" font-size="11" font-weight="700" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px">${esc(nm)}</text></g>`}).join('')})()}
+  </svg>`;
+}
+function renderMatrix(){
+  const c=S.cty,pts=mxData(c);if(!pts.length){$('mxBox').innerHTML='';return}
+  $('mxBox').innerHTML=`<h3>出口優先矩陣：哪個商品最適合先賣到${CTY[c]}？</h3>
+   <p class="small mute">橫軸是${CTY[c]}的合規分數，縱軸是第 1 步算出的毛利率，圓越大代表月營收越高。點圓圈或表格就會切換到該商品的檢查清單。</p>
+   ${mxSvg(pts,S.sel)}
+   <div style="overflow-x:auto"><table class="ptab"><tr><th>順位</th><th style="text-align:left">商品</th><th>合規</th><th>毛利率</th><th>建議</th></tr>
+   ${pts.map((d,i)=>`<tr data-mx="${d.p.id}" style="cursor:pointer${d.p.id===S.sel?';background:var(--grnbg)':''}"><td>${i+1}</td><td style="text-align:left"><b>${esc(d.p.name)}</b><br><span class="small mute">最容易的市場：${CTY[d.best[0]]}（${d.best[1]} 分）</span></td><td>${d.s}</td><td class="${d.m<0?'neg':''}">${pct(d.m)}</td><td><span class="pill" style="background:${d.q[1]};color:#fff">${d.q[0]}</span></td></tr>`).join('')}</table></div>
+   <p class="small mute" style="margin-top:8px">${pts[0].q[0]==='先出口'?`建議先從 <b>${esc(pts[0].p.name)}</b> 開始：${pts[0].q[2]}。`:`目前沒有商品落在「先出口」區：${esc(pts[0].p.name)} 最接近，${pts[0].q[2]}。`}順位分數＝合規分數 50%＋毛利率 50%（毛利率 −20% 到 60% 換算成 0 到 100 分）。門檻是合規 ${MXX} 分、毛利率 ${MXY}%。</p>`;
+}
+function mxPick(id){S.sel=id;S.label=null;renderS2();save();$('score').scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-mx]');if(g)mxPick(g.dataset.mx)});
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('g[data-mx]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mxPick(g.dataset.mx)}});
 $('prodSel').addEventListener('change',()=>{S.sel=$('prodSel').value;S.label=null;renderS2();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(b){S.cty=b.dataset.cty;S.label=null;render(true);save()}});
 $('checks').addEventListener('change',e=>{const t=e.target.closest('[data-ok]');if(!t)return;S.ok[t.dataset.ok]=t.checked;renderS2();save()});
@@ -1164,6 +1206,9 @@ function reportHtml(){
    <div style="display:flex;gap:10px;margin-bottom:12px">${[['月營收',nt(t.rev)],['月實賺',nt(t.prof)],['平均毛利率',pct(t.margin)],['月碳排',kg(t.co2)+' CO₂e']].map(([a,b])=>`<div style="flex:1;background:#f0f7f2;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#4d675a">${a}</div><div style="font-size:18px;font-weight:800">${b}</div></div>`).join('')}</div>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>商品</th><th ${th}>售價</th><th ${th}>每件賺</th><th ${th}>毛利率</th><th ${th}>一個月賺</th><th ${th}>狀態</th></tr>
    ${list().map(x=>{const q=calc(x);return `<tr><td ${td}>${esc(x.name)}</td><td ${td}>NT$${Math.round(x.price)}</td><td ${td}>${nt(q.unit)}</td><td ${td}>${pct(q.margin)}</td><td ${td}>${nt(q.month)}</td><td ${td}>${status(x,q)[0]}</td></tr>`}).join('')}</table>
+   <div style="font-size:14px;font-weight:800;margin:16px 0 6px">出口${CTY[S.cty]}的優先順序</div>
+   <table style="width:100%;border-collapse:collapse"><tr><th ${th}>順位</th><th ${th}>商品</th><th ${th}>合規分數</th><th ${th}>毛利率</th><th ${th}>建議</th><th ${th}>最容易的市場</th></tr>
+   ${mxData(S.cty).map((d,i)=>`<tr><td ${td}>${i+1}</td><td ${td}>${esc(d.p.name)}</td><td ${td}>${d.s}</td><td ${td}>${pct(d.m)}</td><td ${td}>${d.q[0]}</td><td ${td}>${CTY[d.best[0]]}（${d.best[1]}）</td></tr>`).join('')}</table>
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">二、${esc(p.name)} 在各市場的合規分數</h2>
    <div style="display:flex;gap:8px">${Object.keys(CTY).map(c=>{const e=evalRules(p,c);return `<div style="flex:1;border:1px solid #d0e3d6;border-radius:10px;padding:8px;text-align:center${c===S.cty?';background:#e6f2ea':''}"><div style="font-size:12px">${CTY[c]}</div><div style="font-size:20px;font-weight:800">${e.score}</div><div style="font-size:10px;color:#4d675a">紅${e.cnt.red} 黃${e.cnt.amb} 綠${e.cnt.grn}</div></div>`}).join('')}</div>
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">三、${CTY[S.cty]}法規檢查（${Ev.score}/100）</h2>
