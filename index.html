@@ -63,7 +63,7 @@ section.step{display:none;padding:26px 0 40px}section.step.on{display:block}
 .kpi .d{font-size:14px;font-weight:700}
 .up{color:var(--grn)}.dn{color:var(--red)}.kpi.hot .up,.kpi.hot .dn,.kpi.hot .mute{color:#d6f5e2}
 .pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:800;white-space:nowrap}
-.src{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--sky);min-height:32px;padding:4px 0}.p-pur{background:light-dark(#efe6fb,#2a1f3d);color:light-dark(#6b3fb3,#c9a8f5)}.p-sky{background:light-dark(#dcf0f8,#12303d);color:var(--sky)}.lab.t-S{border-top-color:var(--sky)}.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
+.todo{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.todo input{width:22px;height:22px;min-height:0;margin-top:3px}.todo.done .tt{text-decoration:line-through;color:var(--mute)}.todo .tt{font-weight:700}.todo .cost{text-align:right;font-size:13.5px;white-space:nowrap}.tg{font-size:13px;font-weight:800;color:var(--g2);margin-top:14px}.ptab{width:100%;border-collapse:collapse;font-size:15px}.ptab td,.ptab th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.ptab td:first-child,.ptab th:first-child{text-align:left}.ptab tr.best td{background:var(--grnbg);font-weight:700}.src{display:inline-block;margin-top:4px;font-size:14px;font-weight:700;color:var(--sky);min-height:32px;padding:4px 0}.p-pur{background:light-dark(#efe6fb,#2a1f3d);color:light-dark(#6b3fb3,#c9a8f5)}.p-sky{background:light-dark(#dcf0f8,#12303d);color:var(--sky)}.lab.t-S{border-top-color:var(--sky)}.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
 .plist{display:grid;gap:10px;margin-top:12px}
 .prod{border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line)}
 .prod.poison{border-left:6px solid var(--red)}
@@ -204,6 +204,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
       <div><label class="f" for="scPrice">售價調整 <span id="scPriceV"></span></label><input type="range" id="scPrice" min="-20" max="30" step="1" value="0"></div>
       <div><label class="f" for="scAd">廣告費率調整 <span id="scAdV"></span></label><input type="range" id="scAd" min="-15" max="10" step="1" value="0"></div>
       <div><label class="f" for="scShip">運費調整（改包裝、換物流）<span id="scShipV"></span></label><input type="range" id="scShip" min="-40" max="20" step="5" value="0"></div>
+      <div><label class="f" for="tm1">目標毛利率 <span class="tmV"></span></label><input type="range" id="tm1" min="5" max="60" step="1" value="25"></div>
       <div style="align-self:end"><label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px"><input type="checkbox" id="scDrop" style="width:22px;height:22px;min-height:0"> 停賣毒藥商品</label></div>
     </div>
     <div class="row" style="margin-top:10px"><button id="scReset">回到現況</button></div>
@@ -277,8 +278,22 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
   </div>
   </div>
   <div class="card" style="margin-top:22px">
+    <h3>定價建議：賣到<span class="ctyN"></span>要訂多少？</h3>
+    <p class="mute small">把生產成本、包材、國際運費、關稅、平台抽成、廣告和退貨都算進去，反推要達到目標毛利的最低售價。</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <div><label class="f" for="tm4">目標毛利率 <span class="tmV"></span></label><input type="range" id="tm4" min="5" max="60" step="1" value="25"></div>
+      <div><label class="f" for="fx">匯率：1 台幣 = ? <span id="fxCur"></span></label><input id="fx" type="number" inputmode="decimal" step="any"><span class="small mute">預設為參考匯率，請改成當天匯率</span></div>
+    </div>
+    <div id="priceOut" style="margin-top:12px"></div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3>出口待辦清單</h3>
+    <p class="mute small">把第 2 步的紅黃燈、第 3 步選的認證文件、物流和上架工作整理成一張路線圖。打勾的項目會自動儲存，第 2、3 步的勾選也會同步。</p>
+    <div id="todo"></div>
+  </div>
+  <div class="card" style="margin-top:22px">
     <h3>匯出出口體檢報告</h3>
-    <p class="mute small">PDF 報告包含全店毛利、這個商品在 6 個市場的合規分數、紅黃綠燈清單與官方來源、推薦認證、運費比較和上架文案，可以直接拿給老闆或顧問看。</p>
+    <p class="mute small">PDF 報告包含全店毛利、6 個市場的合規分數、紅黃綠燈與官方來源、推薦認證、運費、定價建議、出口待辦清單和上架文案，可以直接拿給老闆或顧問看。</p>
     <div class="row"><button class="pri" id="pdfBtn">匯出 PDF 體檢報告</button><button id="xlsBtn">匯出 Excel</button><button id="copyAll">複製文字摘要</button></div>
     <p class="small" id="expMsg"></p>
   </div>
@@ -328,7 +343,7 @@ const ADV=[['pack','包材耗材合計（元）'],['ship','國內運費（元）
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=()=>({o:Date.now()+Math.random(),id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',ing:'',tags:[],feat:'',copy:{},cons:{}});
 
-let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},label:null,qty:500,brandEn:'',contact:'',company:''};
+let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},docs:{},todo:{},tm:25,fx:{},label:null,qty:500,brandEn:'',contact:'',company:''};
 
 /* 欄位取值：有填用填的，沒填用類別預設 */
 const val=(p,k)=>{const v=p[k];return v===''||v==null||isNaN(+v)?(DEF[p.cat]||DEF.其他)[k]:+v};
@@ -402,7 +417,7 @@ function resHtml(raw){
   if(!ready(raw)) return `<span class="mute small">填好名稱和售價就會算出結果</span>`;
   const p=E(raw),r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p);
   const big=[...r.parts].sort((a,b)=>b[1]-a[1]);
-  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>
+  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${(()=>{const m=minPrice(p.cogs+p.pack+p.ship,p);return `<span class="small" style="width:100%">要有 ${S.tm}% 毛利，國內售價至少 <b>${m?'NT$'+m.toLocaleString():'—'}</b>${m?(m>p.price?`<span class="dn">（比現在高 NT$${(m-p.price).toLocaleString()}）</span>`:'<span class="up">（現在的售價已達標）</span>'):'<span class="dn">（抽成、廣告和退貨加起來太高，調價也達不到）</span>'}</span>`})()}
   <div class="bars" style="width:100%">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>
   ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
 }
@@ -724,7 +739,7 @@ function renderS3(){
   $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
   const l=L.find(x=>x.id===S.label);
   if(!l){$('labDetail').innerHTML='';return}
-  $('labDetail').innerHTML=`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
+  $('labDetail').innerHTML=`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" data-doc="${p.id}|${S.cty}|${l.id}|${i}" ${S.docs?.[`${p.id}|${S.cty}|${l.id}|${i}`]?'checked':''} style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的英文名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司英文名稱</label><input id="mCompany"></div></div>
   <div class="hd"><h3>英文詢問信草稿</h3><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`;
   $('mContact').value=S.contact||'';$('mCompany').value=S.company||'';
@@ -789,6 +804,7 @@ function fallbackCopy(p){
   return {t:`${be?be+' ':''}${p.name} | Made in Taiwan`,b:[p.mat?`Material: ${p.mat}`:'Material: ','Ships from Taiwan'].map(x=>'• '+x).join('\n')};
 }
 function renderS4(){
+  setTimeout(()=>{renderPrice();renderTodo()});
   $('ctx4').innerHTML=ctxHtml();
   const p=curP(),raw=P(p.id);
   document.querySelectorAll('.lang').forEach(x=>x.textContent=LANG[S.cty]);
@@ -866,6 +882,51 @@ ${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2
   copy(txt,'摘要已複製');
 });
 
+
+/* ---------- 定價建議 ---------- */
+const FX={JP:[4.8,'日圓','¥'],KR:[44,'韓圜','₩'],CN:[.22,'人民幣','¥'],SG:[.041,'新幣','S$'],EU:[.029,'歐元','€'],US:[.031,'美元','$']};
+const fxOf=c=>{const v=+S.fx?.[c];return v>0?v:FX[c][0]};
+function minPrice(cost,p){const k=1-(p.fee+p.ad+p.ret+S.tm)/100;return k>0.02?Math.ceil(cost/k/10)*10:0}
+function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p);return {m,cost,mp,loc:mp*fxOf(c)}})}
+const locFmt=(v,c)=>{const [,n,s]=FX[c];return v>=1000?`${s}${Math.round(v).toLocaleString()}`:`${s}${v.toFixed(2)}`};
+function renderPrice(){
+  const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
+  document.querySelectorAll('.ctyN').forEach(x=>x.textContent=CTY[c]);
+  if(document.activeElement!==$('fx'))$('fx').value=fxOf(c);$('fxCur').textContent=FX[c][1];
+  if(!ok.length){$('priceOut').innerHTML='<p class="warn">平台抽成、廣告和退貨率加上目標毛利已經超過 100%，怎麼調價都達不到。請降低廣告費或目標毛利。</p>';return}
+  const best=ok.reduce((a,b)=>b.mp<a.mp?b:a);
+  $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>（約 NT$${best.mp.toLocaleString()}），是台灣售價的 ${(best.mp/p.price).toFixed(1)} 倍。</p>
+  <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th><th>${FX[c][1]}</th></tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td>${r.mp?locFmt(r.loc,c):'—'}</td></tr>`).join('')}</table></div>
+  <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋國際物流與稅費。最低售價＝每件總成本 ÷（1 − 抽成 ${p.fee}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>`;
+}
+function syncTm(){document.querySelectorAll('.tmV').forEach(x=>x.textContent=`（${S.tm}%）`);for(const id of['tm1','tm4'])if($(id))$(id).value=S.tm}
+for(const id of['tm1','tm4'])$(id).addEventListener('input',()=>{S.tm=+$(id).value;syncTm();save();if(S.step===1)renderS1(false);else renderPrice()});
+$('fx').addEventListener('input',()=>{const v=parseFloat($('fx').value);S.fx=S.fx||{};if(v>0)S.fx[S.cty]=v;save();renderPrice()});
+
+/* ---------- 出口待辦清單 ---------- */
+function todoItems(p,c){
+  const Ev=evalRules(p,c),items=[];
+  Ev.R.filter(r=>r.lv!=='grn').forEach(r=>items.push({k:`${p.id}|${c}|${r.id}`,s:'ok',g:r.lv==='red'?'1. 先處理紅燈（不改不能賣）':'2. 補齊黃燈',t:r.name,d:r.fix,cost:r.cost,wk:r.wk,lv:r.lv,url:srcOf(r,c,p)}));
+  const L=labelsFor(p,c,1),l=L.find(x=>x.id===S.label)||L[0];
+  if(l)l.docs.forEach((d,i)=>items.push({k:`${p.id}|${c}|${l.id}|${i}`,s:'docs',g:`3. 申請認證：${l.name}`,t:d,d:i===0?`整個認證約 NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}、${l.wk[0]}–${l.wk[1]} 週`:'',cost:i===0?l.cost[0]:0,wk:i===0?l.wk[0]:0}));
+  const pr=priceRows(p,c).filter(r=>r.mp),best=pr.length?pr.reduce((a,b)=>b.mp<a.mp?b:a):null;
+  if(best)items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:`設定${CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`,d:'',cost:0,wk:0});
+  items.push({k:`${p.id}|${c}|ship`,s:'todo',g:'4. 定價與物流',t:`向物流商詢價：${best?best.m.n:'國際物流'}`,d:`以 ${S.qty.toLocaleString()} 件估算每件約 NT$${best?Math.round(best.m.unit):'—'}，請拿實際報價回來更新`,cost:0,wk:1});
+  const cp=P(p.id)?.copy?.[c];
+  items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在上面按「用 AI 寫」或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t)});
+  items.push({k:`${p.id}|${c}|list`,s:'todo',g:'5. 上架',t:`在${MKT[c][1]}開店並上架第一批`,d:'',cost:0,wk:1});
+  return items.map((x,i)=>[x,i]).sort((a,b)=>a[0].g<b[0].g?-1:a[0].g>b[0].g?1:a[1]-b[1]).map(x=>x[0]);
+}
+const isDone=it=>it.auto||!!(it.s==='ok'?S.ok[it.k]:it.s==='docs'?S.docs[it.k]:S.todo[it.k]);
+function todoSum(items){const left=items.filter(x=>!isDone(x));return {n:items.length,done:items.length-left.length,cost:left.reduce((a,x)=>a+x.cost,0),wk:left.length?Math.max(0,...left.map(x=>x.wk))+Math.ceil(left.filter(x=>x.wk).length/3):0}}
+function renderTodo(){
+  const p=curP(),c=S.cty,items=todoItems(p,c),s=todoSum(items);let g='';
+  $('todo').innerHTML=`<div class="row" style="justify-content:space-between"><b>已完成 ${s.done} / ${s.n}</b><span class="small mute">剩下的估計還要 ${nt(s.cost)}、約 ${s.wk} 週</span></div><div class="meter"><i style="width:${s.n?s.done/s.n*100:0}%"></i></div>`+
+  items.map(it=>{const d=isDone(it),head=it.g!==g?`<div class="tg">${esc(it.g)}</div>`:'';g=it.g;return head+`<label class="todo ${d?'done':''}"><input type="checkbox" data-td="${it.s}" data-k="${esc(it.k)}" ${d?'checked':''} ${it.auto?'disabled':''}><span><span class="tt">${it.lv?`<span class="dot d-${it.lv}" style="display:inline-block;width:10px;height:10px;margin:0 6px 1px 0;vertical-align:middle"></span>`:''}${esc(it.t)}</span>${it.d?`<br><span class="small mute">${esc(it.d)}</span>`:''}${it.url?` <a class="src" href="${it.url}" target="_blank" rel="noopener">來源 ↗</a>`:''}</span><span class="cost">${it.cost?nt(it.cost):''}${it.wk?`<br><span class="mute">${it.wk} 週</span>`:''}</span></label>`}).join('');
+}
+$('todo').addEventListener('change',e=>{const t=e.target.closest('[data-td]');if(!t)return;const m={ok:'ok',docs:'docs',todo:'todo'}[t.dataset.td];S[m]=S[m]||{};S[m][t.dataset.k]=t.checked;save();renderTodo()});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-doc]');if(!t)return;S.docs=S.docs||{};S.docs[t.dataset.doc]=t.checked;save()});
+
 /* ---------- 雲端同步（共用資料） ---------- */
 let db=null,dbReady=false,dbWritable=true,pendingRemote=null;
 const wq={},wt={};
@@ -937,7 +998,9 @@ async function exportXlsx(msgEl){
   const reg=[];list().forEach(p=>Object.keys(CTY).forEach(c=>{const Ev=evalRules(p,c);Ev.R.forEach(r=>reg.push({'商品':p.name,'國家':CTY[c],'合規分數':Ev.score,'項目':r.name,'燈號':LVT[Ev.lv(r)],'說明':r.desc,'改善建議':r.fix,'估計費用':r.cost,'估計週數':r.wk,'官方來源':srcOf(r,c,p)||''}))}));
   const p=curP(),cert=labelsFor(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
   const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'運費':Math.round(m.ship),'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
-  for(const [n,rows] of [['商品毛利',prod],['法規檢查（6國）',reg],['認證建議',cert],['運費比較',sh]]){const ws=X.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(k=>({wch:Math.min(40,Math.max(8,k.length*2+2,...rows.map(r=>String(r[k]??'').length+2)))}));X.utils.book_append_sheet(wb,ws,n)}
+  const todo=todoItems(p,S.cty).map(it=>({'分類':it.g,'待辦':it.t,'說明':it.d,'估計費用':it.cost,'估計週數':it.wk,'完成':isDone(it)?'✓':'','來源':it.url||''}));
+  const price=priceRows(p,S.cty).map(r=>({'寄法':r.m.n,'每件總成本':Math.round(r.cost),'目標毛利%':S.tm,'最低售價(NT$)':r.mp||'',['最低售價('+FX[S.cty][1]+')']:r.mp?+r.loc.toFixed(2):'','匯率':fxOf(S.cty)}));
+  for(const [n,rows] of [['商品毛利',prod],['法規檢查（6國）',reg],['認證建議',cert],['運費比較',sh],['定價建議',price],['出口待辦',todo]]){const ws=X.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(k=>({wch:Math.min(40,Math.max(8,k.length*2+2,...rows.map(r=>String(r[k]??'').length+2)))}));X.utils.book_append_sheet(wb,ws,n)}
   const buf=X.write(wb,{type:'array',bookType:'xlsx'});
   const ok=await saveFile(`CrossGreen-體檢-${today()}.xlsx`,new Blob([buf]),msgEl);
   if(!ok)msgEl&&(msgEl.textContent='這個檢視不能下載檔案，請用 Claude 開啟這個頁面後再匯出。');
@@ -967,7 +1030,11 @@ function reportHtml(){
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">五、運費比較（${S.qty.toLocaleString()} 件寄${CTY[S.cty]}）</h2>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>全部</th><th ${th}>天數</th><th ${th}>每件碳排</th></tr>
    ${M.map(m=>`<tr><td ${td}>${m.n}${m.tags.length?`（${m.tags.join('、')}）`:''}</td><td ${td}>NT$${Math.round(m.unit)}</td><td ${td}>${nt(m.total)}</td><td ${td}>${m.t}</td><td ${td}>${m.co2.toFixed(2)} kg</td></tr>`).join('')}</table>
-   ${copyT&&copyT.t?`<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">六、${LANG[S.cty]}上架文案</h2><div style="font-weight:800;font-size:13px">${esc(copyT.t)}</div><div style="white-space:pre-wrap;font-size:12.5px">${esc(copyT.b)}</div>`:''}
+   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">六、定價建議（目標毛利 ${S.tm}%）</h2>
+   <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>最低售價</th><th ${th}>${FX[S.cty][1]}（匯率 ${fxOf(S.cty)}）</th></tr>
+   ${priceRows(p,S.cty).map(r=>`<tr><td ${td}>${r.m.n}</td><td ${td}>NT$${Math.round(r.cost)}</td><td ${td}>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td ${td}>${r.mp?locFmt(r.loc,S.cty):'—'}</td></tr>`).join('')}</table>
+   ${(()=>{const it=todoItems(p,S.cty),s=todoSum(it);return `<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">七、出口待辦清單（已完成 ${s.done}/${s.n}，剩約 ${nt(s.cost)}、${s.wk} 週）</h2>`+it.map(x=>`<div style="font-size:12.5px;padding:5px 0;border-bottom:1px solid #dde7e0"><span style="display:inline-block;width:14px;height:14px;border:1.5px solid #1d8a4e;border-radius:3px;margin-right:6px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;color:#1d8a4e">${isDone(x)?'✓':''}</span><b>${esc(x.t)}</b> <span style="color:#6b7f74">· ${esc(x.g.replace(/^\d\. /,''))}${x.cost?' · '+nt(x.cost):''}${x.wk?' · '+x.wk+' 週':''}</span></div>`).join('')})()}
+   ${copyT&&copyT.t?`<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">八、${LANG[S.cty]}上架文案</h2><div style="font-weight:800;font-size:13px">${esc(copyT.t)}</div><div style="white-space:pre-wrap;font-size:12.5px">${esc(copyT.b)}</div>`:''}
    <p style="font-size:10.5px;color:#6b7f74;margin-top:24px;border-top:1px solid #dde7e0;padding-top:10px">本報告由 CrossGreen BI 依使用者輸入資料與公式估算產生。金額、碳排、關稅、法規判斷與認證費用皆為參考值，不構成法律意見或正式報價；出口前請向主管機關、驗證機構與物流商確認。</p>
   </div></div>`;
 }
@@ -1007,7 +1074,7 @@ $('tourNext').addEventListener('click',()=>{if(ti<TOUR.length-1){ti++;showTour()
 $('tourClose').addEventListener('click',()=>$('tour').close());
 $('startBtn').addEventListener('click',()=>{go(1);const f=S.products.find(p=>!p.name);if(f)$(`f-${f.id}-name`)?.focus()});
 
-function syncInputs(){$('scPrice').value=S.sc.price;$('scAd').value=S.sc.ad;$('scShip').value=S.sc.ship;$('scDrop').checked=S.sc.drop}
+function syncInputs(){syncTm();$('scPrice').value=S.sc.price;$('scAd').value=S.sc.ad;$('scShip').value=S.sc.ship;$('scDrop').checked=S.sc.drop}
 function render(full){
   fixSel();
   const empty=!list().length;
