@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrossGreen BI</title>
+<meta name="claude:search" content="CrossGreen BI 是幫台灣電商賣家做跨境出口體檢的四步工具：直接在頁面上填商品名稱、類別、售價、成本和月銷量，算出扣完廣告、抽成、運費和退貨後的真實毛利與碳排；再檢查日本、歐盟、美國的法規紅黃綠燈，推薦綠色標章並產生英文詢問信，最後用 AI 產出日文或英文上架文案，並比較三種寄送方式的每件成本。類似毛利計算機、合規檢查清單與物流報價比較器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f8f4,#0b1611);--ink:light-dark(#0f2a1f,#e6f1e9);--mute:light-dark(#4d675a,#94ad9f);
+--soft:light-dark(#e6f2ea,#16271f);--line:light-dark(#d0e3d6,#25392e);--card:light-dark(#ffffff,#12211a);
+--g:light-dark(#1d8a4e,#4fd08a);--g2:light-dark(#0f5c3a,#2fa86a);--deep:#0d3b2b;--sky:light-dark(#1b7fa6,#5cc3e8);--sun:#f6c445;
+--yel:#f6c445;--yelink:#0f2a1f;
+--red:light-dark(#c8321f,#ff7a68);--redbg:light-dark(#fde8e4,#3a1d19);--amb:light-dark(#9a6200,#f3b84a);--ambbg:light-dark(#fff3d6,#3a2d12);
+--grn:light-dark(#1d7a45,#5fd391);--grnbg:light-dark(#dff3e6,#153020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:900}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,4vw,32px);color:var(--g2)}
+h3{font-size:19px}
+p{margin:.5em 0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+button,.btn{font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:10px 20px;min-height:44px;cursor:pointer}
+button,.btn{border-color:var(--g);color:var(--g2)}button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:#fff}button.pri:hover{background:var(--g2)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+header{padding:40px 0 34px;color:#eaf6ee;background:radial-gradient(120% 90% at 85% 20%,#1f7a4c 0,#0d3b2b 55%,#082a1e 100%)}
+header .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+header .lead{color:#c5e2d0}header .small.mute{color:#a6c9b4}
+header button{border-color:#bfe8cf;color:#eaf6ee}header button.pri{background:#f6c445;border-color:#f6c445;color:#0d3b2b}header button.pri:hover{background:#ffd76a}
+.brandline{display:flex;align-items:center;gap:8px}.brandline svg{width:26px;height:26px}
+header .brandline{color:#bfe8cf}
+.esg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.esg span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px;font-weight:600}
+.esg b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;color:#0d3b2b}
+.hero svg.art{width:100%;height:auto;max-height:340px}
+@media(max-width:700px){header .hero{grid-template-columns:1fr}.hero svg.art{max-height:200px;order:-1}}
+.brandline{font-weight:800;letter-spacing:.02em;margin-bottom:10px}
+.lead{font-size:18px;color:var(--mute);max-width:640px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 18px}
+.steps button{border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}.steps svg{width:20px;height:20px}
+.steps button b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--g2);font-size:15px}
+.steps button.on{border:2.5px solid var(--g);background:var(--grnbg)}.steps button.on b{background:var(--g);color:#fff}
+.steps button.done b{background:var(--grnbg);color:var(--grn)}
+section.step{display:none;padding:26px 0 40px}section.step.on{display:block}
+.io{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px 12px 48px;margin:14px 0;font-size:15px;position:relative}.io::before{content:'';position:absolute;left:14px;top:13px;width:22px;height:22px;background:var(--g);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z'/%3E%3C/svg%3E") center/contain no-repeat}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:18px 0}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}.kpi .ic{position:absolute;right:12px;top:12px;width:30px;height:30px;opacity:.9}
+.kpi.hot{background:linear-gradient(135deg,#0d3b2b,#1d8a4e);color:#fff;border-color:transparent}.kpi.co2{background:linear-gradient(135deg,var(--grnbg),var(--card));}
+.kpi .l{font-weight:700;font-size:14px;opacity:.75}
+.kpi .v{font-size:clamp(26px,4vw,34px);font-weight:800;line-height:1.15;margin:4px 0}
+.kpi .d{font-size:14px;font-weight:700}
+.up{color:var(--grn)}.dn{color:var(--red)}.kpi.hot .up,.kpi.hot .dn,.kpi.hot .mute{color:#d6f5e2}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
+.plist{display:grid;gap:10px;margin-top:12px}
+.prod{border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.prod.poison{border-left:6px solid var(--red)}
+.prod>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:14px 16px;cursor:pointer;border-radius:16px}
+.prod>button:focus-visible{outline:3px solid #2a7de1}
+.prod .nm{font-weight:800;font-size:17px}
+.prod .meta{font-size:13.5px;color:var(--mute);grid-column:1}
+.prod .num{text-align:right;grid-row:1/3;grid-column:2;align-self:center}
+.prod .num b{display:block;font-size:18px}
+.neg{color:var(--red)}
+.detail{padding:0 16px 16px;border-top:1px dashed var(--line)}
+.bars{display:grid;gap:6px;margin:12px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--mute);opacity:.55}
+.bar.profit i{background:var(--g);opacity:1}.bar.loss i{background:var(--red);opacity:1}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.edit label{font-size:13px;font-weight:700;color:var(--mute)}
+.scen{margin-top:6px}
+.scen .grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--g);min-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button.on{background:var(--g);border-color:var(--g);color:#fff}
+.score{background:linear-gradient(135deg,var(--grnbg),var(--card));border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.score .big{font-size:44px;font-weight:800;line-height:1}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#f6c445,#1d8a4e)}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dot{width:20px;height:20px;border-radius:50%;margin-top:3px}
+.d-red{background:var(--red)}.d-amb{background:#e7a614}.d-grn{background:#2aa35b}
+.chk h3{font-size:17px}.chk .fix{font-weight:700;margin-top:4px}
+.chk .tick{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:36px}
+.chk .tick input{width:22px;height:22px;min-height:0}
+.labels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.lab{border-top:5px solid var(--g)}.lab.on{border:2.5px solid var(--g);border-top-width:5px;background:var(--grnbg)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0}.kv b{text-align:right}
+pre.copy{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:14px 16px;font:15px/1.7 "Noto Sans TC","Hiragino Sans",Manrope,sans-serif;margin:8px 0 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ctx{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px;margin:12px 0}
+.ctx button{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px;border-width:1.5px}
+.ships{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:14px}
+.ship .price{font-size:36px;font-weight:800;line-height:1.1;margin:8px 0}
+.ship{border-top:5px solid var(--sky)}.ship.best{background:#fff6d8;color:#0f2a1f;border-color:#f6c445}
+.ship.best .pill{background:#0d3b2b;color:#f6c445}
+.ship.best .mute,.ship.best .warn{color:#5a4a10}.ship.best .warn{background:#ffecb0}
+.nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+details.how{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+details.how summary{font-weight:800;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:22px;padding:26px;max-width:min(520px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,18,.55)}
+.tourn{font-weight:800;color:var(--mute);font-size:14px}
+.warn{background:var(--ambbg);color:var(--amb);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;margin-top:8px}
+.erow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px 10px;padding:14px 16px 8px}
+.erow .full{grid-column:1/-1}
+.erow label{font-size:13px;font-weight:700;color:var(--mute);display:block}
+.erow input,.erow select{margin-top:2px}
+.n3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.res{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:4px 16px 12px;font-size:15px}
+.res b{font-size:17px}
+.more{padding:0 16px 14px}.more summary{font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px 14px;grid-column:1/-1}.tags label{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--ink)}
+.tags input{width:20px;height:20px;min-height:0;margin:0}
+.x{border:0;color:var(--mute);padding:6px 10px;min-height:40px;font-size:14px}
+textarea.out{font:15px/1.7 "Noto Sans TC","Hiragino Sans",Manrope,sans-serif;background:var(--soft);border:1.5px solid transparent;min-height:60px;margin-top:8px}
+textarea.out:focus{border-color:var(--line)}
+.empty{background:var(--soft);border-radius:18px;padding:22px;text-align:center}
+footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.steps button{font-size:12.5px}.bar{grid-template-columns:6em minmax(0,1fr) 5em;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero"><div>
+  <div class="brandline"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4fd08a" d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg> CrossGreen BI</div>
+  <h1>你的商品真的有賺錢嗎？<br>能不能賣到國外？</h1>
+  <p class="lead">很多賣家只看營收，卻不知道廣告、平台抽成、運費和退貨把錢吃光了。直接在下面填你的商品，照著 1 → 2 → 3 → 4 走，算清楚毛利，再準備好賣到國外需要的東西。</p>
+  <div class="row" style="margin-top:18px">
+    <button class="pri" id="startBtn">開始：填我的商品</button>
+    <button id="tourBtn">看怎麼用</button>
+  </div>
+  <p class="small mute" style="margin-top:14px">金額、碳排、關稅和法規判斷都是依公式估算的參考值，不是官方認證或報價。資料只存在你這台裝置的瀏覽器。</p>
+  <div class="esg"><span><b style="background:#4fd08a">E</b>環境：算出每件商品的碳排</span><span><b style="background:#5cc3e8">S</b>社會：合規標示保護消費者</span><span><b style="background:#f6c445">G</b>治理：成本透明、綠標可查證</span></div>
+</div><svg class="art" viewBox="0 0 360 300" role="img" aria-label="地球、綠葉與跨境航線插圖">
+<defs><radialGradient id="gl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5cc3e8"/><stop offset=".6" stop-color="#1b7fa6"/><stop offset="1" stop-color="#0d4f6b"/></radialGradient></defs>
+<circle cx="180" cy="160" r="108" fill="url(#gl)"/>
+<path fill="#4fd08a" d="M120 95c18-14 40-10 52 2 8 9-2 18 8 26 12 9 4 26-12 26-14 0-16 14-30 12-16-3-10-22-22-30-12-9-10-25 4-36z"/>
+<path fill="#4fd08a" d="M214 82c18-4 40 6 50 22 6 10-6 14-2 24 5 12-8 20-20 14-10-5-20 4-28-6-8-9 2-20-6-30-6-9-6-20 6-24z"/>
+<path fill="#3fbf7a" d="M196 190c14-4 30 2 36 14 4 10-6 20-18 22-14 2-30-4-32-16-2-9 4-17 14-20z"/>
+<circle cx="236" cy="132" r="6" fill="#f6c445" stroke="#fff" stroke-width="2"/>
+<path d="M236 132C200 60 120 50 70 70" fill="none" stroke="#f6c445" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+<path d="M236 132c40 40 70 70 96 110" fill="none" stroke="#f6c445" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+<g transform="translate(58 58) rotate(-20)"><path fill="#fff" d="M0 8h26l10-8h6l-6 10 6 10h-6l-10-8H0z"/></g>
+<g transform="translate(300 226)"><rect width="46" height="26" rx="3" fill="#f6c445"/><path d="M8 4v18M16 4v18M24 4v18M32 4v18M40 4v18" stroke="#0d3b2b" stroke-width="2" opacity=".35"/></g>
+<g fill="#7fe0a8"><path d="M40 210c20-22 50-20 60-4-18 14-44 18-60 4z"/><path d="M300 60c6-22 28-32 44-26-4 20-24 32-44 26z"/></g>
+<g transform="translate(70 230)"><circle r="26" fill="#f6c445"/><text y="6" text-anchor="middle" font-size="18" font-weight="800" fill="#0d3b2b" font-family="Manrope,sans-serif">CO₂</text></g>
+</svg>
+</div>
+</header>
+
+<nav><div class="wrap steps" id="steps"></div></nav>
+
+<main class="wrap">
+
+<section class="step" id="s1">
+  <h2>第 1 步：先看哪些商品真的賺錢</h2>
+  <div class="io">只要填 <b>名稱、類別、售價、成本、月銷量</b> 就能算。包材、運費、抽成、廣告、退貨會先用該類別的常見值，想更準再點「更多費用」改。</div>
+
+  <div class="grid kpis" id="kpis"></div>
+
+  <div class="hd" style="margin-top:8px"><h3>我的商品</h3><span class="small mute" id="cnt"></span></div>
+  <div class="plist" id="plist"></div>
+  <div class="row" style="margin-top:12px">
+    <button class="pri" id="addBtn">＋ 新增商品</button>
+    <button id="clearBtn">清空全部</button>
+  </div>
+
+  <details class="how" id="importBox">
+    <summary>商品很多？從 Excel／CSV 匯入</summary>
+    <p class="small mute">第一列放欄位名稱，只有「商品名稱、售價、進貨成本」是必填，其他欄位可省略。可用逗號或 Tab 分隔，從試算表直接複製貼上也可以。匯入的商品會加在現有商品後面。</p>
+    <div class="row">
+      <label class="btn" for="csvFile" style="display:inline-flex;align-items:center">選擇 CSV 檔</label>
+      <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
+      <button id="tplBtn">下載範本</button>
+    </div>
+    <textarea id="pasteTxt" style="margin-top:10px" placeholder="商品名稱	類別	售價	進貨成本	月銷量"></textarea>
+    <div class="row" style="margin-top:8px"><button class="pri" id="pasteGo">匯入貼上的資料</button><span class="small" id="pasteMsg"></span></div>
+  </details>
+
+  <div class="card scen" style="margin-top:18px" id="scenBox">
+    <h3>如果這樣調整，會差多少？</h3>
+    <p class="small mute">拖動條件，上面的數字會和「現況」比較。銷量假設不變。</p>
+    <div class="grid">
+      <div><label class="f" for="scPrice">售價調整 <span id="scPriceV"></span></label><input type="range" id="scPrice" min="-20" max="30" step="1" value="0"></div>
+      <div><label class="f" for="scAd">廣告費率調整 <span id="scAdV"></span></label><input type="range" id="scAd" min="-15" max="10" step="1" value="0"></div>
+      <div><label class="f" for="scShip">運費調整（改包裝、換物流）<span id="scShipV"></span></label><input type="range" id="scShip" min="-40" max="20" step="5" value="0"></div>
+      <div style="align-self:end"><label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px"><input type="checkbox" id="scDrop" style="width:22px;height:22px;min-height:0"> 停賣毒藥商品</label></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="scReset">回到現況</button></div>
+  </div>
+
+  <details class="how">
+    <summary>怎麼算的？</summary>
+    <p>每賣一件賺 = 售價 − 進貨成本 − 包材 − 運費 − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
+    <p>毛利率 = 每賣一件賺 ÷ 售價。一個月賺 = 每賣一件賺 × 月銷量。月碳排 = 單件碳排 × 月銷量。</p>
+    <p><b>毒藥商品</b>：月銷量在你所有商品的前一半，每件卻在虧，賣越多虧越多。<b>賺很少</b>：毛利率低於 15%。</p>
+    <p>類別預設值（沒填時使用）：<span id="defTxt"></span></p>
+  </details>
+  <div class="nav2"><span></span><button class="pri" data-go="2">下一步：檢查能不能賣到國外 →</button></div>
+</section>
+
+<section class="step" id="s2">
+  <h2>第 2 步：檢查能不能合法賣到國外</h2>
+  <div class="io">輸入：要賣的商品＋目標國家 → 輸出：紅黃綠燈清單，告訴你哪裡有問題、怎麼改。</div>
+  <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
+  <div class="body">
+  <p class="mute">紅燈＝不改不能賣，黃燈＝要補文件或改標籤，綠燈＝沒問題。處理好的項目可以打勾，分數會跟著更新。</p>
+  <label class="f" for="prodSel" style="margin-top:16px">要賣到國外的商品</label>
+  <select id="prodSel"></select>
+  <label class="f" style="margin-top:16px">想賣去哪個國家？</label>
+  <div class="chips" id="ctyChips"></div>
+  <div class="score" id="score"></div>
+  <div id="checks"></div>
+  <p class="small mute" style="margin-top:14px">這是依商品類別和屬性做的初步篩檢，不是法律意見。法規會更新，出貨前請再查目標國家的官方規定或問專業顧問。如果商品含電池、液體、會接觸食物，或文案有「天然／環保」字眼，請在第 1 步該商品的「更多費用」勾選，判斷會更準。</p>
+  </div>
+  <div class="nav2"><button data-go="1">← 回第 1 步</button><button class="pri" data-go="3">下一步：看能申請哪些綠標 →</button></div>
+</section>
+
+<section class="step" id="s3">
+  <h2>第 3 步：看能申請哪些綠色標章</h2>
+  <div class="io">輸入：第 2 步選的商品＋目標國家 → 輸出：適合的標章、還缺什麼文件、一封可以直接寄的英文詢問信草稿。</div>
+  <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
+  <div class="body">
+  <div class="ctx" id="ctx3"></div>
+  <div class="labels" id="labels"></div>
+  <div id="labDetail"></div>
+  </div>
+  <div class="nav2"><button data-go="2">← 回第 2 步</button><button class="pri" data-go="4">下一步：產出上架文案和運費 →</button></div>
+</section>
+
+<section class="step" id="s4">
+  <h2>第 4 步：產出上架文案和物流價格</h2>
+  <div class="io">輸入：商品＋目標國家＋出貨數量 → 輸出：可以直接貼上架的外語文案，和三種寄送方式的價格比較。</div>
+  <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
+  <div class="body">
+  <div class="ctx" id="ctx4"></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px">
+    <div><label class="f" for="brandEn">品牌名稱（外文，可空白）</label><input id="brandEn" placeholder="例如：Formosa Craft"></div>
+    <div><label class="f" for="feat">這個商品的特色（中文隨便寫，越具體越好）</label><input id="feat" placeholder="例如：竹纖維70%、吸水快乾、34×80cm、3條一組"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="pri" id="aiBtn">用 AI 寫<span class="lang"></span>文案</button><button id="aiStop" hidden>停止</button><span class="small mute" id="aiMsg"></span></div>
+  <div class="hd"><h3>商品標題（<span class="lang"></span>）</h3><button id="cpTitle">複製標題</button></div>
+  <textarea class="out" id="outTitle" rows="2"></textarea>
+  <div class="hd"><h3>商品賣點（<span class="lang"></span>）</h3><button id="cpBullets">複製賣點</button></div>
+  <textarea class="out" id="outBullets" rows="7"></textarea>
+  <p class="small mute" id="copyNote"></p>
+
+  <div class="card" style="margin-top:26px">
+    <h3>怎麼寄最划算？三種寄法比一比</h3>
+    <p class="mute">拉動出貨數量，價格和碳排會馬上重算。價格是「寄到當地、含稅費估算」的每件總成本。</p>
+    <div class="row" style="justify-content:space-between"><label class="f" for="qty">要寄幾件？</label><b id="qtyV" style="font-size:20px"></b></div>
+    <input type="range" id="qty" min="50" max="3000" step="50" value="500">
+    <div class="ships" id="ships"></div>
+    <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅與進口稅以進貨成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
+  </div>
+  </div>
+  <div class="nav2"><button data-go="3">← 回第 3 步</button><button class="pri" id="copyAll">複製整份體檢摘要</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">CrossGreen BI · 跨境合規與綠標體檢 · 所有數字為估算。</div></footer>
+
+<dialog id="tour"><div class="tourn" id="tourN"></div><h2 id="tourT" style="margin:6px 0 10px"></h2><p id="tourB"></p><div class="row" style="justify-content:flex-end;margin-top:18px"><button id="tourClose">關閉</button><button class="pri" id="tourNext">下一張</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['紡織','保養品','食品','居家','電子','其他'];
+const TAGS=['電池','液體','易燃','食品接觸','宣稱天然環保','含乳'];
+const CTY={JP:'日本',EU:'歐盟',US:'美國'};
+const LANG={JP:'日文',EU:'英文',US:'英文'};
+/* 類別預設值：使用者沒填的欄位用這些 */
+const DEF={
+ 紡織:{pack:30,ship:65,fee:12,ad:10,ret:4,w:400,co2:1.2},
+ 保養品:{pack:25,ship:60,fee:12,ad:12,ret:5,w:250,co2:.7},
+ 食品:{pack:40,ship:60,fee:12,ad:10,ret:2,w:500,co2:1},
+ 居家:{pack:50,ship:90,fee:12,ad:10,ret:4,w:500,co2:1.5},
+ 電子:{pack:40,ship:80,fee:12,ad:12,ret:6,w:300,co2:3},
+ 其他:{pack:30,ship:70,fee:12,ad:10,ret:4,w:400,co2:1}};
+const ADV=[['pack','包材（元）'],['ship','國內運費（元）'],['fee','平台抽成 %'],['ad','廣告費 %'],['ret','退貨率 %'],['w','重量（g）'],['co2','單件碳排（kg）']];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const blank=()=>({id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',tags:[],feat:'',copy:{}});
+
+let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},label:null,qty:500,brandEn:'',contact:'',company:''};
+
+/* 欄位取值：有填用填的，沒填用類別預設 */
+const val=(p,k)=>{const v=p[k];return v===''||v==null||isNaN(+v)?(DEF[p.cat]||DEF.其他)[k]:+v};
+const E=p=>({...p,price:+p.price||0,cogs:+p.cogs||0,qty:+p.qty||0,pack:val(p,'pack'),ship:val(p,'ship'),fee:val(p,'fee'),ad:val(p,'ad'),ret:val(p,'ret'),w:val(p,'w'),co2:val(p,'co2'),tags:p.tags||[]});
+const ready=p=>+p.price>0&&p.name.trim();
+const list=()=>S.products.filter(ready).map(E);
+
+const nt=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=10000?`${s}NT$${(a/10000).toFixed(1)} 萬`:`${s}NT$${Math.round(a).toLocaleString()}`};
+const pct=v=>`${v.toFixed(1)}%`;
+const kg=v=>`${Math.round(v).toLocaleString()} kg`;
+
+function calc(p,sc){
+  sc=sc||{price:0,ad:0,ship:0};
+  const price=p.price*(1+sc.price/100),ad=Math.max(0,p.ad+sc.ad),ship=p.ship*(1+sc.ship/100);
+  const parts=[['進貨成本',p.cogs],['包材',p.pack],['運費',ship],['平台抽成',price*p.fee/100],['廣告費',price*ad/100],['退貨損失',price*p.ret/100]];
+  const unit=price-parts.reduce((a,b)=>a+b[1],0);
+  return {price,unit,margin:price?unit/price*100:0,month:unit*p.qty,rev:price*p.qty,co2m:p.co2*p.qty,parts};
+}
+function medianQty(){const q=list().map(p=>p.qty).sort((a,b)=>a-b);return q[Math.floor((q.length-1)/2)]||0}
+function status(p,r){
+  if(r.unit<0) return p.qty>=medianQty()&&p.qty>0?['毒藥商品','p-red']:['虧錢','p-red'];
+  if(r.margin<15) return ['賺很少','p-amb'];
+  return ['健康','p-grn'];
+}
+const isPoison=p=>status(p,calc(p))[0]==='毒藥商品';
+function totals(sc){
+  let rev=0,prof=0,co2=0;
+  for(const p of list()){if(sc&&sc.drop&&isPoison(p))continue;const r=calc(p,sc);rev+=r.rev;prof+=r.month;co2+=r.co2m}
+  return {rev,prof,co2,margin:rev?prof/rev*100:0};
+}
+
+/* ---------- steps ---------- */
+const STEPS=['算毛利','查法規','申請綠標','上架出貨'];
+const SI=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>'];
+function renderSteps(){
+  $('steps').innerHTML=STEPS.map((n,i)=>{const k=i+1,on=k===S.step,dn=k<S.step;return `<button data-go="${k}" class="${on?'on':''} ${dn?'done':''}" aria-current="${on?'step':'false'}"><b>${dn?'✓':SI[i]}</b>${k}. ${n}</button>`}).join('');
+}
+function go(k){
+  S.step=+k;
+  document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
+  renderSteps();render(true);save();
+  document.querySelector('nav').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* ---------- step 1 ---------- */
+function deltaTxt(now,base,kind){
+  const d=now-base;
+  if(Math.abs(d)<(kind==='pct'?0.05:0.5)) return '<span class="mute">與現況相同</span>';
+  const good=kind==='co2'?d<0:d>0,arr=d>0?'▲':'▼';
+  const v=kind==='pct'?`${Math.abs(d).toFixed(1)} 個百分點`:kind==='co2'?kg(Math.abs(d)):nt(Math.abs(d));
+  return `<span class="${good?'up':'dn'}">${arr} ${d>0?'+':'−'}${v}（vs 現況）</span>`;
+}
+const scenActive=()=>{const s=S.sc;return s.price||s.ad||s.ship||s.drop};
+function renderKpis(){
+  const L=list();
+  $('cnt').textContent=`${L.length} 個商品已計算`+(S.products.length>L.length?`，${S.products.length-L.length} 個還沒填完`:'');
+  if(!L.length){$('kpis').innerHTML=`<div class="empty" style="grid-column:1/-1">在下面填好第一個商品的名稱和售價，這裡就會出現月營收、實賺、毛利率和碳排。</div>`;$('scenBox').hidden=true;return}
+  $('scenBox').hidden=false;
+  const b=totals(null),n=totals(S.sc),act=scenActive();
+  const k=[['一個月賣多少錢（營收）',nt(n.rev),act?deltaTxt(n.rev,b.rev):'',''],
+    ['一個月實際賺多少',nt(n.prof),act?deltaTxt(n.prof,b.prof):`<span>只有營收的 ${pct(b.margin)}</span>`,'hot'],
+    ['平均毛利率',pct(n.margin),act?deltaTxt(n.margin,b.margin,'pct'):'',''],
+    ['一個月碳排',`${kg(n.co2)} CO₂e`,act?deltaTxt(n.co2,b.co2,'co2'):'','']];
+  const IC=['<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1b7fa6" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 16V9M11 16V5M16 16v-6"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6c445" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1d8a4e" stroke-width="2" stroke-linecap="round"><path d="M4 18l6-6 4 4 6-8"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="#3fbf7a"><path d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg>'];
+  k[3][3]='co2';
+  $('kpis').innerHTML=k.map(([l,v,d,c],i)=>`<div class="kpi ${c}">${IC[i]}<div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||'<span class="mute">拖動下方試算可比較</span>'}</div></div>`).join('');
+  for(const [id,u] of [['scPrice','%'],['scAd',' 個百分點'],['scShip','%']]){const v=+$(id).value;$(id+'V').textContent=`（${v>0?'+':''}${v}${u}）`}
+}
+function resHtml(raw){
+  if(!ready(raw)) return `<span class="mute small">填好名稱和售價就會算出結果</span>`;
+  const p=E(raw),r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p);
+  const big=[...r.parts].sort((a,b)=>b[1]-a[1]);
+  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>
+  <div class="bars" style="width:100%">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>
+  ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
+}
+function cardHtml(p,i){
+  const d=DEF[p.cat]||DEF.其他;
+  return `<div class="prod" id="c-${p.id}">
+  <div class="erow">
+   <div class="full"><label for="f-${p.id}-name">商品名稱</label><input id="f-${p.id}-name" data-k="name" data-id="${p.id}" value="${esc(p.name)}" placeholder="例如：竹纖維毛巾組"></div>
+   <div class="full"><label for="f-${p.id}-cat">類別</label><select id="f-${p.id}-cat" data-k="cat" data-id="${p.id}">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+   <div class="n3">
+    <div><label for="f-${p.id}-price">售價</label><input id="f-${p.id}-price" data-k="price" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.price)}" placeholder="元"></div>
+    <div><label for="f-${p.id}-cogs">進貨成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="元"></div>
+    <div><label for="f-${p.id}-qty">月銷量</label><input id="f-${p.id}-qty" data-k="qty" data-id="${p.id}" type="number" inputmode="numeric" min="0" value="${esc(p.qty)}" placeholder="件"></div>
+   </div>
+  </div>
+  <div class="res" id="r-${p.id}">${resHtml(p)}</div>
+  <details class="more"><summary>更多費用與商品屬性（可不填）</summary>
+   <div class="erow" style="padding:0">
+    <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(p[k]??'')}" placeholder="預設 ${d[k]}"></div>`).join('')}</div>
+    <div class="full"><label for="f-${p.id}-mat">材質／成分</label><input id="f-${p.id}-mat" data-k="mat" data-id="${p.id}" value="${esc(p.mat)}" placeholder="例如：竹漿嫘縈70%、棉30%"></div>
+    <div class="tags">${TAGS.map(t=>`<label><input type="checkbox" data-tag="${t}" data-id="${p.id}" ${(p.tags||[]).includes(t)?'checked':''}> ${t==='宣稱天然環保'?'文案有「天然／環保」':'含'+t.replace(/^含/,'')}</label>`).join('')}</div>
+   </div>
+   <div class="row" style="margin-top:8px"><button class="x" data-del="${p.id}">刪除這個商品</button></div>
+  </details></div>`;
+}
+function renderS1(full){
+  if(full) $('plist').innerHTML=S.products.map(cardHtml).join('');
+  else S.products.forEach(p=>{const r=$('r-'+p.id);if(r)r.innerHTML=resHtml(p)});
+  S.products.forEach(p=>{const c=$('c-'+p.id);if(c){const e=ready(p)&&isPoison(E(p));c.classList.toggle('poison',e)}});
+  renderKpis();
+  $('defTxt').textContent=CATS.map(c=>`${c}：包材 ${DEF[c].pack}、運費 ${DEF[c].ship}、抽成 ${DEF[c].fee}%、廣告 ${DEF[c].ad}%、退貨 ${DEF[c].ret}%`).join('；');
+}
+const P=id=>S.products.find(p=>p.id===id);
+$('plist').addEventListener('input',e=>{
+  const t=e.target;if(!t.dataset.id)return;const p=P(t.dataset.id);if(!p)return;
+  if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag)}
+  else if(t.dataset.k){p[t.dataset.k]=t.value;if(t.dataset.k==='cat'){ADV.forEach(([k])=>{const el=$(`f-${p.id}-${k}`);if(el)el.placeholder='預設 '+DEF[p.cat][k]})}}
+  renderS1(false);save();
+});
+$('plist').addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');if(!d)return;
+  S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
+  fixSel();renderS1(true);save();toast('已刪除');
+});
+$('addBtn').addEventListener('click',()=>{const b=blank();const last=S.products[S.products.length-1];if(last)b.cat=last.cat;S.products.push(b);renderS1(true);save();$(`f-${b.id}-name`).focus()});
+let clr=0;$('clearBtn').addEventListener('click',()=>{
+  if(!clr){clr=1;$('clearBtn').textContent='再按一次確認清空';setTimeout(()=>{clr=0;$('clearBtn').textContent='清空全部'},3000);return}
+  clr=0;$('clearBtn').textContent='清空全部';S.products=[blank()];S.ok={};S.label=null;fixSel();renderS1(true);save();toast('已清空');
+});
+for(const id of['scPrice','scAd','scShip'])$(id).addEventListener('input',()=>{S.sc[{scPrice:'price',scAd:'ad',scShip:'ship'}[id]]=+$(id).value;renderS1(false);save()});
+$('scDrop').addEventListener('change',()=>{S.sc.drop=$('scDrop').checked;renderS1(false);save()});
+$('scReset').addEventListener('click',()=>{S.sc={price:0,ad:0,ship:0,drop:false};syncInputs();renderS1(false);save()});
+
+/* CSV／貼上匯入 */
+const HEAD={name:['商品名稱','名稱','品名','name','product'],cat:['類別','分類','category'],price:['售價','價格','price'],cogs:['進貨成本','成本','cogs','cost'],qty:['月銷量','銷量','qty','units'],pack:['包材','packaging'],ship:['運費','shipping'],fee:['平台抽成%','平台抽成','抽成','fee'],ad:['廣告費%','廣告費','廣告','ads','ad'],ret:['退貨率%','退貨率','return'],co2:['單件碳排kg','單件碳排','碳排','co2'],w:['重量g','重量','weight'],mat:['材質','成分','material'],tags:['特殊屬性','屬性','tags']};
+function parseCSV(txt){
+  txt=txt.replace(/^\uFEFF/,'').trim();const first=txt.split('\n')[0];
+  const delim=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?'\t':',';
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===delim){row.push(cur);cur=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}
+    else cur+=c}
+  row.push(cur);rows.push(row);
+  const h=rows.shift().map(x=>x.trim().toLowerCase());
+  const idx={};for(const k in HEAD){const j=h.findIndex(x=>HEAD[k].some(a=>a.toLowerCase()===x));if(j>=0)idx[k]=j}
+  if(idx.name==null||idx.price==null) throw new Error('找不到「商品名稱」和「售價」欄位，第一列要是欄位名稱。');
+  const num=(r,k)=>{if(idx[k]==null)return '';const v=parseFloat(String(r[idx[k]]??'').replace(/[,%NT$\s]/g,''));return isNaN(v)?'':v};
+  const out=rows.filter(r=>r.some(x=>x.trim())&&!String(r[0]).startsWith('#')).map(r=>{
+    let cat=idx.cat!=null?String(r[idx.cat]??'').trim():'其他';if(!CATS.includes(cat))cat=CATS.find(c=>cat.includes(c))||'其他';
+    const tg=idx.tags!=null?String(r[idx.tags]??'').split(/[;；、/|]/).map(x=>x.trim()).filter(x=>TAGS.includes(x)):[];
+    const p={...blank(),name:String(r[idx.name]??'').trim().slice(0,80),cat,price:num(r,'price'),cogs:num(r,'cogs'),qty:num(r,'qty'),mat:idx.mat!=null?String(r[idx.mat]??'').trim().slice(0,120):'',tags:tg};
+    for(const [k] of ADV){const v=num(r,k);if(v!=='')p[k]=v}
+    return p;
+  }).filter(p=>p.name);
+  if(!out.length) throw new Error('表格裡沒有商品資料列。');
+  return out.slice(0,300);
+}
+function addImported(arr){
+  S.products=S.products.filter(p=>p.name.trim()||p.price!=='');
+  S.products.push(...arr);fixSel();renderS1(true);save();
+}
+$('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const a=parseCSV(await f.text());addImported(a);toast(`已匯入 ${a.length} 個商品`);$('importBox').open=false}catch(err){toast(err.message,4000)}e.target.value=''});
+$('pasteGo').addEventListener('click',()=>{try{const a=parseCSV($('pasteTxt').value);addImported(a);$('pasteMsg').textContent=`已匯入 ${a.length} 個商品`;$('pasteTxt').value=''}catch(err){$('pasteMsg').textContent=err.message}});
+const TPL='商品名稱,類別,售價,進貨成本,月銷量,包材,運費,平台抽成%,廣告費%,退貨率%,重量g,單件碳排kg,材質,特殊屬性\n竹纖維毛巾組,紡織,890,300,520,,,,,,,,竹漿嫘縈70% 棉30%,宣稱天然環保\n';
+$('tplBtn').addEventListener('click',async()=>{
+  const dl=await window.claude?.use?.('downloads').catch(()=>null);
+  if(dl){try{await dl.save({filename:'crossgreen-商品範本.csv',data:new Blob(['\uFEFF'+TPL],{type:'text/csv'})});return}catch(e){}}
+  copy(TPL,'範本已複製，貼到 Excel 或試算表即可');
+});
+
+/* ---------- step 2 ---------- */
+function rules(p,c){
+  const R=[],add=(id,lv,name,desc,fix,cost,wk)=>R.push({id,lv,name,desc,fix,cost,wk});
+  const cat=p.cat;
+  // prohibited / dangerous goods
+  if(has(p,'易燃')) add('dg','amb','危險品運輸：易燃液體',`含精油或酒精等易燃液體，空運屬限制品，部分快遞拒收。`,'向供應商取得 SDS（安全資料表），確認閃點與 UN 編號；量大改走海運。',3000,1);
+  else if(has(p,'電池')) add('dg','amb','危險品運輸：鋰電池','含鋰電池的商品，空運需符合 UN38.3 測試與包裝規定。','準備 UN38.3 測試摘要與 SDS，外箱貼鋰電池標示。',12000,2);
+  else add('dg','grn','禁運品檢查',`一般${cat}商品，不在${CTY[c]}常見的禁運品類。`,'出貨前仍核對材質是否含瀕危物種（CITES）或管制成分。',0,0);
+  if(c==='JP'){
+    if(cat==='紡織') add('jp-fiber','amb','家庭用品品質表示法：纖維組成標示','紡織品要用日文標示纖維組成與洗滌方式。竹漿纖維要標「レーヨン」，不能只寫「竹」。','製作日文洗標與組成標示，比例要和檢測報告一致。',8000,2);
+    if(cat==='保養品') add('jp-pmd','red','藥機法：化妝品製造販賣業','化妝品進口到日本，必須由持有「化粧品製造販売業」許可的日本業者負責上市。','找日本有許可的代理進口商，提交全成分表並做日文標示。',60000,8);
+    if(cat==='食品') add('jp-food','amb','食品衛生法：食品等輸入申報','食品進口要向檢疫所申報，並附日文食品標示（品名、原材料、過敏原、保存期限）。','準備全成分與製程說明，製作日文標示貼紙；過敏原（乳、小麥、落花生等）要清楚標示。',15000,3);
+    if(cat==='電子') add('jp-pse','red','電氣用品安全法（PSE）＋電波法（技適）','無線充電、藍牙等會發射電波的產品，要有技適認證；接市電的產品要有 PSE。','送日本認可的檢驗機構測試，取得認證後才能上架。',80000,8);
+    if(has(p,'食品接觸')) add('jp-fc','amb','食品衛生法：器具與容器包裝','會接觸食物的杯子、餐具要符合鉛、鎘溶出等規格。','送檢溶出試驗（鉛、鎘），保留報告。',9000,2);
+    add('jp-epr','amb','容器包装リサイクル法（包材回收）','日本對紙、塑膠容器包裝課徵回收義務，跨境賣家多由進口者承擔。','簡化包材材質並標示回收分類（紙／プラ），成本計入售價。',5000,1);
+    if(has(p,'宣稱天然環保')) add('jp-claim','amb','景品表示法：避免誇大綠色用語','「天然」「環保」等說法需有客觀依據，造成誤認會被處分。','刪除絕對化字眼，改寫可驗證的事實（如包材材質、產地、成分比例）。',0,1);
+  }
+  if(c==='EU'){
+    add('eu-gpsr','red','一般產品安全法規（GPSR）：歐盟負責人','非歐盟賣家要指定一位在歐盟境內的經濟經營者（負責人），商品與頁面要列出其聯絡資料。','委託歐盟代表（EU Responsible Person）服務，並在包裝上加註名稱與地址。',30000,3);
+    if(cat==='紡織') add('eu-tex','amb','紡織品標示規則 1007/2011＋REACH','要用當地語言標示纖維組成；染料不能含 REACH 限用的偶氮染料。','做偶氮與甲醛檢測，製作多語洗標。',18000,3);
+    if(cat==='保養品') add('eu-cos','red','化妝品法規 1223/2009','需有歐盟責任人、安全評估報告（CPSR），並在 CPNP 通報後才能販售。','委託歐盟化妝品責任人與安全評估師，準備配方與穩定性資料。',120000,10);
+    if(cat==='食品') add('eu-food','amb','食品資訊法規 1169/2011','要有當地語言的成分、過敏原、營養標示；含乳等動物性成分的複合食品另有進口條件。','確認配方是否屬「複合食品」，準備成分與營養檢驗，製作標示。',25000,4);
+    if(cat==='電子') add('eu-ce','red','CE（RED 無線設備指令）＋WEEE','無線充電器要符合 RED 指令取得 CE，並在販售國做電子廢棄物（WEEE）註冊。','送檢 RED／EMC／安規，取得 CE 技術文件；向德國等販售國做 WEEE 註冊。',90000,8);
+    if(has(p,'食品接觸')) add('eu-fc','amb','食品接觸材料法規 1935/2004','會接觸食物的商品需有符合性聲明（DoC）。','送檢鉛鎘溶出，取得符合性聲明。',12000,2);
+    add('eu-epr','amb','包裝 EPR 註冊','德國（LUCID）、法國等要求賣家註冊包材回收並付費，平台會檢查註冊號碼。','在主要販售國做包裝 EPR 註冊，或交給平台的代辦服務。',8000,2);
+    if(has(p,'宣稱天然環保')) add('eu-claim','amb','反漂綠規定（ECGT 指令）','「環保」「eco-friendly」這類籠統綠色宣稱，沒有公認標章或證明就不能使用。','改寫為具體、可證明的說法，或先取得第三方標章。',0,1);
+  }
+  if(c==='US'){
+    add('us-duty','amb','關稅：小額免稅已取消','美國已取消 800 美元以下包裹的免稅（de minimis），每件包裹都要報關繳稅。','用 DDP（賣家先付稅）讓買家不必另外付費，並把稅費算進售價。',0,1);
+    if(cat==='紡織') add('us-tex','amb','紡織纖維標示法（FTC）','要標示纖維組成、原產國與製造商識別。竹漿纖維必須寫「rayon made from bamboo」。','製作英文洗標與原產地標示（Made in Taiwan）。',6000,1);
+    if(cat==='保養品') add('us-mocra','amb','化妝品法規現代化法（MoCRA）','化妝品需向 FDA 登錄工廠與產品清單，並保存安全佐證資料。','向 FDA 登錄，準備成分清單與安全資料，英文標示符合 FDA 格式。',35000,4);
+    if(cat==='食品') add('us-fda','amb','FDA 食品工廠登錄＋事前通報','食品工廠要向 FDA 登錄，每批進口要事前通報（Prior Notice），標示要有英文營養標示。','完成 FDA 登錄、指定美國代理人，製作 Nutrition Facts 標示。',30000,4);
+    if(cat==='電子') add('us-fcc','red','FCC 認證','無線充電器屬 FCC 管制的射頻設備，需取得認證才能進口販售。','送 FCC 認可實驗室測試，取得 FCC ID 或 SDoC。',70000,6);
+    if(has(p,'食品接觸')) add('us-fc','amb','FDA 食品接觸＋加州 Prop 65','陶瓷食器的鉛、鎘溶出要符合 FDA 標準；賣到加州可能要加 Prop 65 警語。','送檢鉛鎘溶出，視結果加註警語。',10000,2);
+    if(has(p,'宣稱天然環保')) add('us-claim','amb','FTC 綠色指南（Green Guides）','「eco-friendly」「natural」等籠統說法容易被認定誤導。','改成具體說法，例如「包材 80% 為再生紙」，並保留證明。',0,1);
+  }
+  return R;
+}
+function evalRules(p,c){
+  const R=rules(p,c).map(r=>({...r,fixed:r.lv!=='grn'&&!!S.ok[`${p.id}|${c}|${r.id}`]}));
+  const lv=r=>r.fixed?'grn':r.lv,cnt={red:0,amb:0,grn:0};R.forEach(r=>cnt[lv(r)]++);
+  const score=Math.round(100*(cnt.grn+.55*cnt.amb)/R.length);
+  const open=R.filter(r=>lv(r)!=='grn'),cost=open.reduce((a,r)=>a+r.cost,0),wk=open.length?Math.max(...open.map(r=>r.wk))+Math.ceil((open.length-1)/2):0;
+  return {R,cnt,score,cost,wk,lv};
+}
+
+function curP(){const L=list();return L.find(p=>p.id===S.sel)||L[0]}
+function fixSel(){const L=list();if(!L.some(p=>p.id===S.sel))S.sel=L[0]?.id||null}
+function renderS2(){
+  const L=list();
+  $('prodSel').innerHTML=L.map(p=>`<option value="${p.id}" ${p.id===S.sel?'selected':''}>${esc(p.name)}（${esc(p.cat)}）</option>`).join('');
+  $('ctyChips').innerHTML=Object.entries(CTY).map(([k,v])=>`<button data-cty="${k}" class="${k===S.cty?'on':''}" aria-pressed="${k===S.cty}">${v}</button>`).join('');
+  const p=curP(),Ev=evalRules(p,S.cty);
+  const verdict=Ev.cnt.red?'有紅燈：先處理紅燈項目才能上架。':Ev.cnt.amb?'可以先小量試賣，黃燈項目邊賣邊補。':'全部綠燈，可以準備上架了。';
+  $('score').innerHTML=`<div><b>${esc(p.name)} → ${CTY[S.cty]}</b>：合規分數</div><div class="row" style="margin:6px 0"><span class="big">${Ev.score}</span><span class="mute">/ 100</span>
+  <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
+  <div class="meter"><i style="width:${Ev.score}%"></i></div><p style="margin:0">${verdict}${Ev.cost||Ev.wk?` 把剩下的問題補好，估計要花 ${nt(Ev.cost)} 起、約 ${Ev.wk} 週。`:''}</p>`;
+  $('checks').innerHTML=Ev.R.map(r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`}).join('');
+}
+$('prodSel').addEventListener('change',()=>{S.sel=$('prodSel').value;S.label=null;renderS2();save()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(b){S.cty=b.dataset.cty;S.label=null;render(true);save()}});
+$('checks').addEventListener('change',e=>{const t=e.target.closest('[data-ok]');if(!t)return;S.ok[t.dataset.ok]=t.checked;renderS2();save()});
+
+/* ---------- step 3 ---------- */
+const LABELS=[
+{id:'cpf',name:'Amazon Climate Pledge Friendly',mk:['JP','EU','US'],cats:CATS,desc:'不是單獨的證書：用你已取得的第三方認證（如 OEKO-TEX、FSC、Carbon Trust）在 Amazon 商品頁取得綠標曝光，適合先攻電商通路。',cost:[45000,120000],wk:[6,12],docs:['至少一項 Amazon 認可的第三方認證','Amazon 賣家帳號與商品 ASIN','認證證書上的品名要和上架品名一致'],why:p=>'用你接下來申請的認證，一次拿到 Amazon 綠標曝光'},
+{id:'oeko',name:'OEKO-TEX STANDARD 100',mk:['JP','EU','US'],cats:['紡織'],desc:'檢測紡織品是否含有害物質，日本、歐美買家最熟悉的紡織安全標章，也被 Amazon 綠標認可。',cost:[60000,150000],wk:[4,8],docs:['材質組成與供應商清單','染料、助劑的安全資料','送樣品到授權實驗室檢測'],why:p=>'紡織品最常見的入門標章'},
+{id:'gots',name:'GOTS 全球有機紡織品標準',mk:['JP','EU','US'],cats:['紡織'],desc:'至少 70% 有機天然纖維，且整條供應鏈都要稽核。',cost:[120000,300000],wk:[12,24],docs:['有機原料證書（TC）','每一道加工廠的稽核','化學品清單'],fit:p=>/有機|organic/i.test(p.mat)?3:1,why:p=>/有機/.test(p.mat)?'材質有有機纖維':'材質不是有機纖維，較難通過'},
+{id:'fsc',name:'FSC 森林認證',mk:['JP','EU','US'],cats:['紡織','居家','電子','其他'],desc:'證明木材、竹材、紙材來自負責任管理的森林。要整條產銷監管鏈（CoC）。',cost:[80000,200000],wk:[8,16],docs:['原料供應商的 FSC 證書','產銷監管鏈（CoC）稽核','包材也要能追溯'],fit:p=>/竹|木|紙|檜/.test(p.mat)?3:0,why:p=>'材質含竹、木或紙'},
+{id:'eu',name:'EU Ecolabel 歐盟生態標章',mk:['EU'],cats:['紡織','保養品','居家'],desc:'歐盟官方生態標章，涵蓋整個生命週期的環境標準，歐洲消費者辨識度最高。',cost:[50000,150000],wk:[12,20],docs:['產品配方或材質的完整資料','符合該品類標準的檢測報告','向歐盟成員國主管機關申請'],why:p=>'歐盟官方標章'},
+{id:'eco',name:'エコマーク（日本生態標章）',mk:['JP'],cats:['紡織','居家','其他','電子'],desc:'日本環境協會的生態標章，日本消費者和企業採購很常看。',cost:[40000,120000],wk:[8,16],docs:['符合認定基準的材質證明','工廠的環境管理資料','日文申請文件'],why:p=>'日本在地辨識度高'},
+{id:'bio',name:'USDA BioPreferred 生物基標章',mk:['US'],cats:['紡織','保養品','居家','電子','其他'],desc:'證明產品含一定比例的植物來源成分，用碳 14 檢測。',cost:[50000,100000],wk:[6,12],docs:['送樣做 ASTM D6866 生物基含量檢測','產品成分比例說明'],fit:p=>/竹|植物|茶籽|苦茶|藤|木|玉米/.test(p.mat)?3:1,why:p=>/竹|植物|茶籽|苦茶|藤|木|玉米/.test(p.mat)?'材質為植物來源':'需確認植物來源比例'},
+{id:'ct',name:'Carbon Trust 碳足跡標籤',mk:['JP','EU','US'],cats:CATS,desc:'計算並驗證產品的碳足跡，第 1 步算出的碳排數字可以當起點。也被 Amazon 綠標認可。',cost:[150000,350000],wk:[10,16],docs:['原料、製程、運輸的活動數據','第 1 步的單件碳排與月銷量','第三方查證'],why:p=>`你的單件碳排約 ${p.co2} kg CO₂e，已有起點數據`},
+{id:'cosmos',name:'COSMOS Organic／Natural',mk:['JP','EU','US'],cats:['保養品'],desc:'歐洲主導的天然、有機化妝品標準，日本和歐美通路都認得。',cost:[100000,250000],wk:[12,20],docs:['完整配方與原料證書','製造廠稽核','包材符合規範'],why:p=>'保養品最常見的天然有機標章'},
+{id:'lb',name:'Leaping Bunny 無動物實驗',mk:['JP','EU','US'],cats:['保養品'],desc:'國際公認的無動物實驗標章，歐美消費者很在意。',cost:[20000,60000],wk:[6,10],docs:['所有原料供應商的無動物實驗聲明','供應商監控制度'],why:p=>'費用低、消費者有感'},
+{id:'ra',name:'Rainforest Alliance 雨林聯盟',mk:['JP','EU','US'],cats:['食品'],desc:'茶、咖啡、可可最常見的永續農業標章。',cost:[80000,200000],wk:[12,24],docs:['茶園或農場的認證','產銷監管鏈證書'],fit:p=>/茶|咖啡|可可/.test(p.name+p.mat)?3:0,why:p=>'茶葉類商品適用'},
+{id:'jas',name:'有機 JAS',mk:['JP'],cats:['食品'],desc:'在日本用「有機」「オーガニック」字樣販售食品，必須有有機 JAS 或同等認證。',cost:[60000,150000],wk:[10,20],docs:['台灣有機驗證證書','日本進口商的有機 JAS 格付','產銷履歷'],fit:p=>/有機/.test(p.name+p.mat)?3:0,why:p=>'商品名稱有「有機」，在日本要用這個字就必須認證'}
+];
+function labelsFor(p,c){
+  return LABELS.filter(l=>l.mk.includes(c)&&l.cats.includes(p.cat)).map(l=>{
+    let f=l.fit?l.fit(p):2;
+    if(l.id==='cpf')f=c==='US'||c==='EU'?3:2;
+    if(l.id==='oeko'&&p.cat==='紡織')f=3;
+    if(l.id==='ct')f=p.co2*p.qty>2000?2:1;
+    return {...l,f};
+  }).filter(l=>l.f>0).sort((a,b)=>b.f-a.f||a.cost[0]-b.cost[0]);
+}
+const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
+
+function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b> → <b>${CTY[S.cty]}</b><button data-go="2">換商品或國家（第 2 步）</button>`}
+function renderS3(){
+  $('ctx3').innerHTML=ctxHtml();
+  const p=curP(),L=labelsFor(p,S.cty);
+  if(!L.some(l=>l.id===S.label))S.label=L[0]?.id||null;
+  $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div style="margin:8px 0"><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  const l=L.find(x=>x.id===S.label);
+  if(!l){$('labDetail').innerHTML='';return}
+  $('labDetail').innerHTML=`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的英文名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司英文名稱</label><input id="mCompany"></div></div>
+  <div class="hd"><h3>英文詢問信草稿</h3><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`;
+  $('mContact').value=S.contact||'';$('mCompany').value=S.company||'';
+  const upd=()=>{S.contact=$('mContact').value;S.company=$('mCompany').value;$('mail').textContent=mail(p,l);save()};
+  $('mContact').addEventListener('input',upd);$('mCompany').addEventListener('input',upd);upd();
+  $('cpMail').addEventListener('click',()=>copy($('mail').textContent,'信件已複製'));
+}
+function mail(p,l){
+  const raw=P(p.id),en=raw?.copy?.US?.t||raw?.copy?.EU?.t||p.name,who=S.contact||'[Your name]',co=S.company||'[Company name]';
+  const mk={JP:'Japan',EU:'the European Union',US:'the United States'}[S.cty];
+  return `Subject: Inquiry about ${l.name} for a product sold in ${mk}
+
+Dear ${l.name} team,
+
+My name is ${who}, and I am writing on behalf of ${co}, a company based in Taiwan. We plan to sell the following product in ${mk} and would like to apply for ${l.name}.
+
+Product: ${en}
+Category: ${({紡織:'Textiles',保養品:'Cosmetics / personal care',食品:'Food',居家:'Home goods',電子:'Electronics',其他:'General merchandise'})[p.cat]}
+Materials: ${p.mat||'[materials]'}
+Estimated volume: about ${p.qty.toLocaleString()} units per month
+Estimated carbon footprint: about ${p.co2} kg CO2e per unit (our own estimate, not yet verified)
+
+Could you please let us know:
+1. Whether this product is eligible, and which standard or criteria apply
+2. The documents and tests we need to prepare
+3. The estimated fees and timeline, and whether you work with an accredited body in Taiwan
+
+Thank you for your time. We look forward to your reply.
+
+Best regards,
+${who}
+${co}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save()}});
+
+/* ---------- step 4 ---------- */
+const GEO={
+ JP:{air:420,post:300,sea:22,last:120,km:2100,skm:2600,duty:{紡織:.07,食品:.1,保養品:0,居家:.03,電子:0,其他:.04},vat:.1,t:['3–5 天','12–18 天','5–9 天']},
+ US:{air:560,post:520,sea:28,last:160,km:12000,skm:11500,duty:{紡織:.27,食品:.2,保養品:.15,居家:.18,電子:.15,其他:.17},vat:0,t:['4–7 天','25–35 天','10–20 天']},
+ EU:{air:600,post:560,sea:30,last:170,km:9500,skm:18500,duty:{紡織:.12,食品:.1,保養品:0,居家:.04,電子:0,其他:.04},vat:.2,t:['5–8 天','30–45 天','10–20 天']}};
+function ships(p,c,q){
+  const g=GEO[c],kgw=p.w/1000*1.15,cv=p.cogs*1.3,d=g.duty[p.cat]??.05,tax=cv*d+cv*(1+d)*g.vat;
+  const M=[
+   {n:'空運直發（DDP）',tag:'最快到',sub:'賣家先付稅，買家收貨不用再付錢，適合試賣與補貨',ship:kgw*g.air+40,tax,hand:60+15000/q,t:g.t[0],co2:kgw*g.km/1000*.6+.1},
+   {n:'海運＋海外倉',tag:'',sub:'先整批海運到當地倉庫，再從倉庫出貨，量大時最便宜',ship:kgw*g.sea+25000/q+g.last,tax,hand:70,t:g.t[1],co2:kgw*g.skm/1000*.016+.15},
+   {n:'郵政小包（DAP）',tag:'',sub:'不用先付稅，但買家收貨時可能被收稅，退貨與拒收風險較高',ship:kgw*g.post+80,tax:0,hand:25,t:g.t[2],co2:kgw*g.km/1000*.55+.1}];
+  M.forEach(m=>{m.unit=m.ship+m.tax+m.hand;m.total=m.unit*q;m.tc=m.co2*q});
+  const cheap=M.reduce((a,b)=>b.unit<a.unit?b:a),green=M.reduce((a,b)=>b.co2<a.co2?b:a);
+  cheap.best=1;M.forEach(m=>{const t=[];if(m===M[0])t.push('最快到');if(m===cheap)t.push('最便宜');if(m===green)t.push('最低碳');m.tags=t});
+  return M;
+}
+
+function fallbackCopy(p){
+  const be=S.brandEn.trim();
+  if(S.cty==='JP') return {t:`${be?`【${be}】`:''}${p.name}｜台湾製`,b:[p.mat?`素材：${p.mat}`:'素材：','台湾から発送、お届けまで約5〜9日（目安）'].map(x=>'・'+x).join('\n')};
+  return {t:`${be?be+' ':''}${p.name} | Made in Taiwan`,b:[p.mat?`Material: ${p.mat}`:'Material: ','Ships from Taiwan'].map(x=>'• '+x).join('\n')};
+}
+function renderS4(){
+  $('ctx4').innerHTML=ctxHtml();
+  const p=curP(),raw=P(p.id);
+  document.querySelectorAll('.lang').forEach(x=>x.textContent=LANG[S.cty]);
+  if(document.activeElement!==$('brandEn'))$('brandEn').value=S.brandEn;
+  if(document.activeElement!==$('feat'))$('feat').value=raw.feat||'';
+  const c=raw.copy?.[S.cty];
+  if(document.activeElement!==$('outTitle'))$('outTitle').value=c?c.t:'';
+  if(document.activeElement!==$('outBullets'))$('outBullets').value=c?c.b:'';
+  const f=fallbackCopy(p);$('outTitle').placeholder=f.t;$('outBullets').placeholder=f.b+'\n\n（按上面的按鈕讓 AI 寫，或直接在這裡打字）';
+  const notes=[];
+  if(!c)notes.push(`還沒有${LANG[S.cty]}文案：按「用 AI 寫」，或直接在框裡輸入。`);
+  if(S.cty==='EU')notes.push('歐盟各國要用當地語言標示，德國、法國等市場請再翻成德文、法文。');
+  if(p.tags.includes('宣稱天然環保'))notes.push('AI 會避開「天然」「環保」這類籠統說法（對應第 2 步的黃燈）。');
+  $('copyNote').textContent=notes.join(' ');
+  $('qty').value=S.qty;$('qtyV').textContent=`${S.qty.toLocaleString()} 件`;
+  const M=ships(p,S.cty,S.qty),r=calc(p);
+  $('ships').innerHTML=M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
+  <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
+  <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship)}</b></div><div class="kv"><span>關稅＋進口稅估算（每件）</span><b>${m.tax?'NT$'+Math.round(m.tax):'買家自付'}</b></div><div class="kv"><span>處理／倉儲（每件）</span><b>NT$${Math.round(m.hand)}</b></div>
+  <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
+  ${m.unit>r.price*.45?`<p class="warn">這個寄法每件物流成本超過售價的 45%，國外售價要再拉高。</p>`:''}${(p.tags.includes('易燃')||p.tags.includes('電池'))&&m!==M[1]?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問物流商。</p>`:''}</div>`).join('');
+}
+const has=(p,t)=>(p.tags||[]).includes(t);
+$('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
+$('brandEn').addEventListener('input',()=>{S.brandEn=$('brandEn').value;save()});
+$('feat').addEventListener('input',()=>{const r=P(curP().id);r.feat=$('feat').value;save()});
+for(const id of['outTitle','outBullets'])$(id).addEventListener('input',()=>{const r=P(curP().id);r.copy=r.copy||{};r.copy[S.cty]={t:$('outTitle').value,b:$('outBullets').value};save()});
+$('cpTitle').addEventListener('click',()=>copy($('outTitle').value||$('outTitle').placeholder,'標題已複製'));
+$('cpBullets').addEventListener('click',()=>copy($('outBullets').value,'賣點已複製'));
+
+let sample=null,ctl=null;
+(async()=>{sample=await window.claude?.use?.('sample').catch(()=>null);if(!sample){$('aiBtn').hidden=true;$('aiMsg').textContent='這個檢視無法使用 AI，請直接在下面的框裡輸入文案。'}})();
+$('aiBtn').addEventListener('click',async()=>{
+  if(!sample)return;
+  const p=curP(),raw=P(p.id),Ev=evalRules(p,S.cty),lang=S.cty==='JP'?'Japanese':'English';
+  const flags=Ev.R.filter(r=>Ev.lv(r)!=='grn').map(r=>`- ${r.name}: ${r.fix}`).join('\n');
+  const prompt=`You write e-commerce listings for a Taiwanese seller selling abroad.
+Write a product title and 4-5 bullet points in ${lang} for ${S.cty==='JP'?'Amazon.co.jp / Rakuten':S.cty==='EU'?'Amazon EU':'Amazon.com'}.
+Use ONLY the facts below. Do not invent certifications, test results, sizes, numbers or ingredients that are not given. If a useful fact is missing, write a bullet that the seller can fill in, with the missing part in 【】.
+Avoid vague green claims such as "natural", "eco-friendly", "天然", "エコ", "環境にやさしい" unless a certification is given. If the material is bamboo-derived viscose, call it "rayon made from bamboo" (English) or "竹由来レーヨン" (Japanese).
+Brand (put at the start of the title if given): ${S.brandEn||'(none)'}
+Product name (Chinese): ${p.name}
+Category: ${p.cat}
+Material / ingredients: ${p.mat||'(not given)'}
+Seller's notes on features (Chinese): ${raw.feat||'(not given)'}
+Made in Taiwan, ships from Taiwan.
+Compliance points to respect:
+${flags||'- none'}
+Reply with only JSON: {"title":"...","bullets":["...","..."]}`;
+  ctl=new AbortController();$('aiBtn').disabled=true;$('aiStop').hidden=false;$('aiMsg').textContent='AI 撰寫中…（約 10–40 秒）';
+  try{
+    const j=await sample.json(prompt,{signal:ctl.signal,cache:false});
+    if(!j||typeof j.title!=='string'||!Array.isArray(j.bullets))throw {code:'invalid_json'};
+    const mark=S.cty==='JP'?'・':'• ';
+    raw.copy=raw.copy||{};raw.copy[S.cty]={t:j.title,b:j.bullets.map(x=>mark+String(x)).join('\n')};
+    save();$('aiMsg').textContent='完成，可以直接在框裡修改。';renderS4();
+  }catch(e){
+    const m={cancelled:'已停止。',not_granted:'你沒有允許使用 AI，請直接在框裡輸入文案。',rate_limited:'用量太多，請稍後再試。',invalid_json:'AI 回覆格式不對，請再按一次。'}[e?.code]||'AI 暫時無法使用，請稍後再試，或直接在框裡輸入。';
+    $('aiMsg').textContent=m;if(e?.code==='not_granted'||e?.code==='sampling_disabled')$('aiBtn').hidden=true;
+  }finally{$('aiBtn').disabled=false;$('aiStop').hidden=true}
+});
+$('aiStop').addEventListener('click',()=>ctl?.abort());
+
+$('copyAll').addEventListener('click',()=>{
+  const p=curP(),r=calc(p),Ev=evalRules(p,S.cty),l=labelsFor(p,S.cty).find(x=>x.id===S.label),M=ships(p,S.cty,S.qty),t=totals(null);
+  const txt=`CrossGreen BI 體檢摘要（估算）
+【第 1 步 毛利】月營收 ${nt(t.rev)}，月實賺 ${nt(t.prof)}，平均毛利率 ${pct(t.margin)}，月碳排 ${kg(t.co2)} CO2e
+毒藥商品：${list().filter(isPoison).map(x=>x.name).join('、')||'無'}
+${p.name}：每件 ${nt(r.unit)}，毛利率 ${pct(r.margin)}
+【第 2 步 法規】${p.name} → ${CTY[S.cty]}：${Ev.score}/100（紅 ${Ev.cnt.red}、黃 ${Ev.cnt.amb}、綠 ${Ev.cnt.grn}）
+${Ev.R.filter(x=>Ev.lv(x)!=='grn').map(x=>`- ${x.name}：${x.fix}`).join('\n')}
+【第 3 步 綠標】${l?`${l.name}，NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}，${l.wk[0]}–${l.wk[1]} 週`:'未選'}
+【第 4 步 出貨 ${S.qty} 件】
+${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2.toFixed(2)} kg CO2e`).join('\n')}`;
+  copy(txt,'摘要已複製');
+});
+
+/* ---------- misc ---------- */
+let tt;function toast(m,ms=1800){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?msg:'無法自動複製，請長按文字手動複製')}}
+const TOUR=[['第 1 步：算毛利','直接在頁面上填商品的名稱、類別、售價、成本和月銷量。其他費用先用類別的常見值，想更準再展開修改。紅邊的「毒藥商品」是賣越多虧越多的商品。'],['第 2 步：查法規','選一個想賣出國的商品和國家，得到紅黃綠燈清單和改善建議。處理好就打勾，分數會更新。'],['第 3 步：申請綠標','依商品類別、材質和國家推薦適合的綠色標章，列出缺的文件，並產生一封英文詢問信。'],['第 4 步：上架出貨','寫幾個中文特色，按一下讓 AI 寫出日文或英文的上架標題和賣點，再比較空運、海運、郵政三種寄法的每件成本和碳排。']];
+let ti=0;function showTour(){const[t,b]=TOUR[ti];$('tourN').textContent=`${ti+1} / ${TOUR.length}`;$('tourT').textContent=t;$('tourB').textContent=b;$('tourNext').textContent=ti<TOUR.length-1?'下一張':'開始填商品'}
+$('tourBtn').addEventListener('click',()=>{ti=0;showTour();$('tour').showModal()});
+$('tourNext').addEventListener('click',()=>{if(ti<TOUR.length-1){ti++;showTour()}else{$('tour').close();go(1)}});
+$('tourClose').addEventListener('click',()=>$('tour').close());
+$('startBtn').addEventListener('click',()=>{go(1);const f=S.products.find(p=>!p.name);if(f)$(`f-${f.id}-name`)?.focus()});
+
+function syncInputs(){$('scPrice').value=S.sc.price;$('scAd').value=S.sc.ad;$('scShip').value=S.sc.ship;$('scDrop').checked=S.sc.drop}
+function render(full){
+  fixSel();
+  const empty=!list().length;
+  document.querySelectorAll('section.step .need').forEach(x=>x.hidden=!empty);
+  document.querySelectorAll('section.step .body').forEach(x=>x.hidden=empty);
+  if(S.step===1)renderS1(full);
+  if(empty)return;
+  if(S.step===2)renderS2();if(S.step===3)renderS3();if(S.step===4)renderS4();
+}
+const KEY='crossgreen-bi-v2';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function start(data){
+  let d=data&&data.v===2?data:null;
+  if(!d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.v===2)d=x}catch{}}
+  if(d&&Array.isArray(d.products)&&d.products.length)S={...S,...d,sc:{...S.sc,...d.sc}};
+  syncInputs();
+  document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
+  renderSteps();render(true);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
