@@ -273,6 +273,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <p>每賣一件賺 = 售價 − 生產成本 − 包材耗材 − 運費 − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
     <p>毛利率 = 每賣一件賺 ÷ 售價。一個月賺 = 每賣一件賺 × 月銷量。月碳排 = 單件碳排 × 月銷量。</p>
     <p><b>毒藥商品</b>：月銷量在你所有商品的前一半，每件卻在虧，賣越多虧越多。<b>賺很少</b>：毛利率低於 15%。</p>
+    <p>有填「金流手續費 %」時，每件賺再扣掉 售價×金流手續費%（平台抽成沒含金流時才填，預設 0）。</p>
     <p>類別預設值（沒填時使用）：<span id="defTxt"></span></p>
   </details>
   <div class="nav2"><span></span><button class="pri" data-go="2">下一步：檢查能不能賣到國外 →</button></div>
@@ -342,6 +343,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
       <div><label class="f" for="tm4">目標毛利率 <span class="tmV"></span></label><input type="range" id="tm4" min="5" max="60" step="1" value="25"></div>
       <div><label class="f" for="fx">匯率：1 台幣 = ? <span id="fxCur"></span></label><input id="fx" type="number" inputmode="decimal" step="any"><span class="small mute">預設為參考匯率，請改成當天匯率</span></div>
+      <div id="payBox"><label class="f" for="payfx">跨境收款＋換匯成本 %</label><input id="payfx" type="number" step="any" min="0" inputmode="decimal"><span class="small mute">收款服務費加上換匯價差，常見約 1–3%（估算），請改成你實際的收款方式</span></div>
     </div>
     <div id="priceOut" style="margin-top:12px"></div>
   </div>
@@ -392,12 +394,12 @@ const LANG={TW:'繁體中文',JP:'日文',KR:'韓文',CN:'簡體中文',SG:'英�
 const MKT={TW:['Traditional Chinese (Taiwan)','momo / Shopee Taiwan / PChome','Taiwan'],JP:['Japanese','Amazon.co.jp / Rakuten','Japan'],KR:['Korean','Coupang / Naver Smart Store','South Korea'],CN:['Simplified Chinese','Tmall Global / JD Worldwide','mainland China'],SG:['English','Shopee / Lazada Singapore','Singapore'],EU:['English','Amazon EU','the European Union'],US:['English','Amazon.com','the United States']};
 /* 類別預設值：使用者沒填的欄位用這些 */
 const DEF={
- 紡織:{pack:30,ship:65,fee:12,ad:10,ret:4,w:400,co2:1.2},
- 保養品:{pack:25,ship:60,fee:12,ad:12,ret:5,w:250,co2:.7},
- 食品:{pack:40,ship:60,fee:12,ad:10,ret:2,w:500,co2:1},
- 居家:{pack:50,ship:90,fee:12,ad:10,ret:4,w:500,co2:1.5},
- 電子:{pack:40,ship:80,fee:12,ad:12,ret:6,w:300,co2:3},
- 其他:{pack:30,ship:70,fee:12,ad:10,ret:4,w:400,co2:1}};
+ 紡織:{pack:30,ship:65,fee:12,ad:10,ret:4,pay:0,w:400,co2:1.2},
+ 保養品:{pack:25,ship:60,fee:12,ad:12,ret:5,pay:0,w:250,co2:.7},
+ 食品:{pack:40,ship:60,fee:12,ad:10,ret:2,pay:0,w:500,co2:1},
+ 居家:{pack:50,ship:90,fee:12,ad:10,ret:4,pay:0,w:500,co2:1.5},
+ 電子:{pack:40,ship:80,fee:12,ad:12,ret:6,pay:0,w:300,co2:3},
+ 其他:{pack:30,ship:70,fee:12,ad:10,ret:4,pay:0,w:400,co2:1}};
 /* 各類別的包材耗材（名稱、每件成本、預設是否使用） */
 /* 各類別包材耗材：[名稱, 基本單價, 每 100g 加價, 預設是否使用]。單價為台灣包材行小批量參考行情（元），再依月銷量打折 */
 const CONS={
@@ -416,7 +418,7 @@ const ADV=[['pack','包材耗材合計（元）'],['ship','國內運費（元）
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=()=>({o:Date.now()+Math.random(),id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',ing:'',tags:[],feat:'',copy:{},cons:{}});
 
-let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},docs:{},todo:{},tm:25,fx:{},label:null,qty:500,brandEn:'',contact:'',company:''};
+let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},docs:{},todo:{},tm:25,fx:{},label:null,qty:500,brandEn:'',contact:'',company:'',payfx:{}};
 
 /* 欄位取值：有填用填的，沒填用類別預設 */
 const val=(p,k)=>{const v=p[k];return v===''||v==null||isNaN(+v)?(DEF[p.cat]||DEF.其他)[k]:+v};
@@ -432,6 +434,7 @@ function calc(p,sc){
   sc=sc||{price:0,ad:0,ship:0};
   const price=p.price*(1+sc.price/100),ad=Math.max(0,p.ad+sc.ad),ship=p.ship*(1+sc.ship/100);
   const parts=[['生產成本',p.cogs],['包材耗材',p.pack],['運費',ship],['平台抽成',price*p.fee/100],['廣告費',price*ad/100],['退貨損失',price*p.ret/100]];
+  const pay=val(p,'pay');if(pay)parts.push(['金流手續費',price*pay/100]);
   const unit=price-parts.reduce((a,b)=>a+b[1],0);
   return {price,unit,margin:price?unit/price*100:0,month:unit*p.qty,rev:price*p.qty,co2m:p.co2*p.qty,parts};
 }
@@ -564,7 +567,7 @@ $('scDrop').addEventListener('change',()=>{S.sc.drop=$('scDrop').checked;renderS
 $('scReset').addEventListener('click',()=>{S.sc={price:0,ad:0,ship:0,drop:false};syncInputs();renderS1(false);save()});
 
 /* CSV／貼上匯入 */
-const HEAD={name:['商品名稱','名稱','品名','name','product'],cat:['類別','分類','category'],sub:['細類','子類別','subcategory'],price:['售價','價格','price'],cogs:['生產成本','製造成本','進貨成本','成本','cogs','cost'],qty:['月銷量','銷量','qty','units'],pack:['包材','packaging'],ship:['運費','shipping'],fee:['平台抽成%','平台抽成','抽成','fee'],ad:['廣告費%','廣告費','廣告','ads','ad'],ret:['退貨率%','退貨率','return'],co2:['單件碳排kg','單件碳排','碳排','co2'],w:['重量g','重量','weight'],mat:['材質','material'],ing:['成分','全成分','成分表','ingredients'],tags:['特殊屬性','屬性','tags']};
+const HEAD={name:['商品名稱','名稱','品名','name','product'],cat:['類別','分類','category'],sub:['細類','子類別','subcategory'],price:['售價','價格','price'],cogs:['生產成本','製造成本','進貨成本','成本','cogs','cost'],qty:['月銷量','銷量','qty','units'],pack:['包材','packaging'],ship:['運費','shipping'],fee:['平台抽成%','平台抽成','抽成','fee'],ad:['廣告費%','廣告費','廣告','ads','ad'],ret:['退貨率%','退貨率','return'],pay:['金流手續費%','金流手續費','金流','payment'],co2:['單件碳排kg','單件碳排','碳排','co2'],w:['重量g','重量','weight'],mat:['材質','material'],ing:['成分','全成分','成分表','ingredients'],tags:['特殊屬性','屬性','tags']};
 function parseCSV(txt){
   txt=txt.replace(/^\uFEFF/,'').trim();const first=txt.split('\n')[0];
   const delim=(first.match(/\t/g)||[]).length>(first.match(/,/g)||[]).length?'\t':',';
@@ -1168,22 +1171,29 @@ ${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2
 /* ---------- 定價建議 ---------- */
 const FX={TW:[1,'台幣','NT$'],JP:[4.8,'日圓','¥'],KR:[44,'韓圜','₩'],CN:[.22,'人民幣','¥'],SG:[.041,'新幣','S$'],EU:[.029,'歐元','€'],US:[.031,'美元','$']};
 const fxOf=c=>{const v=+S.fx?.[c];return v>0?v:FX[c][0]};
-function minPrice(cost,p,fee=p.fee){const k=1-(fee+p.ad+p.ret+S.tm)/100;return k>0.02?Math.ceil(cost/k/10)*10:0}
-function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
+/* 跨境收款與換匯成本（%）：平台把貨款撥回台灣帳戶時的收款服務費＋銀行或收款服務的換匯價差。常見約 1–3%，依收款方式而定，這裡是估算預設值 */
+const PAYFX={TW:0,JP:2.5,KR:2.5,CN:2.5,SG:2,EU:2.5,US:2.5};
+const payfxOf=c=>{const v=S.payfx?.[c];return v!==''&&v!=null&&!isNaN(+v)?+v:PAYFX[c]};
+const payOf=(p,c)=>c==='TW'?val(p,'pay'):payfxOf(c);
+ADV.splice(5,0,['pay','金流手續費 %']);/* 第 1 步「更多費用」多一個欄位 */
+function minPrice(cost,p,fee=p.fee,pay=val(p,'pay')){const k=1-(fee+pay+p.ad+p.ret+S.tm)/100;return k>0.02?Math.ceil(cost/k/10)*10:0}
+function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,platFee(p.cat,c),payOf(p,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
 const locFmt=(v,c)=>{const [,n,s]=FX[c];return v>=1000||c==='TW'?`${s}${Math.round(v).toLocaleString()}`:`${s}${v.toFixed(2)}`};
 function renderPrice(){
   const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
   document.querySelectorAll('.ctyN').forEach(x=>x.textContent=CTY[c]);
   if(document.activeElement!==$('fx'))$('fx').value=fxOf(c);$('fxCur').textContent=FX[c][1];$('fx').parentElement.style.display=c==='TW'?'none':'';
+  if(document.activeElement!==$('payfx'))$('payfx').value=payfxOf(c);$('payBox').style.display=c==='TW'?'none':'';
   if(!ok.length){$('priceOut').innerHTML='<p class="warn">平台抽成、廣告和退貨率加上目標毛利已經超過 100%，怎麼調價都達不到。請降低廣告費或目標毛利。</p>';return}
   const best=ok.reduce((a,b)=>b.mp<a.mp?b:a);
   $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}，是${c==='TW'?'目前':'台灣'}售價的 ${(best.mp/p.price).toFixed(1)} 倍。</p>
   <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th><th>${FX[c][1]}</th></tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td>${r.mp?locFmt(r.loc,c):'—'}</td></tr>`).join('')}</table></div>
-  <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>
+  <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 金流 ${payOf(p,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。${payOf(p,c)?`最划算寄法的售價裡，約 NT$${Math.round(best.mp*payOf(p,c)/100).toLocaleString()} 是金流和換匯成本，${S.qty.toLocaleString()} 件約 ${nt(best.mp*payOf(p,c)/100*S.qty)}。`:''}</p>
   <p class="small mute">平台抽成用 ${PLAT[c].n} 的${p.cat}類費率 ${platFee(p.cat,c)}%（${PLAT[c].b}）：${PLAT[c].note}。<a class="src" href="${PLAT[c].u}" target="_blank" rel="noopener">來源 ↗</a></p>`;
 }
 function syncTm(){document.querySelectorAll('.tmV').forEach(x=>x.textContent=`（${S.tm}%）`);for(const id of['tm1','tm4'])if($(id))$(id).value=S.tm}
 for(const id of['tm1','tm4'])$(id).addEventListener('input',()=>{S.tm=+$(id).value;syncTm();save();if(S.step===1)renderS1(false);else renderPrice()});
+$('payfx').addEventListener('input',()=>{S.payfx=S.payfx||{};S.payfx[S.cty]=$('payfx').value;save();renderPrice()});
 $('fx').addEventListener('input',()=>{const v=parseFloat($('fx').value);S.fx=S.fx||{};if(v>0)S.fx[S.cty]=v;save();renderPrice()});
 
 /* ---------- 出口待辦清單 ---------- */
@@ -1282,7 +1292,7 @@ async function exportXlsx(msgEl){
   const p=curP(),cert=labelsFor(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'費用依據':feeOf(l).b,'費用來源':feeOf(l).u,'可申請補助':subsFor(l).filter(s=>s.labs!=='*').map(s=>`${s.name}（${s.org}，${s.st}）${s.amt?'：'+s.amt(l):''}`).join('；'),'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
   const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'運費':Math.round(m.ship),'HS 稅則號列':hsOf(p)?.c||'',['關稅率%']:+(dutyOf(p,S.cty).d*100).toFixed(1),'關稅依據':dutyOf(p,S.cty).how,'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
   const todo=todoItems(p,S.cty).map(it=>({'分類':it.g,'待辦':it.t,'說明':it.d,'估計費用':it.cost,'估計週數':it.wk,'完成':isDone(it)?'✓':'','來源':it.url||''}));
-  const price=priceRows(p,S.cty).map(r=>({'寄法':r.m.n,'平台':PLAT[S.cty].n,'平台抽成%':platFee(p.cat,S.cty),'抽成依據':PLAT[S.cty].b,'每件總成本':Math.round(r.cost),'目標毛利%':S.tm,'最低售價(NT$)':r.mp||'',['最低售價('+FX[S.cty][1]+')']:r.mp?+r.loc.toFixed(2):'','匯率':fxOf(S.cty)}));
+  const price=priceRows(p,S.cty).map(r=>({'寄法':r.m.n,'平台':PLAT[S.cty].n,'平台抽成%':platFee(p.cat,S.cty),'抽成依據':PLAT[S.cty].b,'金流與換匯%':payOf(p,S.cty),'每件總成本':Math.round(r.cost),'目標毛利%':S.tm,'最低售價(NT$)':r.mp||'',['最低售價('+FX[S.cty][1]+')']:r.mp?+r.loc.toFixed(2):'','匯率':fxOf(S.cty)}));
   for(const [n,rows] of [['商品毛利',prod],['法規檢查（各國）',reg],['認證建議',cert],['運費比較',sh],['定價建議',price],['出口待辦',todo]]){const ws=X.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(k=>({wch:Math.min(40,Math.max(8,k.length*2+2,...rows.map(r=>String(r[k]??'').length+2)))}));X.utils.book_append_sheet(wb,ws,n)}
   const buf=X.write(wb,{type:'array',bookType:'xlsx'});
   const ok=await saveFile(`CrossGreen-體檢-${today()}.xlsx`,new Blob([buf]),msgEl);
