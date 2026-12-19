@@ -63,7 +63,7 @@ section.step{display:none;padding:26px 0 40px}section.step.on{display:block}
 .kpi .d{font-size:14px;font-weight:700}
 .up{color:var(--grn)}.dn{color:var(--red)}.kpi.hot .up,.kpi.hot .dn,.kpi.hot .mute{color:#d6f5e2}
 .pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:800;white-space:nowrap}
-.p-sky{background:light-dark(#dcf0f8,#12303d);color:var(--sky)}.lab.t-S{border-top-color:var(--sky)}.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
+.p-pur{background:light-dark(#efe6fb,#2a1f3d);color:light-dark(#6b3fb3,#c9a8f5)}.p-sky{background:light-dark(#dcf0f8,#12303d);color:var(--sky)}.lab.t-S{border-top-color:var(--sky)}.p-red{background:var(--redbg);color:var(--red)}.p-amb{background:var(--ambbg);color:var(--amb)}.p-grn{background:var(--grnbg);color:var(--grn)}.p-gry{background:var(--soft);color:var(--mute)}
 .plist{display:grid;gap:10px;margin-top:12px}
 .prod{border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line)}
 .prod.poison{border-left:6px solid var(--red)}
@@ -642,7 +642,7 @@ const LABELS=[
 {t:'E',id:'cosmos',name:'COSMOS Organic／Natural',mk:ALL,cats:['保養品'],desc:'歐洲主導的天然、有機化妝品標準，日本和歐美通路都認得。',cost:[100000,250000],wk:[12,20],docs:['完整配方與原料證書','製造廠稽核','包材符合規範'],why:p=>'保養品最常見的天然有機標章'},
 {t:'E',id:'lb',name:'Leaping Bunny 無動物實驗',mk:ALL,cats:['保養品'],desc:'國際公認的無動物實驗標章，歐美消費者很在意。',cost:[20000,60000],wk:[6,10],docs:['所有原料供應商的無動物實驗聲明','供應商監控制度'],why:p=>'費用低、消費者有感'},
 {t:'E',id:'ra',name:'Rainforest Alliance 雨林聯盟',mk:ALL,cats:['食品'],desc:'茶、咖啡、可可最常見的永續農業標章。',cost:[80000,200000],wk:[12,24],docs:['茶園或農場的認證','產銷監管鏈證書'],fit:p=>/茶|咖啡|可可/.test(p.name+p.mat)?3:0,why:p=>'茶葉類商品適用'},
-{t:'E',id:'jas',name:'有機 JAS',mk:['JP'],cats:['食品'],desc:'在日本用「有機」「オーガニック」字樣販售食品，必須有有機 JAS 或同等認證。',cost:[60000,150000],wk:[10,20],docs:['台灣有機驗證證書','日本進口商的有機 JAS 格付','產銷履歷'],fit:p=>/有機/.test(p.name+p.mat)?3:0,why:p=>'商品名稱有「有機」，在日本要用這個字就必須認證'}
+{t:'F',id:'jas',name:'有機 JAS',mk:['JP'],cats:['食品'],desc:'在日本用「有機」「オーガニック」字樣販售食品，必須有有機 JAS 或同等認證。',cost:[60000,150000],wk:[10,20],docs:['台灣有機驗證證書','日本進口商的有機 JAS 格付','產銷履歷'],fit:p=>/有機/.test(p.name+p.mat)?3:0,why:p=>'商品名稱有「有機」，在日本要用這個字就必須認證'}
 ,
 {t:'E',id:'cn10',name:'中國環境標誌（十環）',mk:['CN'],cats:['紡織','保養品','居家','電子','其他'],desc:'中國生態環境部主管的環境標誌，大陸消費者和政府採購最認得。',cost:[60000,150000],wk:[8,16],docs:['產品符合該類別技術要求的檢測報告','工廠現場檢查','簡體中文申請文件'],why:p=>'中國在地辨識度最高的綠標'},
 {t:'E',id:'kreco',name:'韓國環境標誌（환경표지）',mk:['KR'],cats:['紡織','保養品','居家','電子','其他'],desc:'韓國環境產業技術院核發，韓國電商和公家採購常見。',cost:[50000,130000],wk:[8,14],docs:['符合認證基準的檢測報告','材質與製程資料','韓文申請文件'],why:p=>'韓國在地綠標，也能用來支持綠色宣稱'},
@@ -653,10 +653,25 @@ const LABELS=[
 {t:'G',id:'bcorp',name:'B Corp 共益企業',mk:ALL,cats:CATS,desc:'評估整間公司的治理、員工、社區、環境與客戶影響，是 ESG 裡辨識度很高的企業認證。',cost:[50000,200000],wk:[24,52],docs:['B Impact Assessment 線上評估達 80 分','公司章程加入利害關係人條款','年費依營收計算'],fit:p=>1,why:p=>'對公司整體 ESG 表現的認證，適合當品牌故事'},
 {t:'G',id:'iso9001',name:'ISO 9001 品質管理系統',mk:ALL,cats:CATS,desc:'證明公司有穩定的品質管理流程，是外銷 B2B 最基本的門票。',cost:[80000,200000],wk:[8,16],docs:['品質手冊與程序文件','進料、製程、出貨檢驗紀錄','內部稽核紀錄'],why:p=>'外銷與代工最常被問到的品質認證'},
 {t:'G',id:'gmp',name:'ISO 22716 化妝品 GMP',mk:ALL,cats:['保養品'],desc:'化妝品製造的良好作業規範。歐盟、東南亞的經銷商常要求，台灣化粧品工廠也要符合 GMP。',cost:[80000,200000],wk:[8,16],docs:['製造廠的 GMP 文件與紀錄','原料與成品檢驗紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'保養品外銷時經銷商最常要的製造認證'},
-{t:'G',id:'haccp',name:'HACCP／ISO 22000／FSSC 22000',mk:ALL,cats:['食品'],desc:'食品安全管理系統。日韓美歐的進口商和超市通路多半要求供應商至少有 HACCP。',cost:[80000,250000],wk:[8,16],docs:['危害分析與重要管制點計畫','衛生管理與追溯紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'食品外銷通路最常要求的食品安全認證'},
+{t:'F',id:'haccp',name:'HACCP／ISO 22000／FSSC 22000',mk:ALL,cats:['食品'],desc:'食品安全管理系統。日韓美歐的進口商和超市通路多半要求供應商至少有 HACCP。',cost:[80000,250000],wk:[8,16],docs:['危害分析與重要管制點計畫','衛生管理與追溯紀錄','由驗證機構到廠稽核'],fit:p=>3,why:p=>'食品外銷通路最常要求的食品安全認證'},
 {t:'G',id:'mit',name:'MIT 微笑標章',mk:ALL,cats:CATS,desc:'經濟部的台灣製產品驗證，證明主要製程在台灣完成，強調台灣製造時很有說服力。',cost:[20000,60000],wk:[4,8],docs:['製程說明與在台生產證明','工廠登記資料','產品檢驗報告'],why:p=>'費用低，能強化「台灣製造」的品牌故事'},
 {t:'R',id:'halal',name:'清真 Halal 認證',mk:ALL,cats:['食品','保養品'],desc:'穆斯林消費者需要的認證，新加坡、馬來西亞、印尼等東南亞市場很重要。',cost:[30000,100000],wk:[6,12],docs:['全成分與原料來源證明（不可含豬、酒精等）','生產線清潔與區隔紀錄','台灣清真推廣協會等機構稽核'],fit:p=>/豬|酒精|酒|lard|pork|明膠/.test(p.ing||'')?1:S.cty==='SG'?3:1,why:p=>/豬|酒精|酒|lard|pork|明膠/.test(p.ing||'')?'成分含豬、酒精或明膠，要先改配方':S.cty==='SG'?'新加坡和東南亞穆斯林市場需要':'想開拓東南亞或中東市場時用得到'},
-{t:'R',id:'vegan',name:'Vegan 純素認證',mk:ALL,cats:['食品','保養品'],desc:'證明產品不含動物成分，也沒有動物實驗，歐美年輕消費者很在意。',cost:[20000,60000],wk:[4,8],docs:['全成分與原料供應商聲明','無動物實驗聲明'],fit:p=>/乳|奶|蛋|蜂|明膠|膠原|魚|肉|豬|牛|雞|羊毛脂|蝸牛/.test(p.ing||'')?0:2,why:p=>'成分沒有發現動物來源，可以考慮'}];
+{t:'R',id:'vegan',name:'Vegan 純素認證',mk:ALL,cats:['食品','保養品'],desc:'證明產品不含動物成分，也沒有動物實驗，歐美年輕消費者很在意。',cost:[20000,60000],wk:[4,8],docs:['全成分與原料供應商聲明','無動物實驗聲明'],fit:p=>/乳|奶|蛋|蜂|明膠|膠原|魚|肉|豬|牛|雞|羊毛脂|蝸牛/.test(p.ing||'')?0:2,why:p=>'成分沒有發現動物來源，可以考慮'},
+{t:'F',id:'cas',name:'CAS 台灣優良農產品',mk:ALL,cats:['食品'],desc:'農業部推動的台灣優良農產品標章，證明原料是台灣在地農產、加工衛生合格。適合強調台灣原料的加工食品。',cost:[20000,60000],wk:[6,12],docs:['主原料為國產農產品的證明','工廠衛生與品管文件','產品抽驗報告'],fit:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?3:2,why:p=>'強調「台灣原料」最直接的官方標章'},
+{t:'F',id:'tap',name:'TAP 產銷履歷',mk:ALL,cats:['食品'],desc:'台灣農產品產銷履歷，從農場到加工每一步都能追溯，掃 QR code 就看得到生產紀錄。',cost:[15000,50000],wk:[8,16],docs:['農場與加工場的產銷紀錄','依台灣良好農業規範（TGAP）生產','第三方驗證機構稽核'],fit:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?3:1,why:p=>/茶|米|果|菜|鳳梨|芒果|蜂蜜|咖啡|筍|菇|豆/.test(p.name+(p.ing||''))?'原料是農產品，可以做到全程追溯':'適合以單一農產品為主的商品'},
+{t:'F',id:'twog',name:'台灣有機驗證',mk:ALL,cats:['食品','保養品'],desc:'依台灣有機農業促進法驗證。美國、日本、加拿大等和台灣有有機同等性協議，可以接軌當地有機標示。',cost:[30000,80000],wk:[12,24],docs:['有機農場或原料的驗證證書','加工與分裝場驗證','產品標示審查'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:1,why:p=>/有機/.test(p.name+p.mat+(p.ing||''))?'商品有有機原料，先拿台灣驗證再接軌國外':'原料要是有機的才適用'},
+{t:'F',id:'usdaorg',name:'USDA Organic 美國有機',mk:['US'],cats:['食品','保養品'],desc:'美國農業部有機標章。台美有機同等性協議下，台灣有機驗證的產品可以申請使用。',cost:[30000,100000],wk:[8,16],docs:['台灣有機驗證證書','同等性協議要求的出口證明','英文有機標示'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:1,why:p=>'在美國賣「Organic」一定要有這個'},
+{t:'F',id:'euorg',name:'EU 有機標章（歐盟葉子標）',mk:['EU'],cats:['食品'],desc:'在歐盟用「organic」「bio」字樣販售食品，必須取得歐盟有機認證。',cost:[60000,150000],wk:[12,24],docs:['歐盟認可驗證機構的稽核','原料與加工的有機證明','進口證書（COI）'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:0,why:p=>'在歐盟賣有機食品一定要有'},
+{t:'F',id:'cnorg',name:'中國有機產品認證',mk:['CN'],cats:['食品'],desc:'在中國大陸標示「有機」必須取得國家認監委的有機產品認證，國外的有機證書不能直接沿用。',cost:[80000,200000],wk:[16,30],docs:['中國認可機構到場檢查','產地環境與土壤檢測','有機碼與標誌申請'],fit:p=>/有機/.test(p.name+p.mat+(p.ing||''))?3:0,why:p=>'在中國標「有機」一定要有'},
+{t:'F',id:'brc',name:'BRCGS 食品安全',mk:ALL,cats:['食品'],desc:'英國零售商協會的食品安全標準，歐洲連鎖超市和大型進口商常指定要這張。',cost:[120000,300000],wk:[12,24],docs:['HACCP 計畫與食品安全管理系統','工廠硬體與衛生條件','認可機構年度稽核'],fit:p=>S.cty==='EU'?3:1,why:p=>S.cty==='EU'?'歐洲超市通路最常指定':'想進歐洲超市時用得到'},
+{t:'C',id:'goldenpin',name:'金點設計獎',mk:ALL,cats:CATS,desc:'台灣設計研究院主辦，華人及亞洲市場辨識度高的設計獎，得獎可以使用金點標誌行銷。',cost:[5000,20000],wk:[12,24],docs:['產品照片與設計說明','已上市或即將上市的證明','報名費與得獎標誌使用費'],why:p=>'台灣品牌在亞洲最有說服力的設計獎'},
+{t:'C',id:'gmark',name:'日本 Good Design Award（G Mark）',mk:ALL,cats:CATS,desc:'日本設計振興會主辦，日本消費者看到 G Mark 就知道是好設計。',cost:[30000,90000],wk:[16,28],docs:['產品實物審查','設計說明（日文或英文）','報名費、審查費與標誌使用費'],fit:p=>S.cty==='JP'?3:2,why:p=>S.cty==='JP'?'日本市場最認得的設計標章':'亞洲知名設計獎'},
+{t:'C',id:'reddot',name:'Red Dot 紅點設計獎',mk:ALL,cats:CATS,desc:'德國主辦的國際設計獎，歐美通路和買家很熟悉。',cost:[15000,80000],wk:[12,20],docs:['產品照片與設計說明（英文）','報名費與得獎後的標誌授權費'],fit:p=>['EU','US'].includes(S.cty)?3:2,why:p=>'國際知名度最高的設計獎之一'},
+{t:'C',id:'ifd',name:'iF 設計獎',mk:ALL,cats:CATS,desc:'德國 iF 國際設計論壇主辦，和紅點並列國際兩大設計獎。',cost:[15000,70000],wk:[12,20],docs:['產品照片與設計說明（英文）','報名費與得獎後的標誌授權費'],why:p=>'和紅點並列的國際設計獎'},
+{t:'C',id:'craft',name:'台灣優良工藝品評鑑',mk:ALL,cats:['紡織','居家','其他','食品'],desc:'國立台灣工藝研究發展中心辦理，通過可以使用優良工藝品標章，證明是台灣在地工藝。',cost:[3000,10000],wk:[8,16],docs:['作品實物送審','工藝技法與材料說明','創作者或工坊資料'],fit:p=>/手作|手工|陶|藍染|竹|木|編織|漆/.test(p.name+p.mat)?3:1,why:p=>/手作|手工|陶|藍染|竹|木|編織|漆/.test(p.name+p.mat)?'手作工藝品最適合的台灣官方標章':'商品要有工藝技法才適用'},
+{t:'C',id:'gi',name:'產地證明標章（地理標示）',mk:ALL,cats:['食品'],desc:'像「阿里山高山茶」「池上米」這類經智慧財產局註冊的產地標章，證明商品真的來自該產地。',cost:[5000,20000],wk:[4,8],docs:['向標章權人（地方政府或農會）申請使用','產地與品質符合標章規範的證明'],fit:p=>/阿里山|梨山|池上|關廟|大湖|三星|鹿谷|坪林|東方美人|文山/.test(p.name+(p.ing||''))?3:1,why:p=>'原料來自知名產地時，能大幅提升價格'},
+{t:'R',id:'kosher',name:'Kosher 猶太潔食',mk:ALL,cats:['食品','保養品'],desc:'猶太教飲食規範的認證，美國超市有很多商品都有，非猶太消費者也把它當成品質保證。',cost:[50000,150000],wk:[8,16],docs:['全成分與原料來源證明','生產線與設備清潔紀錄','拉比（Rabbi）到廠稽核'],fit:p=>/豬|肉|蝦|蟹|貝|蚵|魷|lard|pork/.test(p.ing||'')?0:S.cty==='US'?3:1,why:p=>S.cty==='US'?'美國超市通路很常見，消費者當成品質保證':'主要在美國和以色列市場有用'},
+{t:'R',id:'veg',name:'台灣素食標示（全素／蛋奶素／五辛素）',mk:ALL,cats:['食品'],desc:'台灣依佛教飲食習慣分全素、蛋素、奶素、蛋奶素、植物五辛素，海外華人與佛教徒消費者很認得。',cost:[0,10000],wk:[1,3],docs:['全成分確認不含動物性原料（依素別）','五辛（蔥、蒜、韭、蕎、興渠）確認','包裝上的素別標示'],fit:p=>/豬|肉|蝦|蟹|貝|蚵|魷|lard|pork/.test(p.ing||'')?0:2,why:p=>'對海外華人和佛教徒消費者是重要的購買依據'}];
 function labelsFor(p,c,all){
   return LABELS.filter(l=>l.mk.includes(c)&&l.cats.includes(p.cat)&&(all||!S.ltype||S.ltype==='all'||l.t===S.ltype)).map(l=>{
     let f=l.fit?l.fit(p):2;
@@ -666,14 +681,14 @@ function labelsFor(p,c,all){
     return {...l,f};
   }).filter(l=>l.f>0).sort((a,b)=>b.f-a.f||a.cost[0]-b.cost[0]);
 }
-const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],R:['飲食宗教','p-gry']};
+const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],C:['文化創意','p-pur'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
 
 function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b> → <b>${CTY[S.cty]}</b><button data-go="2">換商品或國家（第 2 步）</button>`}
 function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
-  $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
+  $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   if(!L.some(l=>l.id===S.label))S.label=L[0]?.id||null;
   $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
   const l=L.find(x=>x.id===S.label);
