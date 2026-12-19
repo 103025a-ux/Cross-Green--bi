@@ -336,6 +336,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅依上面的 HS 稅則號列計算，進口稅（增值稅、消費稅）以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
   </div>
   </div>
+  <div class="card" style="margin-top:22px" id="rxBox"></div>
   <div class="card" style="margin-top:22px">
     <h3>定價建議：賣到<span class="ctyN"></span>要訂多少？</h3>
     <p class="mute small">把生產成本、包材、國際運費、關稅、平台抽成、廣告和退貨都算進去，反推要達到目標毛利的最低售價。</p>
@@ -1085,7 +1086,7 @@ function renderHs(p){
   $('dutyOv').addEventListener('change',e=>{raw.dut=raw.dut||{};raw.dut[c]=e.target.value;save();dbPush(raw);renderS4()});
 }
 function renderS4(){
-  setTimeout(()=>{renderPrice();renderTodo()});
+  setTimeout(()=>{renderRx();renderPrice();renderTodo()});
   $('ctx4').innerHTML=ctxHtml();
   const p=curP(),raw=P(p.id);
   document.querySelectorAll('.lang').forEach(x=>x.textContent=LANG[S.cty]);
@@ -1169,7 +1170,44 @@ ${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2
 const FX={TW:[1,'台幣','NT$'],JP:[4.8,'日圓','¥'],KR:[44,'韓圜','₩'],CN:[.22,'人民幣','¥'],SG:[.041,'新幣','S$'],EU:[.029,'歐元','€'],US:[.031,'美元','$']};
 const fxOf=c=>{const v=+S.fx?.[c];return v>0?v:FX[c][0]};
 function minPrice(cost,p,fee=p.fee){const k=1-(fee+p.ad+p.ret+S.tm)/100;return k>0.02?Math.ceil(cost/k/10)*10:0}
-function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
+/* ---------- 跨境退貨 ---------- */
+const RXM={auto:'自動選最省',scrap:'當地報廢或捐贈',resell:'當地折價轉賣',back:'運回台灣'};
+const RX_HANDLE=30,RX_BACK=150;/* 當地每件處理費、運回台灣的報關與處理費（台幣，估算） */
+function rxCfg(p,c){const x=(P(p.id)||p).rx?.[c]||{},num=(v,d)=>v!==''&&v!=null&&!isNaN(+v)?+v:d;return {r:Math.min(60,Math.max(0,num(x.r,p.ret))),mode:x.mode||'auto',rec:num(x.rec,40)}}
+/* 每件退貨的損失：寄出去的貨品、物流和稅費都已經花掉，差別在後續怎麼處理 */
+function rxLoss(p,c,m,base){
+  const cfg=rxCfg(p,c),kgw=p.w/1000*1.15,goods=p.cogs+p.pack;
+  return {scrap:goods+m.unit+RX_HANDLE,resell:goods+m.unit+RX_HANDLE-base*cfg.rec/100*(1-platFee(p.cat,c)/100),back:m.unit+kgw*GEO[c].post+80+RX_BACK+goods*.1};
+}
+function rxPick(p,c,m,base){const L=rxLoss(p,c,m,base),cfg=rxCfg(p,c),mode=cfg.mode!=='auto'?cfg.mode:['scrap','resell','back'].reduce((a,b)=>L[b]<L[a]?b:a),r=cfg.r/100;return {mode,L:L[mode],all:L,per:r<1?r/(1-r)*Math.max(0,L[mode]):0}}
+function priceRows(p,c){return ships(p,c,S.qty).map(m=>{let cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,platFee(p.cat,c)),rx=null;
+  if(c!=='TW'){rx=rxPick(p,c,m,mp);cost+=rx.per;mp=minPrice(cost,{...p,ret:0},platFee(p.cat,c))}
+  return {m,cost,mp,loc:mp*fxOf(c),rx}})}
+function renderRx(){
+  const p=curP(),c=S.cty,box=$('rxBox'),raw=P(p.id);
+  if(c==='TW'){box.innerHTML='<h3>國外退貨怎麼處理最省？</h3><p class="small mute" style="margin:6px 0 0">在台灣銷售時，退貨成本照第 1 步的退貨率計算。到第 2 步選一個國外市場，就能比較退貨的處理方式。</p>';return}
+  const all=priceRows(p,c),ok=all.filter(r=>r.mp),best=ok.length?ok.reduce((a,b)=>b.mp<a.mp?b:a):all[0];
+  const cfg=rxCfg(p,c),L=best.rx.all,keys=['scrap','resell','back'],min=keys.reduce((a,b)=>L[b]<L[a]?b:a),r=cfg.r/100,kgw=p.w/1000*1.15,backCo2=kgw*GEO[c].km/1000*.55;
+  box.innerHTML=`<h3>國外退貨怎麼處理最省？</h3>
+  <p class="mute small">跨境退貨很少值得原路寄回。以「${best.m.n}」計算：退回來的那一件，貨品、運費和已繳的稅都花掉了，差別在後續怎麼處理。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+   <div><label class="f" for="rxR">${CTY[c]}退貨率 %</label><input id="rxR" type="number" min="0" max="60" step="any" inputmode="decimal" value="${esc(raw.rx?.[c]?.r??'')}" placeholder="${p.ret}"><span class="small mute">跨境常比國內高，預設用第 1 步的 ${p.ret}%</span></div>
+   <div><label class="f" for="rxRec">折價轉賣收回售價的 %</label><input id="rxRec" type="number" min="0" max="100" step="any" inputmode="decimal" value="${esc(raw.rx?.[c]?.rec??'')}" placeholder="40"><span class="small mute">例如在當地暢貨區或二手平台以 4 折賣出</span></div>
+  </div>
+  <div class="chips" style="margin-top:12px">${Object.entries(RXM).map(([k,v])=>`<button data-rx="${k}" class="${cfg.mode===k?'on':''}" aria-pressed="${cfg.mode===k}">${v}</button>`).join('')}</div>
+  <div style="overflow-x:auto"><table class="ptab" style="margin-top:12px"><tr><th>處理方式</th><th>每件退貨損失</th><th>攤到每件賣出</th></tr>
+   ${keys.map(k=>`<tr class="${k===best.rx.mode?'best':''}"><td>${RXM[k]}${k===min?' <span class="pill p-grn">最省</span>':''}${k==='back'?`<br><span class="small mute">多一趟運輸約 ${backCo2.toFixed(2)} kg CO₂e</span>`:''}</td><td>NT$${Math.round(Math.max(0,L[k])).toLocaleString()}</td><td>NT$${Math.round(r<1?r/(1-r)*Math.max(0,L[k]):0).toLocaleString()}</td></tr>`).join('')}</table></div>
+  <p class="small" style="margin-top:8px">定價建議用「<b>${RXM[best.rx.mode]}</b>」：每賣出一件要預留約 <b>NT$${Math.round(best.rx.per).toLocaleString()}</b> 的退貨成本，${S.qty.toLocaleString()} 件約 <b>${nt(best.rx.per*S.qty)}</b>。在當地報廢前，先問有沒有捐贈或回收管道，可以少一筆廢棄物。</p>
+  <details class="how"><summary>怎麼算的？</summary>
+   <p>當地報廢或捐贈＝生產成本＋包材＋這個寄法的每件物流與稅費＋當地處理費 NT$${RX_HANDLE}。</p>
+   <p>當地折價轉賣＝報廢的損失 − 建議售價 × 收回比例 × (1 − 平台抽成)。</p>
+   <p>運回台灣＝寄出時的物流與稅費＋郵政退回運費＋報關與處理 NT$${RX_BACK}＋貨品約 10% 的損耗；已繳的進口稅多半拿不回來。</p>
+   <p>攤到每件賣出＝退貨率 ÷ (1 − 退貨率) × 每件退貨損失。國外市場的最低售價改用這個數字，不再另外扣「售價 × 退貨率」。處理費都是估算，請換成物流商或海外倉的報價。</p></details>`;
+  const upd=(k,v)=>{raw.rx=raw.rx||{};raw.rx[c]={...(raw.rx[c]||{}),[k]:v};save();dbPush(raw);renderS4()};
+  $('rxR').addEventListener('change',e=>upd('r',e.target.value));
+  $('rxRec').addEventListener('change',e=>upd('rec',e.target.value));
+  box.querySelectorAll('[data-rx]').forEach(b=>b.addEventListener('click',()=>upd('mode',b.dataset.rx)));
+}
 const locFmt=(v,c)=>{const [,n,s]=FX[c];return v>=1000||c==='TW'?`${s}${Math.round(v).toLocaleString()}`:`${s}${v.toFixed(2)}`};
 function renderPrice(){
   const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
@@ -1179,7 +1217,7 @@ function renderPrice(){
   const best=ok.reduce((a,b)=>b.mp<a.mp?b:a);
   $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}，是${c==='TW'?'目前':'台灣'}售價的 ${(best.mp/p.price).toFixed(1)} 倍。</p>
   <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th><th>${FX[c][1]}</th></tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td>${r.mp?locFmt(r.loc,c):'—'}</td></tr>`).join('')}</table></div>
-  <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>
+  <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費＋預留的退貨成本（見上方）'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% ${c==='TW'?`− 退貨 ${p.ret}% `:''}− 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>
   <p class="small mute">平台抽成用 ${PLAT[c].n} 的${p.cat}類費率 ${platFee(p.cat,c)}%（${PLAT[c].b}）：${PLAT[c].note}。<a class="src" href="${PLAT[c].u}" target="_blank" rel="noopener">來源 ↗</a></p>`;
 }
 function syncTm(){document.querySelectorAll('.tmV').forEach(x=>x.textContent=`（${S.tm}%）`);for(const id of['tm1','tm4'])if($(id))$(id).value=S.tm}
@@ -1194,6 +1232,7 @@ function todoItems(p,c){
   if(l)l.docs.forEach((d,i)=>items.push({k:`${p.id}|${c}|${l.id}|${i}`,s:'docs',g:`3. 申請認證：${l.name}`,t:d,d:i===0?`整個認證約 NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}、${l.wk[0]}–${l.wk[1]} 週`:'',cost:i===0?l.cost[0]:0,wk:i===0?l.wk[0]:0}));
   const pr=priceRows(p,c).filter(r=>r.mp),best=pr.length?pr.reduce((a,b)=>b.mp<a.mp?b:a):null;
   if(best)items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:`設定${CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`,d:'',cost:0,wk:0});
+  if(c!=='TW'&&best?.rx)items.push({k:`${p.id}|${c}|rx`,s:'todo',g:'4. 定價與物流',t:`訂好${CTY[c]}退貨流程：${RXM[best.rx.mode]}`,d:`每件退貨約損失 NT$${Math.round(best.rx.L).toLocaleString()}，請和海外倉或當地合作夥伴確認處理方式和費用`,cost:0,wk:1});
   items.push({k:`${p.id}|${c}|ship`,s:'todo',g:'4. 定價與物流',t:`向物流商詢價：${best?best.m.n:'國際物流'}`,d:`以 ${S.qty.toLocaleString()} 件估算每件約 NT$${best?Math.round(best.m.unit):'—'}，請拿實際報價回來更新`,cost:0,wk:1});
   const cp=P(p.id)?.copy?.[c];
   items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在上面按「用 AI 寫」或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t)});
