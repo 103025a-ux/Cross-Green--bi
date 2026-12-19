@@ -287,6 +287,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
     </div>
     <div id="priceOut" style="margin-top:12px"></div>
   </div>
+  <div class="card" style="margin-top:22px" id="beBox"></div>
   <div class="card" style="margin-top:22px">
     <h3>出口待辦清單</h3>
     <p class="mute small">把第 2 步的紅黃燈、第 3 步選的認證文件、物流和上架工作整理成一張路線圖。打勾的項目會自動儲存，第 2、3 步的勾選也會同步。</p>
@@ -1033,6 +1034,7 @@ function minPrice(cost,p,fee=p.fee){const k=1-(fee+p.ad+p.ret+S.tm)/100;return k
 function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
 const locFmt=(v,c)=>{const [,n,s]=FX[c];return v>=1000||c==='TW'?`${s}${Math.round(v).toLocaleString()}`:`${s}${v.toFixed(2)}`};
 function renderPrice(){
+  setTimeout(renderBE);
   const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
   document.querySelectorAll('.ctyN').forEach(x=>x.textContent=CTY[c]);
   if(document.activeElement!==$('fx'))$('fx').value=fxOf(c);$('fxCur').textContent=FX[c][1];$('fx').parentElement.style.display=c==='TW'?'none':'';
@@ -1042,6 +1044,57 @@ function renderPrice(){
   <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th><th>${FX[c][1]}</th></tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td>${r.mp?locFmt(r.loc,c):'—'}</td></tr>`).join('')}</table></div>
   <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>
   <p class="small mute">平台抽成用 ${PLAT[c].n} 的${p.cat}類費率 ${platFee(p.cat,c)}%（${PLAT[c].b}）：${PLAT[c].note}。<a class="src" href="${PLAT[c].u}" target="_blank" rel="noopener">來源 ↗</a></p>`;
+}
+/* ---------- 損益兩平與現金流 ---------- */
+const BE_DAYS=14;/* 平台撥款天數預設值（估算），各平台不同，請看後台規定 */
+function beCalc(p,c){
+  const rows=priceRows(p,c).filter(r=>r.mp);if(!rows.length)return null;
+  const best=rows.reduce((a,b)=>b.mp<a.mp?b:a),x=P(p.id)?.be?.[c]||{},num=(v,d)=>v!==''&&v!=null&&!isNaN(+v)?+v:d;
+  const priceLoc=num(x.price,null),priceNT=priceLoc!=null&&priceLoc>0?priceLoc/fxOf(c):best.mp;
+  const unit=priceNT*(1-(platFee(p.cat,c)+p.ad+p.ret)/100)-best.cost;
+  const lab=labelsFor(p,c,1).find(l=>l.id===S.label),fixReg=evalRules(p,c).cost,fixCert=x.cert===false||!lab?0:lab.cost[0],fixOther=Math.max(0,num(x.fix,0));
+  const fixed=fixReg+fixCert+fixOther,mq=Math.max(1,num(x.mq,Math.max(10,Math.round((p.qty||0)*.2)))),days=Math.max(0,num(x.days,BE_DAYS));
+  const bep=unit>0?Math.ceil(fixed/unit):Infinity,months=unit>0?bep/mq:Infinity;
+  return {best,priceNT,unit,lab,fixReg,fixCert,fixOther,fixed,mq,days,bep,months,cash:fixed+S.qty*best.cost,cum:Array.from({length:13},(_,m)=>-fixed+unit*mq*m),x};
+}
+function beSvg(b){
+  const W=360,Ht=190,pl=52,pr=12,pt=14,pb=28,iw=W-pl-pr,ih=Ht-pt-pb,lo=Math.min(0,...b.cum),hi=Math.max(0,...b.cum),rg=hi-lo||1;
+  const X=m=>pl+m/12*iw,Y=v=>pt+(1-(v-lo)/rg)*ih,pts=b.cum.map((v,m)=>`${X(m)},${Y(v)}`).join(' ');
+  const be=b.months<=12?b.months:null,sh=v=>(v<0?'−':'')+(Math.abs(v)>=1e4?`${+(Math.abs(v)/1e4).toFixed(1)}萬`:Math.round(Math.abs(v)).toLocaleString());
+  return `<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;height:auto;max-width:560px;display:block;margin:10px auto" role="img" aria-label="累計損益走勢：${be!=null?`約第 ${be.toFixed(1)} 個月回本`:'一年內無法回本'}">
+   <g style="font-size:10px;fill:var(--mute)">${[0,3,6,9,12].map(m=>`<text x="${X(m)}" y="${Ht-8}" text-anchor="middle">${m} 月</text>`).join('')}${Y(0)-Y(hi)>12?`<text x="${pl-6}" y="${Y(hi)+4}" text-anchor="end">${sh(hi)}</text>`:''}${Y(lo)-Y(0)>12?`<text x="${pl-6}" y="${Y(lo)+4}" text-anchor="end">${sh(lo)}</text>`:''}<text x="${pl-6}" y="${Y(0)+4}" text-anchor="end">0</text></g>
+   <line x1="${pl}" y1="${Y(0)}" x2="${pl+iw}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="4 4"/>
+   <polyline points="${pts}" fill="none" stroke="${b.unit>0?'var(--g)':'var(--red)'}" stroke-width="3" stroke-linejoin="round"/>
+   ${b.cum.map((v,m)=>`<circle cx="${X(m)}" cy="${Y(v)}" r="3" fill="${v>=0?'var(--g)':'var(--red)'}"/>`).join('')}
+   ${be!=null?`<line x1="${X(be)}" y1="${pt}" x2="${X(be)}" y2="${pt+ih}" stroke="#c98a00" stroke-width="2"/><text x="${X(be)+(be>9?-4:4)}" y="${pt+10}" text-anchor="${be>9?'end':'start'}" font-size="11" font-weight="800" fill="#c98a00">第 ${be.toFixed(1)} 個月回本</text>`:''}
+  </svg>`;
+}
+function renderBE(){
+  const box=$('beBox');if(!box)return;const p=curP(),c=S.cty,b=beCalc(p,c),raw=P(p.id);
+  if(!b){box.innerHTML='<h3>要賣幾件才回本？</h3><p class="warn">目前的費用加上目標毛利已經超過 100%，先調整上面的定價條件。</p>';return}
+  const loc=v=>c==='TW'?nt(v):`${locFmt(v*fxOf(c),c)}（約 ${nt(v)}）`,ini=k=>esc(b.x[k]??'');
+  const kpi=(l,v,s='')=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div>${s?`<div class="small mute">${s}</div>`:''}</div>`;
+  box.innerHTML=`<h3>要賣幾件才回本？${c==='TW'?'':`（${CTY[c]}）`}</h3>
+   <p class="mute small">一次性費用（補法規、申請認證、開店與樣品）要靠每件賺的錢慢慢攤回來；第一批貨也要先墊錢，平台撥款前都拿不回來。</p>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+    <div><label class="f" for="beP">預計售價（${FX[c][1]}）</label><input id="beP" type="number" min="0" step="any" inputmode="decimal" value="${ini('price')}" placeholder="${c==='TW'?b.best.mp:+(b.best.mp*fxOf(c)).toFixed(2)}"><span class="small mute">預設用上面的最低售價</span></div>
+    <div><label class="f" for="beQ">預計每月賣幾件</label><input id="beQ" type="number" min="1" step="1" inputmode="numeric" value="${ini('mq')}" placeholder="${b.mq}"><span class="small mute">預設是國內月銷量的 2 成</span></div>
+    <div><label class="f" for="beF">其他一次性費用（NT$）</label><input id="beF" type="number" min="0" step="any" inputmode="decimal" value="${ini('fix')}" placeholder="0"><span class="small mute">開店、代理、樣品、廣告測試</span></div>
+    <div><label class="f" for="beD">平台撥款天數</label><input id="beD" type="number" min="0" step="1" inputmode="numeric" value="${ini('days')}" placeholder="${BE_DAYS}"><span class="small mute">預設 ${BE_DAYS} 天（估算），以平台後台為準</span></div>
+   </div>
+   ${b.lab?`<label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px;margin-top:6px"><input type="checkbox" id="beC" ${b.x.cert===false?'':'checked'} style="width:22px;height:22px;min-height:0"> 把第 3 步選的「${esc(b.lab.name)}」認證費算進去（以下限 NT$${b.lab.cost[0].toLocaleString()} 計算）</label>`:''}
+   <div class="grid kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    ${kpi('每賣一件賺',`<span class="${b.unit>0?'':'neg'}">${nt(b.unit)}</span>`,`售價 ${loc(b.priceNT)}`)}
+    ${kpi('一次性費用',nt(b.fixed),`法規 ${nt(b.fixReg)}・認證 ${nt(b.fixCert)}・其他 ${nt(b.fixOther)}`)}
+    ${kpi('損益兩平',b.unit>0?`${b.bep.toLocaleString()} 件`:'回不了本',b.unit>0?`每月 ${b.mq.toLocaleString()} 件，約 ${b.months.toFixed(1)} 個月`:'')}
+    ${kpi('第一批要先墊',nt(b.cash),`${S.qty.toLocaleString()} 件 × 每件總成本 ${nt(b.best.cost)}＋一次性費用`)}
+   </div>
+   ${beSvg(b)}
+   ${b.unit<=0?'<p class="warn">這個售價每賣一件都在虧，永遠回不了本。請提高售價，或在上面換一個比較便宜的寄法。</p>':b.months>12?'<p class="warn">要超過一年才回本。可以先降低一次性費用：先走跨境電商測試市場、先申請便宜的認證，或提高售價。</p>':`<p class="small" style="margin:0">賣完第一批 ${S.qty.toLocaleString()} 件約要 ${(S.qty/b.mq).toFixed(1)} 個月，加上平台撥款 ${b.days} 天，第一批貨的錢最快約 ${Math.round(S.qty/b.mq*30+b.days)} 天後才會全部回到帳上，這段期間要準備好周轉金。</p>`}
+   <p class="small mute">每件賺＝售價 ×（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}%）− 以「${b.best.m.n}」計算的每件總成本。法規費用是第 2 步還沒處理好的紅黃燈估計費用。</p>`;
+  const upd=(k,v)=>{raw.be=raw.be||{};raw.be[c]={...(raw.be[c]||{}),[k]:v};save();dbPush(raw);renderBE();renderTodo()};
+  [['beP','price'],['beQ','mq'],['beF','fix'],['beD','days']].forEach(([id,k])=>$(id).addEventListener('change',e=>upd(k,e.target.value)));
+  $('beC')?.addEventListener('change',e=>upd('cert',e.target.checked));
 }
 function syncTm(){document.querySelectorAll('.tmV').forEach(x=>x.textContent=`（${S.tm}%）`);for(const id of['tm1','tm4'])if($(id))$(id).value=S.tm}
 for(const id of['tm1','tm4'])$(id).addEventListener('input',()=>{S.tm=+$(id).value;syncTm();save();if(S.step===1)renderS1(false);else renderPrice()});
@@ -1059,6 +1112,7 @@ function todoItems(p,c){
   const cp=P(p.id)?.copy?.[c];
   items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在上面按「用 AI 寫」或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t)});
   items.push({k:`${p.id}|${c}|list`,s:'todo',g:'5. 上架',t:`在${MKT[c][1]}開店並上架第一批`,d:'',cost:0,wk:1});
+  const be=beCalc(p,c);if(be&&be.unit>0&&be.fixed>0)items.push({k:`${p.id}|${c}|be`,s:'todo',g:'4. 定價與物流',t:`確認回本計畫：至少賣 ${be.bep.toLocaleString()} 件（約 ${be.months.toFixed(1)} 個月）`,d:`第一批要先準備約 ${nt(be.cash)} 的資金`,cost:0,wk:0});
   return items.map((x,i)=>[x,i]).sort((a,b)=>a[0].g<b[0].g?-1:a[0].g>b[0].g?1:a[1]-b[1]).map(x=>x[0]);
 }
 const isDone=it=>it.auto||!!(it.s==='ok'?S.ok[it.k]:it.s==='docs'?S.docs[it.k]:S.todo[it.k]);
@@ -1177,6 +1231,7 @@ function reportHtml(){
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">六、定價建議（目標毛利 ${S.tm}%）</h2>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>最低售價</th><th ${th}>${FX[S.cty][1]}（匯率 ${fxOf(S.cty)}）</th></tr>
    ${priceRows(p,S.cty).map(r=>`<tr><td ${td}>${r.m.n}</td><td ${td}>NT$${Math.round(r.cost)}</td><td ${td}>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td ${td}>${r.mp?locFmt(r.loc,S.cty):'—'}</td></tr>`).join('')}</table>
+   ${(()=>{const b=beCalc(p,S.cty);return b?`<div style="font-size:12.5px;margin-top:8px"><b>損益兩平：</b>${b.unit>0?`每件賺 ${nt(b.unit)}，一次性費用 ${nt(b.fixed)}，要賣 ${b.bep.toLocaleString()} 件（每月 ${b.mq.toLocaleString()} 件約 ${b.months.toFixed(1)} 個月）才回本；第一批要先墊約 ${nt(b.cash)}。`:'目前的售價每賣一件都在虧，無法回本。'}</div>`:''})()}
    ${(()=>{const it=todoItems(p,S.cty),s=todoSum(it);return `<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">七、出口待辦清單（已完成 ${s.done}/${s.n}，剩約 ${nt(s.cost)}、${s.wk} 週）</h2>`+it.map(x=>`<div style="font-size:12.5px;padding:5px 0;border-bottom:1px solid #dde7e0"><span style="display:inline-block;width:14px;height:14px;border:1.5px solid #1d8a4e;border-radius:3px;margin-right:6px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;color:#1d8a4e">${isDone(x)?'✓':''}</span><b>${esc(x.t)}</b> <span style="color:#6b7f74">· ${esc(x.g.replace(/^\d\. /,''))}${x.cost?' · '+nt(x.cost):''}${x.wk?' · '+x.wk+' 週':''}</span></div>`).join('')})()}
    ${copyT&&copyT.t?`<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">八、${LANG[S.cty]}上架文案</h2><div style="font-weight:800;font-size:13px">${esc(copyT.t)}</div><div style="white-space:pre-wrap;font-size:12.5px">${esc(copyT.b)}</div>`:''}
    <p style="font-size:10.5px;color:#6b7f74;margin-top:24px;border-top:1px solid #dde7e0;padding-top:10px">本報告由 CrossGreen BI 依使用者輸入資料與公式估算產生。金額、碳排、關稅、法規判斷與認證費用皆為參考值，不構成法律意見或正式報價；出口前請向主管機關、驗證機構與物流商確認。</p>
