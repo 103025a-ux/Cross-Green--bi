@@ -275,7 +275,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
     <input type="range" id="qty" min="50" max="3000" step="50" value="500">
     <div id="hsBox" class="card" style="margin:12px 0;background:var(--bg)"></div>
     <div class="ships" id="ships"></div>
-    <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅依上面的 HS 稅則號列計算，進口稅（增值稅、消費稅）以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
+    <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅依上面的 HS 稅則號列計算（有勾選優惠稅率時用協定稅率），進口稅（增值稅、消費稅）以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
   </div>
   </div>
   <div class="card" style="margin-top:22px">
@@ -850,6 +850,13 @@ const HS=[
 ];
 const HS_SRC={JP:'https://www.customs.go.jp/english/tariff/',KR:'https://unipass.customs.go.kr/clip/index.do',CN:'http://www.customs.gov.cn/',SG:'https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/',EU:'https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en',US:'https://hts.usitc.gov/'};
 const US301='https://www.tariffstool.com/tariffs-from-taiwan';
+/* 優惠關稅：台灣和目標市場之間生效中的貿易協定。rate 是預設優惠稅率（%），null 代表要逐項查詢後自己填 */
+const FTA={
+ SG:{n:'台星經濟夥伴協定（ASTEP）',since:'2014 年 4 月生效',note:'新加坡對大多數商品的一般關稅本來就是 0%，ASTEP 主要省在少數有稅的品項；9% GST 照課，不受協定影響',rate:0,u:'https://www.enterprisesg.gov.sg/industries/wholesale-trade/astep'},
+ CN:{n:'ECFA 早收清單',since:'2011 年起分階段降稅',note:'中國大陸在 2023 年 12 月和 2024 年 5 月共公告中止 146 項早收貨品的優惠關稅，要先查你的稅則號列是否還在清單內。跨境電商零售進口另有稅制，這個優惠主要用在一般貿易進口',rate:null,u:'https://www.ecfa.org.tw/'}
+};
+const LAW_COO='https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0090016';
+const ftaRate=(raw,c)=>{const v=raw.ftaR?.[c];return v!==''&&v!=null&&!isNaN(+v)?+v:FTA[c]?.rate??null};
 function hsOf(p){
   const raw=P(p.id)||p;
   if(raw.hs){return HS.find(x=>x.c===raw.hs)||{c:raw.hs,n:'自行輸入的稅則號列',cat:p.cat,k:[],r:{}}}
@@ -864,8 +871,10 @@ function dutyOf(p,c){
   if(ov!=null&&ov!==''&&!isNaN(+ov)){d=+ov/100;how='你自行輸入的稅率'}
   else if(h&&h.r[c]!=null){d=h.r[c]/100;how=`HS ${h.c} 的 MFN 一般稅率`+(h.v?.includes(c)?'（已對照官方稅則）':'（參考值，報關前請查官方稅則）')}
   else {d=GEO[c].duty[p.cat]??.05;how='沒有對應的 HS 稅則號列，用類別平均估算'}
+  const mfn=d;
+  if(!(ov!=null&&ov!=='')&&FTA[c]&&raw.fta?.[c]){const fr=ftaRate(raw,c);if(fr!=null&&fr/100<d){d=fr/100;how+=`；套用${FTA[c].n}優惠稅率 ${fr}%（要附原產地證明書）`}}
   if(c==='US'&&!(ov!=null&&ov!=='')){if(d<.1){d=.1;how+='；台灣貨品另有 Section 301 附加稅，總稅率至少 10%（2026 年 7 月起）'}else how+='；已高於 Section 301 的 10% 下限，不再加徵'}
-  return {d,how,src};
+  return {d,how,src,mfn};
 }
 
 /* 各國主要電商平台抽成（%），b：已查證／公開資料／需詢價 */
@@ -940,10 +949,23 @@ function renderHs(p){
    <div><label class="f" for="hsSel">HS 稅則號列（報關用）</label><select id="hsSel"><option value="">自動建議${!cur&&h?`：${h.c} ${h.n}`:'（找不到，請自己選）'}</option>${opts.map(x=>`<option value="${x.c}" ${!raw.hsOwn&&cur===x.c?'selected':''}>${x.c} ${x.n}</option>`).join('')}<option value="__own" ${raw.hsOwn?'selected':''}>自己輸入號列…</option></select>
    ${raw.hsOwn?`<input id="hsOwn" value="${esc(cur)}" placeholder="例如 3304.99" style="margin-top:6px">`:''}</div>
    <div><label class="f" for="dutyOv">${CTY[c]}關稅率 %（可自己改）</label><input id="dutyOv" type="number" step="any" inputmode="decimal" placeholder="${+(du.d*100).toFixed(1)}" value="${raw.dut?.[c]??''}"></div></div>
-   <p class="small" style="margin:8px 0 0">目前用 <b>${+(du.d*100).toFixed(1)}%</b>：${esc(du.how)}。${du.src?`<a class="src" href="${du.src}" target="_blank" rel="noopener">${CTY[c]}官方稅則查詢 ↗</a>`:''}${c==='US'?` <a class="src" href="${US301}" target="_blank" rel="noopener">美國對台附加稅說明 ↗</a>`:''}</p>`;
+   <p class="small" style="margin:8px 0 0">目前用 <b>${+(du.d*100).toFixed(1)}%</b>：${esc(du.how)}。${du.src?`<a class="src" href="${du.src}" target="_blank" rel="noopener">${CTY[c]}官方稅則查詢 ↗</a>`:''}${c==='US'?` <a class="src" href="${US301}" target="_blank" rel="noopener">美國對台附加稅說明 ↗</a>`:''}</p>${ftaHtml(p,c,raw,du)}`;
+  $('ftaOn')?.addEventListener('change',e=>{raw.fta=raw.fta||{};raw.fta[c]=e.target.checked;save();dbPush(raw);renderS4()});
+  $('ftaRate')?.addEventListener('change',e=>{raw.ftaR=raw.ftaR||{};raw.ftaR[c]=e.target.value;save();dbPush(raw);renderS4()});
   $('hsSel').addEventListener('change',e=>{const v=e.target.value;raw.hsOwn=v==='__own';raw.hs=raw.hsOwn?'':v;save();dbPush(raw);renderS4();if(raw.hsOwn)$('hsOwn')?.focus()});
   $('hsOwn')?.addEventListener('change',e=>{raw.hs=e.target.value.trim();save();dbPush(raw);renderS4()});
   $('dutyOv').addEventListener('change',e=>{raw.dut=raw.dut||{};raw.dut[c]=e.target.value;save();dbPush(raw);renderS4()});
+}
+function ftaHtml(p,c,raw,du){
+  const f=FTA[c];
+  if(!f)return `<p class="small mute" style="margin:8px 0 0">台灣和${CTY[c]}目前沒有生效中的自由貿易協定，關稅用一般稅率（MFN）計算。部分國家會依產地課不同稅率，報關時附上原產地證明書，可以證明貨品是台灣製造。<a class="src" href="${LAW_COO}" target="_blank" rel="noopener">原產地證明書管理辦法 ↗</a></p>`;
+  const on=!!raw.fta?.[c],fr=ftaRate(raw,c),cv=p.cogs*1.3,save=on&&du.mfn>du.d?cv*(du.mfn-du.d)*(1+GEO[c].vat):0;
+  const res=fr==null?'<span class="dn">還沒填優惠稅率，先用一般稅率計算。</span>':du.mfn>du.d?`一般稅率 ${+(du.mfn*100).toFixed(1)}% → 優惠 ${+(du.d*100).toFixed(1)}%，每件約少繳 <b>NT$${Math.round(save).toLocaleString()}</b>，${S.qty.toLocaleString()} 件約少繳 <b>${nt(save*S.qty)}</b>。`:'這個號列的一般稅率不高於優惠稅率，用協定省不到關稅。';
+  return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px">
+   <label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:40px"><input type="checkbox" id="ftaOn" ${on?'checked':''} style="width:22px;height:22px;min-height:0"> 使用${f.n}優惠稅率</label>
+   <p class="small mute" style="margin:2px 0 8px">${f.since}。${f.note}。</p>
+   ${on?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div><label class="f" for="ftaRate">優惠稅率 %</label><input id="ftaRate" type="number" step="any" min="0" inputmode="decimal" value="${esc(raw.ftaR?.[c]??'')}" placeholder="${f.rate==null?'查詢後填入':f.rate}"></div><p class="small" style="align-self:end;margin:0">${res}</p></div>`:''}
+   <p class="small" style="margin:8px 0 0">要用優惠稅率，每批出貨都要附原產地證明書。貨品要在台灣完全生產，或在台灣完成最終實質轉型；有 MIT 微笑標章的商品可以用來佐證。<a class="src" href="${LAW_COO}" target="_blank" rel="noopener">原產地證明書管理辦法 ↗</a> <a class="src" href="${f.u}" target="_blank" rel="noopener">協定說明 ↗</a></p></div>`;
 }
 function renderS4(){
   setTimeout(()=>{renderPrice();renderTodo()});
@@ -1056,6 +1078,7 @@ function todoItems(p,c){
   const pr=priceRows(p,c).filter(r=>r.mp),best=pr.length?pr.reduce((a,b)=>b.mp<a.mp?b:a):null;
   if(best)items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:`設定${CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`,d:'',cost:0,wk:0});
   items.push({k:`${p.id}|${c}|ship`,s:'todo',g:'4. 定價與物流',t:`向物流商詢價：${best?best.m.n:'國際物流'}`,d:`以 ${S.qty.toLocaleString()} 件估算每件約 NT$${best?Math.round(best.m.unit):'—'}，請拿實際報價回來更新`,cost:0,wk:1});
+  if(FTA[c]&&P(p.id)?.fta?.[c])items.push({k:`${p.id}|${c}|coo`,s:'todo',g:'4. 定價與物流',t:'申請原產地證明書（用優惠稅率）',d:`${FTA[c].n}：每批出貨都要附，向國際貿易署線上申請`,cost:0,wk:1,url:LAW_COO});
   const cp=P(p.id)?.copy?.[c];
   items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在上面按「用 AI 寫」或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t)});
   items.push({k:`${p.id}|${c}|list`,s:'todo',g:'5. 上架',t:`在${MKT[c][1]}開店並上架第一批`,d:'',cost:0,wk:1});
