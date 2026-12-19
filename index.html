@@ -213,7 +213,7 @@ footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;mar
   <details class="how">
     <summary>怎麼算的？</summary>
     <p>每賣一件賺 = 售價 − 生產成本 − 包材耗材 − 運費 − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
-    <p>毛利率 = 每賣一件賺 ÷ 售價。一個月賺 = 每賣一件賺 × 月銷量。月碳排 = 單件碳排 × 月銷量。</p>
+    <p>毛利率 = 每賣一件賺 ÷ 售價。一個月賺 = 每賣一件賺 × 月銷量。月碳排 = 單件碳排 × 月銷量。單件碳排沒填時用類別預設值；在「更多費用」裡的碳排計算器勾選套用後，改用原料、用電和包材算出的數字。</p>
     <p><b>毒藥商品</b>：月銷量在你所有商品的前一半，每件卻在虧，賣越多虧越多。<b>賺很少</b>：毛利率低於 15%。</p>
     <p>類別預設值（沒填時使用）：<span id="defTxt"></span></p>
   </details>
@@ -341,6 +341,59 @@ const bulkTxt=q=>q>=2000?'月銷 2,000 件以上，批量價約 75 折':q>=1000?
 const itemCost=(p,b,per)=>{const w=val(p,'w'),q=+p.qty||0;return Math.round((b+per*w/100)*bulk(q)*10)/10};
 const consSum=p=>Math.round((CONS[p.cat]||CONS.其他).reduce((a,[n,b,per,d])=>a+(consOn(p,n,d)?itemCost(p,b,per):0),0));
 const ADV=[['pack','包材耗材合計（元）'],['ship','國內運費（元）'],['fee','平台抽成 %'],['ad','廣告費 %'],['ret','退貨率 %'],['w','重量（g）'],['co2','單件碳排（kg）']];
+/* 碳排計算器：原料排放係數（kg CO2e／每公斤原料），取公開生命週期文獻常見區間的中間值，只供估算，可以逐列改 */
+const MATF=[['棉',5.9,/棉|cotton/i],['聚酯纖維',5.5,/聚酯|polyester|滌綸/i],['竹漿嫘縈',4,/嫘縈|竹漿|竹纖維|rayon|viscose/i],['麻',2.5,/麻|linen|hemp/i],['羊毛',20,/羊毛|wool/i],
+ ['紙、紙漿',1.1,/紙/],['木材',0.5,/木|檜/],['竹材',0.6,/竹(?!漿|纖)/],['塑膠（PP／PE）',2,/塑膠|pp|pe(?!t)|polypropylene/i],['寶特瓶（PET）',2.2,/pet|寶特/i],['矽膠',3.5,/矽膠|silicone/i],
+ ['玻璃',1.2,/玻璃|glass/i],['陶瓷',1.5,/陶|瓷|ceramic/i],['鋁',9,/鋁|alumin/i],['不鏽鋼',4.5,/不鏽鋼|stainless/i],['電子零件（混合）',25,/電路|晶片|電子/],
+ ['茶葉',4.5,/茶/],['咖啡豆',8,/咖啡/],['穀物、麵粉',0.8,/麥|米|麵粉|穀/],['糖',0.9,/糖/],['乳製品（奶粉）',10,/奶|乳/],['植物油',3.5,/油/],['保養品基底（水、甘油等）',1.5,/水|甘油/],['其他',3,null]];
+const GRID=0.466;/* 114 年度產業電力排碳係數（經濟部能源署公布），kg CO2e／度 */
+const PACKF=1.3;/* 包材（紙箱、塑膠混合）每公斤約 1.3 kg CO2e，估算 */
+const cfBlank=()=>({on:false,m:[{t:'',g:'',f:''},{t:'',g:'',f:''},{t:'',g:'',f:''}],kwh:'',pk:''});
+const mf=t=>(MATF.find(x=>x[0]===t)||[])[1];
+function cfCalc(p){
+  const c=p.cf||cfBlank();let raw=0;
+  c.m.forEach(r=>{const g=+r.g,f=r.f!==''&&!isNaN(+r.f)?+r.f:mf(r.t);if(g>0&&f!=null)raw+=g/1000*f});
+  const elec=(+c.kwh>0?+c.kwh:0)*GRID,pack=(+c.pk>0?+c.pk:0)/1000*PACKF;
+  return {raw,elec,pack,total:Math.round((raw+elec+pack)*100)/100};
+}
+const cfUse=p=>!!(p.cf&&p.cf.on&&cfCalc(p).total>0);
+/* 依「材質」欄位的百分比和重量自動帶入原料列，例如「竹漿嫘縈70% 棉30%」 */
+function cfAuto(p){
+  const w=val(p,'w'),txt=(p.mat||'')+' '+(p.ing||''),rows=[];
+  for(const part of txt.split(/[、,，;；\s]+/)){
+    const m=MATF.find(x=>x[2]&&x[2].test(part));if(!m||rows.some(r=>r.t===m[0]))continue;
+    const pc=part.match(/(\d+(?:\.\d+)?)\s*%/);rows.push({t:m[0],g:pc?Math.round(w*pc[1]/100):'',f:''});
+  }
+  if(rows.length===1&&rows[0].g==='')rows[0].g=Math.round(w*.85);
+  const c=p.cf||cfBlank();c.m=[...rows,{t:'',g:'',f:''},{t:'',g:'',f:''},{t:'',g:'',f:''}].slice(0,3);p.cf=c;return rows.length;
+}
+function cfHtml(p){
+  const c=p.cf||cfBlank();
+  return `<details class="how" style="margin-top:4px"><summary>碳排計算器：用材料、用電、包材算單件碳排</summary>
+   <p class="small mute">算的是「搖籃到大門」：原料製造（範疇 3 上游）、你工廠的用電（範疇 2）和包材。運輸碳排在第 4 步依寄法另外計算。</p>
+   <div class="row" style="margin:6px 0"><button type="button" class="x" data-cfauto="${p.id}" style="border:1.5px solid var(--g)">依「材質」欄位自動帶入</button></div>
+   ${c.m.map((r,i)=>`<div class="n3" style="margin-bottom:8px"><div><label for="cf-${p.id}-t${i}">原料 ${i+1}</label><select id="cf-${p.id}-t${i}" data-cf="t${i}" data-id="${p.id}"><option value="">（不用）</option>${MATF.map(x=>`<option ${x[0]===r.t?'selected':''}>${x[0]}</option>`).join('')}</select></div><div><label for="cf-${p.id}-g${i}">每件用量（g）</label><input id="cf-${p.id}-g${i}" data-cf="g${i}" data-id="${p.id}" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.g)}"></div><div><label for="cf-${p.id}-f${i}">係數 kg/kg</label><input id="cf-${p.id}-f${i}" data-cf="f${i}" data-id="${p.id}" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.f)}" placeholder="${mf(r.t)??'—'}"></div></div>`).join('')}
+   <div class="n3"><div><label for="cf-${p.id}-kwh">每件用電（度）</label><input id="cf-${p.id}-kwh" data-cf="kwh" data-id="${p.id}" type="number" min="0" step="any" inputmode="decimal" value="${esc(c.kwh)}" placeholder="例如 0.3"></div><div><label for="cf-${p.id}-pk">包材重量（g）</label><input id="cf-${p.id}-pk" data-cf="pk" data-id="${p.id}" type="number" min="0" step="any" inputmode="decimal" value="${esc(c.pk)}" placeholder="例如 80"></div></div>
+   <label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px;margin-top:6px"><input type="checkbox" data-cf="on" data-id="${p.id}" ${c.on?'checked':''} style="width:22px;height:22px;min-height:0"> 用計算結果取代「單件碳排」</label>
+   <div id="cfo-${p.id}">${cfOut(p)}</div>
+   <p class="small mute">電力用 114 年度產業電力排碳係數 ${GRID} kg CO₂e／度（經濟部能源署）。原料係數是文獻常見值，不是查證過的碳足跡；要對外標示碳排，請依 ISO 14067 盤查並申請碳足跡標籤（第 3 步）。<a class="src" href="https://www.moeaea.gov.tw/" target="_blank" rel="noopener">能源署 ↗</a></p>
+  </details>`;
+}
+function cfOut(p){
+  const r=cfCalc(p),d=(DEF[p.cat]||DEF.其他).co2,q=+p.qty||0;
+  if(!r.total)return '<p class="small mute">填一列原料或用電，就會算出單件碳排。</p>';
+  const row=(n,v)=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/r.total*100)}%;background:var(--g);opacity:1"></i><span>${v.toFixed(2)} kg</span></div>`;
+  const diff=(r.total-d)/d*100;
+  return `<div class="bars">${row('原料',r.raw)}${row('用電',r.elec)}${row('包材',r.pack)}</div>
+   <p class="small mute" style="margin:0">原料屬範疇 3 上游，用電屬範疇 2。</p><div class="kv"><span>單件合計</span><b>${r.total.toFixed(2)} kg CO₂e</b></div>
+   <div class="kv"><span>一個月（${q.toLocaleString()} 件）</span><b>${kg(r.total*q)} CO₂e</b></div>
+   <p class="small" style="margin:4px 0">比${esc(p.cat)}類預設值 ${d} kg <span class="${diff>0?'dn':'up'}">${diff>0?'高':'低'} ${Math.abs(diff).toFixed(0)}%</span>。最大來源是<b>${[['原料',r.raw],['用電',r.elec],['包材',r.pack]].sort((a,b)=>b[1]-a[1])[0][0]}</b>，減碳先從這裡下手。${p.cf?.on?' <span class="pill p-grn">已套用</span>':''}</p>`;
+}
+function cfSet(p,t){
+  const c=p.cf=p.cf||cfBlank(),k=t.dataset.cf;
+  if(k==='on')c.on=t.checked;else if(k==='kwh'||k==='pk')c[k]=t.value;
+  else{const i=+k.slice(1),f=k[0];c.m[i][f]=t.value;if(f==='t'){const el=$(`cf-${p.id}-f${i}`);if(el)el.placeholder=mf(t.value)??'—'}}
+}
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=()=>({o:Date.now()+Math.random(),id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',ing:'',tags:[],feat:'',copy:{},cons:{}});
 
@@ -348,7 +401,7 @@ let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,d
 
 /* 欄位取值：有填用填的，沒填用類別預設 */
 const val=(p,k)=>{const v=p[k];return v===''||v==null||isNaN(+v)?(DEF[p.cat]||DEF.其他)[k]:+v};
-const E=p=>({...p,price:+p.price||0,cogs:+p.cogs||0,qty:+p.qty||0,pack:p.pack===''||p.pack==null||isNaN(+p.pack)?consSum(p):+p.pack,ship:val(p,'ship'),fee:val(p,'fee'),ad:val(p,'ad'),ret:val(p,'ret'),w:val(p,'w'),co2:val(p,'co2'),tags:p.tags||[]});
+const E=p=>({...p,price:+p.price||0,cogs:+p.cogs||0,qty:+p.qty||0,pack:p.pack===''||p.pack==null||isNaN(+p.pack)?consSum(p):+p.pack,ship:val(p,'ship'),fee:val(p,'fee'),ad:val(p,'ad'),ret:val(p,'ret'),w:val(p,'w'),co2:cfUse(p)?cfCalc(p).total:val(p,'co2'),tags:p.tags||[]});
 const ready=p=>+p.price>0&&p.name.trim();
 const list=()=>S.products.filter(ready).map(E);
 
@@ -439,11 +492,12 @@ function cardHtml(p,i){
   <div class="res" id="r-${p.id}">${resHtml(p)}</div>
   <details class="more"><summary>更多費用與商品屬性（可不填）</summary>
    <div class="erow" style="padding:0">
-    <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(p[k]??'')}" placeholder="預設 ${d[k]}"></div>`).join('')}</div>
+    <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(p[k]??'')}" placeholder="${k==='co2'&&cfUse(p)?'計算器 '+cfCalc(p).total:'預設 '+d[k]}"></div>`).join('')}</div>
     <div class="full" id="cons-${p.id}">${consHtml(p)}</div>
     <div class="full"><label for="f-${p.id}-mat">材質</label><input id="f-${p.id}-mat" data-k="mat" data-id="${p.id}" value="${esc(p.mat)}" placeholder="例如：竹漿嫘縈70%、棉30%"></div>
     <div class="tags">${TAGS.map(t=>`<label><input type="checkbox" data-tag="${t}" data-id="${p.id}" ${(p.tags||[]).includes(t)?'checked':''}> ${t==='宣稱天然環保'?'文案有「天然／環保」':'含'+t.replace(/^含/,'')}</label>`).join('')}</div>
    </div>
+   <div>${cfHtml(p)}</div>
    <div class="row" style="margin-top:8px"><button class="x" data-del="${p.id}">刪除這個商品</button></div>
   </details></div>`;
 }
@@ -457,6 +511,7 @@ function renderS1(full){
 const P=id=>S.products.find(p=>p.id===id);
 $('plist').addEventListener('input',e=>{
   const t=e.target;if(!t.dataset.id)return;const p=P(t.dataset.id);if(!p)return;
+  if(t.dataset.cf!=null){cfSet(p,t);dbPush(p);const o=$('cfo-'+p.id);if(o)o.innerHTML=cfOut(p);const el=$(`f-${p.id}-co2`);if(el)el.placeholder=cfUse(p)?'計算器 '+cfCalc(p).total:'預設 '+(DEF[p.cat]||DEF.其他).co2;renderS1(false);save();return}
   if(t.dataset.cons!=null){p.cons=p.cons||{};p.cons[t.dataset.cons]=t.checked;dbPush(p);const el=$(`f-${p.id}-pack`);if(el)el.placeholder='預設 '+consSum(p)}
   else if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag);dbPush(p)}
   else if(t.dataset.k){p[t.dataset.k]=t.value;dbPush(p);if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
@@ -464,6 +519,8 @@ $('plist').addEventListener('input',e=>{
   renderS1(false);save();
 });
 $('plist').addEventListener('click',e=>{
+  const a=e.target.closest('[data-cfauto]');
+  if(a){const p=P(a.dataset.cfauto);const n=cfAuto(p);dbPush(p);renderS1(true);save();const det=$(`cf-${p.id}-t0`)?.closest('details');if(det){det.open=true;det.parentElement.closest('details').open=true}toast(n?`已從材質帶入 ${n} 種原料，請確認用量`:'材質欄位沒有認得的原料，請手動選擇',3000);return}
   const d=e.target.closest('[data-del]');if(!d)return;
   dbDel(d.dataset.del);S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
   fixSel();renderS1(true);save();toast('已刪除');
@@ -967,7 +1024,7 @@ function renderS4(){
   $('ships').innerHTML=M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
   <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
   <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship)}</b></div><div class="kv"><span>關稅＋進口稅估算（每件）</span><b>${S.cty==='TW'?'國內不需關稅':m.tax?'NT$'+Math.round(m.tax):'買家自付'}</b></div><div class="kv"><span>處理／倉儲（每件）</span><b>NT$${Math.round(m.hand)}</b></div>
-  <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
+  <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>運輸碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>生產＋運輸（每件）</span><b>${(p.co2+m.co2).toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
   ${m.unit>r.price*.45?`<p class="warn">這個寄法每件物流成本超過售價的 45%，國外售價要再拉高。</p>`:''}${(p.tags.includes('易燃')||p.tags.includes('電池'))&&m!==M[1]?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問物流商。</p>`:''}</div>`).join('');
 }
 const has=(p,t)=>(p.tags||[]).includes(t);
