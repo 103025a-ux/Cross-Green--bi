@@ -305,6 +305,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="labels" id="labels"></div>
   <p class="small mute" style="margin-top:10px">費用是第一次取得認證的參考行情，包含規費、檢測與稽核，不含顧問費；多數認證每年還有年費或追蹤稽核。實際金額請以驗證機構報價為準。</p>
   <div id="labDetail"></div>
+  <div class="card" id="tmBox" style="margin-top:22px"></div>
   </div>
   <div class="nav2"><button data-go="2">← 回第 2 步</button><button class="pri" data-go="4">下一步：產出上架文案和運費 →</button></div>
 </section>
@@ -901,6 +902,7 @@ const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度
 function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b> → <b>${CTY[S.cty]}</b><button data-go="2">換商品或國家（第 2 步）</button>`}
 function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
+  renderTM();
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   if(!L.some(l=>l.id===S.label))S.label=L[0]?.id||null;
@@ -951,6 +953,84 @@ ${co}`;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){S.ltype=t.dataset.lt;S.label=null;renderS3();save()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save()}});
 
+/* ---------- 商標布局 ---------- */
+/* 各市場商標局與官方規費（每類、2026 年 12 月整理，不含代理費）。loc 是當地幣別的申請＋註冊規費，nt 是台幣 */
+const TMO={
+ TW:{o:'經濟部智慧財產局（TIPO）',fee:'申請費每類 NT$3,000（電子申請每件減 NT$300；商品名稱全用官方參考名稱，每類再減 NT$300），核准後註冊費每類 NT$2,500',nt:n=>3000*n-300+2500*n,mo:[6,10],agent:'國內申請人可以自己申請，不一定要找代理人',db:'https://twtmsearch.tipo.gov.tw/',u:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070005'},
+ JP:{o:'日本特許庁（JPO）',fee:'出願料 ¥3,400＋每類 ¥8,600；核准後登録料每類 ¥32,900（10 年）',loc:n=>3400+8600*n+32900*n,mo:[6,12],agent:'住在日本以外的申請人，要委託日本的代理人（特許管理人）',db:'https://www.j-platpat.inpit.go.jp/',u:'https://www.jpo.go.jp/system/process/tesuryo/hyou.html',amz:1},
+ KR:{o:'韓國特許廳（KIPO）',fee:'電子申請每類 ₩52,000（指定商品超過 10 項，每項加 ₩2,000）；核准後的註冊費另計',loc:n=>52000*n,mo:[12,15],agent:'境外申請人一般要委託韓國的代理人',db:'http://www.kipris.or.kr/',u:'https://www.kipo.go.kr/en/HtmlApp?c=93006'},
+ CN:{o:'中國國家知識產權局（CNIPA）',fee:'網上申請每類 ¥270（10 項商品以內，超過每項 ¥27）',loc:n=>270*n,mo:[7,12],agent:'境外和台灣申請人一般要委託大陸的商標代理機構',db:'https://wcjs.sbj.cnipa.gov.cn/',u:'https://english.cnipa.gov.cn/col/col3005/index.html',first:1},
+ SG:{o:'新加坡智慧財產局（IPOS）',fee:'每類 S$280（商品名稱全用官方預審名稱）或 S$410（自訂名稱）',loc:n=>280*n,mo:[6,9],agent:'要有新加坡的送達地址，一般委託當地代理人',db:'https://digitalhub.ipos.gov.sg/',u:'https://www.ipos.gov.sg/about-ip/trade-marks/forms-and-fees/',amz:1},
+ EU:{o:'歐盟智慧財產局（EUIPO），一次涵蓋 27 個會員國',fee:'線上申請第 1 類 €850、第 2 類 €50、第 3 類起每類 €150',loc:n=>850+(n>1?50:0)+Math.max(0,n-2)*150,mo:[4,6],agent:'歐洲經濟區以外的申請人，要委託歐洲經濟區內的代理人',db:'https://www.tmdn.org/tmview/',u:'https://www.euipo.europa.eu/',amz:1},
+ US:{o:'美國專利商標局（USPTO）',fee:'基本申請每類 US$350（資料不全每類加 $100，自訂商品名稱每類加 $200）',loc:n=>350*n,mo:[12,18],agent:'住所在美國以外的申請人，一定要委託美國執業律師',db:'https://tmsearch.uspto.gov/',u:'https://www.uspto.gov/trademarks/fees-payment-information/summary-2025-trademark-fee-changes',amz:1}
+};
+const tmNT=(c,n)=>Math.round(c==='TW'?TMO.TW.nt(n):TMO[c].loc(n)/fxOf(c));
+/* 尼斯分類：常見類別 */
+const NICE={3:'化妝品、清潔用品',5:'藥品、保健食品',9:'電子產品、軟體',11:'照明、加熱設備',14:'飾品、鐘錶',16:'紙品、文具',18:'皮件、包袋',20:'家具、收納',21:'廚房用品、餐具',24:'布料、寢具、毛巾',25:'服裝、鞋、帽',28:'玩具、運動用品',29:'肉、乳製品、食用油、加工蔬果',30:'咖啡、茶、糖果、糕餅、調味醬',32:'不含酒精的飲料',35:'廣告、零售與網路商店服務'};
+function tmSuggest(p){
+  const t=(p.name+' '+(p.mat||'')+' '+(p.ing||'')+' '+(typeof subOf==='function'?subOf(p)||'':'')).toLowerCase(),s=new Set();
+  const by={紡織:[[/毛巾|浴巾|寢具|床|被|布|手帕|方巾/,24],[/衣|t恤|tee|帽|襪|鞋|褲|裙|外套/,25],[/包|袋/,18]],保養品:[[/./,3],[/保健|膠原|益生菌/,5]],
+   食品:[[/茶|咖啡|糖|酥|餅|醬|麵|蛋捲|巧克力|可可|蜂蜜/,30],[/肉|乳|奶|油|果乾|蜜餞|罐頭/,29],[/飲料|果汁|汽水|氣泡/,32],[/保健|膠原|益生菌|酵素/,5]],
+   居家:[[/杯|碗|盤|鍋|筷|廚|餐/,21],[/家具|收納|櫃|椅/,20],[/燈/,11],[/布|墊|毯/,24]],電子:[[/./,9]],其他:[[/文具|筆記|手帳|明信片|貼紙|紙/,16],[/玩具|公仔|積木|拼圖/,28],[/飾|項鍊|耳環|手鍊|戒/,14]]};
+  (by[p.cat]||[]).forEach(([re,c])=>{if(re.test(t))s.add(c)});
+  if(!s.size)s.add({紡織:25,保養品:3,食品:30,居家:21,電子:9,其他:16}[p.cat]||16);
+  return [...s];
+}
+/* 品牌名稱的識別性檢查：描述性字眼、地名、太短 */
+const TM_DESC=['eco','green','natural','organic','pure','best','premium','fresh','handmade','bamboo','tea','coffee','beauty','home','life','style','shop','store','official','天然','有機','環保','綠色','純','頂級','手工','手作','最','茶','咖啡','生活','選物'];
+const TM_GEO=['taiwan','formosa','taipei','alishan','japan','asia','台灣','臺灣','台北','阿里山','日月潭','花蓮','台南'];
+function tmRisk(names){
+  const out=[],ws=names.join(' ').toLowerCase().split(/[\s\-_.·・]+/).filter(Boolean);
+  if(!ws.length)return [['amb','還沒填品牌名稱：先填好中文或外文品牌，才能檢查和查詢。']];
+  const cjk=names.join('').replace(/[\x00-\x7f\s]/g,''),hitD=TM_DESC.filter(d=>ws.some(w=>w===d)||cjk.includes(d)),hitG=TM_GEO.filter(g=>ws.some(w=>w.includes(g))||cjk.includes(g));
+  const lat=ws.filter(w=>/[a-z0-9]/.test(w)&&!/[^\x00-\x7f]/.test(w)),rest=[...TM_DESC,...TM_GEO].reduce((a,d)=>a.split(d).join(''),cjk);
+  const allDesc=lat.every(w=>TM_DESC.includes(w)||TM_GEO.some(g=>w.includes(g)))&&!rest&&(lat.length||cjk.length)>0;
+  if(allDesc)out.push(['red',`整個名稱都是描述商品的字或地名（${[...hitD,...hitG].join('、')}），識別性不足，各國幾乎都會核駁，建議換一個自創的字。`]);
+  else if(hitD.length)out.push(['amb',`含有描述性字眼「${hitD.join('、')}」：這幾個字通常不能單獨主張權利，申請時重點要放在其他自創的部分。`]);
+  if(hitG.length&&!allDesc)out.push(['amb',`含有地名「${hitG.join('、')}」：地名本身不能獨占，也可能被認為誤導產地，商品要真的來自該地。`]);
+  if(names.every(n=>!n||n.replace(/\s/g,'').length<=2))out.push(['amb','名稱太短（2 個字以內），容易和既有商標近似，查詢時要特別注意。']);
+  if(!out.length)out.push(['grn','名稱看起來有自創成分，識別性沒有明顯問題。仍要到各國資料庫查有沒有相同或近似的商標。']);
+  return out;
+}
+function tmState(){S.tmk=S.tmk||{};S.tmk.st=S.tmk.st||{};return S.tmk}
+function tmClasses(p){const t=tmState();return Array.isArray(t.cls)&&t.cls.length?t.cls:tmSuggest(p)}
+const TMS={none:'還沒申請',pend:'申請中',reg:'已註冊'};
+function renderTM(){
+  const box=$('tmBox');if(!box)return;const p=curP();if(!p){box.innerHTML='';return}
+  const t=tmState(),c=S.cty,cls=tmClasses(p),sug=tmSuggest(p),n=cls.length,names=[t.zh||'',S.brandEn||''].filter(Boolean);
+  const order=['TW',...(c!=='TW'?[c]:[]),...ALL.filter(x=>x!=='TW'&&x!==c)];
+  const risk=tmRisk(names),st=x=>t.st[x]||'none',tot=[...new Set(['TW',c])].filter(x=>st(x)==='none').reduce((a,x)=>a+tmNT(x,n),0);
+  const flags=[];
+  if(c==='CN'&&st('CN')==='none')flags.push(['red','中國大陸採「先申請先得」，搶註很常見：還沒進入市場前就該先申請，否則品牌可能被別人註冊走，連自己的商品都不能用這個名字賣。']);
+  else if(st('CN')==='none'&&c!=='CN')flags.push(['amb','就算不賣到中國大陸，如果在大陸生產、找代工或參展，也建議申請，避免被搶註後反過來限制你出口。']);
+  if(TMO[c]?.amz&&st(c)==='none')flags.push(['amb',`要在 Amazon 開品牌旗艦、使用品牌保護工具，需要在${CTY[c]}有已註冊的商標（部分國家接受申請中），也就是 Amazon 品牌註冊；台灣的商標不算。`]);
+  if(c!=='TW'&&st(c)==='none'&&st('TW')!=='none')flags.push(['grn','台灣已經申請，建議接著在目標市場申請，再上架。']);
+  box.innerHTML=`<h3>商標布局：先保護品牌，再上架</h3>
+   <p class="small mute">商標權只在註冊的國家有效。台灣註冊的商標，到國外並不受保護，要賣到哪裡就要在哪裡申請。認證是證明「商品好」，商標是保護「名字是你的」。</p>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px">
+    <div><label class="f" for="tmZh">中文品牌名稱</label><input id="tmZh" value="${esc(t.zh||'')}" placeholder="例如：竹語"></div>
+    <div><label class="f" for="tmEn">外文品牌名稱</label><input id="tmEn" value="${esc(S.brandEn||'')}" placeholder="例如：Formosa Craft"><span class="small mute">和第 4 步上架文案用的品牌名稱同步</span></div>
+   </div>
+   <div style="margin-top:10px">${risk.map(([lv,m])=>`<p class="small" style="margin:6px 0;display:flex;gap:8px"><span class="dot d-${lv}" style="flex:none;width:12px;height:12px;margin-top:5px"></span><span>${esc(m)}</span></p>`).join('')}</div>
+   <label class="f" style="margin-top:12px">要申請的商標類別（尼斯分類，每多一類規費就多一份）</label>
+   ${(()=>{const it=([k,v])=>`<label><input type="checkbox" data-tmc="${k}" ${cls.includes(+k)?'checked':''}> 第 ${k} 類 ${v}${sug.includes(+k)?' <span class="pill p-grn" style="font-size:11px;padding:0 8px">建議</span>':''}</label>`,E2=Object.entries(NICE),top=E2.filter(([k])=>cls.includes(+k)||sug.includes(+k)),rest=E2.filter(x=>!top.includes(x));
+    return `<div class="tags" style="margin-top:4px">${top.map(it).join('')}</div><details class="more" style="padding:0;margin-top:4px" ${t.open?'open':''} id="tmMore"><summary>其他類別（${rest.length}）</summary><div class="tags">${rest.map(it).join('')}</div></details>`})()}
+   <p class="small mute" style="margin:6px 0 0">依「${esc(p.name)}」的類別和名稱建議第 ${sug.join('、')} 類。只在網路賣自己的商品，通常不必另外申請第 35 類。</p>
+   ${flags.map(([lv,m])=>`<p class="${lv==='grn'?'small':'warn'}" style="${lv==='red'?'background:var(--redbg);color:var(--red)':''}">${esc(m)}</p>`).join('')}
+   <div style="overflow-x:auto;margin-top:10px"><table class="ptab"><tr><th>市場與狀態</th><th>官方規費（${n} 類）</th><th>大約時間</th></tr>
+   ${order.map(x=>`<tr style="${x===c||x==='TW'?'background:var(--grnbg)':''}"><td><b>${CTY[x]}</b>${x===c&&x!=='TW'?' <span class="pill p-sky" style="font-size:11px">目標市場</span>':''}<br><span class="small mute">${TMO[x].o}</span><br><select data-tms="${x}" aria-label="${CTY[x]}商標狀態" style="min-height:36px;padding:4px 8px;width:auto;margin-top:4px">${Object.entries(TMS).map(([k,v])=>`<option value="${k}" ${st(x)===k?'selected':''}>${v}</option>`).join('')}</select></td><td>約 NT$${tmNT(x,n).toLocaleString()}</td><td>${TMO[x].mo[0]}–${TMO[x].mo[1]} 個月</td></tr>`).join('')}</table></div>
+   <p class="small" style="margin-top:8px">台灣${c!=='TW'?`和${CTY[c]}`:''}還沒申請的部分，官方規費合計約 <b>NT$${tot.toLocaleString()}</b>，不含代理費；境外申請多半要再加上當地代理人的費用。</p>
+   <details class="how"><summary>${CTY[c]}${c!=='TW'?'和台灣':''}的申請重點</summary>
+    ${[...new Set(['TW',c])].map(x=>`<p><b>${CTY[x]}｜${TMO[x].o}</b><br>規費：${TMO[x].fee}<br>代理人：${TMO[x].agent}<br><a class="src" href="${TMO[x].db}" target="_blank" rel="noopener">查詢既有商標 ↗</a> <a class="src" href="${TMO[x].u}" target="_blank" rel="noopener">規費來源 ↗</a></p>`).join('')}
+    <p>建議順序：先到資料庫查有沒有相同或近似的商標 → 台灣先申請 → 目標市場申請 → 拿到申請號碼後再上架、申請平台的品牌註冊。商品包裝上要印出申請的商標，平台審核品牌時會檢查。</p>
+    <p class="small mute">規費整理至 2026 年 12 月，匯率用第 4 步的參考匯率換算。各國的商品項目數、加速審查、異議等費用另計，正式申請前請看各國官方規費表。</p>
+   </details>`;
+  $('tmZh').addEventListener('change',e=>{t.zh=e.target.value.trim();save();renderTM()});
+  $('tmEn').addEventListener('change',e=>{S.brandEn=e.target.value.trim();save();renderTM()});
+  $('tmMore')?.addEventListener('toggle',e=>{t.open=e.target.open});
+  box.querySelectorAll('[data-tmc]').forEach(b=>b.addEventListener('change',()=>{t.cls=[...box.querySelectorAll('[data-tmc]:checked')].map(x=>+x.dataset.tmc);save();renderTM()}));
+  box.querySelectorAll('[data-tms]').forEach(s=>s.addEventListener('change',()=>{t.st[s.dataset.tms]=s.value;save();renderTM()}));
+}
 /* ---------- step 4 ---------- */
 const GEO={
  JP:{air:420,post:300,sea:22,last:120,km:2100,skm:2600,duty:{紡織:.07,食品:.1,保養品:0,居家:.03,電子:0,其他:.04},vat:.1,t:['3–5 天','12–18 天','5–9 天']},
@@ -1196,6 +1276,7 @@ function todoItems(p,c){
   if(best)items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:`設定${CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`,d:'',cost:0,wk:0});
   items.push({k:`${p.id}|${c}|ship`,s:'todo',g:'4. 定價與物流',t:`向物流商詢價：${best?best.m.n:'國際物流'}`,d:`以 ${S.qty.toLocaleString()} 件估算每件約 NT$${best?Math.round(best.m.unit):'—'}，請拿實際報價回來更新`,cost:0,wk:1});
   const cp=P(p.id)?.copy?.[c];
+  {const t=tmState(),n=tmClasses(p).length;[...new Set(['TW',c])].forEach(x=>{const s=t.st[x]||'none';items.push({k:`tm|${x}`,s:'todo',g:'3.5 註冊商標',t:`在${CTY[x]}申請商標（第 ${tmClasses(p).join('、')} 類）`,d:s==='pend'?'申請中，拿到申請號碼就可以申請平台的品牌註冊':`${TMO[x].o}，官方規費約 NT$${tmNT(x,n).toLocaleString()}；到第 3 步「商標布局」標記狀態`,cost:s==='none'?tmNT(x,n):0,wk:s==='none'?Math.round(TMO[x].mo[0]*4.3):0,auto:s==='reg',url:TMO[x].db})})}
   items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在上面按「用 AI 寫」或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t)});
   items.push({k:`${p.id}|${c}|list`,s:'todo',g:'5. 上架',t:`在${MKT[c][1]}開店並上架第一批`,d:'',cost:0,wk:1});
   return items.map((x,i)=>[x,i]).sort((a,b)=>a[0].g<b[0].g?-1:a[0].g>b[0].g?1:a[1]-b[1]).map(x=>x[0]);
@@ -1354,6 +1435,7 @@ function reportHtml(){
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">四、推薦認證</h2>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>認證</th><th ${th}>分類</th><th ${th}>適配度</th><th ${th}>參考費用</th><th ${th}>時間</th></tr>
    ${cert.map(l=>`<tr><td ${td}>${esc(l.name)}</td><td ${td}>${LT[l.t][0]}</td><td ${td}>${FIT[l.f][0].replace('適配度 ','')}</td><td ${td}>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</td><td ${td}>${l.wk[0]}–${l.wk[1]} 週</td></tr>`).join('')}</table>
+   ${(()=>{const t=tmState(),n=tmClasses(p).length,mk=[...new Set(['TW',S.cty])];return `<div style="font-size:14px;font-weight:800;margin:16px 0 6px">商標布局（品牌：${esc([t.zh,S.brandEn].filter(Boolean).join(' / ')||'未填')}，第 ${tmClasses(p).join('、')} 類）</div><table style="width:100%;border-collapse:collapse"><tr><th ${th}>市場</th><th ${th}>商標局</th><th ${th}>狀態</th><th ${th}>官方規費</th><th ${th}>時間</th></tr>${mk.map(x=>`<tr><td ${td}>${CTY[x]}</td><td ${td}>${TMO[x].o}</td><td ${td}>${TMS[t.st[x]||'none']}</td><td ${td}>NT$${tmNT(x,n).toLocaleString()}</td><td ${td}>${TMO[x].mo[0]}–${TMO[x].mo[1]} 個月</td></tr>`).join('')}</table>${tmRisk([t.zh||'',S.brandEn||''].filter(Boolean)).filter(r=>r[0]!=='grn').map(r=>`<div style="font-size:12px;color:#9a6200;margin-top:4px">• ${esc(r[1])}</div>`).join('')}`})()}
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">五、運費比較（${S.qty.toLocaleString()} 件寄${CTY[S.cty]}）</h2><p style="font-size:12px;color:#4d675a;margin:-4px 0 8px">${S.cty==='TW'?'國內銷售，不需關稅。':`HS 稅則號列 ${hsOf(p)?.c||'未設定'}，${CTY[S.cty]}關稅率 ${+(dutyOf(p,S.cty).d*100).toFixed(1)}%（${dutyOf(p,S.cty).how}）。`}平台抽成以 ${PLAT[S.cty].n} ${platFee(p.cat,S.cty)}% 計算（${PLAT[S.cty].b}）。</p>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>全部</th><th ${th}>天數</th><th ${th}>每件碳排</th></tr>
    ${M.map(m=>`<tr><td ${td}>${m.n}${m.tags.length?`（${m.tags.join('、')}）`:''}</td><td ${td}>NT$${Math.round(m.unit)}</td><td ${td}>${nt(m.total)}</td><td ${td}>${m.t}</td><td ${td}>${m.co2.toFixed(2)} kg</td></tr>`).join('')}</table>
