@@ -331,6 +331,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <p class="mute">拉動出貨數量，價格和碳排會馬上重算。價格是「寄到當地、含稅費估算」的每件總成本。</p>
     <div class="row" style="justify-content:space-between"><label class="f" for="qty">要寄幾件？</label><b id="qtyV" style="font-size:20px"></b></div>
     <input type="range" id="qty" min="50" max="3000" step="50" value="500">
+    <details class="how" id="lgBox"></details>
     <div id="hsBox" class="card" style="margin:12px 0;background:var(--bg)"></div>
     <div class="ships" id="ships"></div>
     <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅依上面的 HS 稅則號列計算，進口稅（增值稅、消費稅）以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
@@ -690,10 +691,12 @@ function rules(p,c){
     if(cat==='食品') add('jp-food','amb','食品衛生法：食品等輸入申報','食品進口要向檢疫所申報，並附日文食品標示（品名、原材料、過敏原、保存期限）。','準備全成分與製程說明，製作日文標示貼紙；過敏原（乳、小麥、落花生等）要清楚標示。',15000,3);
     if(cat==='電子') add('jp-pse','red','電氣用品安全法（PSE）＋電波法（技適）','無線充電、藍牙等會發射電波的產品，要有技適認證；接市電的產品要有 PSE。','送日本認可的檢驗機構測試，取得認證後才能上架。',80000,8);
     if(has(p,'食品接觸')) add('jp-fc','amb','食品衛生法：器具與容器包裝','會接觸食物的杯子、餐具要符合鉛、鎘溶出等規格。','送檢溶出試驗（鉛、鎘），保留報告。',9000,2);
+    add('jp-lvc','amb','小額進口將課消費稅（2028 年 4 月起）','日本目前對 1 萬日圓以下的小額進口免關稅和消費稅；2028 年 4 月 1 日起，從國外郵購寄進日本、單件 1 萬日圓以下的商品要課消費稅，境外賣家要登記。','現在的定價先保留空間，2028 年前確認平台是否代收代繳，或辦理登記。',0,0);
     add('jp-epr','amb','容器包装リサイクル法（包材回收）','日本對紙、塑膠容器包裝課徵回收義務，跨境賣家多由進口者承擔。','簡化包材材質並標示回收分類（紙／プラ），成本計入售價。',5000,1);
     if(has(p,'宣稱天然環保')) add('jp-claim','amb','景品表示法：避免誇大綠色用語','「天然」「環保」等說法需有客觀依據，造成誤認會被處分。','刪除絕對化字眼，改寫可驗證的事實（如包材材質、產地、成分比例）。',0,1);
   }
   if(c==='EU'){
+    add('eu-lvc','amb','小額包裹新制：€150 以下每個品項課 €3 關稅','從 2026 年 7 月 1 日起，從歐盟以外直接寄給消費者、價值 €150 以下的包裹不再免關稅，每個品項課固定 €3，到 2028 年 7 月 1 日後改課一般關稅；法國另對每個包裹收 €2 手續費。','把 €3 關稅算進售價（第 4 步已自動計算）；量大時改走海運進海外倉，整批進口用一般稅率。',0,0);
     add('eu-gpsr','red','一般產品安全法規（GPSR）：歐盟負責人','非歐盟賣家要指定一位在歐盟境內的經濟經營者（負責人），商品與頁面要列出其聯絡資料。','委託歐盟代表（EU Responsible Person）服務，並在包裝上加註名稱與地址。',30000,3);
     if(cat==='紡織') add('eu-tex','amb','紡織品標示規則 1007/2011＋REACH','要用當地語言標示纖維組成；染料不能含 REACH 限用的偶氮染料。','做偶氮與甲醛檢測，製作多語洗標。',18000,3);
     if(cat==='保養品') add('eu-cos','red','化妝品法規 1223/2009','需有歐盟責任人、安全評估報告（CPSR），並在 CPNP 通報後才能販售。','委託歐盟化妝品責任人與安全評估師，準備配方與穩定性資料。',120000,10);
@@ -777,6 +780,7 @@ const SRC={
 const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
  食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
 const SRC_ALG={TW:'https://www.fda.gov.tw/',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'};
+Object.assign(SRC,{'eu-lvc':'https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en','jp-lvc':'https://www.nta.go.jp/publication/pamph/shohi/denshisho/index.htm'});
 const srcOf=(r,c,p)=>r.id==='ing-alg'?SRC_ALG[c]:r.id.startsWith('ing-')?SRC_ING[p.cat]?.[c]:SRC[r.id];
 function curP(){const L=list();return L.find(p=>p.id===S.sel)||L[0]}
 function fixSel(){const L=list();if(!L.some(p=>p.id===S.sel))S.sel=L[0]?.id||null}
@@ -1040,6 +1044,54 @@ const SUBS=[
 const r100=v=>Math.round(v/100)*100,ntR=(c,r)=>`NT$${r100(c[0]*r).toLocaleString()}–${r100(c[1]*r).toLocaleString()}`;
 const subsFor=l=>SUBS.filter(s=>s.labs==='*'||s.labs.includes(l.id));
 
+/* ---------- 物流細節：材積、附加費、保險、海外倉、小額包裹稅制 ---------- */
+/* 包裝後尺寸預設值（長、寬、高 cm），沒填時用類別預設 */
+const DIM={紡織:[30,25,6],保養品:[15,10,8],食品:[25,18,8],居家:[20,18,12],電子:[20,14,7],其他:[25,20,8]};
+for(const k in DIM){if(DEF[k]){DEF[k].dl=DIM[k][0];DEF[k].dw=DIM[k][1];DEF[k].dh=DIM[k][2]}}
+ADV.push(['dl','包裝長（cm）'],['dw','包裝寬（cm）'],['dh','包裝高（cm）']);
+Object.assign(HEAD,{dl:['包裝長cm','長cm','長'],dw:['包裝寬cm','寬cm','寬'],dh:['包裝高cm','高cm','高']});
+const dimOf=p=>({l:val(p,'dl'),w:val(p,'dw'),h:val(p,'dh')});
+/* 物流設定預設值（估算，可在第 4 步「物流設定」修改） */
+const LG0={div:5000,fuel:15,remP:3,remFee:250,ins:.3,airDoc:15000,seaFix:25000,wh:1200,fr:false};
+const lgCfg=()=>{const o={...LG0},s=S.lg||{};for(const k in LG0){const v=s[k];if(typeof LG0[k]==='boolean'){if(typeof v==='boolean')o[k]=v}else if(v!==''&&v!=null&&!isNaN(+v)&&+v>=0)o[k]=+v}if(!(o.div>0))o.div=5000;return o};
+/* 海運併櫃（LCL）每立方公尺的運費，含起運港雜費的估算值（台幣） */
+const SEA_CBM={JP:4000,KR:3500,CN:3000,SG:3500,US:8000,EU:9000};
+const msOf=(p,c)=>{const v=(P(p.id)||p).ms?.[c];return v!==''&&v!=null&&+v>0?+v:Math.max(10,Math.round((p.qty||0)*.2))};
+/* 小額包裹的關稅與進口稅：b2c 是直接寄給消費者（空運直發、郵政小包），海運進海外倉屬於整批進口 */
+function lvTax(p,c,cv,d,b2c){
+  const vat=GEO[c].vat,day=new Date().toISOString().slice(0,10),fx=fxOf(c);
+  if(b2c&&c==='EU'&&day>='2026-07-01'&&day<'2028-07-01'&&cv*fx<=150){const duty=3/fx;return {duty,vat:(cv+duty)*vat,note:`申報價值約 €${(cv*fx).toFixed(0)}，在 €150 以下：每個品項改課固定 €3 關稅（約 NT$${Math.round(duty)}），取代一般稅率，到 2028 年 7 月 1 日為止；增值稅照課。`}}
+  if(b2c&&c==='JP'&&cv*fx<=10000){if(day<'2028-04-01')return {duty:0,vat:0,note:`課稅價格約 ¥${Math.round(cv*fx).toLocaleString()}，在 1 萬日圓以下：目前免關稅和消費稅。2028 年 4 月 1 日起，這類跨境郵購商品要課消費稅，境外賣家要登記。`};return {duty:0,vat:cv*vat,note:'1 萬日圓以下的跨境郵購商品，2028 年 4 月 1 日起要課 10% 消費稅。'}}
+  const duty=cv*d;return {duty,vat:(cv+duty)*vat,note:''};
+}
+function lgDetail(m){
+  if(!m.items)return '';
+  return `${m.warn?`<p class="warn">${esc(m.warn)}</p>`:''}${m.note?`<p class="small" style="margin:6px 0 0">${esc(m.note)}</p>`:''}<details class="how" style="margin-top:8px;padding:8px 12px"><summary>費用明細</summary>${m.items.map(([k,v])=>typeof v==='number'?`<div class="kv" style="font-size:14px"><span>${esc(k)}</span><b>NT$${Math.round(v).toLocaleString()}</b></div>`:`<p class="small" style="margin:4px 0"><b>${esc(k)}：</b>${esc(v)}</p>`).join('')}</details>`;
+}
+function renderLg(p){
+  const box=$('lgBox');if(!box)return;const c=S.cty,L=lgCfg(),dm=dimOf(p),raw=P(p.id),kgw=p.w/1000*1.15,vol=dm.l*dm.w*dm.h/L.div,keep=box.open;
+  const f=(k,l,u,h)=>`<div><label class="f" for="lg-${k}">${l}</label><input id="lg-${k}" data-lg="${k}" type="number" min="0" step="any" inputmode="decimal" value="${esc(S.lg?.[k]??'')}" placeholder="${LG0[k]}">${h?`<span class="small mute">${h}</span>`:''}</div>`;
+  box.innerHTML=`<summary>物流設定（材積、附加費、保險、海外倉）</summary>
+   <p class="small" style="margin:8px 0">「${esc(p.name)}」包裝後 <b>${dm.l}×${dm.w}×${dm.h} cm</b>、實重約 <b>${kgw.toFixed(2)} kg</b>，空運材積重 <b>${vol.toFixed(2)} kg</b>。${vol>kgw?'材積比實重大，空運會用材積計費，縮小包裝能直接省運費。':'實重比材積大，空運用實重計費。'}尺寸在第 1 步商品卡的「更多費用」修改。</p>
+   ${c==='TW'?'<p class="small mute">國內寄送沿用第 1 步的國內運費，下面的設定只影響國外寄法。</p>':''}
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+    ${f('div','材積除數','','快遞多用 5000，部分物流商用 6000')}
+    ${f('fuel','燃油附加費 %','','空運才有，常見約 15–30%，每週變動')}
+    ${f('remP','偏遠地區訂單比例 %','','')}
+    ${f('remFee','偏遠地區附加費（每件 NT$）','','')}
+    ${f('ins','運輸保險費率 %','','以申報價值計算')}
+    ${f('airDoc','空運每批報關與文件費（NT$）','','')}
+    ${f('seaFix','海運每批併櫃與報關費（NT$）','','')}
+    ${f('wh','海外倉倉租（每立方公尺每月 NT$）','','')}
+    ${c!=='TW'?`<div><label class="f" for="lg-ms">預計每月在${CTY[c]}賣幾件</label><input id="lg-ms" type="number" min="1" step="1" inputmode="numeric" value="${esc(raw.ms?.[c]??'')}" placeholder="${msOf(p,c)}"><span class="small mute">用來算貨在海外倉放多久</span></div>`:''}
+   </div>
+   ${c==='EU'?`<label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px;margin-top:8px"><input type="checkbox" data-lgb="fr" ${L.fr?'checked':''} style="width:22px;height:22px;min-height:0"> 主要賣到法國（2026 年 3 月起每個 €150 以下包裹加收 €2 手續費）</label>`:''}
+   <p class="small mute" style="margin-top:8px">預設值都是估算。最準的做法是拿物流商報價單的單價、燃油附加費和偏遠地區清單來填。歐盟 €3 小額包裹關稅和日本小額免稅會依今天的日期自動判斷。</p>`;
+  box.open=keep;
+  box.querySelectorAll('[data-lg]').forEach(i=>i.addEventListener('change',()=>{S.lg=S.lg||{};S.lg[i.dataset.lg]=i.value;save();renderS4()}));
+  box.querySelectorAll('[data-lgb]').forEach(i=>i.addEventListener('change',()=>{S.lg=S.lg||{};S.lg[i.dataset.lgb]=i.checked;save();renderS4()}));
+  $('lg-ms')?.addEventListener('change',e=>{raw.ms=raw.ms||{};raw.ms[c]=e.target.value;save();dbPush(raw);renderS4()});
+}
 function ships(p,c,q){
   if(c==='TW'){
     const kgw=p.w/1000*1.15,M=[
@@ -1051,11 +1103,19 @@ function ships(p,c,q){
     cheap.best=1;M.forEach(m=>{const t=[];if(m===fast)t.push('最快到');if(m===cheap)t.push('最便宜');if(m===green)t.push('最低碳');m.tags=t});
     return M;
   }
-  const g=GEO[c],kgw=p.w/1000*1.15,cv=p.cogs*1.3,d=dutyOf(p,c).d,tax=cv*d+cv*(1+d)*g.vat;
+  const g=GEO[c],kgw=p.w/1000*1.15,cv=p.cogs*1.3,d=dutyOf(p,c).d,L=lgCfg(),dm=dimOf(p),v3=dm.l*dm.w*dm.h,vol=v3/L.div,cbm=v3/1e6*1.1;
+  const cwA=Math.max(kgw,vol),big=dm.l+dm.w+dm.h>90||Math.max(dm.l,dm.w,dm.h)>60,cwP=big?Math.max(kgw,vol):kgw;
+  const tA=lvTax(p,c,cv,d,true),tS=lvTax(p,c,cv,d,false),tP=tA,ins=cv*L.ins/100,rem=L.remP/100*L.remFee,fr=c==='EU'&&L.fr?2/fxOf('EU'):0;
+  const ms=msOf(p,c),hold=Math.max(.5,q/ms/2),stor=cbm*L.wh*hold,seaW=kgw*g.sea,seaV=cbm*SEA_CBM[c],airB=cwA*g.air,airF=airB*L.fuel/100;
+  const how=(a,b)=>b>a?'以材積計':'以實重計';
   const M=[
-   {n:'空運直發（DDP）',tag:'最快到',sub:'賣家先付稅，買家收貨不用再付錢，適合試賣與補貨',ship:kgw*g.air+40,tax,hand:60+15000/q,t:g.t[0],co2:kgw*g.km/1000*.6+.1},
-   {n:'海運＋海外倉',tag:'',sub:'先整批海運到當地倉庫，再從倉庫出貨，量大時最便宜',ship:kgw*g.sea+25000/q+g.last,tax,hand:70,t:g.t[1],co2:kgw*g.skm/1000*.016+.15},
-   {n:'郵政小包（DAP）',tag:'',sub:'不用先付稅，但買家收貨時可能被收稅，退貨與拒收風險較高',ship:kgw*g.post+80,tax:0,hand:25,t:g.t[2],co2:kgw*g.km/1000*.55+.1}];
+   {n:'空運直發（DDP）',tag:'最快到',sub:'賣家先付稅，買家收貨不用再付錢，適合試賣與補貨',ship:airB+airF+40+rem+fr,tax:tA.duty+tA.vat,hand:60+L.airDoc/q+ins,t:g.t[0],co2:cwA*g.km/1000*.6+.1,cw:cwA,cwHow:how(kgw,vol),note:tA.note,
+    items:[['計費重量',`${cwA.toFixed(2)} kg（實重 ${kgw.toFixed(2)}、材積 ${vol.toFixed(2)}，${how(kgw,vol)}）`],['基本運費',airB],[`燃油附加費 ${L.fuel}%`,airF],['國內收件',40],['偏遠地區附加費（攤提）',rem],...(fr?[['法國包裹手續費 €2',fr]]:[]),['關稅',tA.duty],['進口增值稅／消費稅',tA.vat],['出貨處理',60],[`報關與文件費（每批 NT$${L.airDoc.toLocaleString()} 攤提）`,L.airDoc/q],[`運輸保險 ${L.ins}%`,ins]]},
+   {n:'海運＋海外倉',tag:'',sub:'先整批海運到當地倉庫，再從倉庫出貨，量大時最便宜',ship:Math.max(seaW,seaV)+L.seaFix/q+g.last+rem,tax:tS.duty+tS.vat,hand:70+stor+ins,t:g.t[1],co2:kgw*g.skm/1000*.016+.15,cw:Math.max(kgw,cbm*1000),cwHow:seaV>seaW?'以體積計（W/M）':'以重量計（W/M）',
+    items:[['計費方式',`重量或體積取高者：每件 ${(cbm*1000).toFixed(1)} 公升，${seaV>seaW?'以體積計':'以重量計'}`],['海運費',Math.max(seaW,seaV)],[`併櫃與報關（每批 NT$${L.seaFix.toLocaleString()} 攤提）`,L.seaFix/q],['當地最後一哩配送',g.last],['偏遠地區附加費（攤提）',rem],['關稅（整批進口，一般稅率）',tS.duty],['進口增值稅／消費稅',tS.vat],['海外倉出庫',70],[`海外倉倉租（每月 ${ms.toLocaleString()} 件，平均放 ${hold.toFixed(1)} 個月）`,stor],[`運輸保險 ${L.ins}%`,ins]]},
+   {n:'郵政小包（DAP）',tag:'',sub:'不用先付稅，但買家收貨時可能被收稅，退貨與拒收風險較高',ship:cwP*g.post+80,tax:0,hand:25,t:g.t[2],co2:cwP*g.km/1000*.55+.1,cw:cwP,cwHow:big?how(kgw,vol):'以實重計',buyer:tP.duty+tP.vat+fr,note:tP.note,
+    warn:big?`包裝 ${dm.l}×${dm.w}×${dm.h} cm 超過郵政小包的尺寸上限（三邊合計 90 cm、最長邊 60 cm），要改寄國際包裹，已改用材積重計費。`:'',
+    items:[['計費重量',`${cwP.toFixed(2)} kg（${big?how(kgw,vol):'小包以實重計'}）`],['郵資',cwP*g.post],['掛號與處理',80],['出貨處理',25],['買家收貨時可能要付（不算進你的成本）',tP.duty+tP.vat+fr]]}];
   M.forEach(m=>{m.unit=m.ship+m.tax+m.hand;m.total=m.unit*q;m.tc=m.co2*q});
   const cheap=M.reduce((a,b)=>b.unit<a.unit?b:a),green=M.reduce((a,b)=>b.co2<a.co2?b:a);
   cheap.best=1;M.forEach(m=>{const t=[];if(m===M[0])t.push('最快到');if(m===cheap)t.push('最便宜');if(m===green)t.push('最低碳');m.tags=t});
@@ -1102,12 +1162,14 @@ function renderS4(){
   $('copyNote').textContent=notes.join(' ');
   $('qty').value=S.qty;$('qtyV').textContent=`${S.qty.toLocaleString()} 件`;
   renderHs(p);
+  renderLg(p);
   const M=ships(p,S.cty,S.qty),r=calc(p);
   $('ships').innerHTML=M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
   <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
   <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship)}</b></div><div class="kv"><span>關稅＋進口稅估算（每件）</span><b>${S.cty==='TW'?'國內不需關稅':m.tax?'NT$'+Math.round(m.tax):'買家自付'}</b></div><div class="kv"><span>處理／倉儲（每件）</span><b>NT$${Math.round(m.hand)}</b></div>
   <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
   ${m.unit>r.price*.45?`<p class="warn">這個寄法每件物流成本超過售價的 45%，國外售價要再拉高。</p>`:''}${(p.tags.includes('易燃')||p.tags.includes('電池'))&&m!==M[1]?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問物流商。</p>`:''}</div>`).join('');
+  $('ships').querySelectorAll('.ship').forEach((el,i)=>el.insertAdjacentHTML('beforeend',lgDetail(M[i])));
 }
 const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t);
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
@@ -1280,7 +1342,7 @@ async function exportXlsx(msgEl){
   const prod=list().map(p=>{const r=calc(p);return {'商品名稱':p.name,'類別':p.cat,'細類':subOf(p),'售價':p.price,'生產成本':p.cogs,'包材耗材':p.pack,'國內運費':p.ship,'平台抽成%':p.fee,'廣告費%':p.ad,'退貨率%':p.ret,'月銷量':p.qty,'每件賺':Math.round(r.unit),'毛利率%':+r.margin.toFixed(1),'一個月賺':Math.round(r.month),'月碳排kg':Math.round(r.co2m),'狀態':status(p,r)[0],'材質':p.mat||'','成分':p.ing||''}});
   const reg=[];list().forEach(p=>Object.keys(CTY).forEach(c=>{const Ev=evalRules(p,c);Ev.R.forEach(r=>reg.push({'商品':p.name,'國家':CTY[c],'合規分數':Ev.score,'項目':r.name,'燈號':LVT[Ev.lv(r)],'說明':r.desc,'改善建議':r.fix,'估計費用':r.cost,'估計週數':r.wk,'官方來源':srcOf(r,c,p)||''}))}));
   const p=curP(),cert=labelsFor(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'費用依據':feeOf(l).b,'費用來源':feeOf(l).u,'可申請補助':subsFor(l).filter(s=>s.labs!=='*').map(s=>`${s.name}（${s.org}，${s.st}）${s.amt?'：'+s.amt(l):''}`).join('；'),'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
-  const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'運費':Math.round(m.ship),'HS 稅則號列':hsOf(p)?.c||'',['關稅率%']:+(dutyOf(p,S.cty).d*100).toFixed(1),'關稅依據':dutyOf(p,S.cty).how,'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
+  const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'計費重量kg':m.cw?+m.cw.toFixed(2):'','計費方式':m.cwHow||'','運費':Math.round(m.ship),'HS 稅則號列':hsOf(p)?.c||'',['關稅率%']:+(dutyOf(p,S.cty).d*100).toFixed(1),'關稅依據':dutyOf(p,S.cty).how,'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
   const todo=todoItems(p,S.cty).map(it=>({'分類':it.g,'待辦':it.t,'說明':it.d,'估計費用':it.cost,'估計週數':it.wk,'完成':isDone(it)?'✓':'','來源':it.url||''}));
   const price=priceRows(p,S.cty).map(r=>({'寄法':r.m.n,'平台':PLAT[S.cty].n,'平台抽成%':platFee(p.cat,S.cty),'抽成依據':PLAT[S.cty].b,'每件總成本':Math.round(r.cost),'目標毛利%':S.tm,'最低售價(NT$)':r.mp||'',['最低售價('+FX[S.cty][1]+')']:r.mp?+r.loc.toFixed(2):'','匯率':fxOf(S.cty)}));
   for(const [n,rows] of [['商品毛利',prod],['法規檢查（各國）',reg],['認證建議',cert],['運費比較',sh],['定價建議',price],['出口待辦',todo]]){const ws=X.utils.json_to_sheet(rows);ws['!cols']=Object.keys(rows[0]||{}).map(k=>({wch:Math.min(40,Math.max(8,k.length*2+2,...rows.map(r=>String(r[k]??'').length+2)))}));X.utils.book_append_sheet(wb,ws,n)}
@@ -1356,7 +1418,7 @@ function reportHtml(){
    ${cert.map(l=>`<tr><td ${td}>${esc(l.name)}</td><td ${td}>${LT[l.t][0]}</td><td ${td}>${FIT[l.f][0].replace('適配度 ','')}</td><td ${td}>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</td><td ${td}>${l.wk[0]}–${l.wk[1]} 週</td></tr>`).join('')}</table>
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">五、運費比較（${S.qty.toLocaleString()} 件寄${CTY[S.cty]}）</h2><p style="font-size:12px;color:#4d675a;margin:-4px 0 8px">${S.cty==='TW'?'國內銷售，不需關稅。':`HS 稅則號列 ${hsOf(p)?.c||'未設定'}，${CTY[S.cty]}關稅率 ${+(dutyOf(p,S.cty).d*100).toFixed(1)}%（${dutyOf(p,S.cty).how}）。`}平台抽成以 ${PLAT[S.cty].n} ${platFee(p.cat,S.cty)}% 計算（${PLAT[S.cty].b}）。</p>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>全部</th><th ${th}>天數</th><th ${th}>每件碳排</th></tr>
-   ${M.map(m=>`<tr><td ${td}>${m.n}${m.tags.length?`（${m.tags.join('、')}）`:''}</td><td ${td}>NT$${Math.round(m.unit)}</td><td ${td}>${nt(m.total)}</td><td ${td}>${m.t}</td><td ${td}>${m.co2.toFixed(2)} kg</td></tr>`).join('')}</table>
+   ${M.map(m=>`<tr><td ${td}>${m.n}${m.tags.length?`（${m.tags.join('、')}）`:''}</td><td ${td}>NT$${Math.round(m.unit)}${m.cw?`<br><span style="color:#6b7f74">計費 ${m.cw.toFixed(2)} kg，${m.cwHow}</span>`:''}</td><td ${td}>${nt(m.total)}</td><td ${td}>${m.t}</td><td ${td}>${m.co2.toFixed(2)} kg</td></tr>`).join('')}</table>
    <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">六、定價建議（目標毛利 ${S.tm}%）</h2>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>最低售價</th><th ${th}>${FX[S.cty][1]}（匯率 ${fxOf(S.cty)}）</th></tr>
    ${priceRows(p,S.cty).map(r=>`<tr><td ${td}>${r.m.n}</td><td ${td}>NT$${Math.round(r.cost)}</td><td ${td}>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td ${td}>${r.mp?locFmt(r.loc,S.cty):'—'}</td></tr>`).join('')}</table>
