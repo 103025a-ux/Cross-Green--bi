@@ -15,6 +15,7 @@
 |---|---|
 | 配色 | `:root{color-scheme` |
 | 各類別的預設費用 | `const DEF=` |
+| 細類與細類對應的屬性、HS | `const SUBC=`、`const SUBTAG=`、`const SUBHS=` |
 | 各類別的包材耗材清單 | `const CONS=` |
 | 禁用成分、添加物 | `const ING=` |
 | 過敏原 | `const ALG=` |
