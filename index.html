@@ -1231,34 +1231,34 @@ const GEO={
  CN:{air:200,post:150,sea:15,last:60,km:1100,skm:1000,duty:{紡織:0,食品:0,保養品:0,居家:0,電子:0,其他:0},vat:.091,t:['2–4 天','7–12 天','5–10 天']},
  SG:{air:300,post:260,sea:16,last:80,km:3200,skm:3300,duty:{紡織:0,食品:0,保養品:0,居家:0,電子:0,其他:0},vat:.09,t:['3–5 天','8–14 天','6–12 天']}};
 
-/* HS 稅則號列：各國 MFN 一般稅率（%），v 是這次直接在官方稅則查證過的市場，其餘為參考值 */
+/* HS 稅則號列：各國 MFN 一般稅率（%）。每筆的查證日期和來源在 data/sources.js；alt 是同一號列裡稅率不同的品項（用商品名稱和材質判斷） */
 const HS=[
- {c:'6109.10',n:'棉質 T 恤（針織）',cat:'紡織',k:['t恤','t-shirt','tee','上衣','短袖'],r:{JP:10.9,KR:13,CN:6,SG:0,EU:12,US:16.5}},
+ {c:'6109.10',n:'棉質 T 恤（針織）',cat:'紡織',k:['t恤','t-shirt','tee','上衣','短袖'],r:{JP:10.9,KR:13,CN:6,SG:0,EU:12,US:16.5},alt:[{re:/素色|素面|素T/i,r:{JP:7.4}}]},
  {c:'6110.20',n:'棉質毛衣、帽 T（針織）',cat:'紡織',k:['毛衣','帽t','衛衣','針織衫','外套'],r:{JP:10.9,KR:13,CN:6,SG:0,EU:12,US:16.5}},
  {c:'6302.60',n:'棉質毛巾、浴巾',cat:'紡織',k:['毛巾','浴巾','方巾','手帕'],r:{JP:7.4,KR:13,CN:6,SG:0,EU:12,US:9.1}},
- {c:'4202.92',n:'布製提袋、包袋',cat:'紡織',k:['包','袋','提袋','背包'],r:{JP:8,KR:8,CN:6,SG:0,EU:2.7,US:17.6}},
+ {c:'4202.92',n:'布製提袋、包袋',cat:'紡織',k:['包','袋','提袋','背包'],r:{JP:8,KR:8,CN:6,SG:0,EU:2.7,US:17.6},alt:[{re:/棉|帆布/,r:{US:6.3}}]},
  {c:'3304.99',n:'保養品（乳液、精華、面膜）',cat:'保養品',k:['乳','霜','精華','面膜','化妝水','保養','防曬'],r:{JP:0,KR:6.5,CN:1,SG:0,EU:0,US:0}},
- {c:'3305.10',n:'洗髮精',cat:'保養品',k:['洗髮','髮'],r:{JP:0,KR:6.5,CN:3,SG:0,EU:0,US:0}},
- {c:'3401.11',n:'香皂、手工皂',cat:'保養品',k:['皂'],r:{JP:0,KR:8,CN:6.5,SG:0,EU:0,US:0}},
- {c:'0902.30',n:'烏龍茶、紅茶（小包裝 3 公斤以下）',cat:'食品',k:['烏龍','紅茶','東方美人','鐵觀音','包種','高山茶','茶包'],r:{JP:17,KR:40,CN:15,SG:0,EU:0,US:0},v:['JP']},
- {c:'0902.10',n:'綠茶（小包裝 3 公斤以下）',cat:'食品',k:['綠茶','抹茶'],r:{JP:17,KR:513.6,CN:15,SG:0,EU:0,US:0},v:['JP']},
- {c:'0901.21',n:'烘焙咖啡豆',cat:'食品',k:['咖啡'],r:{JP:12,KR:8,CN:15,SG:0,EU:7.5,US:0},v:['JP']},
- {c:'1704.90',n:'糖果、牛軋糖',cat:'食品',k:['糖','牛軋','軟糖','麥芽'],r:{JP:25,KR:8,CN:10,SG:0,EU:9,US:5.6},v:['JP']},
- {c:'1905.90',n:'糕餅、鳳梨酥、餅乾',cat:'食品',k:['酥','餅','蛋捲','蛋糕','麵包'],r:{JP:21.3,KR:8,CN:10,SG:0,EU:9,US:4.5}},
+ {c:'3305.10',n:'洗髮精',cat:'保養品',k:['洗髮','髮'],r:{JP:0,KR:5,CN:3,SG:0,EU:0,US:0}},
+ {c:'3401.11',n:'香皂、手工皂',cat:'保養品',k:['皂'],r:{JP:0,KR:6.5,CN:6.5,SG:0,EU:0,US:0}},
+ {c:'0902.30',n:'烏龍茶、紅茶（小包裝 3 公斤以下）',cat:'食品',k:['烏龍','紅茶','東方美人','鐵觀音','包種','高山茶','茶包'],r:{JP:17,KR:40,CN:15,SG:0,EU:0,US:0},alt:[{re:/紅茶/,r:{JP:12}}]},
+ {c:'0902.10',n:'綠茶（小包裝 3 公斤以下）',cat:'食品',k:['綠茶','抹茶'],r:{JP:17,KR:513.6,CN:15,SG:0,EU:0,US:0}},
+ {c:'0901.21',n:'烘焙咖啡豆',cat:'食品',k:['咖啡'],r:{JP:12,KR:8,CN:15,SG:0,EU:7.5,US:0}},
+ {c:'1704.90',n:'糖果、牛軋糖',cat:'食品',k:['糖','牛軋','軟糖','麥芽'],r:{JP:25,KR:8,CN:10,SG:0,EU:9,US:5.6}},
+ {c:'1905.90',n:'糕餅、鳳梨酥、餅乾',cat:'食品',k:['酥','餅','蛋捲','蛋糕','麵包'],r:{JP:21.3,KR:8,CN:10,SG:0,EU:9,US:0},alt:[{re:/餅乾|曲奇/,r:{KR:5}}]},
  {c:'2106.90',n:'保健食品、調製食品',cat:'食品',k:['膠原','益生菌','酵素','保健','錠','粉包'],r:{JP:12.5,KR:8,CN:15,SG:0,EU:9,US:6.4}},
- {c:'2103.90',n:'醬料、調味料',cat:'食品',k:['醬','調味','辣油','沙茶'],r:{JP:6,KR:8,CN:15,SG:0,EU:7.7,US:6.4}},
- {c:'6912.00',n:'陶瓷餐具、杯子',cat:'居家',k:['陶','瓷','杯','碗','盤'],r:{JP:2.3,KR:8,CN:10,SG:0,EU:9,US:6}},
+ {c:'2103.90',n:'醬料、調味料',cat:'食品',k:['醬','調味','辣油','沙茶'],r:{JP:6,KR:8,CN:12,SG:0,EU:7.7,US:6.4}},
+ {c:'6912.00',n:'陶瓷餐具、杯子',cat:'居家',k:['陶','瓷','杯','碗','盤'],r:{JP:2.3,KR:8,CN:10,SG:0,EU:9,US:10}},
  {c:'4602.11',n:'竹編製品',cat:'居家',k:['竹','籐','編織籃'],r:{JP:3.9,KR:8,CN:10,SG:0,EU:3.7,US:6.6}},
  {c:'4419.90',n:'木製餐具、廚具',cat:'居家',k:['木','砧板','筷'],r:{JP:3.2,KR:8,CN:5,SG:0,EU:0,US:3.2}},
- {c:'3924.10',n:'塑膠餐具、廚房用品',cat:'居家',k:['塑膠','矽膠','保鮮'],r:{JP:3.4,KR:6.5,CN:10,SG:0,EU:6.5,US:3.4}},
- {c:'8504.40',n:'充電器、電源供應器',cat:'電子',k:['充電','電源','變壓'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:1.5}},
- {c:'8518.30',n:'耳機',cat:'電子',k:['耳機'],r:{JP:0,KR:0,CN:0,SG:0,EU:2,US:4.9}},
+ {c:'3924.10',n:'塑膠餐具、廚房用品',cat:'居家',k:['塑膠','矽膠','保鮮'],r:{JP:3.4,KR:6.5,CN:6.5,SG:0,EU:6.5,US:3.4},alt:[{re:/盤|杯|碗/,r:{US:6.5}}]},
+ {c:'8504.40',n:'充電器、電源供應器',cat:'電子',k:['充電','電源','變壓'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}},
+ {c:'8518.30',n:'耳機',cat:'電子',k:['耳機'],r:{JP:0,KR:0,CN:0,SG:0,EU:2,US:0}},
  {c:'8507.60',n:'鋰電池、行動電源',cat:'電子',k:['行動電源','電池'],r:{JP:0,KR:8,CN:6,SG:0,EU:2.7,US:3.4}},
  {c:'4820.10',n:'筆記本、手帳',cat:'其他',k:['筆記','手帳','本子'],r:{JP:0,KR:0,CN:5,SG:0,EU:0,US:0}},
  {c:'9503.00',n:'玩具',cat:'其他',k:['玩具','公仔','積木','拼圖'],r:{JP:0,KR:8,CN:0,SG:0,EU:0,US:0}},
  {c:'4911.91',n:'印刷品、明信片、海報',cat:'其他',k:['明信片','海報','貼紙','印刷'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}}
 ];
-const HS_SRC={JP:'https://www.customs.go.jp/english/tariff/',KR:'https://unipass.customs.go.kr/clip/index.do',CN:'http://www.customs.gov.cn/',SG:'https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/',EU:'https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en',US:'https://hts.usitc.gov/'};
+const HS_SRC={JP:'https://www.customs.go.jp/english/tariff/',KR:'https://unipass.customs.go.kr/clip/index.do',CN:'http://www.customs.gov.cn/',SG:'https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/',EU:'https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en',US:'https://hts.usitc.gov/'};
 const US301='https://www.tariffstool.com/tariffs-from-taiwan';
 function hsOf(p){
   const raw=P(p.id)||p;
@@ -1269,12 +1269,12 @@ function hsOf(p){
 /* 回傳 {d:稅率(小數), src, how}：自訂 > HS 稅率 > 類別估算 */
 function dutyOf(p,c){
   if(c==='TW')return {d:0,how:'國內銷售，不需關稅',src:''};
-  const raw=P(p.id)||p,ov=raw.dut?.[c],h=hsOf(p);
-  let d,how,src=HS_SRC[c];
+  const raw=P(p.id)||p,ov=raw.dut?.[c],h=hsOf(p),it=h&&vItem('tariff',h.c+'|'+c);
+  let d,how,src=it?.verified&&!/第三方/.test(it.by)?it.source:HS_SRC[c];
   if(ov!=null&&ov!==''&&!isNaN(+ov)){d=+ov/100;how='你自行輸入的稅率'}
-  else if(h&&h.r[c]!=null){d=h.r[c]/100;how=`HS ${h.c} 的 MFN 一般稅率`+(h.v?.includes(c)?'（已對照官方稅則）':'（參考值，報關前請查官方稅則）')}
+  else if(h&&h.r[c]!=null){const nm=(p.name||'')+(p.mat||''),al=(h.alt||[]).find(a=>a.r[c]!=null&&a.re.test(nm));d=(al?al.r[c]:h.r[c])/100;how=`HS ${h.c} 的 MFN 一般稅率`+(it?.verified?'（已對照稅則，報關前請再確認）':'（參考值，報關前請查官方稅則）')}
   else {d=GEO[c].duty[p.cat]??.05;how='沒有對應的 HS 稅則號列，用類別平均估算'}
-  if(c==='US'&&!(ov!=null&&ov!=='')){if(d<.1){d=.1;how+='；台灣貨品另有 Section 301 附加稅，總稅率至少 10%（2026 年 7 月起）'}else how+='；已高於 Section 301 的 10% 下限，不再加徵'}
+  if(c==='US'&&!(ov!=null&&ov!=='')){if(d<.1){d=.1;how+='；台灣貨品另有 Section 301 附加稅，總稅率至少 10%（2026 年 7 月起）'}else how+='；已達到 Section 301 的 10% 下限，不再加徵'}
   return {d,how,src};
 }
 
@@ -1350,7 +1350,7 @@ function renderHs(p){
    <div><label class="f" for="hsSel">HS 稅則號列（報關用）</label><select id="hsSel"><option value="">自動建議${!cur&&h?`：${h.c} ${h.n}`:'（找不到，請自己選）'}</option>${opts.map(x=>`<option value="${x.c}" ${!raw.hsOwn&&cur===x.c?'selected':''}>${x.c} ${x.n}</option>`).join('')}<option value="__own" ${raw.hsOwn?'selected':''}>自己輸入號列…</option></select>
    ${raw.hsOwn?`<input id="hsOwn" value="${esc(cur)}" placeholder="例如 3304.99" style="margin-top:6px">`:''}</div>
    <div><label class="f" for="dutyOv">${CTY[c]}關稅率 %（可自己改）</label><input id="dutyOv" type="number" step="any" inputmode="decimal" placeholder="${+(du.d*100).toFixed(1)}" value="${raw.dut?.[c]??''}"></div></div>
-   <p class="small" style="margin:8px 0 0">目前用 <b>${+(du.d*100).toFixed(1)}%</b>：${esc(du.how)}。${du.src?`<a class="src" href="${du.src}" target="_blank" rel="noopener">${CTY[c]}官方稅則查詢 ↗</a> ${h?vtag('tariff',h.c+'|'+c):''}`:''}${c==='US'?` <a class="src" href="${US301}" target="_blank" rel="noopener">美國對台附加稅說明 ↗</a>`:''}</p>`;
+   <p class="small" style="margin:8px 0 0">目前用 <b>${+(du.d*100).toFixed(1)}%</b>：${esc(du.how)}。${du.src?`<a class="src" href="${du.src}" target="_blank" rel="noopener">${CTY[c]}官方稅則查詢 ↗</a> ${h?vtag('tariff',h.c+'|'+c):''}`:''}${c==='US'?` <a class="src" href="${US301}" target="_blank" rel="noopener">美國對台附加稅說明 ↗</a>`:''}</p>${h&&vItem('tariff',h.c+'|'+c)?.note?`<p class="small mute" style="margin:4px 0 0">${esc(h.c)}：${esc(vItem('tariff',h.c+'|'+c).note)}</p>`:''}`;
   $('hsSel').addEventListener('change',e=>{const v=e.target.value;raw.hsOwn=v==='__own';raw.hs=raw.hsOwn?'':v;save();dbPush(raw);renderS4();if(raw.hsOwn)$('hsOwn')?.focus()});
   $('hsOwn')?.addEventListener('change',e=>{raw.hs=e.target.value.trim();save();dbPush(raw);renderS4()});
   $('dutyOv').addEventListener('change',e=>{raw.dut=raw.dut||{};raw.dut[c]=e.target.value;save();dbPush(raw);renderS4()});

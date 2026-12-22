@@ -550,37 +550,37 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6109.10|JP",
    "name": "棉質 T 恤（針織）（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_61.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "印花或色織 10.9%；素色 7.4%"
   },
   {
    "type": "tariff",
    "id": "6109.10|KR",
    "name": "棉質 T 恤（針織）（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6109101000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 13%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "6109.10|CN",
    "name": "棉質 T 恤（針織）（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/6109100000",
+   "verified": "2026-12-13",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "6109.10|SG",
    "name": "棉質 T 恤（針織）（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -595,46 +595,46 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6109.10|US",
    "name": "棉質 T 恤（針織）（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=6109.10",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
    "id": "6110.20|JP",
    "name": "棉質毛衣、帽 T（針織）（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_61.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "帽 T 與有刺繡、蕾絲或提花的 10.9%；其他棉針織衫 9.1%"
   },
   {
    "type": "tariff",
    "id": "6110.20|KR",
    "name": "棉質毛衣、帽 T（針織）（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6110200000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 13%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "6110.20|CN",
    "name": "棉質毛衣、帽 T（針織）（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/6110200090",
+   "verified": "2026-12-10",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "6110.20|SG",
    "name": "棉質毛衣、帽 T（針織）（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -649,46 +649,46 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6110.20|US",
    "name": "棉質毛衣、帽 T（針織）（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=6110.20",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "含亞麻 36% 以上為 5%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
    "id": "6302.60|JP",
    "name": "棉質毛巾、浴巾（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_63.htm",
+   "verified": "2026-12-21",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 7.4%"
   },
   {
    "type": "tariff",
    "id": "6302.60|KR",
    "name": "棉質毛巾、浴巾（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6302600000",
+   "verified": "2026-12-19",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 13%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "6302.60|CN",
    "name": "棉質毛巾、浴巾（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/6302601090",
+   "verified": "2026-11-04",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "6302.60|SG",
    "name": "棉質毛巾、浴巾（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -703,46 +703,46 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6302.60|US",
    "name": "棉質毛巾、浴巾（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=6302.60",
+   "verified": "2026-10-23",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
    "id": "4202.92|JP",
    "name": "布製提袋、包袋（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_42.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 8%"
   },
   {
    "type": "tariff",
    "id": "4202.92|KR",
    "name": "布製提袋、包袋（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4202922000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "4202.92|CN",
    "name": "布製提袋、包袋（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/4202920000",
+   "verified": "2026-12-21",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "4202.92|SG",
    "name": "布製提袋、包袋（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -757,10 +757,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4202.92|US",
    "name": "布製提袋、包袋（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=4202.92",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "人造纖維布面 17.6%；棉布面 6.3%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -775,28 +775,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3304.99|KR",
    "name": "保養品（乳液、精華、面膜）（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3304991000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 6.5%，低於基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "3304.99|CN",
    "name": "保養品（乳液、精華、面膜）（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/3304990049",
+   "verified": "2026-10-25",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "每件 15 元人民幣以上另有 15% 消費稅；官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "3304.99|SG",
    "name": "保養品（乳液、精華、面膜）（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -811,10 +811,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3304.99|US",
    "name": "保養品（乳液、精華、面膜）（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=3304.99",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -829,28 +829,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3305.10|KR",
    "name": "洗髮精（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3305100000",
+   "verified": "2026-12-15",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 5%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "3305.10|CN",
    "name": "洗髮精（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/3305100090",
+   "verified": "2026-11-23",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "3305.10|SG",
    "name": "洗髮精（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -865,10 +865,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3305.10|US",
    "name": "洗髮精（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=3305.10",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -883,28 +883,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3401.11|KR",
    "name": "香皂、手工皂（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3401111000",
+   "verified": "2026-12-05",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 6.5%，低於基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "3401.11|CN",
    "name": "香皂、手工皂（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/3401110090",
+   "verified": "2026-11-12",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "3401.11|SG",
    "name": "香皂、手工皂（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -919,10 +919,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3401.11|US",
    "name": "香皂、手工皂（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=3401.11",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -931,34 +931,34 @@ window.CG_SOURCES={
    "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
    "verified": "2026-12-19",
    "by": "日本海關官方稅則（2026-12-03 版）",
-   "note": "WTO 協定稅率"
+   "note": "烏龍茶 17%；紅茶 12%（WTO 協定稅率）"
   },
   {
    "type": "tariff",
    "id": "0902.30|KR",
    "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=0902300000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 40%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "0902.30|CN",
    "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/0902301000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "烏龍茶；官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "0902.30|SG",
    "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -973,10 +973,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.30|US",
    "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=0902.30",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -991,10 +991,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.10|KR",
    "name": "綠茶（小包裝 3 公斤以下）（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=0902100000",
+   "verified": "2026-12-18",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "配額外 513.6%；有配額推薦為 40%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1009,10 +1009,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.10|SG",
    "name": "綠茶（小包裝 3 公斤以下）（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1027,10 +1027,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.10|US",
    "name": "綠茶（小包裝 3 公斤以下）（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=0902.10",
+   "verified": "2026-10-25",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "調味綠茶為 6.4%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1045,28 +1045,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0901.21|KR",
    "name": "烘焙咖啡豆（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=0901210000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "0901.21|CN",
    "name": "烘焙咖啡豆（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/0901210000",
+   "verified": "2026-12-17",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "0901.21|SG",
    "name": "烘焙咖啡豆（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1081,10 +1081,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0901.21|US",
    "name": "烘焙咖啡豆（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=0901.21",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1099,28 +1099,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1704.90|KR",
    "name": "糖果、牛軋糖（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=1704902090",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "1704.90|CN",
    "name": "糖果、牛軋糖（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/1704900000",
+   "verified": "2026-11-15",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "1704.90|SG",
    "name": "糖果、牛軋糖（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1135,10 +1135,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1704.90|US",
    "name": "糖果、牛軋糖（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=1704.90",
+   "verified": "2026-10-23",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "零售糖果 1704.90.35；含高比例乳製品或糖的項目另計；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1153,28 +1153,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1905.90|KR",
    "name": "糕餅、鳳梨酥、餅乾（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=1905901090",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "糕點 8%；餅乾 5%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "1905.90|CN",
    "name": "糕餅、鳳梨酥、餅乾（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/1905900000",
+   "verified": "2026-12-01",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "1905.90|SG",
    "name": "糕餅、鳳梨酥、餅乾（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1189,10 +1189,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1905.90|US",
    "name": "糕餅、鳳梨酥、餅乾（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=1905.90",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "麵包、糕點、餅乾（1905.90.10）免稅；其他為 4.5%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1207,10 +1207,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2106.90|KR",
    "name": "保健食品、調製食品（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=2106909099",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1225,10 +1225,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2106.90|SG",
    "name": "保健食品、調製食品（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1243,10 +1243,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2106.90|US",
    "name": "保健食品、調製食品（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=2106.90",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "2106.90.99 其他調製食品；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1261,28 +1261,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2103.90|KR",
    "name": "醬料、調味料（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=2103909090",
+   "verified": "2026-12-18",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "2103.90|CN",
    "name": "醬料、調味料（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/2103909000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "其他調味品；官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "2103.90|SG",
    "name": "醬料、調味料（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1297,10 +1297,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2103.90|US",
    "name": "醬料、調味料（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=2103.90",
+   "verified": "2026-10-23",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "2103.90.90；魚露免稅；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1315,10 +1315,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6912.00|KR",
    "name": "陶瓷餐具、杯子（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6912001010",
+   "verified": "2026-12-20",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1333,10 +1333,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6912.00|SG",
    "name": "陶瓷餐具、杯子（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1351,10 +1351,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6912.00|US",
    "name": "陶瓷餐具、杯子（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=6912.00",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "馬克杯 10%；其他餐具依價位 4.5–9.8%；旅館餐廳用 28%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1369,10 +1369,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4602.11|KR",
    "name": "竹編製品（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4602119000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1387,10 +1387,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4602.11|SG",
    "name": "竹編製品（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1405,10 +1405,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4602.11|US",
    "name": "竹編製品（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=4602.11",
+   "verified": "2026-10-20",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "竹製編結品其他類；竹籃 10%、藤柳編免稅；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1423,10 +1423,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4419.90|KR",
    "name": "木製餐具、廚具（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4419909000",
+   "verified": "2026-12-16",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1441,10 +1441,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4419.90|SG",
    "name": "木製餐具、廚具（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1459,10 +1459,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4419.90|US",
    "name": "木製餐具、廚具（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=4419.90",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "叉匙為 5.3%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1477,28 +1477,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3924.10|KR",
    "name": "塑膠餐具、廚房用品（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3924100000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 6.5%，低於基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "3924.10|CN",
    "name": "塑膠餐具、廚房用品（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/3924100000",
+   "verified": "2026-11-23",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "3924.10|SG",
    "name": "塑膠餐具、廚房用品（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1513,10 +1513,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3924.10|US",
    "name": "塑膠餐具、廚房用品（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=3924.10",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "盤、杯、碗為 6.5%；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1531,10 +1531,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8504.40|KR",
    "name": "充電器、電源供應器（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=8504403010",
+   "verified": "2026-12-17",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1549,10 +1549,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8504.40|SG",
    "name": "充電器、電源供應器（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1567,10 +1567,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8504.40|US",
    "name": "充電器、電源供應器（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=8504.40",
+   "verified": "2026-10-27",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1585,28 +1585,28 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8518.30|KR",
    "name": "耳機（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=8518309000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
    "id": "8518.30|CN",
    "name": "耳機（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/8518300000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
   },
   {
    "type": "tariff",
    "id": "8518.30|SG",
    "name": "耳機（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1621,10 +1621,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8518.30|US",
    "name": "耳機（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=8518.30",
+   "verified": "2026-10-27",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1639,10 +1639,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8507.60|KR",
    "name": "鋰電池、行動電源（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=8507609000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1657,10 +1657,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8507.60|SG",
    "name": "鋰電池、行動電源（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1675,10 +1675,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8507.60|US",
    "name": "鋰電池、行動電源（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=8507.60",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1693,10 +1693,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4820.10|KR",
    "name": "筆記本、手帳（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4820100000",
+   "verified": "2026-12-12",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1711,10 +1711,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4820.10|SG",
    "name": "筆記本、手帳（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1729,10 +1729,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4820.10|US",
    "name": "筆記本、手帳（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=4820.10",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "筆記本、日記本（4820.10.20）；台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1747,10 +1747,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "9503.00|KR",
    "name": "玩具（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=9503003911",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1765,10 +1765,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "9503.00|SG",
    "name": "玩具（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1783,10 +1783,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "9503.00|US",
    "name": "玩具（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=9503.00",
+   "verified": "2026-10-24",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
@@ -1801,10 +1801,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4911.91|KR",
    "name": "印刷品、明信片、海報（KR）",
-   "source": "https://unipass.customs.go.kr/clip/index.do",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4911919000",
+   "verified": "2026-12-18",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
   },
   {
    "type": "tariff",
@@ -1819,10 +1819,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4911.91|SG",
    "name": "印刷品、明信片、海報（SG）",
-   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
   },
   {
    "type": "tariff",
@@ -1837,10 +1837,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4911.91|US",
    "name": "印刷品、明信片、海報（US）",
-   "source": "https://hts.usitc.gov/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://hts.usitc.gov/search?query=4911.91",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
   },
   {
    "type": "tariff",
