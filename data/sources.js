@@ -37,10 +37,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "eu-eudr",
    "name": "歐盟零毀林法規（EUDR）",
-   "source": "https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation",
-   "verified": "2026-12-20",
-   "by": "歐盟執委會 Access2Markets 公告＋產業媒體",
-   "note": "大型業者 2026-12-30、中小企業 2027-06-30 適用；歐盟仍可能再調整"
+   "source": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2023/1115、2025/2650、2026/2102",
+   "note": "由第一個把商品放上歐盟市場的業者申報；歐盟仍可能再調整"
   },
   {
    "type": "rule",
@@ -65,9 +65,9 @@ window.CG_SOURCES={
    "id": "us-lacey",
    "name": "雷斯法案（Lacey Act）申報",
    "source": "https://www.aphis.usda.gov/plant-imports/lacey-act",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "verified": "2026-12-19",
+   "by": "美國農業部 APHIS 官網",
+   "note": "2024 年 12 月起，家具、廚具等第七階段商品也要申報"
   },
   {
    "type": "rule",
@@ -82,28 +82,28 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "jp-fiber",
    "name": "家庭用品品質表示法：纖維組成標示",
-   "source": "https://www.caa.go.jp/policies/policy/representation/household_goods/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html",
+   "verified": "2026-12-22",
+   "by": "日本消費者廳：家庭用品品質表示法 纖維製品問答",
+   "note": "用黏膠法做的竹纖維寫「レーヨン」；用機械法直接從竹子取的寫「植物繊維（竹）」"
   },
   {
    "type": "rule",
    "id": "jp-pmd",
    "name": "藥機法：化妝品製造販賣業",
-   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.jetro.go.jp/world/qa/04M-010768.html",
+   "verified": "2026-12-22",
+   "by": "日本貿易振興機構 JETRO：化妝品進口手續",
+   "note": "JETRO 頁面最後更新 2025 年 8 月"
   },
   {
    "type": "rule",
    "id": "jp-food",
    "name": "食品衛生法：食品等輸入申報",
-   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/yunyu_kanshi/index.html",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html",
+   "verified": "2026-12-21",
+   "by": "日本厚生勞動省：食品等進口手續（食品衛生法第 27 條）",
+   "note": "餐具、容器包裝和嬰幼兒玩具也要申報"
   },
   {
    "type": "rule",
@@ -127,36 +127,36 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "jp-epr",
    "name": "容器包装リサイクル法（包材回收）",
-   "source": "https://www.env.go.jp/recycle/yoki/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.jcpra.or.jp/law/duty/specified/",
+   "verified": "2026-12-22",
+   "by": "日本容器包裝回收協會：義務對象",
+   "note": "進口商以員工 5 人以下且年營業額 7,000 萬日圓以下為免除門檻"
   },
   {
    "type": "rule",
    "id": "jp-claim",
    "name": "景品表示法：避免誇大綠色用語",
-   "source": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation",
+   "verified": "2026-12-21",
+   "by": "日本消費者廳：景品表示法的標示規範",
+   "note": "主管機關可以要求提出合理根據，提不出來就視為不實標示"
   },
   {
    "type": "rule",
    "id": "eu-gpsr",
    "name": "一般產品安全法規（GPSR）：歐盟負責人",
    "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2023/988 第 2、16、19、52 條",
+   "note": "食品不適用 GPSR"
   },
   {
    "type": "rule",
    "id": "eu-tex",
    "name": "紡織品標示規則 1007/2011＋REACH",
    "source": "https://eur-lex.europa.eu/eli/reg/2011/1007/oj",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1007/2011 第 14–16 條；偶氮染料見 REACH 附件十七第 43 項",
    "note": ""
   },
   {
@@ -164,8 +164,8 @@ window.CG_SOURCES={
    "id": "eu-cos",
    "name": "化妝品法規 1223/2009",
    "source": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1223/2009 第 4、10、13 條",
    "note": ""
   },
   {
@@ -173,8 +173,8 @@ window.CG_SOURCES={
    "id": "eu-food",
    "name": "食品資訊法規 1169/2011",
    "source": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1169/2011 第 9、15 條；複合食品見 2022/2292 第 20–22 條",
    "note": ""
   },
   {
@@ -182,8 +182,8 @@ window.CG_SOURCES={
    "id": "eu-ce",
    "name": "CE（LVD／EMC 指令）＋WEEE",
    "source": "https://eur-lex.europa.eu/eli/dir/2014/53/oj",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2014/53（無線）、2014/35（低電壓）、2014/30（電磁相容）、2012/19（WEEE）第 16–17 條",
    "note": ""
   },
   {
@@ -191,8 +191,8 @@ window.CG_SOURCES={
    "id": "eu-fc",
    "name": "食品接觸材料法規 1935/2004",
    "source": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1935/2004 第 16 條；陶瓷的鉛鎘聲明見 2005/31/EC",
    "note": ""
   },
   {
@@ -209,8 +209,8 @@ window.CG_SOURCES={
    "id": "eu-claim",
    "name": "反漂綠規定（ECGT 指令）",
    "source": "https://eur-lex.europa.eu/eli/dir/2024/825/oj",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：指令 2024/825 附件與第 4 條",
    "note": ""
   },
   {
@@ -236,27 +236,27 @@ window.CG_SOURCES={
    "id": "us-mocra",
    "name": "化妝品法規現代化法（MoCRA）",
    "source": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra",
-   "verified": null,
-   "by": "",
+   "verified": "2026-12-22",
+   "by": "FDA 官網",
    "note": ""
   },
   {
    "type": "rule",
    "id": "us-fda",
    "name": "FDA 食品工廠登錄＋事前通報",
-   "source": "https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/registration-food-facilities-and-other-submissions",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H",
+   "verified": "2026-12-21",
+   "by": "美國聯邦法規 21 CFR 1 Subpart H；事前通報見 FDA 官網",
+   "note": "登錄免費；每逢雙數年 10 月 1 日到 12 月 31 日要更新"
   },
   {
    "type": "rule",
    "id": "us-fcc",
    "name": "FCC Part 15B（SDoC）",
-   "source": "https://www.fcc.gov/engineering-technology/laboratory-division/general/equipment-authorization",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15",
+   "verified": "2026-10-26",
+   "by": "美國聯邦法規 47 CFR 15.101、15.201",
+   "note": "不發射電波的可選 SDoC 或認證；發射電波的要認證"
   },
   {
    "type": "rule",
@@ -547,6 +547,78 @@ window.CG_SOURCES={
    "note": ""
   },
   {
+   "type": "rule",
+   "id": "eu-cosclaim",
+   "name": "化妝品宣稱規範（歐盟）",
+   "source": "https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：655/2013；防曬標示見建議 2006/647/EC",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-duty",
+   "name": "關稅：小額包裹每項 3 歐元",
+   "source": "https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：理事會規則 2026/382 第 1、2 條",
+   "note": "每項是指同一種商品，不是每一件；IOSS 或郵政以外的包裹照一般稅率"
+  },
+  {
+   "type": "rule",
+   "id": "tw-spcos",
+   "name": "特定用途化粧品：查驗登記",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-quasi",
+   "name": "醫藥部外品承認",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-func",
+   "name": "機能性化粧品（기능성화장품）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-spcos",
+   "name": "特殊化妝品註冊",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-otc",
+   "name": "防曬產品屬 OTC 藥品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-cosclaim",
+   "name": "化妝品功效宣稱（新加坡）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
    "type": "tariff",
    "id": "6109.10|JP",
    "name": "棉質 T 恤（針織）（JP）",
@@ -586,10 +658,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6109.10|EU",
    "name": "棉質 T 恤（針織）（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 12%"
   },
   {
    "type": "tariff",
@@ -640,10 +712,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6110.20|EU",
    "name": "棉質毛衣、帽 T（針織）（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 12%"
   },
   {
    "type": "tariff",
@@ -694,10 +766,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6302.60|EU",
    "name": "棉質毛巾、浴巾（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 12%"
   },
   {
    "type": "tariff",
@@ -748,10 +820,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4202.92|EU",
    "name": "布製提袋、包袋（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "布面 2.7%；塑膠布面 9.7%"
   },
   {
    "type": "tariff",
@@ -802,10 +874,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3304.99|EU",
    "name": "保養品（乳液、精華、面膜）（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -856,10 +928,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3305.10|EU",
    "name": "洗髮精（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -874,10 +946,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3401.11|JP",
    "name": "香皂、手工皂（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_34.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
   },
   {
    "type": "tariff",
@@ -910,10 +982,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3401.11|EU",
    "name": "香皂、手工皂（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -964,10 +1036,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.30|EU",
    "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -1018,10 +1090,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.10|EU",
    "name": "綠茶（小包裝 3 公斤以下）（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "綠茶 3.2%"
   },
   {
    "type": "tariff",
@@ -1072,10 +1144,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0901.21|EU",
    "name": "烘焙咖啡豆（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "未去咖啡因 7.5%"
   },
   {
    "type": "tariff",
@@ -1126,10 +1198,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1704.90|EU",
    "name": "糖果、牛軋糖（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "9% 是基本部分，另加農業成分稅（看含糖、乳脂和澱粉量），上限約 18.7% 再加糖附加稅"
   },
   {
    "type": "tariff",
@@ -1144,10 +1216,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1905.90|JP",
    "name": "糕餅、鳳梨酥、餅乾（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_19.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "鳳梨酥、蛋糕等加糖糕餅 25.5%；加糖餅乾 15%；仙貝、米果 34%；不加糖的稅率較低"
   },
   {
    "type": "tariff",
@@ -1180,10 +1252,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "1905.90|EU",
    "name": "糕餅、鳳梨酥、餅乾（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "9% 是基本部分，另加農業成分稅（看含糖、乳脂和澱粉量），上限約 20.7–24.2% 再加附加稅"
   },
   {
    "type": "tariff",
@@ -1198,10 +1270,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2106.90|JP",
    "name": "保健食品、調製食品（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_21.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "不加糖 15%；加糖 23.8%；以維生素為主的營養補充品 12.5%；含米麥超過 30% 或乳成分高的另計"
   },
   {
    "type": "tariff",
@@ -1234,10 +1306,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2106.90|EU",
    "name": "保健食品、調製食品（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "幾乎不含糖、澱粉、乳脂的 12.8%；其他為 9% 加農業成分稅"
   },
   {
    "type": "tariff",
@@ -1252,10 +1324,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2103.90|JP",
    "name": "醬料、調味料（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_21.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "醬料 7.2%；調味粉等其他調味品 10.5%；美乃滋 12.8%"
   },
   {
    "type": "tariff",
@@ -1288,10 +1360,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2103.90|EU",
    "name": "醬料、調味料（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "其他醬料與調味料 7.7%"
   },
   {
    "type": "tariff",
@@ -1342,10 +1414,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6912.00|EU",
    "name": "陶瓷餐具、杯子（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "陶器依材質 5–9%；瓷器屬 6911.10，為 12%"
   },
   {
    "type": "tariff",
@@ -1396,10 +1468,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4602.11|EU",
    "name": "竹編製品（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 3.7%"
   },
   {
    "type": "tariff",
@@ -1414,10 +1486,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4419.90|JP",
    "name": "木製餐具、廚具（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_44.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 2.7%；免洗筷 4.7%"
   },
   {
    "type": "tariff",
@@ -1450,10 +1522,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4419.90|EU",
    "name": "木製餐具、廚具（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -1468,10 +1540,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3924.10|JP",
    "name": "塑膠餐具、廚房用品（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_39.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 3.9%"
   },
   {
    "type": "tariff",
@@ -1504,10 +1576,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3924.10|EU",
    "name": "塑膠餐具、廚房用品（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 6.5%"
   },
   {
    "type": "tariff",
@@ -1522,10 +1594,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8504.40|JP",
    "name": "充電器、電源供應器（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_85.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
   },
   {
    "type": "tariff",
@@ -1558,10 +1630,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8504.40|EU",
    "name": "充電器、電源供應器（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -1576,10 +1648,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8518.30|JP",
    "name": "耳機（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_85.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
   },
   {
    "type": "tariff",
@@ -1612,10 +1684,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8518.30|EU",
    "name": "耳機（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -1630,10 +1702,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8507.60|JP",
    "name": "鋰電池、行動電源（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_85.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
   },
   {
    "type": "tariff",
@@ -1666,10 +1738,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8507.60|EU",
    "name": "鋰電池、行動電源（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 2.7%"
   },
   {
    "type": "tariff",
@@ -1684,10 +1756,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4820.10|JP",
    "name": "筆記本、手帳（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_48.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
   },
   {
    "type": "tariff",
@@ -1720,10 +1792,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4820.10|EU",
    "name": "筆記本、手帳（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -1774,10 +1846,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "9503.00|EU",
    "name": "玩具（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "塑膠玩具、玩偶、填充玩具、成套玩具 4.7%；木製玩具免稅"
   },
   {
    "type": "tariff",
@@ -1828,10 +1900,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4911.91|EU",
    "name": "印刷品、明信片、海報（EU）",
-   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
   },
   {
    "type": "tariff",
@@ -1963,10 +2035,10 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "eu",
    "name": "EU Ecolabel 歐盟生態標章",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://eur-lex.europa.eu/eli/reg/2013/782/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：782/2013（EU Ecolabel 收費）",
+   "note": "這是官方規費；檢測、查核和顧問費是估算"
   },
   {
    "type": "labelfee",
