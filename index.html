@@ -190,7 +190,6 @@ details.fold>summary{display:flex;align-items:center;min-height:44px;cursor:poin
 .chkg{border-bottom:1px solid var(--line)}
 .top3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:20px}
 .top3 h3{margin:0}
-#labAll{margin-top:16px}
 @media(max-width:600px){details.sec>summary{padding:12px 14px}details.sec>summary .sv{margin-left:21px;flex-basis:100%;text-align:left}details.sec>.in{padding:14px}}
 .side a.brand{color:var(--ink);text-decoration:none}.side .brand .bh{display:none}
 /* ---------- 首頁 ---------- */
@@ -244,7 +243,7 @@ body:not([data-view="home"]) .home{display:none}
 .toc h2{font-size:17px;margin:0 0 10px}
 .toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
 .toc li{padding:8px 12px;background:var(--bg);border-radius:8px;font-size:14px}
-#report,#how,#limits{scroll-margin-top:88px}
+#report,#how,#limits{scroll-margin-top:88px}#labBack,#labTop{scroll-margin-top:130px}#labBack[hidden]{display:none}
 .hsec{max-width:1240px;margin:0 auto;padding:72px 0 0}
 .hsec h2{font-size:clamp(24px,3vw,32px);line-height:1.25;margin:0 0 6px}
 .hsec .sub{color:var(--mute);margin:0 0 20px}
@@ -490,13 +489,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
-  <div class="top3"><h3>最推薦的 3 項</h3><span class="small mute">依適合程度排序，同樣適合的先列費用低的</span></div>
+  <div class="top3" id="labTop"><h3>適合的認證標章（<span id="labN"></span> 項）</h3><span class="small mute">依適合程度排序，同樣適合的先列費用低的</span></div>
+  <div class="chips" id="ltype" style="margin-top:12px"></div>
   <div class="labels" id="labels"></div>
-  <details class="how" id="labAll"><summary>看全部 <span id="labN"></span> 項認證，可依類型篩選</summary>
-    <div class="chips" id="ltype" style="margin-top:12px"></div>
-    <div class="labels" id="labelsAll"></div>
-  </details>
   <p class="small mute" style="margin-top:10px">費用是第一次取得認證的參考行情，包含規費、檢測與稽核，不含顧問費；多數認證每年還有年費或追蹤稽核。實際金額請以驗證機構報價為準。</p>
+  <div class="row" id="labBack" style="justify-content:space-between;margin-top:18px"><b id="labPick"></b><button id="labUp">↑ 回標章清單換一個</button></div>
   <div id="labDetail"></div>
   </div>
   <div class="nav2"><button data-go="2">← 回第 2 步</button><button class="pri" data-go="4">下一步：產出上架文案和運費 →</button></div>
@@ -640,7 +637,7 @@ const PROF={
  含電池:[250,6,12,1200,.45,3],'不含電池（充電器、線材等）':[150,5,12,600,.4,1.5],'無線（藍牙、無線充電）':[120,7,12,1500,.45,2.5],
  陶瓷:[600,4,10,900,.35,1.5],竹木:[400,3,10,700,.35,.6],藍染與布作:[200,4,10,900,.35,1],紙品與文具:[250,2,10,300,.35,.4],飾品與金工:[30,3,12,980,.3,.3],插畫與周邊小物:[60,2,10,200,.3,.2],玩具:[400,4,12,700,.4,1.2]};
 /* 沒選細類時，用商品名稱猜細類（只在同一個類別裡找） */
-const SUBKW=[[/茶|咖啡|可可/,'茶與咖啡'],[/膠原|益生菌|酵素|保健|錠|魚油|葉黃素/,'保健食品'],[/酥|餅|糖|醬|麵|捲|果乾|蜜餞|罐頭|零食/,'加工食品'],[/果汁|飲|酒|汽水/,'飲料'],[/肉|魚|蝦|蟹|干貝|烏魚子/,'肉品與水產'],[/米|水果|蔬菜|芒果|鳳梨|香蕉|蛋$/,'生鮮農產'],
+const SUBKW=[[/手拉坏|陶藝|陶瓷|花器/,'陶瓷'],[/(茶|咖啡)(碗|杯|壺|具|盤|匙)/,'餐廚用品（會接觸食品）'],[/茶|咖啡|可可/,'茶與咖啡'],[/膠原|益生菌|酵素|保健|錠|魚油|葉黃素/,'保健食品'],[/酥|餅|糖|醬|麵|捲|果乾|蜜餞|罐頭|零食/,'加工食品'],[/果汁|飲|酒|汽水/,'飲料'],[/肉|魚|蝦|蟹|干貝|烏魚子/,'肉品與水產'],[/米|水果|蔬菜|芒果|鳳梨|香蕉|蛋$/,'生鮮農產'],
  [/防曬|美白|染髮|止汗/,'特定用途化粧品（防曬、染髮、美白等）'],[/皂|洗髮|沐浴|洗手/,'清潔用品（香皂、洗髮、沐浴）'],[/乳|霜|精華|面膜|化妝水|保養|精油|唇/,'一般化粧品'],
  [/毛巾|浴巾|寢具|床|被|枕/,'毛巾與寢具'],[/機能|涼感|排汗|防潑水/,'機能布料'],[/包|袋|帽|圍巾|襪/,'包袋與配件'],[/t恤|衣|褲|裙|外套|tee/,'服飾'],
  [/杯|碗|盤|筷|鍋|餐具|砧板|保鮮/,'餐廚用品（會接觸食品）'],[/桌|椅|櫃|架|家具/,'家具與木製品'],[/收納|清潔|刷|拖把/,'清潔與收納用具'],
@@ -1237,10 +1234,11 @@ function renderS3(){
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
-  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='大約金額'?'官方網站':'來源'} ↗</a>`:''} ${vtag('labelfee',l.id)}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
-  $('labels').innerHTML=AL.slice(0,3).map(card).join('')||none;
-  $('labelsAll').innerHTML=L.map(card).join('')||none;$('labN').textContent=AL.length;$('labAll').hidden=AL.length<=3;
+  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span>${top.includes(l.id)?'<span class="pill p-grn">最推薦</span>':''}</div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='大約金額'?'官方網站':'來源'} ↗</a>`:''} ${vtag('labelfee',l.id)}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  const top=AL.slice(0,3).map(l=>l.id);
+  $('labels').innerHTML=L.map(card).join('')||none;$('labN').textContent=AL.length;
   const l=L.find(x=>x.id===S.label);
+  $('labBack').hidden=!l;$('labPick').textContent=l?`已選：${l.name}`:'';
   if(!l){$('labDetail').innerHTML='';return}
   const fe=feeOf(l),sb=subsFor(l),sr=sb.filter(s=>s.rate).sort((a,b)=>b.rate-a.rate)[0];
   const subHtml=fold('sub',`<h3>費用與補助</h3><span class="sv">${sr?`補助後約 ${ntR(l.cost,1-sr.rate)}`:`NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}`}</span>`,`<div class="in">
@@ -1283,7 +1281,8 @@ ${who}
 ${co}`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){S.ltype=t.dataset.lt;S.label=null;renderS3();save()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save();$('labBack').scrollIntoView({block:'start'})}});
+$('labUp').addEventListener('click',()=>$('labTop').scrollIntoView({block:'start'}));
 
 /* ---------- step 4 ---------- */
 const GEO={
@@ -1509,7 +1508,7 @@ function renderS4(){
 }
 function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?'已有文案':'還沒寫'}
 for(const id of['outTitle','outBullets'])$(id).addEventListener('input',copySumUpd);
-const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t);
+const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t)||(t==='食品接觸'&&p.cat==='文創商品'&&/杯|碗|盤|碟|壺|筷|餐具|茶具|酒器/.test((p.name||'').replace(/杯墊|杯套/g,'')));
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
 $('brandEn').addEventListener('input',()=>{S.brandEn=$('brandEn').value;save()});
 $('feat').addEventListener('input',()=>{const r=P(curP().id);r.feat=$('feat').value;save();dbPush(r)});
