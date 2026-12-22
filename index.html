@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrossGreen BI</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/logo-512.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
 <meta name="claude:search" content="CrossGreen BI 是幫台灣電商賣家做跨境出口體檢的四步工具：直接在頁面上填商品名稱、類別、售價、成本和月銷量，算出扣完廣告、抽成、運費和退貨後的真實毛利與碳排；再檢查日本、歐盟、美國的法規紅黃綠燈，推薦綠色標章並產生英文詢問信，最後用 AI 產出日文或英文上架文案，並比較三種寄送方式的每件成本。類似毛利計算機、合規檢查清單與物流報價比較器。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f6f8f6,#0b1611);--ink:light-dark(#11211b,#e6f1e9);--mute:light-dark(#5b6b63,#94ad9f);
---soft:light-dark(#e8f3ee,#16271f);--line:light-dark(#e1e8e3,#25392e);--card:light-dark(#ffffff,#12211a);
---g:light-dark(#14603f,#4fd08a);--g2:light-dark(#0b4a34,#2fa86a);--deep:#0d3b2b;--sky:light-dark(#1b7fa6,#5cc3e8);--sun:#f6c445;
+--bg:light-dark(#f5f9f7,#0a1614);--ink:light-dark(#0f201b,#e4f2ec);--mute:light-dark(#55695f,#9fb8ad);
+--soft:light-dark(#e5f4ee,#14302a);--line:light-dark(#dde9e4,#21403a);--card:light-dark(#ffffff,#10211d);
+--g:light-dark(#0F7A62,#45D49A);--g2:light-dark(#0C5A4A,#7fe0b6);--deep:#0A3F35;--leaf:#38C473;--teal:#1E977C;--onG:light-dark(#fff,#0a1614);--sky:light-dark(#1b7fa6,#5cc3e8);--sun:#f6c445;
 --yel:#f6c445;--yelink:#0f2a1f;
 --red:light-dark(#c8321f,#ff7a68);--redbg:light-dark(#fde8e4,#3a1d19);--amb:light-dark(#9a6200,#f3b84a);--ambbg:light-dark(#fff3d6,#3a2d12);
 --grn:light-dark(#1d7a45,#5fd391);--grnbg:light-dark(#dff3e6,#153020)}
@@ -26,21 +29,21 @@ p{margin:.5em 0}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 .mute{color:var(--mute)}.small{font-size:13.5px}
 button,.btn{font:inherit;font-weight:700;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:10px 20px;min-height:44px;cursor:pointer}
-button,.btn{border-color:var(--g);color:var(--g2)}button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:#fff}button.pri:hover{background:var(--g2)}
+button,.btn{border-color:var(--g);color:var(--g2)}button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:var(--onG)}button.pri:hover{background:var(--g2)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
 label.f{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
-header{padding:40px 0 34px;color:#eaf6ee;background:radial-gradient(120% 90% at 85% 20%,#1f7a4c 0,#0d3b2b 55%,#082a1e 100%)}
+header{padding:40px 0 34px;color:#eaf6ee;background:radial-gradient(120% 90% at 85% 20%,#1f7a4c 0,#0A3F35 55%,#082a1e 100%)}
 header .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
 header .lead{color:#c5e2d0}header .small.mute{color:#a6c9b4}
-header button{border-color:#bfe8cf;color:#eaf6ee}header button.pri{background:#f6c445;border-color:#f6c445;color:#0d3b2b}header button.pri:hover{background:#ffd76a}
+header button{border-color:#bfe8cf;color:#eaf6ee}header button.pri{background:#f6c445;border-color:#f6c445;color:#0A3F35}header button.pri:hover{background:#ffd76a}
 .brandline{display:flex;align-items:center;gap:8px}.brandline svg{width:26px;height:26px}
 header .brandline{color:#bfe8cf}
 .esg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.esg span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 14px 5px 6px;font-size:14px;font-weight:600}
-.esg b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;color:#0d3b2b}
+.esg b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;color:#0A3F35}
 .hero svg.art{width:100%;height:auto;max-height:340px}
 @media(max-width:700px){header .hero{grid-template-columns:1fr}.hero svg.art{max-height:200px;order:-1}}
 .brandline{font-weight:800;letter-spacing:.02em;margin-bottom:10px}
@@ -57,7 +60,7 @@ section.step{display:none;padding:26px 0 40px}section.step.on{display:block}
 .grid{display:grid;gap:12px}
 .kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:18px 0}
 .kpi{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;position:relative;overflow:hidden}.kpi .ic{position:absolute;right:12px;top:12px;width:30px;height:30px;opacity:.9}
-.kpi.hot{background:linear-gradient(135deg,#0d3b2b,#1d8a4e);color:#fff;border-color:transparent}.kpi.co2{background:linear-gradient(135deg,var(--grnbg),var(--card));}
+.kpi.hot{background:linear-gradient(135deg,#0A3F35,#1E977C);color:#fff;border-color:transparent}.kpi.co2{background:linear-gradient(135deg,var(--grnbg),var(--card));}
 .kpi .l{font-weight:700;font-size:14px;opacity:.75}
 .kpi .v{font-size:clamp(26px,4vw,34px);font-weight:800;line-height:1.15;margin:4px 0}
 .kpi .d{font-size:14px;font-weight:700}
@@ -90,7 +93,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--g);min-h
 .score{background:linear-gradient(135deg,var(--grnbg),var(--card));border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
 .score .big{font-size:44px;font-weight:800;line-height:1}
 .meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,#f6c445,#1d8a4e)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#f6c445,#1E977C)}
 .chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
 .dot{width:20px;height:20px;border-radius:50%;margin-top:3px}
 .d-red{background:var(--red)}.d-amb{background:#e7a614}.d-grn{background:#2aa35b}
@@ -107,7 +110,7 @@ pre.copy{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:
 .ships{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:14px}
 .ship .price{font-size:36px;font-weight:800;line-height:1.1;margin:8px 0}
 .ship{border-top:5px solid var(--sky)}.ship.best{background:#fff6d8;color:#0f2a1f;border-color:#f6c445}
-.ship.best .pill{background:#0d3b2b;color:#f6c445}
+.ship.best .pill{background:#0A3F35;color:#f6c445}
 .ship.best .mute,.ship.best .warn{color:#5a4a10}.ship.best .warn{background:#ffecb0}
 .nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
 details.how{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
@@ -132,19 +135,19 @@ dialog::backdrop{background:rgba(10,14,18,.55)}
 textarea.out{font:15px/1.7 "Noto Sans TC","Hiragino Sans",Manrope,sans-serif;background:var(--soft);border:1.5px solid transparent;min-height:60px;margin-top:8px}
 textarea.out:focus{border-color:var(--line)}
 .empty{background:var(--soft);border-radius:18px;padding:22px;text-align:center}
-footer{background:#0d3b2b;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;margin-top:30px}
+footer{background:#0A3F35;color:#a6c9b4;padding:24px 0 44px;font-size:13.5px;margin-top:30px}
 
 /* ---------- 工作台版面（左側流程欄＋上方工具列） ---------- */
 h1,h2,h3{font-family:"Plus Jakarta Sans","Noto Sans TC",sans-serif;font-weight:800}
 h2{color:var(--ink);font-size:clamp(22px,3vw,28px)}
 .mono,.kpi .v,.ship .price,.score .big,.prod .num b{font-family:"JetBrains Mono","Noto Sans TC",monospace;letter-spacing:-.02em}
 button,.btn{border-radius:10px;border-width:1.5px;border-color:var(--line);color:var(--ink);background:var(--card);font-weight:600;padding:9px 16px;min-height:42px}
-button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:#fff}button.pri:hover{background:var(--g2)}
+button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:var(--onG)}button.pri:hover{background:var(--g2)}
 .card,.kpi,.score,.prod{border-radius:16px;border:1px solid var(--line)}
 .app{display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .side .brand{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);font:800 17px "Plus Jakarta Sans",sans-serif}
-.side .brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#14392b}.side .brand svg{width:20px;height:20px}
+.side .brand img{display:block;height:30px;width:auto;flex:none}.side .brand span{color:var(--ink);letter-spacing:-.01em}
 .side .lbl{font-size:12px;font-weight:600;color:var(--mute);padding:20px 22px 8px;letter-spacing:.04em}
 .side nav{position:static;background:none;backdrop-filter:none;border:0}
 .steps{display:flex!important;flex-direction:column;gap:4px;padding:0 12px!important}
@@ -160,45 +163,234 @@ button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:#fff}button.
 .side select{min-height:38px;padding:6px 10px;font-size:14px;border-radius:10px}
 .side .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .side .cgrid button{min-height:32px;padding:4px 6px;font-size:13px;border:0;background:var(--bg);border-radius:8px;font-weight:600}
-.side .cgrid button.on{background:#14392b;color:#fff}
+.side .cgrid button.on{background:#0A3F35;color:#fff}
 .side .foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 20px;font-size:12px;color:var(--mute);line-height:1.6}
 .topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 32px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .crumb{font-size:14px;color:var(--mute)}.crumb b{color:var(--ink);font-weight:600;margin-left:6px}
 .tlinks{display:flex;gap:4px;flex-wrap:wrap}.tlinks button{border:0;background:none;font-size:13.5px;font-weight:500;min-height:36px;padding:6px 10px}
 .topbar .pri{min-height:36px;padding:6px 14px;font-size:14px}
 .mainc .wrap{max-width:1040px;padding:0 32px}
-.herox{position:relative;margin:28px 32px 0;max-width:976px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);min-height:290px}
-.herox img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;opacity:.95}
-.herox::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--card) 38%,color-mix(in srgb,var(--card) 70%,transparent) 60%,transparent 85%);pointer-events:none}
-.herox .in{position:relative;z-index:1;padding:34px 34px 30px;max-width:620px}
-.herox .eb{font-size:12.5px;font-weight:700;color:var(--g);letter-spacing:.03em}
-.herox h1{font-size:clamp(26px,3.2vw,34px);margin:8px 0 10px;line-height:1.25}
-.herox p{color:var(--mute);font-size:15px}
-.herox .note{font-size:12.5px}
-body:not([data-step="1"]) .herox{display:none}
+/* ---------- 收合區塊：重點先看，細節點開 ---------- */
+:is(details.how,details.more,details.sec,details.fold)>summary{list-style:none}
+:is(details.how,details.more,details.sec,details.fold)>summary::-webkit-details-marker{display:none}
+:is(details.how,details.more,details.sec,details.fold)>summary::before{content:'';display:inline-block;flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 12px 2px 2px;transition:transform .15s ease-out}
+:is(details.how,details.more,details.sec,details.fold)[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+details.sec{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:14px}
+details.sec>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 16px;min-height:60px;cursor:pointer;border-radius:16px}
+details.sec>summary:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+details.sec>summary::before{margin-right:0}details.sec>summary h3{margin:0;font-size:17px}
+details.sec>summary .sv{margin-left:auto;font-weight:700;font-size:15px;color:var(--g2);text-align:right;text-wrap:pretty}
+details.sec>summary .sv.bad{color:var(--amb)}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
+details.sec>.in{padding:16px 16px 18px}
+details.fold>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--g2)}
+.res details.fold{width:100%}
+.chkg{border-bottom:1px solid var(--line)}
+.top3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:20px}
+.top3 h3{margin:0}
+#labAll{margin-top:16px}
+@media(max-width:600px){details.sec>summary{padding:12px 14px}details.sec>summary .sv{margin-left:21px;flex-basis:100%;text-align:left}details.sec>.in{padding:14px}}
+.side a.brand{color:var(--ink);text-decoration:none}.side .brand .bh{display:none}
+/* ---------- 首頁 ---------- */
+::selection{background:color-mix(in srgb,var(--leaf) 35%,transparent)}
+a:focus-visible{outline:3px solid #2a7de1;outline-offset:2px;border-radius:4px}
+body[data-view="home"] .app{display:none}
+body:not([data-view="home"]) .home{display:none}
+.home{min-height:100vh;display:flex;flex-direction:column}
+.hnav{position:sticky;top:0;z-index:8;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(20px,calc((100% - 1240px)/2));background:var(--card);border-bottom:1px solid var(--line)}
+.hnav .brand{display:flex;align-items:center;gap:10px;font:800 21px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.hnav .brand img{height:34px;width:auto;display:block}
+.hnav .hlinks{position:static;display:flex;gap:32px;background:none;backdrop-filter:none;border:0}
+.hlinks a{color:var(--mute);font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}
+.hlinks a:hover{color:var(--ink)}
+.hnav .pri{min-height:44px;padding:10px 20px;font-size:15px;font-weight:700}
+.hmain{flex:1;width:100%;padding:36px 20px 0}
+.sheet{max-width:1240px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -36px rgba(10,63,53,.45);overflow:hidden}
+.sheet .sh{padding:24px 48px 26px}
+.sheet .r1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet .lk{display:flex;align-items:center;gap:8px;font:800 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+.sheet .lk img{height:28px;width:auto;display:block}
+.sheet .tag{font-size:13px;font-weight:700;color:var(--g2);text-align:right}
+.home h1{font:900 clamp(30px,4vw,46px)/1.2 "Noto Sans TC",sans-serif;letter-spacing:0;margin:24px 0 8px;text-wrap:balance;word-break:keep-all}
+.home .lead{font-size:17px;color:var(--mute);max-width:none;margin:0}
+.fill{display:grid;grid-template-columns:minmax(0,1fr) auto 220px auto;align-items:end;gap:12px 14px;margin-top:22px}
+.fill label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fill input,.fill select{height:56px;font-size:18px;border:1.5px solid color-mix(in srgb,var(--line) 55%,var(--mute));border-radius:10px;padding:0 16px}
+.fill input::placeholder{color:var(--mute);opacity:1}
+.fill input[aria-invalid="true"]{border-color:var(--red)}
+.fill .arr{width:26px;height:26px;color:var(--teal);margin-bottom:15px}
+.fill .go{height:56px;font-size:18px;font-weight:700;padding:0 28px;white-space:nowrap}
+.herr{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
+.hint{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;padding:10px 12px 10px 16px;background:var(--soft);border-radius:12px;font-size:15px}
+.resume[hidden]{display:none}.resume b{font-weight:700}
+.resume button{min-height:40px;margin-left:auto}
+.lnk{border:0;background:none;padding:0;min-height:0;color:var(--g2);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheet .rule{height:5px;background:linear-gradient(90deg,var(--leaf),var(--teal))}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:20px 48px 0;font-size:14px;color:var(--mute)}
+.demo-tag{font:800 12px "Noto Sans TC",sans-serif;background:var(--ambbg);color:var(--amb);border-radius:999px;padding:3px 10px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 48px 0}
+.q4 .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px}
+.q4 .qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.q4 .n{font:700 16px "JetBrains Mono",monospace;color:var(--g)}
+.q4 .qh b{font:900 17px "Noto Sans TC",sans-serif}
+.q4 .pill{margin-left:auto;font-size:12px;padding:2px 10px}
+.q4 .v{font:900 18px/1.35 "Noto Sans TC",sans-serif;word-break:keep-all;text-wrap:pretty}
+.q4 p{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+.toc{margin:24px 48px 0;padding:18px 0 30px;border-top:1px solid var(--line)}
+.toc h2,.hsec h2,.hend h2{font-family:"Noto Sans TC",sans-serif;font-weight:900;color:var(--ink);letter-spacing:0}
+.toc h2{font-size:17px;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
+.toc li{padding:8px 12px;background:var(--bg);border-radius:8px;font-size:14px}
+#report,#how,#limits{scroll-margin-top:88px}
+.hsec{max-width:1240px;margin:0 auto;padding:72px 0 0}
+.hsec h2{font-size:clamp(24px,3vw,32px);line-height:1.25;margin:0 0 6px}
+.hsec .sub{color:var(--mute);margin:0 0 20px}
+.hsteps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hsteps li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.3fr);gap:14px 28px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.hsteps .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--g2);display:grid;place-items:center}
+.hsteps .ic svg{width:22px;height:22px}
+.hsteps h3{font:900 19px/1.35 "Noto Sans TC",sans-serif;margin:7px 0 0}
+.hsteps p{margin:6px 0 0;font-size:15px;line-height:1.7}
+.hsteps p b{color:var(--g2)}
+.hsec.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.hsec.two ul{margin:0;padding-left:1.2em}
+.hsec.two li{margin:8px 0;font-size:15.5px;line-height:1.7}
+.limits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--line)}
+.limits li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7}
+.limits b{display:block;font-size:16.5px}
+.hend{max-width:1240px;margin:72px auto 0;padding:32px 40px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.hend h2{font-size:clamp(22px,2.6vw,28px);margin:0}
+.hend p{margin:4px 0 0;color:var(--mute)}
+.hend .pri{min-height:52px;font-size:17px;font-weight:700;padding:0 28px}
+.hfoot{max-width:1240px;width:calc(100% - 40px);margin:48px auto 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+@media(max-width:1000px){
+ .fill{grid-template-columns:minmax(0,1fr) 200px}.fill .arr{display:none}.fill .go{grid-column:1/-1}
+ .q4,.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hsteps li{grid-template-columns:44px minmax(0,1fr)}.hsteps li>p{grid-column:2;margin:0}
+}
+@media(max-width:700px){
+ .hnav .hlinks{display:none}
+ .hnav{height:60px;padding:0 14px}.hnav .brand{font-size:19px}.hnav .brand img{height:30px}
+ .hmain{padding:14px 12px 0}
+ .sheet .sh{padding:18px 18px 22px}.sheet .tag{font-size:12px}
+ .home h1{margin-top:18px}
+ .fill{grid-template-columns:1fr}
+ .dh{padding:16px 18px 0}.q4{grid-template-columns:1fr;padding:10px 18px 0}.toc{margin:20px 18px 0;padding-bottom:22px}
+ .hsec{padding-top:52px}.hsec.two,.limits{grid-template-columns:1fr}
+ .hend{margin-top:52px;padding:24px 20px}.hend .pri{width:100%}
+ .hfoot{width:calc(100% - 24px)}
+}
 .kpi .l{font-weight:500;font-size:13px;opacity:.8}
-.kpi.hot{background:#14392b!important;color:#fff}
+.kpi.hot{background:#0A3F35!important;color:#fff}
 section.step>h2{margin-top:6px}
 .io{border-radius:12px;border:1px solid var(--line)}
 footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin:30px 32px 0;padding:18px 0 40px}
 @media(max-width:900px){
  .app{grid-template-columns:1fr}
  .side{position:sticky;top:0;z-index:7;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
- .side .brand{padding:10px 16px}.side .lbl,.side .tgt,.side .foot{display:none}
+ .side .brand{padding:10px 16px}.side .brand .bh{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:700 14px "Noto Sans TC",sans-serif;color:var(--g2)}#tHome{display:none}.side .lbl,.side .tgt,.side .foot{display:none}
  .steps{flex-direction:row!important;overflow-x:auto;padding:0 10px 8px!important;gap:4px}
  .steps button{display:flex!important;flex:none;gap:6px;align-items:center;padding:8px 10px;white-space:nowrap}.steps small{display:none}.steps strong{font-size:13.5px}
  .topbar{position:static;padding:8px 12px;flex-wrap:nowrap;gap:6px}.crumb{display:none}.tlinks{flex-wrap:nowrap;gap:0}.tlinks button{padding:6px 8px;font-size:13px}.topbar .pri{white-space:nowrap;font-size:13px;padding:6px 10px}
- .mainc .wrap{padding:0 16px}.herox{margin:16px 16px 0}.herox img{width:100%;opacity:.35}.herox::after{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 70%,transparent),var(--card))}.herox .in{padding:24px 20px}
+ .mainc .wrap{padding:0 16px}
  footer{margin:30px 16px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.steps button{font-size:12.5px}.bar{grid-template-columns:6em minmax(0,1fr) 5em;font-size:13px}}
+.estb{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:6px;background:#fff4d6;color:#8a5a00;margin-right:2px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.hardnote{font-size:12.5px;color:var(--amb);margin:6px 0 0}
 </style>
 </head>
-<body>
+<body data-view="home">
+<div class="home" id="home">
+<div class="hnav" role="banner">
+  <a class="brand" href="#top" id="hTop"><img src="assets/logo.png" width="59" height="34" alt=""><span>CrossGreen</span></a>
+  <nav class="hlinks" aria-label="首頁內容"><a href="#how">四個步驟</a><a href="#report">報告內容</a><a href="#limits">資料與限制</a></nav>
+  <button class="pri" id="navStart">開始體檢</button>
+</div>
+<main class="hmain">
+  <section class="sheet" aria-labelledby="hTitle">
+    <div class="sh">
+      <div class="r1"><div class="lk"><img src="assets/logo.png" width="49" height="28" alt=""><span>CrossGreen</span></div><div class="tag">出口體檢報告 · 一頁總結</div></div>
+      <h1 id="hTitle">你的商品，能不能賣到國外？</h1>
+      <p class="lead">填上商品和想賣的國家，CrossGreen 幫你算毛利、查法規、找綠色標章、比較寄法，整理成這份報告。</p>
+      <form class="fill" id="homeForm" novalidate>
+        <div><label for="hName">商品名稱</label><input id="hName" autocomplete="off" placeholder="例如：凍頂烏龍茶葉禮盒" aria-describedby="hErr"></div>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <div><label for="hCty">想賣去哪裡</label><select id="hCty"></select></div>
+        <button class="pri go" type="submit">產生我的體檢報告 →</button>
+      </form>
+      <p class="herr" id="hErr" role="alert" hidden>請先填商品名稱，再按「產生我的體檢報告」。</p>
+      <p class="hint">可選台灣、日本、韓國、中國、新加坡、歐盟、美國・不用註冊・你填的商品只有你自己看得到・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button></p>
+      <div class="resume" id="hResume" hidden><span>上次的體檢：<b id="hResumeTxt"></b></span><button type="button" id="hContinue">繼續體檢</button></div>
+    </div>
+    <div class="rule"></div>
+    <div id="demoWrap">
+      <div class="dh"><span class="demo-tag">示範資料</span><span id="demoCap"></span></div>
+      <div class="q4" id="demoQ"></div>
+    </div>
+    <div class="toc" id="report">
+      <h2>第 2 頁起的詳細內容</h2>
+      <ol><li>一、全店毛利</li><li>二、各市場合規分數</li><li>三、法規檢查與官方來源</li><li>四、推薦認證</li><li>五、運費比較</li><li>六、定價建議</li><li>七、出口待辦清單</li><li>八、上架文案</li></ol>
+    </div>
+  </section>
+
+  <section class="hsec" id="how" aria-labelledby="howT">
+    <h2 id="howT">四個步驟，從算錢到出貨</h2>
+    <p class="sub">每一步都可以回頭改，資料會自動存好。</p>
+    <ol class="hsteps">
+      <li><span class="ic"></span><h3>第 1 步・算毛利</h3><p><b>你要填：</b>商品名稱和類別就能先算。售價、成本、重量依商品種類估算，運費、關稅和平台抽成依目標國家估算，自己填了就以你填的為準。</p><p><b>你會得到：</b>每月營收、實際賺多少、毛利率和碳排，並標出賣越多虧越多的「毒藥商品」。</p></li>
+      <li><span class="ic"></span><h3>第 2 步・查法規</h3><p><b>你要填：</b>要賣的商品和國家。食品和保養品再填成分。</p><p><b>你會得到：</b>紅黃綠燈清單和改善建議，附官方來源連結；也會比對禁用成分、添加物和過敏原。</p></li>
+      <li><span class="ic"></span><h3>第 3 步・申請認證</h3><p><b>你要填：</b>沿用前兩步的商品和國家，勾選手上已有的文件。</p><p><b>你會得到：</b>適合的綠色標章和國際認證、參考費用與政府補助、還缺的文件，以及英文詢問信草稿。</p></li>
+      <li><span class="ic"></span><h3>第 4 步・上架出貨</h3><p><b>你要填：</b>要寄幾件、目標毛利，用預設值也可以。</p><p><b>你會得到：</b>三種寄法的每件成本和碳排、HS 稅則號列與關稅、建議售價、出口待辦清單，並可匯出 PDF 和 Excel。</p></li>
+    </ol>
+  </section>
+
+  <section class="hsec two" aria-label="適合誰和會拿到什麼">
+    <div>
+      <h2>適合誰</h2>
+      <ul>
+        <li>沒有專職外貿人員、想自己先評估能不能出口的台灣中小品牌老闆。</li>
+        <li>在台灣已經有商品在賣，想知道賣到日本、韓國、中國、新加坡、歐盟或美國還賺不賺錢。</li>
+        <li>要找報關行、認證機構、物流商或顧問之前，想先把問題整理清楚的人。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>你會拿到</h2>
+      <ul>
+        <li>PDF 出口體檢報告：第一頁是一頁總結，後面是完整的計算、檢查和建議。</li>
+        <li>Excel：商品毛利、各國法規檢查、認證建議、運費、定價和待辦。</li>
+        <li>英文詢問信草稿，可以直接寄給認證機構。</li>
+        <li>在 Claude 頁面開啟時，可以用 AI 寫目標國家語言的上架文案。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hsec" id="limits" aria-labelledby="limT">
+    <h2 id="limT">資料與限制</h2>
+    <p class="sub">出口前請把這份報告當成討論的起點，不是最後的答案。</p>
+    <ul class="limits">
+      <li><b>都是估算</b>金額、碳排、關稅和法規判斷都依公式估算，不是官方認證或報價。</li>
+      <li><b>附官方來源</b>法規檢查附官方來源連結；認證費用會標示依據：官方收費標準、公開資料，或業界估算需詢價。</li>
+      <li><b>成分是關鍵字比對</b>正式出口前，請向原料商和主管機關確認。</li>
+      <li><b>只有你看得到</b>資料存在你的瀏覽器；登入 Claude 開啟時，也會存到你自己的 Claude 帳號，其他訪客和頁面擁有者都看不到。</li>
+    </ul>
+  </section>
+
+  <section class="hend" aria-labelledby="endT">
+    <div><h2 id="endT">先用一個商品試試看</h2><p>只要填商品名稱和國家就能開始，其他的到第 1 步再補。</p></div>
+    <button class="pri" id="endStart">開始體檢</button>
+  </section>
+</main>
+<footer class="hfoot">CrossGreen BI · 跨境合規與綠標體檢 · 所有數字為估算。</footer>
+</div>
+
 <div class="app">
 <aside class="side">
-  <div class="brand"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4fd08a" d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg></i>CrossGreen BI</div>
+  <a class="brand" href="#" id="toHome" aria-label="CrossGreen，回首頁"><img src="assets/logo.png" width="52" height="30" alt=""><span>CrossGreen</span><span class="bh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>首頁</span></a>
   <div class="lbl">出口診斷流程</div>
   <nav><div class="steps" id="steps"></div></nav>
   <div class="tgt">
@@ -208,29 +400,19 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <div class="small mute" style="margin:12px 0 6px">目標市場</div>
     <div class="cgrid" id="sideCty"></div>
   </div>
-  <div class="foot">資料自動儲存在這台裝置的瀏覽器；在 Claude 頁面開啟時也會同步給共用的編輯者。數字都是估算，僅供評估參考。</div>
+  <div class="foot">資料自動儲存在這台裝置的瀏覽器；登入 Claude 開啟時也會存到你自己的帳號，只有你看得到。數字都是估算，僅供評估參考。</div>
 </aside>
 <div class="mainc">
   <div class="topbar">
     <div class="crumb">出口體檢工作台 /<b id="crumb"></b></div>
-    <div class="tlinks"><button id="tImport">匯入 CSV</button><button id="tXls">下載 Excel</button><button id="tourBtn">使用指南</button></div>
+    <div class="tlinks"><button id="tHome">首頁</button><button id="tImport">匯入 CSV</button><button id="tXls">下載 Excel</button><button id="tourBtn">使用指南</button></div>
     <button class="pri" id="tPdf">匯出體檢報告</button>
-  </div>
-  <div class="herox">
-    <img src="assets/hero.jpg" alt="" loading="lazy">
-    <div class="in">
-      <div class="eb">跨境出口診斷 · 環境 E · 社會 S · 治理 G</div>
-      <h1>你的商品真的有賺錢嗎？<br>能不能賣到國外？</h1>
-      <p>很多賣家只看營收，卻不知道廣告、平台抽成、運費和退貨把錢吃光了。先算清楚每件商品的真實毛利和碳排，再接著查各國法規、認證標章與補助，最後產出上架文案和物流報價。</p>
-      <div class="row" style="margin-top:16px"><button class="pri" id="startBtn">＋ 開始：填我的商品</button><button id="heroImport">從 Excel／CSV 匯入</button></div>
-      <p class="note mute" style="margin-top:12px">金額、碳排、關稅和法規判斷都是依公式估算的參考值，不是官方認證或報價。</p>
-    </div>
   </div>
 <main class="wrap">
 
 <section class="step" id="s1">
   <h2>第 1 步：先看哪些商品真的賺錢</h2>
-  <div class="io">只要填 <b>名稱、類別、售價、成本、月銷量</b> 就能算。包材、運費、抽成、廣告、退貨會先用該類別的常見值，想更準再點「更多費用」改。</div>
+  <div class="io">只要填 <b>商品名稱</b> 就能先算，類別會依名稱自動判斷。沒填的會先估算：售價、成本、重量依商品種類，運費、關稅、抽成依你選的國家，估算值都標「估」，想更準再自己填。</div>
 
   <div class="grid kpis" id="kpis"></div>
 
@@ -255,8 +437,9 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <div class="row" style="margin-top:8px"><button class="pri" id="pasteGo">匯入貼上的資料</button><span class="small" id="pasteMsg"></span></div>
   </details>
 
-  <div class="card scen" style="margin-top:18px" id="scenBox">
-    <h3>如果這樣調整，會差多少？</h3>
+  <details class="sec scen" style="margin-top:18px" id="scenBox">
+    <summary><h3>如果這樣調整，會差多少？</h3><span class="sv">試算售價、廣告費、運費和停賣</span></summary>
+    <div class="in">
     <p class="small mute">拖動條件，上面的數字會和「現況」比較。銷量假設不變。</p>
     <div class="grid">
       <div><label class="f" for="scPrice">售價調整 <span id="scPriceV"></span></label><input type="range" id="scPrice" min="-20" max="30" step="1" value="0"></div>
@@ -266,14 +449,15 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
       <div style="align-self:end"><label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px"><input type="checkbox" id="scDrop" style="width:22px;height:22px;min-height:0"> 停賣毒藥商品</label></div>
     </div>
     <div class="row" style="margin-top:10px"><button id="scReset">回到現況</button></div>
-  </div>
+    </div>
+  </details>
 
   <details class="how">
     <summary>怎麼算的？</summary>
-    <p>每賣一件賺 = 售價 − 生產成本 − 包材耗材 − 運費 − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
+    <p>每賣一件賺 = 售價 − 生產成本 − 包材耗材 − 運費 − 關稅與進口稅（賣到國外時） − 售價×平台抽成% − 售價×廣告費% − 售價×退貨率%</p>
     <p>毛利率 = 每賣一件賺 ÷ 售價。一個月賺 = 每賣一件賺 × 月銷量。月碳排 = 單件碳排 × 月銷量。</p>
     <p><b>毒藥商品</b>：月銷量在你所有商品的前一半，每件卻在虧，賣越多虧越多。<b>賺很少</b>：毛利率低於 15%。</p>
-    <p>類別預設值（沒填時使用）：<span id="defTxt"></span></p>
+    <p>沒填的欄位怎麼估：<span id="defTxt"></span></p>
   </details>
   <div class="nav2"><span></span><button class="pri" data-go="2">下一步：檢查能不能賣到國外 →</button></div>
 </section>
@@ -301,8 +485,12 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
-  <div class="chips" id="ltype" style="margin-top:12px"></div>
+  <div class="top3"><h3>最推薦的 3 項</h3><span class="small mute">依適合程度排序，同樣適合的先列費用低的</span></div>
   <div class="labels" id="labels"></div>
+  <details class="how" id="labAll"><summary>看全部 <span id="labN"></span> 項認證，可依類型篩選</summary>
+    <div class="chips" id="ltype" style="margin-top:12px"></div>
+    <div class="labels" id="labelsAll"></div>
+  </details>
   <p class="small mute" style="margin-top:10px">費用是第一次取得認證的參考行情，包含規費、檢測與稽核，不含顧問費；多數認證每年還有年費或追蹤稽核。實際金額請以驗證機構報價為準。</p>
   <div id="labDetail"></div>
   </div>
@@ -315,7 +503,8 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx4"></div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px">
+  <details class="sec" id="fCopy"><summary><h3>上架文案（<span class="lang"></span>）</h3><span class="sv" id="copySum"></span></summary><div class="in">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
     <div><label class="f" for="brandEn">品牌名稱（外文，可空白）</label><input id="brandEn" placeholder="例如：Formosa Craft"></div>
     <div><label class="f" for="feat">這個商品的特色（中文隨便寫，越具體越好）</label><input id="feat" placeholder="例如：竹纖維70%、吸水快乾、34×80cm、3條一組"></div>
   </div>
@@ -325,34 +514,32 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="hd"><h3>商品賣點（<span class="lang"></span>）</h3><button id="cpBullets">複製賣點</button></div>
   <textarea class="out" id="outBullets" rows="7"></textarea>
   <p class="small mute" id="copyNote"></p>
+  </div></details>
 
-  <div class="card" style="margin-top:26px">
-    <h3>怎麼寄最划算？三種寄法比一比</h3>
+  <details class="sec" id="fShip"><summary><h3>怎麼寄最划算？三種寄法比一比</h3><span class="sv" id="shipSum"></span></summary><div class="in">
     <p class="mute">拉動出貨數量，價格和碳排會馬上重算。價格是「寄到當地、含稅費估算」的每件總成本。</p>
     <div class="row" style="justify-content:space-between"><label class="f" for="qty">要寄幾件？</label><b id="qtyV" style="font-size:20px"></b></div>
     <input type="range" id="qty" min="50" max="3000" step="50" value="500">
     <div id="hsBox" class="card" style="margin:12px 0;background:var(--bg)"></div>
     <div class="ships" id="ships"></div>
     <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅依上面的 HS 稅則號列計算，進口稅（增值稅、消費稅）以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
-  </div>
-  </div>
-  <div class="card" style="margin-top:22px">
-    <h3>定價建議：賣到<span class="ctyN"></span>要訂多少？</h3>
+  </div></details>
+  <details class="sec" id="fPrice"><summary><h3>定價建議：賣到<span class="ctyN"></span>要訂多少？</h3><span class="sv" id="priceSum"></span></summary><div class="in">
     <p class="mute small">把生產成本、包材、國際運費、關稅、平台抽成、廣告和退貨都算進去，反推要達到目標毛利的最低售價。</p>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
       <div><label class="f" for="tm4">目標毛利率 <span class="tmV"></span></label><input type="range" id="tm4" min="5" max="60" step="1" value="25"></div>
       <div><label class="f" for="fx">匯率：1 台幣 = ? <span id="fxCur"></span></label><input id="fx" type="number" inputmode="decimal" step="any"><span class="small mute">預設為參考匯率，請改成當天匯率</span></div>
     </div>
     <div id="priceOut" style="margin-top:12px"></div>
-  </div>
-  <div class="card" style="margin-top:22px">
-    <h3>出口待辦清單</h3>
+  </div></details>
+  <details class="sec" id="fTodo"><summary><h3>出口待辦清單</h3><span class="sv" id="todoHead"></span></summary><div class="in">
     <p class="mute small">把第 2 步的紅黃燈、第 3 步選的認證文件、物流和上架工作整理成一張路線圖。打勾的項目會自動儲存，第 2、3 步的勾選也會同步。</p>
     <div id="todo"></div>
+  </div></details>
   </div>
   <div class="card" style="margin-top:22px">
     <h3>匯出出口體檢報告</h3>
-    <p class="mute small">PDF 報告包含全店毛利、6 個市場的合規分數、紅黃綠燈與官方來源、推薦認證、運費、定價建議、出口待辦清單和上架文案，可以直接拿給老闆或顧問看。</p>
+    <p class="mute small">PDF 報告包含全店毛利、7 個市場的合規分數、紅黃綠燈與官方來源、推薦認證、運費、定價建議、出口待辦清單和上架文案，可以直接拿給老闆或顧問看。</p>
     <div class="row"><button class="pri" id="pdfBtn">匯出 PDF 體檢報告</button><button id="xlsBtn">匯出 Excel</button><button id="copyAll">複製文字摘要</button></div>
     <p class="small" id="expMsg"></p>
   </div>
@@ -372,6 +559,10 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 重新渲染時保留使用者點開的收合區塊 */
+const OPEN=new Set();
+const fold=(k,sum,body,cls='fold')=>`<details class="${cls}" data-fold="${k}" ${OPEN.has(k)?'open':''}><summary>${sum}</summary>${body}</details>`;
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fold)d.open?OPEN.add(d.dataset.fold):OPEN.delete(d.dataset.fold)},true);
 const CATS=['紡織','保養品','食品','居家','電子','其他'];
 const TAGS=['電池','液體','易燃','食品接觸','宣稱天然環保','含乳'];
 /* 第二層細類：選了細類，法規和標章就直接依細類判斷，不用只靠商品名稱猜 */
@@ -412,17 +603,66 @@ const bulk=q=>q>=2000?.75:q>=1000?.85:q>=300?1:1.3;
 const bulkTxt=q=>q>=2000?'月銷 2,000 件以上，批量價約 75 折':q>=1000?'月銷 1,000 件以上，批量價約 85 折':q>=300?'月銷 300 件以上，一般批量價':'月銷不到 300 件，小量叫貨約貴 3 成';
 const itemCost=(p,b,per)=>{const w=val(p,'w'),q=+p.qty||0;return Math.round((b+per*w/100)*bulk(q)*10)/10};
 const consSum=p=>Math.round((CONS[p.cat]||CONS.其他).reduce((a,[n,b,per,d])=>a+(consOn(p,n,d)?itemCost(p,b,per):0),0));
-const ADV=[['pack','包材耗材合計（元）'],['ship','國內運費（元）'],['fee','平台抽成 %'],['ad','廣告費 %'],['ret','退貨率 %'],['w','重量（g）'],['co2','單件碳排（kg）']];
+const ADV=[['pack','包材耗材合計（元）'],['ship','運費（元，每件）'],['fee','平台抽成 %'],['ad','廣告費 %'],['ret','退貨率 %'],['w','重量（g）'],['co2','單件碳排（kg）']];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=()=>({o:Date.now()+Math.random(),id:uid(),name:'',cat:'其他',price:'',cogs:'',qty:'',mat:'',ing:'',tags:[],feat:'',copy:{},cons:{}});
 
 let S={v:2,products:[blank()],step:1,sel:null,cty:'JP',sc:{price:0,ad:0,ship:0,drop:false},ok:{},docs:{},todo:{},tm:25,fx:{},label:null,qty:500,brandEn:'',contact:'',company:''};
 
-/* 欄位取值：有填用填的，沒填用類別預設 */
-const val=(p,k)=>{const v=p[k];return v===''||v==null||isNaN(+v)?(DEF[p.cat]||DEF.其他)[k]:+v};
-const E=p=>({...p,price:+p.price||0,cogs:+p.cogs||0,qty:+p.qty||0,pack:p.pack===''||p.pack==null||isNaN(+p.pack)?consSum(p):+p.pack,ship:val(p,'ship'),fee:val(p,'fee'),ad:val(p,'ad'),ret:val(p,'ret'),w:val(p,'w'),co2:val(p,'co2'),tags:p.tags||[]});
-const ready=p=>+p.price>0&&p.name.trim();
-const list=()=>S.products.filter(ready).map(E);
+/* 各細類的常見規格（業界估算，沒填時才用）：[重量 g, 退貨率 %, 廣告費 %, 常見售價 NT$, 生產成本佔售價比例, 單件碳排 kg] */
+const PROF={
+ 生鮮農產:[1000,3,8,500,.45,1.2],加工食品:[400,2,10,350,.35,.9],茶與咖啡:[300,1.5,10,800,.3,.8],飲料:[800,2,10,300,.4,1],保健食品:[200,3,15,1200,.25,.5],肉品與水產:[1000,3,8,700,.5,3],
+ 一般化粧品:[150,5,15,900,.2,.5],'特定用途化粧品（防曬、染髮、美白等）':[120,5,15,1000,.2,.5],'清潔用品（香皂、洗髮、沐浴）':[300,3,12,350,.3,.6],
+ 服飾:[250,10,12,790,.3,2.5],毛巾與寢具:[600,5,10,600,.35,2],機能布料:[300,8,12,990,.3,2.5],包袋與配件:[400,6,12,1200,.3,2],
+ '餐廚用品（會接觸食品）':[500,4,10,600,.35,1.5],家具與木製品:[2500,4,8,2500,.4,5],清潔與收納用具:[400,4,10,400,.35,1],
+ 含電池:[250,6,12,1200,.45,3],'不含電池（充電器、線材等）':[150,5,12,600,.4,1.5],'無線（藍牙、無線充電）':[120,7,12,1500,.45,2.5],
+ 陶瓷:[600,4,10,900,.35,1.5],竹木:[400,3,10,700,.35,.6],藍染與布作:[200,4,10,900,.35,1],紙品與文具:[250,2,10,300,.35,.4],玩具:[400,4,12,700,.4,1.2]};
+/* 沒選細類時，用商品名稱猜細類（只在同一個類別裡找） */
+const SUBKW=[[/茶|咖啡|可可/,'茶與咖啡'],[/膠原|益生菌|酵素|保健|錠|魚油|葉黃素/,'保健食品'],[/酥|餅|糖|醬|麵|捲|果乾|蜜餞|罐頭|零食/,'加工食品'],[/果汁|飲|酒|汽水/,'飲料'],[/肉|魚|蝦|蟹|干貝|烏魚子/,'肉品與水產'],[/米|水果|蔬菜|芒果|鳳梨|香蕉|蛋$/,'生鮮農產'],
+ [/防曬|美白|染髮|止汗/,'特定用途化粧品（防曬、染髮、美白等）'],[/皂|洗髮|沐浴|洗手/,'清潔用品（香皂、洗髮、沐浴）'],[/乳|霜|精華|面膜|化妝水|保養|精油|唇/,'一般化粧品'],
+ [/毛巾|浴巾|寢具|床|被|枕/,'毛巾與寢具'],[/機能|涼感|排汗|防潑水/,'機能布料'],[/包|袋|帽|圍巾|襪/,'包袋與配件'],[/t恤|衣|褲|裙|外套|tee/,'服飾'],
+ [/杯|碗|盤|筷|鍋|餐具|砧板|保鮮/,'餐廚用品（會接觸食品）'],[/桌|椅|櫃|架|家具/,'家具與木製品'],[/收納|清潔|刷|拖把/,'清潔與收納用具'],
+ [/藍牙|無線|耳機|喇叭/,'無線（藍牙、無線充電）'],[/行動電源|電池|手電筒/,'含電池'],[/充電|線|插座|轉接/,'不含電池（充電器、線材等）'],
+ [/玩具|公仔|積木|拼圖/,'玩具'],[/陶|瓷/,'陶瓷'],[/竹|木|籐/,'竹木'],[/藍染|布作|拼布|刺繡/,'藍染與布作'],[/筆記|手帳|卡片|明信片|貼紙|紙/,'紙品與文具'],[/玩具|公仔|積木|拼圖/,'玩具']];
+const SUB2CAT=Object.fromEntries(Object.entries(SUBC).flatMap(([c,l])=>l.map(x=>[x,c])));
+/* 從商品名稱猜類別和細類（不限類別，依 SUBKW 的順序，例如「竹纖維毛巾」先對到毛巾） */
+function guessCatSub(name){const t=(name||'').toLowerCase();for(const [r,x] of SUBKW)if(r.test(t))return {cat:SUB2CAT[x],sub:x};return null}
+function autoCat(p){if(p.catSet)return false;const g=guessCatSub(p.name);if(!g||(g.cat===p.cat&&g.sub===p.sub))return false;p.cat=g.cat;p.sub=g.sub;p.autoCat=1;return true}
+const CATP={紡織:700,保養品:800,食品:450,居家:600,電子:900,其他:600};
+function guessSub(p){const s=subOf(p);if(s)return s;const t=((p.name||'')+' '+(p.mat||'')).toLowerCase(),ok=SUBC[p.cat]||[];for(const [r,x] of SUBKW)if(ok.includes(x)&&r.test(t))return x;return ''}
+function prof(p){
+  const s=guessSub(p),d=DEF[p.cat]||DEF.其他,x=PROF[s];
+  const o=x?{w:x[0],ret:x[1],ad:x[2],price:x[3],cr:x[4],co2:x[5]}:{w:d.w,ret:d.ret,ad:d.ad,price:CATP[p.cat]||600,cr:.35,co2:d.co2};
+  o.sub=s;o.guess=!!s&&!subOf(p);
+  if(/禮盒|組合|套組|一組|\d+入/.test(p.name||'')){o.w=Math.round(o.w*1.5);o.price=Math.round(o.price*1.4/10)*10}
+  return o;
+}
+const numOf=(p,k)=>{const v=p[k];return v===''||v==null||isNaN(+v)?null:+v};
+/* 欄位取值：有填用填的，沒填用細類／商品名稱估算 */
+const val=(p,k)=>numOf(p,k)??prof(p)[k]??(DEF[p.cat]||DEF.其他)[k];
+const QTY_EST=100;
+/* 同一件商品在各國的常見售價約是台灣的幾倍（含跨境運費轉嫁，業界估算） */
+const MKTX={TW:1,JP:1.5,KR:1.4,CN:1.2,SG:1.4,EU:1.8,US:1.8};
+/* 把商品換算成可計算的數字。運費、關稅、平台抽成跟著目標國家（S.cty）走；est 記下哪些是估算 */
+function E(p,c=S.cty){
+  const f=prof(p),est=[],g=(k,d)=>{const v=numOf(p,k);if(v==null){est.push(k);return d}return v};
+  const price=g('price',Math.round(f.price*(MKTX[c]||1)/10)*10),cogs=g('cogs',Math.round((numOf(p,'price')==null?f.price:price/(MKTX[c]||1))*f.cr)),qty=g('qty',QTY_EST);
+  const b={...p,price,cogs,qty,w:g('w',f.w),ad:g('ad',f.ad),ret:g('ret',f.ret),co2:g('co2',f.co2),tags:p.tags||[]};
+  b.pack=g('pack',consSum(p));
+  const M=ships(b,c,S.qty),best=M.reduce((a,m)=>m.ship+m.hand<a.ship+a.hand?m:a);
+  b.fee=g('fee',platFee(p.cat,c));
+  b.ship=g('ship',best.ship+best.hand);b.mode=best.n;b.cty=c;b.est=est;b.prof=f;
+  const t=taxOf(b,c);b.tax=t.tax;b.duty=t.d;b.vat=t.vat;
+  return b;
+}
+/* 關稅＋進口消費稅／VAT：以申報價值（生產成本×1.3）計算，不論哪種寄法都算進成本（郵政小包是買家收貨時付，一樣會反映在售價上） */
+function taxOf(b,c){
+  if(c==='TW')return {tax:0,d:0,vat:0};
+  const d=dutyOf(b,c).d,vat=GEO[c].vat,cv=b.cogs*1.3;
+  return {tax:cv*d+cv*(1+d)*vat,d,vat};
+}
+const ready=p=>!!(p.name||'').trim()&&!(numOf(p,'price')!=null&&numOf(p,'price')<=0);
+const list=()=>S.products.filter(ready).map(p=>E(p));
 
 const nt=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=10000?`${s}NT$${(a/10000).toFixed(1)} 萬`:`${s}NT$${Math.round(a).toLocaleString()}`};
 const pct=v=>`${v.toFixed(1)}%`;
@@ -431,7 +671,7 @@ const kg=v=>`${Math.round(v).toLocaleString()} kg`;
 function calc(p,sc){
   sc=sc||{price:0,ad:0,ship:0};
   const price=p.price*(1+sc.price/100),ad=Math.max(0,p.ad+sc.ad),ship=p.ship*(1+sc.ship/100);
-  const parts=[['生產成本',p.cogs],['包材耗材',p.pack],['運費',ship],['平台抽成',price*p.fee/100],['廣告費',price*ad/100],['退貨損失',price*p.ret/100]];
+  const parts=[['生產成本',p.cogs],['包材耗材',p.pack],[p.cty&&p.cty!=='TW'?'國際運費與處理':'運費',ship],...(p.tax?[['關稅與進口稅',p.tax]]:[]),['平台抽成',price*p.fee/100],['廣告費',price*ad/100],['退貨損失',price*p.ret/100]];
   const unit=price-parts.reduce((a,b)=>a+b[1],0);
   return {price,unit,margin:price?unit/price*100:0,month:unit*p.qty,rev:price*p.qty,co2m:p.co2*p.qty,parts};
 }
@@ -466,7 +706,7 @@ $('sideProd').addEventListener('change',e=>{S.sel=e.target.value;S.label=null;re
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){S.cty=b.dataset.sc;S.label=null;render(true);renderSide();save()}});
 $('tXls').addEventListener('click',()=>$('xlsBtn').click());
 $('tPdf').addEventListener('click',()=>$('pdfBtn').click());
-for(const id of['tImport','heroImport'])$(id).addEventListener('click',()=>{if(S.step!==1)go(1);const d=$('importBox');d.open=true;d.scrollIntoView({block:'center'})});
+for(const id of['tImport','hImport'])$(id).addEventListener('click',()=>{if(document.body.dataset.view==='home')setView('tool',true);if(S.step!==1)go(1);const d=$('importBox');d.open=true;d.scrollIntoView({block:'center'})});
 function go(k){
   S.step=+k;
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
@@ -494,38 +734,51 @@ function renderKpis(){
     ['一個月實際賺多少',nt(n.prof),act?deltaTxt(n.prof,b.prof):`<span>只有營收的 ${pct(b.margin)}</span>`,'hot'],
     ['平均毛利率',pct(n.margin),act?deltaTxt(n.margin,b.margin,'pct'):'',''],
     ['一個月碳排',`${kg(n.co2)} CO₂e`,act?deltaTxt(n.co2,b.co2,'co2'):'','']];
-  const IC=['<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1b7fa6" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 16V9M11 16V5M16 16v-6"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6c445" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1d8a4e" stroke-width="2" stroke-linecap="round"><path d="M4 18l6-6 4 4 6-8"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="#3fbf7a"><path d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg>'];
+  const IC=['<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1b7fa6" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 16V9M11 16V5M16 16v-6"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6c445" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1E977C" stroke-width="2" stroke-linecap="round"><path d="M4 18l6-6 4 4 6-8"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="#3fbf7a"><path d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg>'];
   k[3][3]='co2';
   $('kpis').innerHTML=k.map(([l,v,d,c],i)=>`<div class="kpi ${c}">${IC[i]}<div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||'<span class="mute">拖動下方試算可比較</span>'}</div></div>`).join('');
   for(const [id,u] of [['scPrice','%'],['scAd',' 個百分點'],['scShip','%']]){const v=+$(id).value;$(id+'V').textContent=`（${v>0?'+':''}${v}${u}）`}
 }
 function resHtml(raw){
-  if(!ready(raw)) return `<span class="mute small">填好名稱和售價就會算出結果</span>`;
-  const p=E(raw),r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p);
+  if(!ready(raw)) return `<span class="mute small">填好商品名稱就會先用估算值算出結果</span>`;
+  const p=E(raw),r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p),c=p.cty;
   const big=[...r.parts].sort((a,b)=>b[1]-a[1]);
-  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${(()=>{const m=minPrice(p.cogs+p.pack+p.ship,p);return `<span class="small" style="width:100%">要有 ${S.tm}% 毛利，國內售價至少 <b>${m?'NT$'+m.toLocaleString():'—'}</b>${m?(m>p.price?`<span class="dn">（比現在高 NT$${(m-p.price).toLocaleString()}）</span>`:'<span class="up">（現在的售價已達標）</span>'):'<span class="dn">（抽成、廣告和退貨加起來太高，調價也達不到）</span>'}</span>`})()}
-  <div class="bars" style="width:100%">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>
+  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${(()=>{const m=minPrice(p.cogs+p.pack+p.ship+p.tax,p);return `<span class="small" style="width:100%">要有 ${S.tm}% 毛利，${c==='TW'?'國內售價':`賣到${CTY[c]}的售價（換算台幣）`}至少 <b>${m?'NT$'+m.toLocaleString():'—'}</b>${m?(m>p.price?`<span class="dn">（比現在高 NT$${(m-p.price).toLocaleString()}）</span>`:'<span class="up">（現在的售價已達標）</span>'):'<span class="dn">（抽成、廣告和退貨加起來太高，調價也達不到）</span>'}</span>`})()}
+  ${fold(`bars-${p.id}`,'看每件成本組成',`<div class="bars">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>`)}
+  ${estNote(p)}
   ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
+}
+const ESTN={price:'售價',cogs:'生產成本',qty:'月銷量',w:'重量',ad:'廣告費',ret:'退貨率',co2:'碳排',pack:'包材耗材',ship:'運費',fee:'平台抽成'};
+function estNote(p){
+  const c=p.cty,f=p.prof,mk=k=>p.est.includes(k);
+  const own=['price','cogs','qty'].filter(mk).map(k=>ESTN[k]);
+  const how=[];
+  if(mk('ship'))how.push(c==='TW'?`運費用${p.mode}估`:`運費和關稅用寄到${CTY[c]}最便宜的「${p.mode}」估（重量 ${Math.round(p.w)}g、出貨 ${S.qty.toLocaleString()} 件，可在第 4 步改）`);
+  if(c!=='TW')how.push(`關稅 ${+(p.duty*100).toFixed(1)}%＋進口${c==='JP'?'消費稅':c==='US'?'稅':'加值稅'} ${+(p.vat*100).toFixed(1)}%，以申報價值（生產成本×1.3）計算，不論哪種寄法都算進成本；售價視為不含${CTY[c]}當地的銷售稅`);
+  if(mk('fee'))how.push(`抽成用${PLAT[c].n}的 ${p.fee}%`);
+  const rest=['w','ad','ret','pack'].filter(mk).map(k=>ESTN[k]);
+  if(rest.length)how.push(`${rest.join('、')}用${f.sub?`「${f.sub}」${f.guess?'（從商品名稱判斷）':''}`:'類別'}的常見值`);
+  return `<p class="small mute est" style="width:100%;margin:0">${own.length?`<b class="estb">估算</b> ${own.join('、')}還沒填，先用${f.sub?`「${f.sub}」`:'同類商品'}的常見行情估算${c!=='TW'&&mk('price')?`（${CTY[c]}售價約台灣的 ${MKTX[c]} 倍）`:''}，填了就以你填的為準。`:''}${how.length?`其他沒填的：${how.join('；')}。`:''}</p>`;
 }
 function consHtml(p){return `<label>包材耗材（${esc(p.cat)}常用，勾選的會算進成本；上面「包材耗材合計」有填就以填的為準）</label><div class="tags" style="margin-top:4px">${(CONS[p.cat]||CONS.其他).map(([n,b,per,df])=>`<label><input type="checkbox" data-cons="${esc(n)}" data-id="${p.id}" ${consOn(p,n,df)?'checked':''}> ${esc(n)} <span class="mute">NT$${itemCost(p,b,per)}</span></label>`).join('')}</div><span class="small mute">單價依重量和${bulkTxt(+p.qty||0)}估算（台灣包材行參考行情）。</span>`}
 function cardHtml(p,i){
-  const d={...(DEF[p.cat]||DEF.其他),pack:consSum(p)},ingCat=p.cat==='食品'||p.cat==='保養品';
+  const d=E({...p,price:p.price,cogs:p.cogs}),dz=E({...p,price:'',cogs:'',qty:''}),ingCat=p.cat==='食品'||p.cat==='保養品';
   return `<div class="prod" id="c-${p.id}">
   <div class="erow">
    <div class="full"><label for="f-${p.id}-name">商品名稱</label><input id="f-${p.id}-name" data-k="name" data-id="${p.id}" value="${esc(p.name)}" placeholder="例如：竹纖維毛巾組"></div>
    <div class="full"><label for="f-${p.id}-cat">類別</label><select id="f-${p.id}-cat" data-k="cat" data-id="${p.id}">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
-   <div class="full"><label for="f-${p.id}-sub">細類（選了法規和標章會更準）</label><select id="f-${p.id}-sub" data-k="sub" data-id="${p.id}"><option value="">還沒選</option>${(SUBC[p.cat]||[]).map(s=>`<option ${s===p.sub?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div class="full"><label for="f-${p.id}-sub">細類（選了法規和標章會更準）</label><select id="f-${p.id}-sub" data-k="sub" data-id="${p.id}"><option value="">還沒選</option>${(SUBC[p.cat]||[]).map(s=>`<option ${s===p.sub?'selected':''}>${s}</option>`).join('')}</select>${p.autoCat?`<span class="small mute" style="display:block;margin-top:4px"><b class="estb">自動判斷</b> 依商品名稱判斷為「${esc(p.cat)}／${esc(p.sub)}」，不對請直接改。</span>`:''}</div>
    <div class="n3">
-    <div><label for="f-${p.id}-price">售價</label><input id="f-${p.id}-price" data-k="price" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.price)}" placeholder="元"></div>
-    <div><label for="f-${p.id}-cogs">生產成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="每件"></div>
-    <div><label for="f-${p.id}-qty">月銷量</label><input id="f-${p.id}-qty" data-k="qty" data-id="${p.id}" type="number" inputmode="numeric" min="0" value="${esc(p.qty)}" placeholder="件"></div>
+    <div><label for="f-${p.id}-price">售價</label><input id="f-${p.id}-price" data-k="price" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.price)}" placeholder="估 ${dz.price} 元"></div>
+    <div><label for="f-${p.id}-cogs">生產成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="估 ${d.cogs} 元"></div>
+    <div><label for="f-${p.id}-qty">月銷量</label><input id="f-${p.id}-qty" data-k="qty" data-id="${p.id}" type="number" inputmode="numeric" min="0" value="${esc(p.qty)}" placeholder="估 ${QTY_EST} 件"></div>
    </div>
   </div>
   ${ingCat?`<div class="erow" style="padding-top:0"><div class="full"><label for="f-${p.id}-ing">${p.cat==='食品'?'成分（用逗號分隔，含添加物）':'全成分（用逗號分隔）'}</label><textarea id="f-${p.id}-ing" data-k="ing" data-id="${p.id}" rows="2" style="min-height:64px;font-family:inherit;font-size:16px" placeholder="${p.cat==='食品'?'例如：麥芽糖、奶粉、花生、鹽、檸檬黃':'例如：水、甘油、玫瑰花萃取、對羥基苯甲酸甲酯、香料'}">${esc(p.ing||'')}</textarea><span class="small mute">第 2 步會依目標國家檢查${p.cat==='食品'?'禁用添加物和過敏原':'禁用和限用成分'}。</span></div></div>`:''}
   <div class="res" id="r-${p.id}">${resHtml(p)}</div>
   <details class="more"><summary>更多費用與商品屬性（可不填）</summary>
    <div class="erow" style="padding:0">
-    <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(p[k]??'')}" placeholder="預設 ${d[k]}"></div>`).join('')}</div>
+    <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(p[k]??'')}" placeholder="估 ${Math.round(d[k]*10)/10}"></div>`).join('')}</div>
     <div class="full" id="cons-${p.id}">${consHtml(p)}</div>
     <div class="full"><label for="f-${p.id}-mat">材質</label><input id="f-${p.id}-mat" data-k="mat" data-id="${p.id}" value="${esc(p.mat)}" placeholder="例如：竹漿嫘縈70%、棉30%"></div>
     <div class="tags">${TAGS.map(t=>`<label><input type="checkbox" data-tag="${t}" data-id="${p.id}" ${(p.tags||[]).includes(t)?'checked':''}> ${t==='宣稱天然環保'?'文案有「天然／環保」':'含'+t.replace(/^含/,'')}</label>`).join('')}</div>
@@ -538,17 +791,22 @@ function renderS1(full){
   else S.products.forEach(p=>{const r=$('r-'+p.id);if(r)r.innerHTML=resHtml(p)});
   S.products.forEach(p=>{const c=$('c-'+p.id);if(c){const e=ready(p)&&isPoison(E(p));c.classList.toggle('poison',e)}});
   renderKpis();
-  $('defTxt').textContent=CATS.map(c=>`${c}：包材耗材約 ${consSum({cat:c,qty:500})}、運費 ${DEF[c].ship}、抽成 ${DEF[c].fee}%、廣告 ${DEF[c].ad}%、退貨 ${DEF[c].ret}%`).join('；');
+  $('defTxt').textContent=`售價、生產成本、重量、退貨率和廣告費依細類（沒選細類時從商品名稱判斷）的常見行情估算；運費、關稅和平台抽成依目標國家（現在是${CTY[S.cty]}）和商品重量估算；月銷量沒填先用 ${QTY_EST} 件。估算值都會標示「估」，自己填了就以你填的為準。`;
 }
 const P=id=>S.products.find(p=>p.id===id);
+/* 打字時更新其他欄位的估算提示 */
+function estPh(p){const d=E(p),dz=E({...p,price:'',cogs:'',qty:''}),set=(k,v)=>{const el=$(`f-${p.id}-${k}`);if(el&&el!==document.activeElement)el.placeholder=v};
+  set('price',`估 ${dz.price} 元`);set('cogs',`估 ${d.cogs} 元`);for(const [k] of ADV)set(k,`估 ${Math.round(d[k]*10)/10}`)}
 $('plist').addEventListener('input',e=>{
   const t=e.target;if(!t.dataset.id)return;const p=P(t.dataset.id);if(!p)return;
-  if(t.dataset.cons!=null){p.cons=p.cons||{};p.cons[t.dataset.cons]=t.checked;dbPush(p);const el=$(`f-${p.id}-pack`);if(el)el.placeholder='預設 '+consSum(p)}
+  if(t.dataset.cons!=null){p.cons=p.cons||{};p.cons[t.dataset.cons]=t.checked;dbPush(p);const el=$(`f-${p.id}-pack`);if(el)el.placeholder='估 '+consSum(p)}
   else if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag);dbPush(p)}
-  else if(t.dataset.k){p[t.dataset.k]=t.value;if(t.dataset.k==='cat')p.sub='';dbPush(p);if(t.dataset.k==='sub'){save();renderSide();return}if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
-    if(t.dataset.k==='qty'||t.dataset.k==='w'){const el=$(`f-${p.id}-pack`);if(el)el.placeholder='預設 '+consSum(p);const cb=$(`cons-${p.id}`);if(cb)cb.innerHTML=consHtml(p)}}
+  else if(t.dataset.k){p[t.dataset.k]=t.value;if(t.dataset.k==='cat'||t.dataset.k==='sub'){p.catSet=1;delete p.autoCat}if(t.dataset.k==='cat')p.sub='';dbPush(p);if(t.dataset.k==='sub'){save();renderSide();return}if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
+    if(t.dataset.k==='qty'||t.dataset.k==='w'){const el=$(`f-${p.id}-pack`);if(el)el.placeholder='估 '+consSum(p);const cb=$(`cons-${p.id}`);if(cb)cb.innerHTML=consHtml(p)}
+    if(['price','name','w','qty'].includes(t.dataset.k))estPh(p)}
   renderS1(false);save();
 });
+$('plist').addEventListener('change',e=>{const t=e.target;if(t.dataset.k!=='name')return;const p=P(t.dataset.id);if(p&&autoCat(p)){dbPush(p);renderS1(true);save();renderSide()}});
 $('plist').addEventListener('click',e=>{
   const d=e.target.closest('[data-del]');if(!d)return;
   dbDel(d.dataset.del);S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
@@ -789,7 +1047,9 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)} → ${CTY[S.cty]}</b>：合規分數</div><div class="row" style="margin:6px 0"><span class="big">${Ev.score}</span><span class="mute">/ 100</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.score}%"></i></div><p style="margin:0">${verdict}${Ev.cost||Ev.wk?` 把剩下的問題補好，估計要花 ${nt(Ev.cost)} 起、約 ${Ev.wk} 週。`:''}</p>`;
-  $('checks').innerHTML=Ev.R.map(r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a>`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`}).join('');
+  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a>`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
+  const bad=Ev.R.filter(r=>Ev.lv(r)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)),good=Ev.R.filter(r=>Ev.lv(r)==='grn');
+  $('checks').innerHTML=(bad.length?bad.map(item).join(''):`<p style="margin:14px 0 0">沒有紅燈和黃燈，下面的項目都沒問題。</p>`)+(good.length?fold('grn',`綠燈 ${good.length} 項：目前沒問題（點開看）`,good.map(item).join(''),'fold chkg'):'');
 }
 $('prodSel').addEventListener('change',()=>{S.sel=$('prodSel').value;S.label=null;renderS2();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(b){S.cty=b.dataset.cty;S.label=null;render(true);save()}});
@@ -874,6 +1134,8 @@ const LABELS=[
 {t:'F',id:'tqf',name:'TQF 台灣優良食品',mk:['TW'],cats:['食品'],desc:'台灣優良食品發展協會的驗證（前身為 GMP 食品），驗證工廠與產品的品質管理，台灣通路很認得。',cost:[100000,300000],wk:[12,24],docs:['工廠品質管理制度文件','產品檢驗報告','驗證機構到廠稽核'],fit:p=>2,why:p=>'台灣食品工廠最常見的品質驗證'},
 {t:'F',id:'hf',name:'健康食品（小綠人）',mk:['TW'],cats:['食品'],desc:'衛福部核可的健康食品標章，商品才能宣稱特定保健功效。需要做安全評估與功效試驗，時間長、費用高。',cost:[1500000,5000000],wk:[52,150],docs:['安全評估與毒性試驗報告','保健功效評估試驗（動物或人體）','衛福部查驗登記'],fit:p=>1,why:p=>'只有想宣稱保健功效時才需要，投入很大'},
 {t:'E',id:'energy',name:'節能標章',mk:['TW'],cats:['電子'],desc:'經濟部能源署的節能標章，證明能源效率優於國家標準，適用充電器、電源供應器等產品。',cost:[30000,100000],wk:[6,12],docs:['能源效率測試報告','產品規格資料','向能源署線上申請'],fit:p=>2,why:p=>'電子產品的台灣官方節能證明'}];
+/* 要上游（茶園、農場、漁場、原料商）先取得認證，品牌主自己無法單獨申請的標章，排序往後 */
+const HARD={ra:'要先由茶園或農場取得認證，品牌主無法自己單獨申請',fair:'要先由生產者組織取得認證，品牌主無法自己單獨申請',msc:'要先由漁場或養殖場取得認證',rspo:'棕櫚油原料商要先取得認證',gots:'整條紡織供應鏈都要先取得認證',bluesign:'染整廠要先加入 bluesign 系統'};
 function labelsFor(p,c,all){
   return LABELS.filter(l=>l.mk.includes(c)&&l.cats.includes(p.cat)&&(all||!LT[S.ltype]||l.t===S.ltype)).map(l=>{
     let f=l.fit?l.fit(p):2;
@@ -892,8 +1154,10 @@ function labelsFor(p,c,all){
      if(s==='特定用途化粧品（防曬、染髮、美白等）')up(['gmp'],3);
      if(s==='玩具')up(['cns'],2);}
     if(l.id==='ct')f=p.co2*p.qty>2000?2:1;
-    return {...l,f};
-  }).filter(l=>l.f>0).sort((a,b)=>b.f-a.f||a.cost[0]-b.cost[0]);
+    const hard=!!HARD[l.id];
+    const sc=f-(hard?1.5:0)+(l.cost[1]<=30000?.5:0)-(l.cost[0]>=150000?.5:0);
+    return {...l,f,sc,hard:hard?HARD[l.id]:''};
+  }).filter(l=>l.f>0).sort((a,b)=>b.sc-a.sc||a.cost[0]-b.cost[0]);
 }
 const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
@@ -903,20 +1167,21 @@ function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
-  if(!L.some(l=>l.id===S.label))S.label=L[0]?.id||null;
-  $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0f5c3a;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
+  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  $('labels').innerHTML=AL.slice(0,3).map(card).join('')||none;
+  $('labelsAll').innerHTML=L.map(card).join('')||none;$('labN').textContent=AL.length;$('labAll').hidden=AL.length<=3;
   const l=L.find(x=>x.id===S.label);
   if(!l){$('labDetail').innerHTML='';return}
   const fe=feeOf(l),sb=subsFor(l),sr=sb.filter(s=>s.rate).sort((a,b)=>b.rate-a.rate)[0];
-  const subHtml=`<div class="card" style="margin-top:18px"><h3>費用與補助</h3>
+  const subHtml=fold('sub',`<h3>費用與補助</h3><span class="sv">${sr?`補助後約 ${ntR(l.cost,1-sr.rate)}`:`NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}`}</span>`,`<div class="in">
    <div class="kv"><span class="mute">估計費用</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div>
    <p class="small mute" style="margin:4px 0">${fe.b}：${esc(fe.n)}${fe.u?` <a class="src" href="${fe.u}" target="_blank" rel="noopener">${fe.b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>
-   ${sr?`<div class="kv"><span class="mute">補助後約（${sr.rn}）</span><b style="color:#0f5c3a">${ntR(l.cost,1-sr.rate)}</b></div>`:''}
-   ${sb.map(s=>`<div style="border-top:1px solid #d0e3d6;margin-top:10px;padding-top:10px"><b>${esc(s.name)}</b> <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span><div class="small mute">${esc(s.org)}</div>${s.amt?`<div class="kv"><span class="mute">大約金額</span><b style="color:#0f5c3a;text-align:right">${esc(s.amt(l))}</b></div>`:''}<p class="small" style="margin:4px 0">${esc(s.cov)}。上限：${esc(s.cap)}。${esc(s.st)}。 <a class="src" href="${s.u}" target="_blank" rel="noopener">來源 ↗</a></p></div>`).join('')}
-   <p class="small mute" style="margin-top:8px">補助資訊整理至 2026 年 12 月，每年公告內容可能不同，申請前請看主管機關最新公告。</p></div>`;
+   ${sr?`<div class="kv"><span class="mute">補助後約（${sr.rn}）</span><b style="color:#0C5A4A">${ntR(l.cost,1-sr.rate)}</b></div>`:''}
+   ${sb.map(s=>`<div style="border-top:1px solid #d0e3d6;margin-top:10px;padding-top:10px"><b>${esc(s.name)}</b> <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span><div class="small mute">${esc(s.org)}</div>${s.amt?`<div class="kv"><span class="mute">大約金額</span><b style="color:#0C5A4A;text-align:right">${esc(s.amt(l))}</b></div>`:''}<p class="small" style="margin:4px 0">${esc(s.cov)}。上限：${esc(s.cap)}。${esc(s.st)}。 <a class="src" href="${s.u}" target="_blank" rel="noopener">來源 ↗</a></p></div>`).join('')}
+   <p class="small mute" style="margin-top:8px">補助資訊整理至 2026 年 12 月，每年公告內容可能不同，申請前請看主管機關最新公告。</p></div>`,'sec');
   $('labDetail').innerHTML=subHtml+`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" data-doc="${p.id}|${S.cty}|${l.id}|${i}" ${S.docs?.[`${p.id}|${S.cty}|${l.id}|${i}`]?'checked':''} style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的英文名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司英文名稱</label><input id="mCompany"></div></div>
-  <div class="hd"><h3>英文詢問信草稿</h3><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`;
+  </div>`+fold('mail',`<h3>英文詢問信草稿</h3><span class="sv">寄給 ${esc(l.name)}</span>`,`<div class="in"><p class="small mute" style="margin:0 0 10px">填上你的英文名字和公司名稱，信裡的空格會自動換掉。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的英文名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司英文名稱</label><input id="mCompany"></div></div><div class="hd" style="margin-top:14px"><span></span><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`,'sec');
   $('mContact').value=S.contact||'';$('mCompany').value=S.company||'';
   const upd=()=>{S.contact=$('mContact').value;S.company=$('mCompany').value;$('mail').textContent=mail(p,l);save()};
   $('mContact').addEventListener('input',upd);$('mCompany').addEventListener('input',upd);upd();
@@ -1103,12 +1368,16 @@ function renderS4(){
   $('qty').value=S.qty;$('qtyV').textContent=`${S.qty.toLocaleString()} 件`;
   renderHs(p);
   const M=ships(p,S.cty,S.qty),r=calc(p);
+  {const b=M.find(m=>m.best);$('shipSum').textContent=b?`${b.n}・每件 NT$${Math.round(b.unit).toLocaleString()}（寄\u00a0${S.qty.toLocaleString()}\u00a0件）`:''}
+  copySumUpd();
   $('ships').innerHTML=M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
   <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
   <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship)}</b></div><div class="kv"><span>關稅＋進口稅估算（每件）</span><b>${S.cty==='TW'?'國內不需關稅':m.tax?'NT$'+Math.round(m.tax):'買家自付'}</b></div><div class="kv"><span>處理／倉儲（每件）</span><b>NT$${Math.round(m.hand)}</b></div>
   <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
   ${m.unit>r.price*.45?`<p class="warn">這個寄法每件物流成本超過售價的 45%，國外售價要再拉高。</p>`:''}${(p.tags.includes('易燃')||p.tags.includes('電池'))&&m!==M[1]?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問物流商。</p>`:''}</div>`).join('');
 }
+function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?'已有文案':'還沒寫'}
+for(const id of['outTitle','outBullets'])$(id).addEventListener('input',copySumUpd);
 const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t);
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
 $('brandEn').addEventListener('input',()=>{S.brandEn=$('brandEn').value;save()});
@@ -1169,15 +1438,16 @@ ${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2
 const FX={TW:[1,'台幣','NT$'],JP:[4.8,'日圓','¥'],KR:[44,'韓圜','₩'],CN:[.22,'人民幣','¥'],SG:[.041,'新幣','S$'],EU:[.029,'歐元','€'],US:[.031,'美元','$']};
 const fxOf=c=>{const v=+S.fx?.[c];return v>0?v:FX[c][0]};
 function minPrice(cost,p,fee=p.fee){const k=1-(fee+p.ad+p.ret+S.tm)/100;return k>0.02?Math.ceil(cost/k/10)*10:0}
-function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
+function priceRows(p,c){const tx=taxOf(p,c).tax;return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.ship+m.hand+tx,mp=minPrice(cost,p,c===p.cty?p.fee:numOf(P(p.id)||p,'fee')??platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
 const locFmt=(v,c)=>{const [,n,s]=FX[c];return v>=1000||c==='TW'?`${s}${Math.round(v).toLocaleString()}`:`${s}${v.toFixed(2)}`};
 function renderPrice(){
   const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
   document.querySelectorAll('.ctyN').forEach(x=>x.textContent=CTY[c]);
   if(document.activeElement!==$('fx'))$('fx').value=fxOf(c);$('fxCur').textContent=FX[c][1];$('fx').parentElement.style.display=c==='TW'?'none':'';
-  if(!ok.length){$('priceOut').innerHTML='<p class="warn">平台抽成、廣告和退貨率加上目標毛利已經超過 100%，怎麼調價都達不到。請降低廣告費或目標毛利。</p>';return}
+  if(!ok.length){$('priceSum').classList.add('bad');$('priceSum').textContent='達不到目標毛利';$('priceOut').innerHTML='<p class="warn">平台抽成、廣告和退貨率加上目標毛利已經超過 100%，怎麼調價都達不到。請降低廣告費或目標毛利。</p>';return}
   const best=ok.reduce((a,b)=>b.mp<a.mp?b:a);
-  $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}，是${c==='TW'?'目前':'台灣'}售價的 ${(best.mp/p.price).toFixed(1)} 倍。</p>
+  $('priceSum').classList.remove('bad');$('priceSum').textContent=`${CTY[c]}至少 ${locFmt(best.loc,c)}${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}`;
+  $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}${p.price?`，是第 1 步售價（NT$${Math.round(p.price).toLocaleString()}${p.est.includes('price')?'，估算':''}）的 ${(best.mp/p.price).toFixed(1)} 倍`:''}。</p>
   <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th><th>${FX[c][1]}</th></tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td>${r.mp?locFmt(r.loc,c):'—'}</td></tr>`).join('')}</table></div>
   <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>
   <p class="small mute">平台抽成用 ${PLAT[c].n} 的${p.cat}類費率 ${platFee(p.cat,c)}%（${PLAT[c].b}）：${PLAT[c].note}。<a class="src" href="${PLAT[c].u}" target="_blank" rel="noopener">來源 ↗</a></p>`;
@@ -1204,17 +1474,20 @@ const isDone=it=>it.auto||!!(it.s==='ok'?S.ok[it.k]:it.s==='docs'?S.docs[it.k]:S
 function todoSum(items){const left=items.filter(x=>!isDone(x));return {n:items.length,done:items.length-left.length,cost:left.reduce((a,x)=>a+x.cost,0),wk:left.length?Math.max(0,...left.map(x=>x.wk))+Math.ceil(left.filter(x=>x.wk).length/3):0}}
 function renderTodo(){
   const p=curP(),c=S.cty,items=todoItems(p,c),s=todoSum(items);let g='';
+  $('todoHead').textContent=`已完成 ${s.done} / ${s.n} 項`;
   $('todo').innerHTML=`<div class="row" style="justify-content:space-between"><b>已完成 ${s.done} / ${s.n}</b><span class="small mute">剩下的估計還要 ${nt(s.cost)}、約 ${s.wk} 週</span></div><div class="meter"><i style="width:${s.n?s.done/s.n*100:0}%"></i></div>`+
   items.map(it=>{const d=isDone(it),head=it.g!==g?`<div class="tg">${esc(it.g)}</div>`:'';g=it.g;return head+`<label class="todo ${d?'done':''}"><input type="checkbox" data-td="${it.s}" data-k="${esc(it.k)}" ${d?'checked':''} ${it.auto?'disabled':''}><span><span class="tt">${it.lv?`<span class="dot d-${it.lv}" style="display:inline-block;width:10px;height:10px;margin:0 6px 1px 0;vertical-align:middle"></span>`:''}${esc(it.t)}</span>${it.d?`<br><span class="small mute">${esc(it.d)}</span>`:''}${it.url?` <a class="src" href="${it.url}" target="_blank" rel="noopener">來源 ↗</a>`:''}</span><span class="cost">${it.cost?nt(it.cost):''}${it.wk?`<br><span class="mute">${it.wk} 週</span>`:''}</span></label>`}).join('');
 }
 $('todo').addEventListener('change',e=>{const t=e.target.closest('[data-td]');if(!t)return;const m={ok:'ok',docs:'docs',todo:'todo'}[t.dataset.td];S[m]=S[m]||{};S[m][t.dataset.k]=t.checked;save();renderTodo()});
 document.addEventListener('change',e=>{const t=e.target.closest('[data-doc]');if(!t)return;S.docs=S.docs||{};S.docs[t.dataset.doc]=t.checked;save()});
 
-/* ---------- 雲端同步（共用資料） ---------- */
-let db=null,dbReady=false,dbWritable=true,pendingRemote=null;
+/* ---------- 雲端同步（每個人自己的資料） ---------- */
+/* 每個人的商品存在自己的私人路徑 data/users/<id>，別人（包括頁面擁有者）都看不到 */
+let db=null,dbReady=false,dbWritable=true,pendingRemote=null,PCOL='';
+const col=()=>db.collection(PCOL);
 const wq={},wt={};
 function setSync(s){
-  const m={local:['自動儲存在這台裝置','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這台裝置','p-amb'],ok:['☁ 已自動儲存到雲端，有權限的人看到同一份資料','p-grn'],readonly:['你只能查看共用資料，修改只會存在這台裝置','p-amb']}[s];
+  const m={local:['自動儲存在這台裝置','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這台裝置','p-amb'],ok:['☁ 已存到你的 Claude 帳號，只有你看得到','p-grn'],readonly:['雲端無法儲存，資料先存在這台裝置','p-amb']}[s];
   const t=$('syncTag');if(t){t.textContent=m[0];t.className='pill '+m[1]}
 }
 const hasData=p=>!!(p.name&&p.name.trim())||(p.price!==''&&p.price!=null);
@@ -1224,7 +1497,7 @@ function dbPush(p){
   clearTimeout(wt[p.id]);
   wt[p.id]=setTimeout(()=>{
     const id=p.id;
-    wq[id]=(wq[id]||Promise.resolve()).then(()=>{const cur=S.products.find(x=>x.id===id);if(!cur)return;return db.collection('products').doc(id).set(clean(cur))}).catch(e=>{
+    wq[id]=(wq[id]||Promise.resolve()).then(()=>{const cur=S.products.find(x=>x.id===id);if(!cur)return;return col().doc(id).set(clean(cur))}).catch(e=>{
       if(e?.code==='invalid_argument'){dbWritable=false;setSync('readonly')}
       else if(e?.code==='quota_exceeded')toast('雲端空間已滿，新的資料只存在這台裝置',4000);
     });
@@ -1232,7 +1505,7 @@ function dbPush(p){
 }
 function dbDel(id){
   if(!db||!dbReady||!dbWritable)return;clearTimeout(wt[id]);
-  wq[id]=(wq[id]||Promise.resolve()).then(()=>db.collection('products').doc(id).delete()).catch(()=>{});
+  wq[id]=(wq[id]||Promise.resolve()).then(()=>col().doc(id).delete()).catch(()=>{});
 }
 function applyRemote(remote){
   if(document.activeElement&&$('plist').contains(document.activeElement)){pendingRemote=remote;return}
@@ -1247,10 +1520,13 @@ function applyRemote(remote){
 $('plist').addEventListener('focusout',()=>setTimeout(()=>{if(pendingRemote&&!$('plist').contains(document.activeElement))applyRemote(pendingRemote)},50));
 (async()=>{
   db=await window.claude?.use?.('db').catch(()=>null);
-  if(!db){setSync('local');return}
+  const me=db&&await window.claude?.use?.('user').catch(()=>null);
+  const uid=me&&await Promise.resolve(me.id?.()).catch(()=>null);
+  if(!db||!uid){db=null;setSync('local');return}
+  PCOL='data/users/'+uid;
   setSync('loading');
   const timer=setTimeout(()=>{if(!dbReady)setSync('slow')},10000);
-  db.collection('products').onSnapshot(snap=>{
+  col().onSnapshot(snap=>{
     const remote=snap.docs.map(d=>{const x=JSON.parse(JSON.stringify(d.data()||{}));x.id=d.id;return x}).filter(x=>x&&typeof x.name==='string');
     if(!dbReady){
       if(snap.metadata.fromCache)return;
@@ -1277,7 +1553,7 @@ async function exportXlsx(msgEl){
   msgEl&&(msgEl.textContent='產生 Excel 中…');
   try{await load('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}catch{msgEl&&(msgEl.textContent='Excel 工具載入失敗，請檢查網路後再試。');return}
   const X=window.XLSX,wb=X.utils.book_new();
-  const prod=list().map(p=>{const r=calc(p);return {'商品名稱':p.name,'類別':p.cat,'細類':subOf(p),'售價':p.price,'生產成本':p.cogs,'包材耗材':p.pack,'國內運費':p.ship,'平台抽成%':p.fee,'廣告費%':p.ad,'退貨率%':p.ret,'月銷量':p.qty,'每件賺':Math.round(r.unit),'毛利率%':+r.margin.toFixed(1),'一個月賺':Math.round(r.month),'月碳排kg':Math.round(r.co2m),'狀態':status(p,r)[0],'材質':p.mat||'','成分':p.ing||''}});
+  const prod=list().map(p=>{const r=calc(p);return {'商品名稱':p.name,'類別':p.cat,'細類':subOf(p),'售價':p.price,'生產成本':p.cogs,'包材耗材':p.pack,'運費':Math.round(p.ship),'關稅與進口稅':Math.round(p.tax),'目標國家':CTY[p.cty],'平台抽成%':p.fee,'廣告費%':p.ad,'退貨率%':p.ret,'月銷量':p.qty,'每件賺':Math.round(r.unit),'毛利率%':+r.margin.toFixed(1),'一個月賺':Math.round(r.month),'月碳排kg':Math.round(r.co2m),'狀態':status(p,r)[0],'估算的欄位':p.est.map(k=>ESTN[k]).join('、'),'材質':p.mat||'','成分':p.ing||''}});
   const reg=[];list().forEach(p=>Object.keys(CTY).forEach(c=>{const Ev=evalRules(p,c);Ev.R.forEach(r=>reg.push({'商品':p.name,'國家':CTY[c],'合規分數':Ev.score,'項目':r.name,'燈號':LVT[Ev.lv(r)],'說明':r.desc,'改善建議':r.fix,'估計費用':r.cost,'估計週數':r.wk,'官方來源':srcOf(r,c,p)||''}))}));
   const p=curP(),cert=labelsFor(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'費用依據':feeOf(l).b,'費用來源':feeOf(l).u,'可申請補助':subsFor(l).filter(s=>s.labs!=='*').map(s=>`${s.name}（${s.org}，${s.st}）${s.amt?'：'+s.amt(l):''}`).join('；'),'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
   const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'運費':Math.round(m.ship),'HS 稅則號列':hsOf(p)?.c||'',['關稅率%']:+(dutyOf(p,S.cty).d*100).toFixed(1),'關稅依據':dutyOf(p,S.cty).how,'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
@@ -1290,6 +1566,7 @@ async function exportXlsx(msgEl){
 }
 
 /* PDF 第一頁：一頁總結（能不能賺、能不能賣、該申請什麼、要花多少） */
+const LOGO="data:image/png;base64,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";
 function summaryHtml(){
   const p=curP(),c=S.cty,r=calc(p),st=status(p,r),Ev=evalRules(p,c);
   const open=Ev.R.filter(x=>Ev.lv(x)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)).slice(0,3);
@@ -1304,14 +1581,11 @@ function summaryHtml(){
   const earnOk=r.unit>0&&r.margin>=15,sellOk=!Ev.cnt.red;
   const v=(ok,warn,txt)=>`<span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:800;background:${ok?'#dff3e6':warn?'#fff3d6':'#fde8e4'};color:${ok?'#1d7a45':warn?'#9a6200':'#c8321f'}">${txt}</span>`;
   const box=(n,q,verdict,body)=>`<div style="border:1px solid #dbe6df;border-radius:14px;padding:16px 18px;margin-bottom:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:800"><span style="color:#14603f">${n}</span>　${q}</div>${verdict}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:17px;font-weight:800"><span style="color:#0F7A62">${n}</span>　${q}</div>${verdict}</div>
     <div style="font-size:13px;margin-top:10px">${body}</div></div>`;
   const kv=(a,b)=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #e3ebe6"><span style="color:#5b6b63">${a}</span><b>${b}</b></div>`;
   return `<div style="width:794px;height:1123px;overflow:hidden;background:#fff;color:#11211b;font-family:'Noto Sans TC','Public Sans',sans-serif;line-height:1.55;position:relative">
-  <div style="background:#14392b;color:#fff;padding:26px 40px">
-   <div style="font-weight:800;color:#9fdcb8;font-size:13px">CrossGreen BI · 出口體檢報告 · 一頁總結</div>
-   <div style="font-size:26px;font-weight:900;margin:6px 0 2px">${esc(p.name)} → ${CTY[c]}</div>
-   <div style="font-size:13px;color:#cfe8da">${p.cat}・月銷 ${p.qty.toLocaleString()} 件・${today()}</div></div>
+  <div style="padding:24px 40px 18px"><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><img src="${LOGO}" style="height:30px;width:auto" alt=""><b style="font-size:17px;color:#0f201b;letter-spacing:-.01em">CrossGreen</b></div><div style="font-size:12px;font-weight:700;color:#0C5A4A">出口體檢報告 · 一頁總結</div></div><div style="font-size:26px;font-weight:900;margin:14px 0 2px;color:#0f201b">${esc(p.name)} → ${CTY[c]}</div><div style="font-size:13px;color:#55695f">${p.cat}・月銷 ${p.qty.toLocaleString()} 件・${today()}</div></div><div style="height:5px;background:linear-gradient(90deg,#38C473,#1E977C)"></div>
   <div style="padding:22px 40px">
    ${box('1','能不能賺？',v(earnOk,r.unit>0,st[0]),
      kv('每件實賺',nt(r.unit))+kv('毛利率',pct(r.margin))+kv('一個月實賺',nt(r.month))+
@@ -1321,7 +1595,7 @@ function summaryHtml(){
      kv('分數最高的市場',`${CTY[best.k]} ${best.s} 分`)+
      (open.length?`<div style="margin-top:8px;color:#5b6b63">要先處理：</div>`+open.map(x=>`<div style="padding:2px 0">${Ev.lv(x)==='red'?'🔴':'🟡'} ${esc(x.name)}</div>`).join(''):'<div style="margin-top:8px">沒有需要處理的紅黃燈。</div>'))}
    ${box('3','該申請什麼？',v(!!L.length,1,L.length?`推薦 ${L.length} 項`:'沒有找到合適的認證'),
-     L.map((l,i)=>{const s=sub(l);return `<div style="padding:5px 0;border-bottom:1px dashed #e3ebe6"><b>${i+1}. ${esc(l.name)}</b>　<span style="color:#5b6b63">${FIT[l.f][0]}・NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}・${l.wk[0]}–${l.wk[1]} 週</span>${s?`<div style="color:#14603f">有補助：${esc(s.name)}，補助後約 ${ntR(l.cost,1-s.rate)}</div>`:''}</div>`}).join('')||'請換一個市場或類別再看看。')}
+     L.map((l,i)=>{const s=sub(l);return `<div style="padding:5px 0;border-bottom:1px dashed #e3ebe6"><b>${i+1}. ${esc(l.name)}</b>　<span style="color:#5b6b63">${FIT[l.f][0]}・NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}・${l.wk[0]}–${l.wk[1]} 週</span>${s?`<div style="color:#0F7A62">有補助：${esc(s.name)}，補助後約 ${ntR(l.cost,1-s.rate)}</div>`:''}</div>`}).join('')||'請換一個市場或類別再看看。')}
    ${box('4','要花多少？',v(1,0,`約 NT$${r100(totLo).toLocaleString()}–${r100(totHi).toLocaleString()}`),
      kv('補齊法規（標示、檢驗、登錄）',nt(Ev.cost))+
      (l0?kv(`第一張認證：${l0.name}${s0?'（已扣補助）':''}`,`${ntR([certLo,certHi],1)}`):'')+
@@ -1335,33 +1609,30 @@ function summaryHtml(){
 function reportHtml(){
   const p=curP(),t=totals(null),Ev=evalRules(p,S.cty),r=calc(p),M=ships(p,S.cty,S.qty);
   const dot=l=>`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${{red:'#d93a2b',amb:'#e7a614',grn:'#2aa35b'}[l]};margin-right:6px"></span>`;
-  const th='style="text-align:left;padding:6px 8px;background:#e6f2ea;font-size:12px"',td='style="padding:6px 8px;border-bottom:1px solid #dde7e0;font-size:12px;vertical-align:top"';
+  const th='style="text-align:left;padding:6px 8px;background:#e5f4ee;font-size:12px"',td='style="padding:6px 8px;border-bottom:1px solid #dde7e0;font-size:12px;vertical-align:top"';
   const cert=labelsFor(p,S.cty,1).slice(0,8),copyT=P(p.id)?.copy?.[S.cty];
   return `<div style="width:794px;background:#fff;color:#14261d;font-family:'Noto Sans TC',Manrope,sans-serif;line-height:1.55">
-  <div style="background:linear-gradient(135deg,#0d3b2b,#1d8a4e);color:#fff;padding:30px 40px">
-   <div style="font-weight:800;color:#bfe8cf">CrossGreen BI</div>
-   <div style="font-size:30px;font-weight:900;margin:4px 0">出口體檢報告・詳細內容</div>
-   <div>${esc(p.name)} → ${CTY[S.cty]}　·　${today()}</div></div>
+  <div style="padding:24px 40px 18px"><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><img src="${LOGO}" style="height:30px;width:auto" alt=""><b style="font-size:17px;color:#0f201b;letter-spacing:-.01em">CrossGreen</b></div><div style="font-size:12px;font-weight:700;color:#0C5A4A">出口體檢報告・詳細內容</div></div><div style="font-size:28px;font-weight:900;margin:14px 0 2px;color:#0f201b">出口體檢報告・詳細內容</div><div style="font-size:13px;color:#55695f">${esc(p.name)} → ${CTY[S.cty]}　·　${today()}</div></div><div style="height:5px;background:linear-gradient(90deg,#38C473,#1E977C)"></div>
   <div style="padding:24px 40px">
-   <h2 style="font-size:18px;color:#0f5c3a;margin:0 0 10px">一、全店毛利</h2>
-   <div style="display:flex;gap:10px;margin-bottom:12px">${[['月營收',nt(t.rev)],['月實賺',nt(t.prof)],['平均毛利率',pct(t.margin)],['月碳排',kg(t.co2)+' CO₂e']].map(([a,b])=>`<div style="flex:1;background:#f0f7f2;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#4d675a">${a}</div><div style="font-size:18px;font-weight:800">${b}</div></div>`).join('')}</div>
+   <h2 style="font-size:18px;color:#0C5A4A;margin:0 0 10px">一、全店毛利</h2>
+   <div style="display:flex;gap:10px;margin-bottom:12px">${[['月營收',nt(t.rev)],['月實賺',nt(t.prof)],['平均毛利率',pct(t.margin)],['月碳排',kg(t.co2)+' CO₂e']].map(([a,b])=>`<div style="flex:1;background:#eef7f3;border-radius:10px;padding:10px 12px"><div style="font-size:11px;color:#4d675a">${a}</div><div style="font-size:18px;font-weight:800">${b}</div></div>`).join('')}</div>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>商品</th><th ${th}>售價</th><th ${th}>每件賺</th><th ${th}>毛利率</th><th ${th}>一個月賺</th><th ${th}>狀態</th></tr>
    ${list().map(x=>{const q=calc(x);return `<tr><td ${td}>${esc(x.name)}</td><td ${td}>NT$${Math.round(x.price)}</td><td ${td}>${nt(q.unit)}</td><td ${td}>${pct(q.margin)}</td><td ${td}>${nt(q.month)}</td><td ${td}>${status(x,q)[0]}</td></tr>`}).join('')}</table>
-   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">二、${esc(p.name)} 在各市場的合規分數</h2>
-   <div style="display:flex;gap:8px">${Object.keys(CTY).map(c=>{const e=evalRules(p,c);return `<div style="flex:1;border:1px solid #d0e3d6;border-radius:10px;padding:8px;text-align:center${c===S.cty?';background:#e6f2ea':''}"><div style="font-size:12px">${CTY[c]}</div><div style="font-size:20px;font-weight:800">${e.score}</div><div style="font-size:10px;color:#4d675a">紅${e.cnt.red} 黃${e.cnt.amb} 綠${e.cnt.grn}</div></div>`}).join('')}</div>
-   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">三、${CTY[S.cty]}法規檢查（${Ev.score}/100）</h2>
+   <h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">二、${esc(p.name)} 在各市場的合規分數</h2>
+   <div style="display:flex;gap:8px">${Object.keys(CTY).map(c=>{const e=evalRules(p,c);return `<div style="flex:1;border:1px solid #d0e3d6;border-radius:10px;padding:8px;text-align:center${c===S.cty?';background:#e5f4ee':''}"><div style="font-size:12px">${CTY[c]}</div><div style="font-size:20px;font-weight:800">${e.score}</div><div style="font-size:10px;color:#4d675a">紅${e.cnt.red} 黃${e.cnt.amb} 綠${e.cnt.grn}</div></div>`}).join('')}</div>
+   <h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">三、${CTY[S.cty]}法規檢查（${Ev.score}/100）</h2>
    ${Ev.R.map(x=>{const s=srcOf(x,S.cty,p);return `<div style="padding:8px 0;border-bottom:1px solid #dde7e0;font-size:12.5px"><div style="font-weight:800">${dot(Ev.lv(x))}${esc(x.name)}</div><div style="color:#4d675a">${esc(x.desc)}</div><div><b>改善建議：</b>${esc(x.fix)}${x.cost||x.wk?`（約 ${nt(x.cost)}、${x.wk} 週）`:''}</div>${s&&x.id!=='ing-none'?`<div style="color:#1b7fa6;font-size:11px">來源：${esc(s)}</div>`:''}</div>`}).join('')}
-   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">四、推薦認證</h2>
+   <h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">四、推薦認證</h2>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>認證</th><th ${th}>分類</th><th ${th}>適配度</th><th ${th}>參考費用</th><th ${th}>時間</th></tr>
    ${cert.map(l=>`<tr><td ${td}>${esc(l.name)}</td><td ${td}>${LT[l.t][0]}</td><td ${td}>${FIT[l.f][0].replace('適配度 ','')}</td><td ${td}>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</td><td ${td}>${l.wk[0]}–${l.wk[1]} 週</td></tr>`).join('')}</table>
-   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">五、運費比較（${S.qty.toLocaleString()} 件寄${CTY[S.cty]}）</h2><p style="font-size:12px;color:#4d675a;margin:-4px 0 8px">${S.cty==='TW'?'國內銷售，不需關稅。':`HS 稅則號列 ${hsOf(p)?.c||'未設定'}，${CTY[S.cty]}關稅率 ${+(dutyOf(p,S.cty).d*100).toFixed(1)}%（${dutyOf(p,S.cty).how}）。`}平台抽成以 ${PLAT[S.cty].n} ${platFee(p.cat,S.cty)}% 計算（${PLAT[S.cty].b}）。</p>
+   <h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">五、運費比較（${S.qty.toLocaleString()} 件寄${CTY[S.cty]}）</h2><p style="font-size:12px;color:#4d675a;margin:-4px 0 8px">${S.cty==='TW'?'國內銷售，不需關稅。':`HS 稅則號列 ${hsOf(p)?.c||'未設定'}，${CTY[S.cty]}關稅率 ${+(dutyOf(p,S.cty).d*100).toFixed(1)}%（${dutyOf(p,S.cty).how}）。`}平台抽成以 ${PLAT[S.cty].n} ${platFee(p.cat,S.cty)}% 計算（${PLAT[S.cty].b}）。</p>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>全部</th><th ${th}>天數</th><th ${th}>每件碳排</th></tr>
    ${M.map(m=>`<tr><td ${td}>${m.n}${m.tags.length?`（${m.tags.join('、')}）`:''}</td><td ${td}>NT$${Math.round(m.unit)}</td><td ${td}>${nt(m.total)}</td><td ${td}>${m.t}</td><td ${td}>${m.co2.toFixed(2)} kg</td></tr>`).join('')}</table>
-   <h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">六、定價建議（目標毛利 ${S.tm}%）</h2>
+   <h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">六、定價建議（目標毛利 ${S.tm}%）</h2>
    <table style="width:100%;border-collapse:collapse"><tr><th ${th}>寄法</th><th ${th}>每件總成本</th><th ${th}>最低售價</th><th ${th}>${FX[S.cty][1]}（匯率 ${fxOf(S.cty)}）</th></tr>
    ${priceRows(p,S.cty).map(r=>`<tr><td ${td}>${r.m.n}</td><td ${td}>NT$${Math.round(r.cost)}</td><td ${td}>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td ${td}>${r.mp?locFmt(r.loc,S.cty):'—'}</td></tr>`).join('')}</table>
-   ${(()=>{const it=todoItems(p,S.cty),s=todoSum(it);return `<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">七、出口待辦清單（已完成 ${s.done}/${s.n}，剩約 ${nt(s.cost)}、${s.wk} 週）</h2>`+it.map(x=>`<div style="font-size:12.5px;padding:5px 0;border-bottom:1px solid #dde7e0"><span style="display:inline-block;width:14px;height:14px;border:1.5px solid #1d8a4e;border-radius:3px;margin-right:6px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;color:#1d8a4e">${isDone(x)?'✓':''}</span><b>${esc(x.t)}</b> <span style="color:#6b7f74">· ${esc(x.g.replace(/^\d\. /,''))}${x.cost?' · '+nt(x.cost):''}${x.wk?' · '+x.wk+' 週':''}</span></div>`).join('')})()}
-   ${copyT&&copyT.t?`<h2 style="font-size:18px;color:#0f5c3a;margin:22px 0 10px">八、${LANG[S.cty]}上架文案</h2><div style="font-weight:800;font-size:13px">${esc(copyT.t)}</div><div style="white-space:pre-wrap;font-size:12.5px">${esc(copyT.b)}</div>`:''}
+   ${(()=>{const it=todoItems(p,S.cty),s=todoSum(it);return `<h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">七、出口待辦清單（已完成 ${s.done}/${s.n}，剩約 ${nt(s.cost)}、${s.wk} 週）</h2>`+it.map(x=>`<div style="font-size:12.5px;padding:5px 0;border-bottom:1px solid #dde7e0"><span style="display:inline-block;width:14px;height:14px;border:1.5px solid #1E977C;border-radius:3px;margin-right:6px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;color:#1E977C">${isDone(x)?'✓':''}</span><b>${esc(x.t)}</b> <span style="color:#6b7f74">· ${esc(x.g.replace(/^\d\. /,''))}${x.cost?' · '+nt(x.cost):''}${x.wk?' · '+x.wk+' 週':''}</span></div>`).join('')})()}
+   ${copyT&&copyT.t?`<h2 style="font-size:18px;color:#0C5A4A;margin:22px 0 10px">八、${LANG[S.cty]}上架文案</h2><div style="font-weight:800;font-size:13px">${esc(copyT.t)}</div><div style="white-space:pre-wrap;font-size:12.5px">${esc(copyT.b)}</div>`:''}
    <p style="font-size:10.5px;color:#6b7f74;margin-top:24px;border-top:1px solid #dde7e0;padding-top:10px">本報告由 CrossGreen BI 依使用者輸入資料與公式估算產生。金額、碳排、關稅、法規判斷與認證費用皆為參考值，不構成法律意見或正式報價；出口前請向主管機關、驗證機構與物流商確認。</p>
   </div></div>`;
 }
@@ -1401,7 +1672,6 @@ let ti=0;function showTour(){const[t,b]=TOUR[ti];$('tourN').textContent=`${ti+1}
 $('tourBtn').addEventListener('click',()=>{ti=0;showTour();$('tour').showModal()});
 $('tourNext').addEventListener('click',()=>{if(ti<TOUR.length-1){ti++;showTour()}else{$('tour').close();go(1)}});
 $('tourClose').addEventListener('click',()=>$('tour').close());
-$('startBtn').addEventListener('click',()=>{go(1);const f=S.products.find(p=>!p.name);if(f)$(`f-${f.id}-name`)?.focus()});
 
 function syncInputs(){syncTm();$('scPrice').value=S.sc.price;$('scAd').value=S.sc.ad;$('scShip').value=S.sc.ship;$('scDrop').checked=S.sc.drop}
 function render(full){
@@ -1414,15 +1684,76 @@ function render(full){
   if(S.step===2)renderS2();if(S.step===3)renderS3();if(S.step===4)renderS4();
   renderSide();
 }
+/* ---------- 首頁 ---------- */
+const DEMO={o:0,id:'demo',name:'凍頂烏龍茶葉禮盒',cat:'食品',sub:'茶與咖啡',price:950,cogs:220,qty:300,mat:'',ing:'烏龍茶葉',tags:[],feat:'',copy:{},cons:{}},DEMO_C='JP';
+function renderDemo(){
+  const c=DEMO_C,p=E(DEMO,c),r=calc(p),st=status(p,r),Ev=evalRules(p,c);
+  const open=Ev.R.filter(x=>Ev.lv(x)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1));
+  const L=labelsFor(p,c,1).slice(0,3);
+  const sub=l=>subsFor(l).filter(s=>s.labs!=='*'&&s.rate).sort((a,b)=>b.rate-a.rate)[0];
+  const l0=L[0],k=1-((l0&&sub(l0))?.rate||0);
+  const lo=Ev.cost+(l0?l0.cost[0]*k:0),hi=Ev.cost+(l0?l0.cost[1]*k:0),wk=Math.max(Ev.wk,l0?l0.wk[1]:0);
+  const sell=Ev.cnt.red?[`還不能賣：${Ev.cnt.red} 個紅燈`,'p-red']:Ev.cnt.amb?['可以小量試賣','p-amb']:['可以賣','p-grn'];
+  const cntTxt=[Ev.cnt.red?`紅燈 ${Ev.cnt.red} 項`:'',Ev.cnt.amb?`黃燈 ${Ev.cnt.amb} 項`:''].filter(Boolean).join('、');
+  const box=(n,q,pill,v,t)=>`<div class="q"><div class="qh"><span class="n">${n}</span><b>${q}</b>${pill?`<span class="pill ${pill[1]}">${pill[0]}</span>`:''}</div><div class="v">${v}</div>${t?`<p>${t}</p>`:''}</div>`;
+  $('demoCap').textContent=`${DEMO.name}（售價 NT$${DEMO.price}、成本 NT$${DEMO.cogs}、月銷 ${DEMO.qty} 件）→ ${CTY[c]}。你的報告第一頁就是這四個問題，換成你的商品算出的答案。`;
+  $('demoQ').innerHTML=
+    box(1,'能不能賺？',st,`每月實賺 ${nt(r.month)}`,`毛利率 ${pct(r.margin)}，每件實賺 ${nt(r.unit)}`)+
+    box(2,'能不能賣？',sell,`${CTY[c]}合規 ${Ev.score} 分`,open.length?`${cntTxt}，先處理${open.slice(0,2).map(x=>esc(x.name)).join('、')}${open.length>2?` 等 ${open.length} 項`:''}`:'沒有需要處理的紅黃燈')+
+    box(3,'該申請什麼？',L.length?[`推薦 ${L.length} 項`,'p-grn']:null,L.length?esc(L[0].name):'沒有找到合適的認證',L.length>1?`另有 ${L.slice(1).map(l=>esc(l.name)).join('、')}`:'')+
+    box(4,'要花多少？',null,`約 NT$${r100(lo).toLocaleString()}–${r100(hi).toLocaleString()}`,`補齊法規加第一張認證，準備約 ${wk} 週`);
+}
+function renderResume(){
+  const got=S.products.filter(hasData),L=list();
+  $('hResume').hidden=!got.length;if(!got.length)return;
+  const first=(L[0]||got[0]).name||'未命名商品';
+  $('hResumeTxt').textContent=`${first}${got.length>1?` 等 ${got.length} 個商品`:''}・${CTY[S.cty]}・第 ${S.step} 步 ${STEPS[S.step-1]}`;
+}
+function setView(v,push){
+  document.body.dataset.view=v;
+  if(push){try{history.pushState({cg:v},'')}catch{}}
+  window.scrollTo({top:0});
+  if(v==='home'){renderResume();$('hCty').value=S.cty}
+}
+let wantSel=null;
+$('plist').addEventListener('input',()=>{if(wantSel&&list().some(x=>x.id===wantSel)){S.sel=wantSel;wantSel=null;save()}});
+$('homeForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=$('hName'),name=inp.value.trim();
+  if(!name){inp.setAttribute('aria-invalid','true');$('hErr').hidden=false;inp.focus();return}
+  inp.removeAttribute('aria-invalid');$('hErr').hidden=true;
+  S.cty=$('hCty').value;S.label=null;
+  let p=S.products.find(x=>(x.name||'').trim()===name);const dup=!!p;
+  if(!p){p=S.products.find(x=>!hasData(x));if(!p){p=blank();S.products.push(p)}p.name=name;autoCat(p);dbPush(p)}
+  wantSel=p.id;if(list().some(x=>x.id===p.id)){S.sel=p.id;wantSel=null}
+  inp.value='';
+  setView('tool',true);go(1);
+  if(dup){$(`c-${p.id}`)?.scrollIntoView({block:'center'});toast('這個商品已經在清單裡了',2600)}
+  else $(`f-${p.id}-cat`)?.focus();
+});
+$('hName').addEventListener('input',()=>{if(!$('hErr').hidden&&$('hName').value.trim()){$('hErr').hidden=true;$('hName').removeAttribute('aria-invalid')}});
+$('hContinue').addEventListener('click',()=>{setView('tool',true);go(S.step)});
+for(const id of['navStart','endStart'])$(id).addEventListener('click',()=>{const i=$('hName');i.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});i.focus({preventScroll:true})});
+for(const id of['tHome','toHome'])$(id).addEventListener('click',e=>{e.preventDefault();setView('home',true)});
+addEventListener('popstate',e=>{const v=e.state?.cg==='tool'?'tool':'home';if(document.body.dataset.view!==v)setView(v,false)});
+function homeBoot(){
+  $('hCty').innerHTML=Object.entries(CTY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  document.querySelectorAll('.hsteps .ic').forEach((el,i)=>el.innerHTML=SI[i]);
+  try{renderDemo()}catch{$('demoWrap').hidden=true}
+  let v='home';try{if(history.state?.cg==='tool')v='tool'}catch{}
+  document.body.dataset.view=v;renderResume();$('hCty').value=S.cty;
+}
+
 const KEY='crossgreen-bi-v2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}try{renderSide()}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}try{renderSide()}catch{}try{if(document.body.dataset.view==='home')renderResume()}catch{}}
 function start(data){
   let d=data&&data.v===2?data:null;
   if(!d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.v===2)d=x}catch{}}
   if(d&&Array.isArray(d.products)&&d.products.length)S={...S,...d,sc:{...S.sc,...d.sc}};
   syncInputs();
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
-  renderSteps();render(true);
+  renderSteps();render(true);homeBoot();
+  if(scenActive())$('scenBox').open=true;
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
