@@ -19,10 +19,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "ing-alg",
    "name": "過敏原標示",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "台灣、韓國、中國、新加坡、歐盟、美國的清單已核對；日本的完整清單是圖片檔，還無法核對"
+   "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_10.pdf",
+   "verified": "2026-11-27",
+   "by": "七國各自核對：台灣衛福部、日本消費者廳、韓國法制處、中國 GB 7718-2025 解讀、新加坡 SFA、歐盟法規 1169/2011、美國 FDA",
+   "note": "中國的強制標示從 2027 年 3 月 16 日起適用"
   },
   {
    "type": "rule",

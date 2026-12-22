@@ -895,12 +895,13 @@ const ING=[
 const ALG=[
  ['花生',['花生','peanut'],ALL],['乳',['乳','奶','起司','乳清','milk','butter','cheese'],ALL],['蛋',['蛋','egg'],ALL],
  ['小麥（麩質）',['小麥','麵粉','麩質','wheat','gluten'],ALL],['甲殼類（蝦、蟹）',['蝦','蟹','shrimp','crab'],ALL],
- ['大豆',['大豆','黃豆','醬油','豆漿','味噌','soy'],ALL],['堅果',['杏仁','核桃','腰果','榛果','開心果','夏威夷豆','胡桃','almond','walnut','cashew','hazelnut'],ALL],
- ['魚',['魚','鮭','鮪','鯖','fish'],ALL],['芝麻',['芝麻','sesame'],['TW','US','EU','JP']],['松子',['松子','pine nut'],['KR']],
+ ['大豆',['大豆','黃豆','醬油','豆漿','味噌','soy'],ALL],['核桃',['核桃','胡桃','walnut'],ALL],['堅果（杏仁、腰果等）',['杏仁','腰果','開心果','夏威夷豆','almond','cashew','pistachio','macadamia'],['TW','JP','CN','SG','EU','US']],['榛果',['榛果','hazelnut'],['TW','CN','SG','EU','US']],
+ ['魚',['魚','鮭','鮪','鯖','fish'],['TW','CN','SG','EU','US']],['鮭魚、鯖魚',['鮭','鯖','salmon','mackerel'],['JP']],['鯖魚',['鯖','mackerel'],['KR']],['芝麻',['芝麻','sesame'],['TW','US','EU','JP']],['松子',['松子','pine nut'],['KR']],
  ['蕎麥',['蕎麥','buckwheat'],['JP','KR']],['芹菜、芥末、羽扇豆',['芹菜','芥末','羽扇豆','celery','mustard','lupin'],['EU']],
- ['軟體動物（魷魚、貝類）',['魷魚','花枝','章魚','蛤','牡蠣','蚵','干貝','貝','squid','oyster'],['EU','KR','JP','SG']],
+ ['軟體動物（魷魚、貝類）',['魷魚','花枝','章魚','蛤','牡蠣','蚵','干貝','貝','squid','oyster'],['EU','KR','SG']],['魷魚、鮑魚',['魷魚','花枝','鮑魚','squid','abalone'],['JP']],
  ['亞硫酸鹽',['亞硫酸','二氧化硫','sulfite'],['TW','EU','KR','US','SG']],
  ['芒果',['芒果','mango'],['TW']],
+ ['水果與山藥（柳橙、奇異果、香蕉、桃、蘋果）',['柳橙','橙汁','奇異果','香蕉','桃子','水蜜桃','蘋果','山藥'],['JP']],['牛肉、豬肉、雞肉、明膠',['牛肉','豬肉','雞肉','明膠','吉利丁','gelatin'],['JP']],
  ['桃、番茄、豬肉、牛肉、雞肉',['桃子','番茄','豬肉','牛肉','雞肉'],['KR']]
 ];
 function ingRules(p,c,add){
@@ -916,7 +917,7 @@ function ingRules(p,c,add){
   });
   if(p.cat==='食品'){
     const ta=t.replace(/(膠原|乳清|大豆|豌豆|植物|米|小麥|水解)蛋白/g,''),al=ALG.filter(([nm,k,m])=>m.includes(c)&&k.some(x=>(nm==='蛋'?ta:t).includes(x.toLowerCase())));
-    if(al.length)add('ing-alg','amb',`過敏原標示：${al.map(a=>a[0]).join('、')}`,`${CTY[c]}規定要在包裝上清楚標示這些過敏原。`,`在${LANG[c]}標籤的成分欄下方另列「過敏原」，並確認產線有沒有交叉污染要加註。`,0,1);
+    if(al.length)add('ing-alg','amb',`過敏原標示：${al.map(a=>a[0]).join('、')}`,c==='JP'?'日本必標 9 項：蝦、蟹、小麥、蕎麥、蛋、乳、花生、核桃、腰果（腰果有兩年過渡期）。上面列出的其他項目屬於建議標示。':`${CTY[c]}規定要在包裝上清楚標示這些過敏原。`,`在${LANG[c]}標籤的成分欄下方另列「過敏原」，並確認產線有沒有交叉污染要加註。`,0,1);
     else add('ing-alg','grn','過敏原標示',`沒有找到${CTY[c]}規定要標示的過敏原。`,'請確認成分表完整，調味料、添加物的成分也要列出。',0,0);
   }
   if(!n)add('ing-ok','grn','成分檢查',`沒有找到${CTY[c]}常見的禁用或限用成分。`,'這是關鍵字比對，正式出口前請原料商提供各國法規符合性聲明。',0,0);
@@ -1041,7 +1042,7 @@ const SRC={
  'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/-/media/imda/files/regulations-and-licensing/regulations/frameworks-and-policies/dealer-and-equipment-registration/equipment-registration-framework/eqrguide-june2024.pdf','sg-claim':'https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/study-on-greenwashing-in-online-marketing-funded-by-cccs-finds-use-of-vague-environmental-claims-and-confusing-technical-jargon/'};
 const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
  食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
-const SRC_ALG={TW:'https://www.mohw.gov.tw/cp-16-43376-1.html',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=302&ccfNo=4&cciNo=1&cnpClsNo=2',CN:'https://scjgj.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/ywgz/202605/P020260507404214105782.pdf',SG:'https://www.sfa.gov.sg/api/assets/6d49f810-e43c-4cef-a990-18a6f95dc969/a-guide-to-food-labelling-and-advertisements.pdf'};
+const SRC_ALG={TW:'https://www.mohw.gov.tw/cp-16-43376-1.html',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_10.pdf',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=302&ccfNo=4&cciNo=1&cnpClsNo=2',CN:'https://scjgj.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/ywgz/202605/P020260507404214105782.pdf',SG:'https://www.sfa.gov.sg/api/assets/6d49f810-e43c-4cef-a990-18a6f95dc969/a-guide-to-food-labelling-and-advertisements.pdf'};
 /* 查證日期：data/sources.js 有載入就顯示「最後查證 日期」或「尚未查證」 */
 function vItem(type,id,name){const L=window.CG_SOURCES?.items;if(!L)return null;return L.find(x=>x.type===type&&x.id===id)||(name?L.find(x=>x.type===type&&x.name===name):null)}
 function vtag(type,id,name){const x=vItem(type,id,name);if(!window.CG_SOURCES)return '';const t=x&&x.verified?`最後查證 ${x.verified}`:type==='labelfee'?'估算，未逐筆查證':'尚未查證';return `<span class="vtag ${x&&x.verified?'ok':''}" title="${esc(x&&x.verified?(x.by||'')+(x.note?'：'+x.note:''):(x?.note||'還沒有逐筆對照官方來源'))}">${t}</span>`}
