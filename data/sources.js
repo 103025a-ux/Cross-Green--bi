@@ -1,0 +1,2739 @@
+/* CrossGreen BI 資料來源與最後查證日期
+ * verified 為 null 代表還沒有逐筆對照官方來源，畫面上請顯示「尚未查證」。
+ * 每月檢查流程見 docs/資料來源與查證.md
+ */
+window.CG_SOURCES={
+ "updated": "2026-12-22",
+ "checkEvery": "每月第一個工作天",
+ "items": [
+  {
+   "type": "rule",
+   "id": "ing-none",
+   "name": "成分檢查：還沒填成分",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "ing-alg",
+   "name": "過敏原標示",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "ing-ok",
+   "name": "成分檢查",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-eudr",
+   "name": "歐盟零毀林法規（EUDR）",
+   "source": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2023/1115、2025/2650、2026/2102",
+   "note": "由第一個把商品放上歐盟市場的業者申報；歐盟仍可能再調整"
+  },
+  {
+   "type": "rule",
+   "id": "phyto",
+   "name": "植物檢疫證明",
+   "source": "https://www.aphia.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "hf-claim",
+   "name": "保健功效宣稱限制",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-lacey",
+   "name": "雷斯法案（Lacey Act）申報",
+   "source": "https://www.aphis.usda.gov/plant-imports/lacey-act",
+   "verified": "2026-12-19",
+   "by": "美國農業部 APHIS 官網",
+   "note": "2024 年 12 月起，家具、廚具等第七階段商品也要申報"
+  },
+  {
+   "type": "rule",
+   "id": "dg",
+   "name": "危險品運輸：易燃液體",
+   "source": "https://www.iata.org/en/programs/cargo/dgr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-fiber",
+   "name": "家庭用品品質表示法：纖維組成標示",
+   "source": "https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html",
+   "verified": "2026-12-22",
+   "by": "日本消費者廳：家庭用品品質表示法 纖維製品問答",
+   "note": "用黏膠法做的竹纖維寫「レーヨン」；用機械法直接從竹子取的寫「植物繊維（竹）」"
+  },
+  {
+   "type": "rule",
+   "id": "jp-pmd",
+   "name": "藥機法：化妝品製造販賣業",
+   "source": "https://www.jetro.go.jp/world/qa/04M-010768.html",
+   "verified": "2026-12-22",
+   "by": "日本貿易振興機構 JETRO：化妝品進口手續",
+   "note": "JETRO 頁面最後更新 2025 年 8 月"
+  },
+  {
+   "type": "rule",
+   "id": "jp-food",
+   "name": "食品衛生法：食品等輸入申報",
+   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html",
+   "verified": "2026-12-21",
+   "by": "日本厚生勞動省：食品等進口手續（食品衛生法第 27 條）",
+   "note": "餐具、容器包裝和嬰幼兒玩具也要申報"
+  },
+  {
+   "type": "rule",
+   "id": "jp-pse",
+   "name": "電氣用品安全法（PSE）＋電波法（技適）",
+   "source": "https://www.meti.go.jp/policy/consumer/seian/denan/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-fc",
+   "name": "食品衛生法：器具與容器包裝",
+   "source": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf",
+   "verified": "2026-12-21",
+   "by": "日本消費者廳：食品、添加物等規格基準（器具及容器包裝）",
+   "note": "陶瓷和玻璃的鉛、鎘限量依容量與是否加熱而不同"
+  },
+  {
+   "type": "rule",
+   "id": "jp-epr",
+   "name": "容器包装リサイクル法（包材回收）",
+   "source": "https://www.jcpra.or.jp/law/duty/specified/",
+   "verified": "2026-12-22",
+   "by": "日本容器包裝回收協會：義務對象",
+   "note": "進口商以員工 5 人以下且年營業額 7,000 萬日圓以下為免除門檻"
+  },
+  {
+   "type": "rule",
+   "id": "jp-claim",
+   "name": "景品表示法：避免誇大綠色用語",
+   "source": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation",
+   "verified": "2026-12-21",
+   "by": "日本消費者廳：景品表示法的標示規範",
+   "note": "主管機關可以要求提出合理根據，提不出來就視為不實標示"
+  },
+  {
+   "type": "rule",
+   "id": "eu-gpsr",
+   "name": "一般產品安全法規（GPSR）：歐盟負責人",
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2023/988 第 2、16、19、52 條",
+   "note": "食品不適用 GPSR"
+  },
+  {
+   "type": "rule",
+   "id": "eu-tex",
+   "name": "紡織品標示規則 1007/2011＋REACH",
+   "source": "https://eur-lex.europa.eu/eli/reg/2011/1007/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1007/2011 第 14–16 條；偶氮染料見 REACH 附件十七第 43 項",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-cos",
+   "name": "化妝品法規 1223/2009",
+   "source": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1223/2009 第 4、10、13 條",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-food",
+   "name": "食品資訊法規 1169/2011",
+   "source": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1169/2011 第 9、15 條；複合食品見 2022/2292 第 20–22 條",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-ce",
+   "name": "CE（LVD／EMC 指令）＋WEEE",
+   "source": "https://eur-lex.europa.eu/eli/dir/2014/53/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2014/53（無線）、2014/35（低電壓）、2014/30（電磁相容）、2012/19（WEEE）第 16–17 條",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-fc",
+   "name": "食品接觸材料法規 1935/2004",
+   "source": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：1935/2004 第 16 條；陶瓷的鉛鎘聲明見 2005/31/EC",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-epr",
+   "name": "包裝 EPR 註冊",
+   "source": "https://eur-lex.europa.eu/eli/reg/2025/40/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-claim",
+   "name": "反漂綠規定（ECGT 指令）",
+   "source": "https://eur-lex.europa.eu/eli/dir/2024/825/oj",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：指令 2024/825 附件與第 4 條",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-duty",
+   "name": "關稅：小額免稅已取消",
+   "source": "https://www.cbp.gov/trade/basic-import-export/e-commerce",
+   "verified": "2026-12-19",
+   "by": "第三方整理（tariffstool、airliftusa），引用 EO 14324 與 CBP 公告",
+   "note": "美國小額免稅自 2025-08-29 暫停，2026-06 延長為無限期"
+  },
+  {
+   "type": "rule",
+   "id": "us-tex",
+   "name": "紡織纖維標示法（FTC）",
+   "source": "https://www.ftc.gov/bamboo-textiles",
+   "verified": "2026-12-21",
+   "by": "美國聯邦貿易委員會 FTC：竹纖維紡織品與纖維標示指引",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-mocra",
+   "name": "化妝品法規現代化法（MoCRA）",
+   "source": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra",
+   "verified": "2026-12-22",
+   "by": "FDA 官網",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-fda",
+   "name": "FDA 食品工廠登錄＋事前通報",
+   "source": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H",
+   "verified": "2026-12-21",
+   "by": "美國聯邦法規 21 CFR 1 Subpart H；事前通報見 FDA 官網",
+   "note": "登錄免費；每逢雙數年 10 月 1 日到 12 月 31 日要更新"
+  },
+  {
+   "type": "rule",
+   "id": "us-fcc",
+   "name": "FCC Part 15B（SDoC）",
+   "source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15",
+   "verified": "2026-10-26",
+   "by": "美國聯邦法規 47 CFR 15.101、15.201",
+   "note": "不發射電波的可選 SDoC 或認證；發射電波的要認證"
+  },
+  {
+   "type": "rule",
+   "id": "us-fc",
+   "name": "FDA 食品接觸＋加州 Prop 65",
+   "source": "https://www.p65warnings.ca.gov/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-claim",
+   "name": "FTC 綠色指南（Green Guides）",
+   "source": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260/section-260.4",
+   "verified": "2026-10-22",
+   "by": "美國聯邦法規 16 CFR 260.4",
+   "note": "「Eco-friendly: made with recycled materials」這種有清楚限定的說法可以用"
+  },
+  {
+   "type": "rule",
+   "id": "kr-pccc",
+   "name": "個人通關：收件人個人通關固有符號",
+   "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html",
+   "verified": "2026-12-17",
+   "by": "韓國法制處生活法令：個人通關固有符號",
+   "note": "150 美元以下的目錄通關也必須填寫"
+  },
+  {
+   "type": "rule",
+   "id": "kr-kc",
+   "name": "KC 認證（電波法＋電氣安全）",
+   "source": "https://www.rra.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-cos",
+   "name": "化粧品法：責任販賣業者",
+   "source": "https://www.mfds.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-food",
+   "name": "進口食品安全管理特別法",
+   "source": "https://impfood.mfds.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-tex",
+   "name": "電氣用品及生活用品安全管理法",
+   "source": "https://www.safetykorea.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-fc",
+   "name": "器具及容器包裝規格",
+   "source": "https://www.mfds.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-epr",
+   "name": "資源回收法：包裝標示",
+   "source": "https://www.me.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-claim",
+   "name": "環境性表示・廣告管理制度",
+   "source": "https://www.me.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-cbec",
+   "name": "跨境電商零售進口：正面清單與稅額",
+   "source": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html",
+   "verified": "2026-12-21",
+   "by": "中國財政部等：財關稅〔2016〕18 號；限額依 2018 年 12 月調整通知（gov.cn）",
+   "note": "只剩一件商品且超過單次限額、未超過年度限額時，仍可走跨境電商，但全額課稅"
+  },
+  {
+   "type": "rule",
+   "id": "cn-ccc",
+   "name": "CCC 強制性產品認證",
+   "source": "https://www.cnca.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-cos",
+   "name": "化妝品監督管理條例（NMPA）",
+   "source": "https://www.nmpa.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-food",
+   "name": "進口食品：境外生產企業註冊＋中文標籤",
+   "source": "https://cifer.singlewindow.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-tex",
+   "name": "GB 18401 紡織品基本安全技術規範",
+   "source": "https://openstd.samr.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-fc",
+   "name": "GB 4806 食品接觸材料標準",
+   "source": "https://openstd.samr.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-claim",
+   "name": "廣告法：禁用絕對化用語",
+   "source": "https://www.samr.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-label",
+   "name": "商品標示法：中文標示",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：商品標示法第 6、11 條",
+   "note": "原本的連結指到別的法規，已改正"
+  },
+  {
+   "type": "rule",
+   "id": "tw-tex",
+   "name": "紡織品標示基準",
+   "source": "https://law.moea.gov.tw/LawContent.aspx?id=GL000482",
+   "verified": "2026-12-21",
+   "by": "經濟部：服飾標示基準、織品標示基準（2023 年 5 月 18 日施行）",
+   "note": "毛巾、寢具等適用織品標示基準：https://law.moea.gov.tw/LawContent.aspx?id=GL000486"
+  },
+  {
+   "type": "rule",
+   "id": "tw-cos",
+   "name": "化粧品衛生安全管理法：產品登錄＋PIF",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：化粧品衛生安全管理法第 4、7、8、10 條",
+   "note": "登錄、PIF 與優良製造準則依主管機關公告的種類和規模適用"
+  },
+  {
+   "type": "rule",
+   "id": "tw-food",
+   "name": "食品安全衛生管理法：標示與業者登錄",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：食品安全衛生管理法第 8、22 條；衛福部過敏原標示規定",
+   "note": "登錄依公告的類別和規模適用"
+  },
+  {
+   "type": "rule",
+   "id": "tw-bsmi",
+   "name": "BSMI 商品檢驗",
+   "source": "https://www.bsmi.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-ncc",
+   "name": "NCC 低功率射頻器材審驗",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：電信管制射頻器材審驗管理辦法第 5、18、19 條",
+   "note": "符合性聲明只適用主管機關公告的項目"
+  },
+  {
+   "type": "rule",
+   "id": "tw-fc",
+   "name": "食品器具容器包裝衛生標準",
+   "source": "https://www.fda.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-bat",
+   "name": "廢電池回收責任",
+   "source": "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123",
+   "verified": "2026-12-22",
+   "by": "環境部：應負回收清除處理責任之業者範圍（2025 年 7 月修正）",
+   "note": "年度應繳費用 100 元以下免登記"
+  },
+  {
+   "type": "rule",
+   "id": "tw-epr",
+   "name": "資源回收（容器責任業者）",
+   "source": "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123",
+   "verified": "2026-12-22",
+   "by": "環境部：應負回收清除處理責任之業者範圍（2025 年 7 月修正）",
+   "note": "年度應繳費用 100 元以下免登記"
+  },
+  {
+   "type": "rule",
+   "id": "tw-claim",
+   "name": "公平交易法：不實廣告",
+   "source": "https://www.ftc.gov.tw/upload/promo/5-1140815.pdf",
+   "verified": "2026-12-21",
+   "by": "公平交易委員會：不實廣告規範與案例（公平交易法第 21、42 條）",
+   "note": "條文沒有特別列出環保宣稱，是依不實廣告的一般規定判斷"
+  },
+  {
+   "type": "rule",
+   "id": "sg-gst",
+   "name": "進口商品服務稅（GST 9%）",
+   "source": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses",
+   "verified": "2026-12-22",
+   "by": "新加坡稅務局 IRAS：境外業者註冊；低價進口商品 GST",
+   "note": "GST 9% 由 IRAS 的計算範例核對"
+  },
+  {
+   "type": "rule",
+   "id": "sg-cos",
+   "name": "HSA 化妝品通報",
+   "source": "https://www.hsa.gov.sg/cosmetic-products/notification/submit",
+   "verified": "2026-12-22",
+   "by": "新加坡衛生科學局 HSA：化妝品通報",
+   "note": "通報費每項 S$13–28"
+  },
+  {
+   "type": "rule",
+   "id": "sg-food",
+   "name": "SFA 食品進口執照與許可證",
+   "source": "https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food",
+   "verified": "2026-12-22",
+   "by": "新加坡食品局 SFA：食品商業進口須知",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-imda",
+   "name": "IMDA 無線設備註冊",
+   "source": "https://www.imda.gov.sg/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-claim",
+   "name": "消費者保護（公平交易）法",
+   "source": "https://www.cccs.gov.sg/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-cosclaim",
+   "name": "化妝品宣稱規範（歐盟）",
+   "source": "https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：655/2013；防曬標示見建議 2006/647/EC",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-duty",
+   "name": "關稅：小額包裹每項 3 歐元",
+   "source": "https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：理事會規則 2026/382 第 1、2 條",
+   "note": "每項是指同一種商品，不是每一件；IOSS 或郵政以外的包裹照一般稅率"
+  },
+  {
+   "type": "rule",
+   "id": "tw-spcos",
+   "name": "特定用途化粧品：查驗登記",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：化粧品衛生安全管理法第 5 條",
+   "note": "核准並取得許可證後才能製造或輸入"
+  },
+  {
+   "type": "rule",
+   "id": "jp-quasi",
+   "name": "醫藥部外品承認",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-func",
+   "name": "機能性化粧品（기능성화장품）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-spcos",
+   "name": "特殊化妝品註冊",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-otc",
+   "name": "防曬產品屬 OTC 藥品",
+   "source": "https://www.fda.gov/media/122882/download",
+   "verified": "2026-12-13",
+   "by": "美國 FDA：防曬產品規範分析文件；OTC 藥品進口說明",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-cosclaim",
+   "name": "化妝品功效宣稱（新加坡）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|JP",
+   "name": "棉質 T 恤（針織）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_61.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "印花或色織 10.9%；素色 7.4%"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|KR",
+   "name": "棉質 T 恤（針織）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6109101000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 13%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|CN",
+   "name": "棉質 T 恤（針織）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/6109100000",
+   "verified": "2026-12-13",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|SG",
+   "name": "棉質 T 恤（針織）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|EU",
+   "name": "棉質 T 恤（針織）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 12%"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|US",
+   "name": "棉質 T 恤（針織）（US）",
+   "source": "https://hts.usitc.gov/search?query=6109.10",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|JP",
+   "name": "棉質毛衣、帽 T（針織）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_61.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "帽 T 與有刺繡、蕾絲或提花的 10.9%；其他棉針織衫 9.1%"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|KR",
+   "name": "棉質毛衣、帽 T（針織）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6110200000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 13%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|CN",
+   "name": "棉質毛衣、帽 T（針織）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/6110200090",
+   "verified": "2026-12-10",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|SG",
+   "name": "棉質毛衣、帽 T（針織）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|EU",
+   "name": "棉質毛衣、帽 T（針織）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 12%"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|US",
+   "name": "棉質毛衣、帽 T（針織）（US）",
+   "source": "https://hts.usitc.gov/search?query=6110.20",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "含亞麻 36% 以上為 5%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|JP",
+   "name": "棉質毛巾、浴巾（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_63.htm",
+   "verified": "2026-12-21",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 7.4%"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|KR",
+   "name": "棉質毛巾、浴巾（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6302600000",
+   "verified": "2026-12-19",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 13%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|CN",
+   "name": "棉質毛巾、浴巾（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/6302601090",
+   "verified": "2026-11-04",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|SG",
+   "name": "棉質毛巾、浴巾（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|EU",
+   "name": "棉質毛巾、浴巾（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 12%"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|US",
+   "name": "棉質毛巾、浴巾（US）",
+   "source": "https://hts.usitc.gov/search?query=6302.60",
+   "verified": "2026-10-23",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|JP",
+   "name": "布製提袋、包袋（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_42.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 8%"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|KR",
+   "name": "布製提袋、包袋（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4202922000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|CN",
+   "name": "布製提袋、包袋（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/4202920000",
+   "verified": "2026-12-21",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|SG",
+   "name": "布製提袋、包袋（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|EU",
+   "name": "布製提袋、包袋（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "布面 2.7%；塑膠布面 9.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|US",
+   "name": "布製提袋、包袋（US）",
+   "source": "https://hts.usitc.gov/search?query=4202.92",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "人造纖維布面 17.6%；棉布面 6.3%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|JP",
+   "name": "保養品（乳液、精華、面膜）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_33.htm",
+   "verified": "2026-12-21",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|KR",
+   "name": "保養品（乳液、精華、面膜）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3304991000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 6.5%，低於基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|CN",
+   "name": "保養品（乳液、精華、面膜）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/3304990049",
+   "verified": "2026-10-25",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "每件 15 元人民幣以上另有 15% 消費稅；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|SG",
+   "name": "保養品（乳液、精華、面膜）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|EU",
+   "name": "保養品（乳液、精華、面膜）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|US",
+   "name": "保養品（乳液、精華、面膜）（US）",
+   "source": "https://hts.usitc.gov/search?query=3304.99",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|JP",
+   "name": "洗髮精（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_33.htm",
+   "verified": "2026-12-21",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|KR",
+   "name": "洗髮精（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3305100000",
+   "verified": "2026-12-15",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 5%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|CN",
+   "name": "洗髮精（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/3305100090",
+   "verified": "2026-11-23",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|SG",
+   "name": "洗髮精（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|EU",
+   "name": "洗髮精（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|US",
+   "name": "洗髮精（US）",
+   "source": "https://hts.usitc.gov/search?query=3305.10",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|JP",
+   "name": "香皂、手工皂（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_34.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|KR",
+   "name": "香皂、手工皂（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3401111000",
+   "verified": "2026-12-05",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 6.5%，低於基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|CN",
+   "name": "香皂、手工皂（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/3401110090",
+   "verified": "2026-11-12",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|SG",
+   "name": "香皂、手工皂（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|EU",
+   "name": "香皂、手工皂（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|US",
+   "name": "香皂、手工皂（US）",
+   "source": "https://hts.usitc.gov/search?query=3401.11",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|JP",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "烏龍茶 17%；紅茶 12%（WTO 協定稅率）"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|KR",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=0902300000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 40%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|CN",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/0902301000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "烏龍茶；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|SG",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|EU",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|US",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（US）",
+   "source": "https://hts.usitc.gov/search?query=0902.30",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|JP",
+   "name": "綠茶（小包裝 3 公斤以下）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|KR",
+   "name": "綠茶（小包裝 3 公斤以下）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=0902100000",
+   "verified": "2026-12-18",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "配額外 513.6%；有配額推薦為 40%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|CN",
+   "name": "綠茶（小包裝 3 公斤以下）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/0902109000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|SG",
+   "name": "綠茶（小包裝 3 公斤以下）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|EU",
+   "name": "綠茶（小包裝 3 公斤以下）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "綠茶 3.2%"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|US",
+   "name": "綠茶（小包裝 3 公斤以下）（US）",
+   "source": "https://hts.usitc.gov/search?query=0902.10",
+   "verified": "2026-10-25",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "調味綠茶為 6.4%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|JP",
+   "name": "烘焙咖啡豆（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|KR",
+   "name": "烘焙咖啡豆（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=0901210000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|CN",
+   "name": "烘焙咖啡豆（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/0901210000",
+   "verified": "2026-12-17",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|SG",
+   "name": "烘焙咖啡豆（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|EU",
+   "name": "烘焙咖啡豆（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "未去咖啡因 7.5%"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|US",
+   "name": "烘焙咖啡豆（US）",
+   "source": "https://hts.usitc.gov/search?query=0901.21",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|JP",
+   "name": "糖果、牛軋糖（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_17.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|KR",
+   "name": "糖果、牛軋糖（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=1704902090",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|CN",
+   "name": "糖果、牛軋糖（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/1704900000",
+   "verified": "2026-11-15",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|SG",
+   "name": "糖果、牛軋糖（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|EU",
+   "name": "糖果、牛軋糖（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "9% 是基本部分，另加農業成分稅（看含糖、乳脂和澱粉量），上限約 18.7% 再加糖附加稅"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|US",
+   "name": "糖果、牛軋糖（US）",
+   "source": "https://hts.usitc.gov/search?query=1704.90",
+   "verified": "2026-10-23",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "零售糖果 1704.90.35；含高比例乳製品或糖的項目另計；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|JP",
+   "name": "糕餅、鳳梨酥、餅乾（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_19.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "鳳梨酥、蛋糕等加糖糕餅 25.5%；加糖餅乾 15%；仙貝、米果 34%；不加糖的稅率較低"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|KR",
+   "name": "糕餅、鳳梨酥、餅乾（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=1905901090",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "糕點 8%；餅乾 5%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|CN",
+   "name": "糕餅、鳳梨酥、餅乾（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/1905900000",
+   "verified": "2026-12-01",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|SG",
+   "name": "糕餅、鳳梨酥、餅乾（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|EU",
+   "name": "糕餅、鳳梨酥、餅乾（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "9% 是基本部分，另加農業成分稅（看含糖、乳脂和澱粉量），上限約 20.7–24.2% 再加附加稅"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|US",
+   "name": "糕餅、鳳梨酥、餅乾（US）",
+   "source": "https://hts.usitc.gov/search?query=1905.90",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "麵包、糕點、餅乾（1905.90.10）免稅；其他為 4.5%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|JP",
+   "name": "保健食品、調製食品（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_21.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "不加糖 15%；加糖 23.8%；以維生素為主的營養補充品 12.5%；含米麥超過 30% 或乳成分高的另計"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|KR",
+   "name": "保健食品、調製食品（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=2106909099",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|CN",
+   "name": "保健食品、調製食品（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/2106909090",
+   "verified": "2026-11-29",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|SG",
+   "name": "保健食品、調製食品（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|EU",
+   "name": "保健食品、調製食品（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "幾乎不含糖、澱粉、乳脂的 12.8%；其他為 9% 加農業成分稅"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|US",
+   "name": "保健食品、調製食品（US）",
+   "source": "https://hts.usitc.gov/search?query=2106.90",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "2106.90.99 其他調製食品；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|JP",
+   "name": "醬料、調味料（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_21.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "醬料 7.2%；調味粉等其他調味品 10.5%；美乃滋 12.8%"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|KR",
+   "name": "醬料、調味料（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=2103909090",
+   "verified": "2026-12-18",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|CN",
+   "name": "醬料、調味料（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/2103909000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "其他調味品；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|SG",
+   "name": "醬料、調味料（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|EU",
+   "name": "醬料、調味料（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "其他醬料與調味料 7.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|US",
+   "name": "醬料、調味料（US）",
+   "source": "https://hts.usitc.gov/search?query=2103.90",
+   "verified": "2026-10-23",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "2103.90.90；魚露免稅；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|JP",
+   "name": "陶瓷餐具、杯子（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_69.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 2.3%"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|KR",
+   "name": "陶瓷餐具、杯子（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=6912001010",
+   "verified": "2026-12-20",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|CN",
+   "name": "陶瓷餐具、杯子（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/6912001000",
+   "verified": "2026-10-02",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|SG",
+   "name": "陶瓷餐具、杯子（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|EU",
+   "name": "陶瓷餐具、杯子（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "陶器依材質 5–9%；瓷器屬 6911.10，為 12%"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|US",
+   "name": "陶瓷餐具、杯子（US）",
+   "source": "https://hts.usitc.gov/search?query=6912.00",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "馬克杯 10%；其他餐具依價位 4.5–9.8%；旅館餐廳用 28%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|JP",
+   "name": "竹編製品（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_46.htm",
+   "verified": "2026-12-17",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "竹籃等竹編品 7.9%；竹扇 3.4%"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|KR",
+   "name": "竹編製品（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4602119000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|CN",
+   "name": "竹編製品（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/4602110000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對；該頁另列 2026 年暫定稅率 0%，出貨前請向報關行確認"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|SG",
+   "name": "竹編製品（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|EU",
+   "name": "竹編製品（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 3.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|US",
+   "name": "竹編製品（US）",
+   "source": "https://hts.usitc.gov/search?query=4602.11",
+   "verified": "2026-10-20",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "竹製編結品其他類；竹籃 10%、藤柳編免稅；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|JP",
+   "name": "木製餐具、廚具（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_44.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 2.7%；免洗筷 4.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|KR",
+   "name": "木製餐具、廚具（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4419909000",
+   "verified": "2026-12-16",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|CN",
+   "name": "木製餐具、廚具（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/4419909090",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|SG",
+   "name": "木製餐具、廚具（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|EU",
+   "name": "木製餐具、廚具（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|US",
+   "name": "木製餐具、廚具（US）",
+   "source": "https://hts.usitc.gov/search?query=4419.90",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "叉匙為 5.3%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|JP",
+   "name": "塑膠餐具、廚房用品（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_39.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 3.9%"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|KR",
+   "name": "塑膠餐具、廚房用品（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=3924100000",
+   "verified": "2026-12-21",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 6.5%，低於基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|CN",
+   "name": "塑膠餐具、廚房用品（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/3924100000",
+   "verified": "2026-11-23",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|SG",
+   "name": "塑膠餐具、廚房用品（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|EU",
+   "name": "塑膠餐具、廚房用品（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 6.5%"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|US",
+   "name": "塑膠餐具、廚房用品（US）",
+   "source": "https://hts.usitc.gov/search?query=3924.10",
+   "verified": "2026-10-26",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "盤、杯、碗為 6.5%；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|JP",
+   "name": "充電器、電源供應器（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_85.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|KR",
+   "name": "充電器、電源供應器（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=8504403010",
+   "verified": "2026-12-17",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|CN",
+   "name": "充電器、電源供應器（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/8504409999",
+   "verified": "2026-12-19",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|SG",
+   "name": "充電器、電源供應器（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|EU",
+   "name": "充電器、電源供應器（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|US",
+   "name": "充電器、電源供應器（US）",
+   "source": "https://hts.usitc.gov/search?query=8504.40",
+   "verified": "2026-10-27",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|JP",
+   "name": "耳機（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_85.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|KR",
+   "name": "耳機（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=8518309000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|CN",
+   "name": "耳機（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/8518300000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|SG",
+   "name": "耳機（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|EU",
+   "name": "耳機（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|US",
+   "name": "耳機（US）",
+   "source": "https://hts.usitc.gov/search?query=8518.30",
+   "verified": "2026-10-27",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|JP",
+   "name": "鋰電池、行動電源（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_85.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|KR",
+   "name": "鋰電池、行動電源（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=8507609000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|CN",
+   "name": "鋰電池、行動電源（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|SG",
+   "name": "鋰電池、行動電源（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|EU",
+   "name": "鋰電池、行動電源（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "協定稅率 2.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|US",
+   "name": "鋰電池、行動電源（US）",
+   "source": "https://hts.usitc.gov/search?query=8507.60",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|JP",
+   "name": "筆記本、手帳（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_48.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|KR",
+   "name": "筆記本、手帳（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4820100000",
+   "verified": "2026-12-12",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|CN",
+   "name": "筆記本、手帳（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/4820100000",
+   "verified": "2026-12-16",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|SG",
+   "name": "筆記本、手帳（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|EU",
+   "name": "筆記本、手帳（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|US",
+   "name": "筆記本、手帳（US）",
+   "source": "https://hts.usitc.gov/search?query=4820.10",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "筆記本、日記本（4820.10.20）；台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|JP",
+   "name": "玩具（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_95.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|KR",
+   "name": "玩具（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=9503003911",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|CN",
+   "name": "玩具（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|SG",
+   "name": "玩具（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|EU",
+   "name": "玩具（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "塑膠玩具、玩偶、填充玩具、成套玩具 4.7%；木製玩具免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|US",
+   "name": "玩具（US）",
+   "source": "https://hts.usitc.gov/search?query=9503.00",
+   "verified": "2026-10-24",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|JP",
+   "name": "印刷品、明信片、海報（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_49.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|KR",
+   "name": "印刷品、明信片、海報（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=4911919000",
+   "verified": "2026-12-18",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "WTO 協定稅率 0%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|CN",
+   "name": "印刷品、明信片、海報（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|SG",
+   "name": "印刷品、明信片、海報（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|EU",
+   "name": "印刷品、明信片、海報（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "免稅"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|US",
+   "name": "印刷品、明信片、海報（US）",
+   "source": "https://hts.usitc.gov/search?query=4911.91",
+   "verified": "2026-12-22",
+   "by": "美國國際貿易委員會官方稅則 HTS（General 稅率）",
+   "note": "台灣貨另有 Section 301，總稅率至少 10%"
+  },
+  {
+   "type": "tariff",
+   "id": "US-301",
+   "name": "美國對台 Section 301 附加稅（總稅率至少 10%）",
+   "source": "https://www.tariffstool.com/tariffs-from-taiwan",
+   "verified": "2026-12-19",
+   "by": "第三方整理，引用 FR Doc. 2026-15181",
+   "note": "2026-07-24 起生效；2026-11-25 另有 excess-capacity 提案尚未生效"
+  },
+  {
+   "type": "tariff",
+   "id": "US-TW-ART",
+   "name": "台美對等貿易協定 15%",
+   "source": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/february/fact-sheet-us-taiwan-agreement-reciprocal-trade",
+   "verified": "2026-12-19",
+   "by": "USTR 官方 Fact Sheet＋第三方整理",
+   "note": "2026-12 查證時尚未生效，程式未採用"
+  },
+  {
+   "type": "platform",
+   "id": "TW",
+   "name": "蝦皮購物 抽成",
+   "source": "https://www.4gamers.com.tw/saged/detail/qex04n1664g99r",
+   "verified": "2026-12-19",
+   "by": "新聞報導（2026 年費率）",
+   "note": ""
+  },
+  {
+   "type": "platform",
+   "id": "JP",
+   "name": "Amazon.co.jp 抽成",
+   "source": "https://stockcrew.co.jp/insights/amazon-fee-2026",
+   "verified": "2026-12-19",
+   "by": "業者整理，引用 Amazon 官方費率頁",
+   "note": ""
+  },
+  {
+   "type": "platform",
+   "id": "KR",
+   "name": "Coupang 抽成",
+   "source": "https://www.windly.cc/blog/coupang-fees",
+   "verified": "2026-12-22",
+   "by": "第三方整理的 Coupang 費率（2024 年基準）",
+   "note": "沒有找到公開的官方費率表，請以 Coupang Wing 後台為準"
+  },
+  {
+   "type": "platform",
+   "id": "CN",
+   "name": "天貓國際 抽成",
+   "source": "https://www.tmall.hk/",
+   "verified": null,
+   "by": "",
+   "note": "尚未查證，程式標示為公開資料或需詢價"
+  },
+  {
+   "type": "platform",
+   "id": "SG",
+   "name": "Shopee 新加坡 抽成",
+   "source": "https://www.getonecart.com/shopee-seller-fees/",
+   "verified": "2026-12-21",
+   "by": "第三方整理的 Shopee 新加坡 2026 年費率",
+   "note": "一般賣家；新賣家前 120 天免佣金，正式費率以 Shopee 賣家中心為準"
+  },
+  {
+   "type": "platform",
+   "id": "EU",
+   "name": "Amazon.de 抽成",
+   "source": "https://sell.amazon.de/en/preisgestaltung",
+   "verified": "2026-12-22",
+   "by": "Amazon.de 官方費率表",
+   "note": "電子配件 100 歐元以內的部分是 15%"
+  },
+  {
+   "type": "platform",
+   "id": "US",
+   "name": "Amazon.com 抽成",
+   "source": "https://sell.amazon.com/pricing",
+   "verified": "2026-12-22",
+   "by": "Amazon 官方費率表",
+   "note": "手機充電線等電子配件：100 美元以內的部分是 15%"
+  },
+  {
+   "type": "labelfee",
+   "id": "cpf",
+   "name": "Amazon Climate Pledge Friendly",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "oeko",
+   "name": "OEKO-TEX STANDARD 100",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "gots",
+   "name": "GOTS 全球有機紡織品標準",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "fsc",
+   "name": "FSC 森林認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "eu",
+   "name": "EU Ecolabel 歐盟生態標章",
+   "source": "https://eur-lex.europa.eu/eli/reg/2013/782/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：782/2013（EU Ecolabel 收費）",
+   "note": "這是官方規費；檢測、查核和顧問費是估算"
+  },
+  {
+   "type": "labelfee",
+   "id": "eco",
+   "name": "エコマーク（日本生態標章）",
+   "source": "https://ecomark.jp/pdf/2025/IF250401fee.pdf",
+   "verified": "2026-12-22",
+   "by": "日本環境協會：2025 年 10 月起的收費公告",
+   "note": "只查證官方規費；總費用區間含檢測，仍是估算"
+  },
+  {
+   "type": "labelfee",
+   "id": "bio",
+   "name": "USDA BioPreferred 生物基標章",
+   "source": "https://www.rd.usda.gov/programs-services/biopreferred-program/about-biopreferred/faqs",
+   "verified": "2026-12-22",
+   "by": "美國農業部：BioPreferred 常見問題",
+   "note": "檢測約 US$400 是每個樣品，運費另計"
+  },
+  {
+   "type": "labelfee",
+   "id": "ct",
+   "name": "Carbon Trust 碳足跡標籤",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cosmos",
+   "name": "COSMOS Organic／Natural",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "lb",
+   "name": "Leaping Bunny 無動物實驗",
+   "source": "https://www.leapingbunny.org/Web/Web/content/company-faq.aspx",
+   "verified": "2026-12-21",
+   "by": "Leaping Bunny：企業常見問題",
+   "note": "總費用區間仍是估算"
+  },
+  {
+   "type": "labelfee",
+   "id": "ra",
+   "name": "Rainforest Alliance 雨林聯盟",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "jas",
+   "name": "有機 JAS",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cn10",
+   "name": "中國環境標誌（十環）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "kreco",
+   "name": "韓國環境標誌（환경표지）",
+   "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1403/2-1-2-10/parsed/content.view.html",
+   "verified": "2026-12-21",
+   "by": "韓國法制處生活法令：環境標誌認證申請",
+   "note": "只查證申請規費；標章使用費未查到，總費用區間仍是估算"
+  },
+  {
+   "type": "labelfee",
+   "id": "sggl",
+   "name": "Singapore Green Label",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso14001",
+   "name": "ISO 14001 環境管理系統",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bsci",
+   "name": "amfori BSCI／SMETA 社會責任稽核",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "fair",
+   "name": "Fairtrade 公平貿易",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bcorp",
+   "name": "B Corp 共益企業",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso9001",
+   "name": "ISO 9001 品質管理系統",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "gmp",
+   "name": "ISO 22716 化妝品 GMP",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "haccp",
+   "name": "HACCP／ISO 22000",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "mit",
+   "name": "MIT 微笑標章",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030125",
+   "verified": "2026-12-19",
+   "by": "全國法規資料庫：MIT 微笑標章審查及發證收費標準",
+   "note": ""
+  },
+  {
+   "type": "labelfee",
+   "id": "halal",
+   "name": "清真 Halal 認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "vegan",
+   "name": "Vegan 純素認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cas",
+   "name": "CAS 台灣優良農產品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tap",
+   "name": "TAP 產銷履歷",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twog",
+   "name": "台灣有機驗證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "usdaorg",
+   "name": "USDA Organic 美國有機",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "euorg",
+   "name": "EU 有機標章（歐盟葉子標）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cnorg",
+   "name": "中國有機產品認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "brc",
+   "name": "BRCGS 食品安全",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "fssc",
+   "name": "FSSC 22000",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "sqf",
+   "name": "SQF 食品安全",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "ifs",
+   "name": "IFS Food",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "jfs",
+   "name": "JFS 日本食品安全規格",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "kinou",
+   "name": "機能性表示食品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tokuho",
+   "name": "特定保健用食品（トクホ）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "krhaccp",
+   "name": "韓國 HACCP 認證（식약처）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "krhfs",
+   "name": "健康機能食品（건강기능식품）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cngreen",
+   "name": "中國綠色食品標誌",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cnbh",
+   "name": "中國保健食品（藍帽子）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "hcs",
+   "name": "Healthier Choice Symbol",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "nongmo",
+   "name": "Non-GMO Project Verified",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "nutri",
+   "name": "Nutri-Score 營養評分",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "pdo",
+   "name": "歐盟 PDO／PGI 地理標示",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cns",
+   "name": "正字標記（CNS）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tweco2",
+   "name": "第二類環保標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twcr",
+   "name": "減碳標籤",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "greenfac",
+   "name": "綠色工廠標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "watersave",
+   "name": "省水標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "qrtrace",
+   "name": "農產品生產追溯（QR Code）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "friendly",
+   "name": "友善環境耕作",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twhoney",
+   "name": "台灣國產蜂產品證明標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twpork",
+   "name": "台灣豬證明標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "milk",
+   "name": "鮮乳標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "seafood",
+   "name": "台灣優良水產品標章（海宴）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twtowel",
+   "name": "台灣製產品產地證明標章（毛巾、襪子等）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso14064",
+   "name": "ISO 14064-1 溫室氣體盤查",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso50001",
+   "name": "ISO 50001 能源管理系統",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso45001",
+   "name": "ISO 45001 職業安全衛生管理",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "sa8000",
+   "name": "SA8000 社會責任",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "grs",
+   "name": "GRS 全球回收標準",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bluesign",
+   "name": "bluesign 紡織化學品管理",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "c2c",
+   "name": "Cradle to Cradle Certified",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "rspo",
+   "name": "RSPO 永續棕櫚油",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "msc",
+   "name": "MSC 永續漁業／ASC 永續養殖",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "craft",
+   "name": "台灣優良工藝品評鑑",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "gi",
+   "name": "產地證明標章（地理標示）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "kosher",
+   "name": "Kosher 猶太潔食",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "veg",
+   "name": "台灣素食標示（全素／蛋奶素／五辛素）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twgreen",
+   "name": "環保標章（台灣綠色標章）",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0010014",
+   "verified": "2026-12-19",
+   "by": "全國法規資料庫：環境部環境保護產品證書規費收費標準",
+   "note": ""
+  },
+  {
+   "type": "labelfee",
+   "id": "twcfp",
+   "name": "台灣碳足跡標籤",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tqf",
+   "name": "TQF 台灣優良食品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "hf",
+   "name": "健康食品（小綠人）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "energy",
+   "name": "節能標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "subsidy",
+   "id": "organic",
+   "name": "有機驗證及檢驗費補助",
+   "source": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/398/RelFile/73411/520579/0f37c9ad-1a73-4600-b6c9-b7e83a0b7151.pdf",
+   "verified": "2026-12-19",
+   "by": "115 年度補助作業規定（地方政府轉載）",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "tap",
+   "name": "產銷履歷驗證費用補助",
+   "source": "https://www.moa.gov.tw/redirect_files.php?id=57295",
+   "verified": "2026-12-19",
+   "by": "農業部作業規定（含修正草案）",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "mit-waiver",
+   "name": "MIT 微笑標章規費減免",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030125",
+   "verified": "2026-12-19",
+   "by": "全國法規資料庫",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "moea-carbon",
+   "name": "服務業節能減碳輔導（含碳足跡盤查）",
+   "source": "https://www.moea.gov.tw/MNS/populace/news/EpaperDetail.aspx?volume=20260309",
+   "verified": "2026-12-19",
+   "by": "經濟部電子報（115 年 3 月 31 日截止）",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "sme-netzero",
+   "name": "中小企業淨零＋數位一站式服務",
+   "source": "https://www.moea.gov.tw/MNS/populace/news/EpaperDetail.aspx?volume=20260309",
+   "verified": "2026-12-19",
+   "by": "經濟部電子報",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "boft-channel",
+   "name": "補助企業布建海外通路計畫",
+   "source": "https://udn.com/news/story/7243/9601217",
+   "verified": "2026-12-19",
+   "by": "新聞報導（115 年 10 月 30 日截止）",
+   "note": ""
+  }
+ ]
+};
+window.CG_verified=function(type,id){var x=(window.CG_SOURCES.items||[]).find(function(i){return i.type===type&&i.id===id});return x||null};
+window.CG_verifiedLabel=function(type,id){var x=window.CG_verified(type,id);if(!x||!x.verified)return '尚未查證';return '最後查證 '+x.verified};
