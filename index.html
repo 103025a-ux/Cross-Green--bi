@@ -170,6 +170,26 @@ button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:var(--onG)}b
 .tlinks{display:flex;gap:4px;flex-wrap:wrap}.tlinks button{border:0;background:none;font-size:13.5px;font-weight:500;min-height:36px;padding:6px 10px}
 .topbar .pri{min-height:36px;padding:6px 14px;font-size:14px}
 .mainc .wrap{max-width:1040px;padding:0 32px}
+/* ---------- 收合區塊：重點先看，細節點開 ---------- */
+:is(details.how,details.more,details.sec,details.fold)>summary{list-style:none}
+:is(details.how,details.more,details.sec,details.fold)>summary::-webkit-details-marker{display:none}
+:is(details.how,details.more,details.sec,details.fold)>summary::before{content:'';display:inline-block;flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 12px 2px 2px;transition:transform .15s ease-out}
+:is(details.how,details.more,details.sec,details.fold)[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+details.sec{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:14px}
+details.sec>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 16px;min-height:60px;cursor:pointer;border-radius:16px}
+details.sec>summary:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+details.sec>summary::before{margin-right:0}details.sec>summary h3{margin:0;font-size:17px}
+details.sec>summary .sv{margin-left:auto;font-weight:700;font-size:15px;color:var(--g2);text-align:right;text-wrap:pretty}
+details.sec>summary .sv.bad{color:var(--amb)}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
+details.sec>.in{padding:16px 16px 18px}
+details.fold>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--g2)}
+.res details.fold{width:100%}
+.chkg{border-bottom:1px solid var(--line)}
+.top3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:20px}
+.top3 h3{margin:0}
+#labAll{margin-top:16px}
+@media(max-width:600px){details.sec>summary{padding:12px 14px}details.sec>summary .sv{margin-left:21px;flex-basis:100%;text-align:left}details.sec>.in{padding:14px}}
 .side a.brand{color:var(--ink);text-decoration:none}.side .brand .bh{display:none}
 /* ---------- 首頁 ---------- */
 ::selection{background:color-mix(in srgb,var(--leaf) 35%,transparent)}
@@ -413,8 +433,9 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <div class="row" style="margin-top:8px"><button class="pri" id="pasteGo">匯入貼上的資料</button><span class="small" id="pasteMsg"></span></div>
   </details>
 
-  <div class="card scen" style="margin-top:18px" id="scenBox">
-    <h3>如果這樣調整，會差多少？</h3>
+  <details class="sec scen" style="margin-top:18px" id="scenBox">
+    <summary><h3>如果這樣調整，會差多少？</h3><span class="sv">試算售價、廣告費、運費和停賣</span></summary>
+    <div class="in">
     <p class="small mute">拖動條件，上面的數字會和「現況」比較。銷量假設不變。</p>
     <div class="grid">
       <div><label class="f" for="scPrice">售價調整 <span id="scPriceV"></span></label><input type="range" id="scPrice" min="-20" max="30" step="1" value="0"></div>
@@ -424,7 +445,8 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
       <div style="align-self:end"><label style="display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px"><input type="checkbox" id="scDrop" style="width:22px;height:22px;min-height:0"> 停賣毒藥商品</label></div>
     </div>
     <div class="row" style="margin-top:10px"><button id="scReset">回到現況</button></div>
-  </div>
+    </div>
+  </details>
 
   <details class="how">
     <summary>怎麼算的？</summary>
@@ -459,8 +481,12 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
-  <div class="chips" id="ltype" style="margin-top:12px"></div>
+  <div class="top3"><h3>最推薦的 3 項</h3><span class="small mute">依適合程度排序，同樣適合的先列費用低的</span></div>
   <div class="labels" id="labels"></div>
+  <details class="how" id="labAll"><summary>看全部 <span id="labN"></span> 項認證，可依類型篩選</summary>
+    <div class="chips" id="ltype" style="margin-top:12px"></div>
+    <div class="labels" id="labelsAll"></div>
+  </details>
   <p class="small mute" style="margin-top:10px">費用是第一次取得認證的參考行情，包含規費、檢測與稽核，不含顧問費；多數認證每年還有年費或追蹤稽核。實際金額請以驗證機構報價為準。</p>
   <div id="labDetail"></div>
   </div>
@@ -473,7 +499,8 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx4"></div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px">
+  <details class="sec" id="fCopy"><summary><h3>上架文案（<span class="lang"></span>）</h3><span class="sv" id="copySum"></span></summary><div class="in">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
     <div><label class="f" for="brandEn">品牌名稱（外文，可空白）</label><input id="brandEn" placeholder="例如：Formosa Craft"></div>
     <div><label class="f" for="feat">這個商品的特色（中文隨便寫，越具體越好）</label><input id="feat" placeholder="例如：竹纖維70%、吸水快乾、34×80cm、3條一組"></div>
   </div>
@@ -483,30 +510,28 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   <div class="hd"><h3>商品賣點（<span class="lang"></span>）</h3><button id="cpBullets">複製賣點</button></div>
   <textarea class="out" id="outBullets" rows="7"></textarea>
   <p class="small mute" id="copyNote"></p>
+  </div></details>
 
-  <div class="card" style="margin-top:26px">
-    <h3>怎麼寄最划算？三種寄法比一比</h3>
+  <details class="sec" id="fShip"><summary><h3>怎麼寄最划算？三種寄法比一比</h3><span class="sv" id="shipSum"></span></summary><div class="in">
     <p class="mute">拉動出貨數量，價格和碳排會馬上重算。價格是「寄到當地、含稅費估算」的每件總成本。</p>
     <div class="row" style="justify-content:space-between"><label class="f" for="qty">要寄幾件？</label><b id="qtyV" style="font-size:20px"></b></div>
     <input type="range" id="qty" min="50" max="3000" step="50" value="500">
     <div id="hsBox" class="card" style="margin:12px 0;background:var(--bg)"></div>
     <div class="ships" id="ships"></div>
     <p class="small mute" style="margin-top:12px">運費以重量×各路線估算單價計算，海運含併櫃固定費攤提，關稅依上面的 HS 稅則號列計算，進口稅（增值稅、消費稅）以生產成本×1.3 當申報價值估算。實際價格請向物流商詢價。</p>
-  </div>
-  </div>
-  <div class="card" style="margin-top:22px">
-    <h3>定價建議：賣到<span class="ctyN"></span>要訂多少？</h3>
+  </div></details>
+  <details class="sec" id="fPrice"><summary><h3>定價建議：賣到<span class="ctyN"></span>要訂多少？</h3><span class="sv" id="priceSum"></span></summary><div class="in">
     <p class="mute small">把生產成本、包材、國際運費、關稅、平台抽成、廣告和退貨都算進去，反推要達到目標毛利的最低售價。</p>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
       <div><label class="f" for="tm4">目標毛利率 <span class="tmV"></span></label><input type="range" id="tm4" min="5" max="60" step="1" value="25"></div>
       <div><label class="f" for="fx">匯率：1 台幣 = ? <span id="fxCur"></span></label><input id="fx" type="number" inputmode="decimal" step="any"><span class="small mute">預設為參考匯率，請改成當天匯率</span></div>
     </div>
     <div id="priceOut" style="margin-top:12px"></div>
-  </div>
-  <div class="card" style="margin-top:22px">
-    <h3>出口待辦清單</h3>
+  </div></details>
+  <details class="sec" id="fTodo"><summary><h3>出口待辦清單</h3><span class="sv" id="todoHead"></span></summary><div class="in">
     <p class="mute small">把第 2 步的紅黃燈、第 3 步選的認證文件、物流和上架工作整理成一張路線圖。打勾的項目會自動儲存，第 2、3 步的勾選也會同步。</p>
     <div id="todo"></div>
+  </div></details>
   </div>
   <div class="card" style="margin-top:22px">
     <h3>匯出出口體檢報告</h3>
@@ -530,6 +555,10 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 重新渲染時保留使用者點開的收合區塊 */
+const OPEN=new Set();
+const fold=(k,sum,body,cls='fold')=>`<details class="${cls}" data-fold="${k}" ${OPEN.has(k)?'open':''}><summary>${sum}</summary>${body}</details>`;
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.fold)d.open?OPEN.add(d.dataset.fold):OPEN.delete(d.dataset.fold)},true);
 const CATS=['紡織','保養品','食品','居家','電子','其他'];
 const TAGS=['電池','液體','易燃','食品接觸','宣稱天然環保','含乳'];
 /* 第二層細類：選了細類，法規和標章就直接依細類判斷，不用只靠商品名稱猜 */
@@ -662,7 +691,7 @@ function resHtml(raw){
   const p=E(raw),r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p);
   const big=[...r.parts].sort((a,b)=>b[1]-a[1]);
   return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span>一個月 <b class="${r.month<0?'neg':''}">${nt(r.month)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${(()=>{const m=minPrice(p.cogs+p.pack+p.ship,p);return `<span class="small" style="width:100%">要有 ${S.tm}% 毛利，國內售價至少 <b>${m?'NT$'+m.toLocaleString():'—'}</b>${m?(m>p.price?`<span class="dn">（比現在高 NT$${(m-p.price).toLocaleString()}）</span>`:'<span class="up">（現在的售價已達標）</span>'):'<span class="dn">（抽成、廣告和退貨加起來太高，調價也達不到）</span>'}</span>`})()}
-  <div class="bars" style="width:100%">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>
+  ${fold(`bars-${p.id}`,'看每件成本組成',`<div class="bars">${r.parts.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${Math.min(100,v/(r.price||1)*100)}%"></i><span>NT$${Math.round(v)}</span></div>`).join('')}</div>`)}
   ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
 }
 function consHtml(p){return `<label>包材耗材（${esc(p.cat)}常用，勾選的會算進成本；上面「包材耗材合計」有填就以填的為準）</label><div class="tags" style="margin-top:4px">${(CONS[p.cat]||CONS.其他).map(([n,b,per,df])=>`<label><input type="checkbox" data-cons="${esc(n)}" data-id="${p.id}" ${consOn(p,n,df)?'checked':''}> ${esc(n)} <span class="mute">NT$${itemCost(p,b,per)}</span></label>`).join('')}</div><span class="small mute">單價依重量和${bulkTxt(+p.qty||0)}估算（台灣包材行參考行情）。</span>`}
@@ -947,7 +976,9 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)} → ${CTY[S.cty]}</b>：合規分數</div><div class="row" style="margin:6px 0"><span class="big">${Ev.score}</span><span class="mute">/ 100</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.score}%"></i></div><p style="margin:0">${verdict}${Ev.cost||Ev.wk?` 把剩下的問題補好，估計要花 ${nt(Ev.cost)} 起、約 ${Ev.wk} 週。`:''}</p>`;
-  $('checks').innerHTML=Ev.R.map(r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a>`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`}).join('');
+  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a>`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
+  const bad=Ev.R.filter(r=>Ev.lv(r)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)),good=Ev.R.filter(r=>Ev.lv(r)==='grn');
+  $('checks').innerHTML=(bad.length?bad.map(item).join(''):`<p style="margin:14px 0 0">沒有紅燈和黃燈，下面的項目都沒問題。</p>`)+(good.length?fold('grn',`綠燈 ${good.length} 項：目前沒問題（點開看）`,good.map(item).join(''),'fold chkg'):'');
 }
 $('prodSel').addEventListener('change',()=>{S.sel=$('prodSel').value;S.label=null;renderS2();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(b){S.cty=b.dataset.cty;S.label=null;render(true);save()}});
@@ -1061,20 +1092,21 @@ function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
-  if(!L.some(l=>l.id===S.label))S.label=L[0]?.id||null;
-  $('labels').innerHTML=L.map(l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`).join('')||'<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
+  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  $('labels').innerHTML=AL.slice(0,3).map(card).join('')||none;
+  $('labelsAll').innerHTML=L.map(card).join('')||none;$('labN').textContent=AL.length;$('labAll').hidden=AL.length<=3;
   const l=L.find(x=>x.id===S.label);
   if(!l){$('labDetail').innerHTML='';return}
   const fe=feeOf(l),sb=subsFor(l),sr=sb.filter(s=>s.rate).sort((a,b)=>b.rate-a.rate)[0];
-  const subHtml=`<div class="card" style="margin-top:18px"><h3>費用與補助</h3>
+  const subHtml=fold('sub',`<h3>費用與補助</h3><span class="sv">${sr?`補助後約 ${ntR(l.cost,1-sr.rate)}`:`NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}`}</span>`,`<div class="in">
    <div class="kv"><span class="mute">估計費用</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div>
    <p class="small mute" style="margin:4px 0">${fe.b}：${esc(fe.n)}${fe.u?` <a class="src" href="${fe.u}" target="_blank" rel="noopener">${fe.b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>
    ${sr?`<div class="kv"><span class="mute">補助後約（${sr.rn}）</span><b style="color:#0C5A4A">${ntR(l.cost,1-sr.rate)}</b></div>`:''}
    ${sb.map(s=>`<div style="border-top:1px solid #d0e3d6;margin-top:10px;padding-top:10px"><b>${esc(s.name)}</b> <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span><div class="small mute">${esc(s.org)}</div>${s.amt?`<div class="kv"><span class="mute">大約金額</span><b style="color:#0C5A4A;text-align:right">${esc(s.amt(l))}</b></div>`:''}<p class="small" style="margin:4px 0">${esc(s.cov)}。上限：${esc(s.cap)}。${esc(s.st)}。 <a class="src" href="${s.u}" target="_blank" rel="noopener">來源 ↗</a></p></div>`).join('')}
-   <p class="small mute" style="margin-top:8px">補助資訊整理至 2026 年 12 月，每年公告內容可能不同，申請前請看主管機關最新公告。</p></div>`;
+   <p class="small mute" style="margin-top:8px">補助資訊整理至 2026 年 12 月，每年公告內容可能不同，申請前請看主管機關最新公告。</p></div>`,'sec');
   $('labDetail').innerHTML=subHtml+`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" data-doc="${p.id}|${S.cty}|${l.id}|${i}" ${S.docs?.[`${p.id}|${S.cty}|${l.id}|${i}`]?'checked':''} style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的英文名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司英文名稱</label><input id="mCompany"></div></div>
-  <div class="hd"><h3>英文詢問信草稿</h3><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`;
+  </div>`+fold('mail',`<h3>英文詢問信草稿</h3><span class="sv">寄給 ${esc(l.name)}</span>`,`<div class="in"><p class="small mute" style="margin:0 0 10px">填上你的英文名字和公司名稱，信裡的空格會自動換掉。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的英文名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司英文名稱</label><input id="mCompany"></div></div><div class="hd" style="margin-top:14px"><span></span><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`,'sec');
   $('mContact').value=S.contact||'';$('mCompany').value=S.company||'';
   const upd=()=>{S.contact=$('mContact').value;S.company=$('mCompany').value;$('mail').textContent=mail(p,l);save()};
   $('mContact').addEventListener('input',upd);$('mCompany').addEventListener('input',upd);upd();
@@ -1261,12 +1293,16 @@ function renderS4(){
   $('qty').value=S.qty;$('qtyV').textContent=`${S.qty.toLocaleString()} 件`;
   renderHs(p);
   const M=ships(p,S.cty,S.qty),r=calc(p);
+  {const b=M.find(m=>m.best);$('shipSum').textContent=b?`${b.n}・每件 NT$${Math.round(b.unit).toLocaleString()}（寄\u00a0${S.qty.toLocaleString()}\u00a0件）`:''}
+  copySumUpd();
   $('ships').innerHTML=M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
   <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
   <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship)}</b></div><div class="kv"><span>關稅＋進口稅估算（每件）</span><b>${S.cty==='TW'?'國內不需關稅':m.tax?'NT$'+Math.round(m.tax):'買家自付'}</b></div><div class="kv"><span>處理／倉儲（每件）</span><b>NT$${Math.round(m.hand)}</b></div>
   <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
   ${m.unit>r.price*.45?`<p class="warn">這個寄法每件物流成本超過售價的 45%，國外售價要再拉高。</p>`:''}${(p.tags.includes('易燃')||p.tags.includes('電池'))&&m!==M[1]?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問物流商。</p>`:''}</div>`).join('');
 }
+function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?'已有文案':'還沒寫'}
+for(const id of['outTitle','outBullets'])$(id).addEventListener('input',copySumUpd);
 const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t);
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
 $('brandEn').addEventListener('input',()=>{S.brandEn=$('brandEn').value;save()});
@@ -1333,8 +1369,9 @@ function renderPrice(){
   const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
   document.querySelectorAll('.ctyN').forEach(x=>x.textContent=CTY[c]);
   if(document.activeElement!==$('fx'))$('fx').value=fxOf(c);$('fxCur').textContent=FX[c][1];$('fx').parentElement.style.display=c==='TW'?'none':'';
-  if(!ok.length){$('priceOut').innerHTML='<p class="warn">平台抽成、廣告和退貨率加上目標毛利已經超過 100%，怎麼調價都達不到。請降低廣告費或目標毛利。</p>';return}
+  if(!ok.length){$('priceSum').classList.add('bad');$('priceSum').textContent='達不到目標毛利';$('priceOut').innerHTML='<p class="warn">平台抽成、廣告和退貨率加上目標毛利已經超過 100%，怎麼調價都達不到。請降低廣告費或目標毛利。</p>';return}
   const best=ok.reduce((a,b)=>b.mp<a.mp?b:a);
+  $('priceSum').classList.remove('bad');$('priceSum').textContent=`${CTY[c]}至少 ${locFmt(best.loc,c)}${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}`;
   $('priceOut').innerHTML=`<p style="margin:0 0 8px">用<b>${best.m.n}</b>最划算：${CTY[c]}售價至少 <b style="font-size:20px">${locFmt(best.loc,c)}</b>${c==='TW'?'':`（約 NT$${best.mp.toLocaleString()}）`}，是${c==='TW'?'目前':'台灣'}售價的 ${(best.mp/p.price).toFixed(1)} 倍。</p>
   <div class="scroll"><table class="ptab"><tr><th>寄法</th><th>每件總成本</th><th>最低售價</th><th>${FX[c][1]}</th></tr>${rows.map(r=>`<tr class="${r===best?'best':''}"><td>${r.m.n}</td><td>NT$${Math.round(r.cost).toLocaleString()}</td><td>${r.mp?'NT$'+r.mp.toLocaleString():'—'}</td><td>${r.mp?locFmt(r.loc,c):'—'}</td></tr>`).join('')}</table></div>
   <p class="small mute">每件總成本＝生產成本 NT$${Math.round(p.cogs)}＋包材 NT$${Math.round(p.pack)}＋${c==='TW'?'國內物流':'國際物流與稅費'}。最低售價＝每件總成本 ÷（1 − 抽成 ${platFee(p.cat,c)}% − 廣告 ${p.ad}% − 退貨 ${p.ret}% − 目標毛利 ${S.tm}%），以 ${S.qty.toLocaleString()} 件計算。</p>
@@ -1362,6 +1399,7 @@ const isDone=it=>it.auto||!!(it.s==='ok'?S.ok[it.k]:it.s==='docs'?S.docs[it.k]:S
 function todoSum(items){const left=items.filter(x=>!isDone(x));return {n:items.length,done:items.length-left.length,cost:left.reduce((a,x)=>a+x.cost,0),wk:left.length?Math.max(0,...left.map(x=>x.wk))+Math.ceil(left.filter(x=>x.wk).length/3):0}}
 function renderTodo(){
   const p=curP(),c=S.cty,items=todoItems(p,c),s=todoSum(items);let g='';
+  $('todoHead').textContent=`已完成 ${s.done} / ${s.n} 項`;
   $('todo').innerHTML=`<div class="row" style="justify-content:space-between"><b>已完成 ${s.done} / ${s.n}</b><span class="small mute">剩下的估計還要 ${nt(s.cost)}、約 ${s.wk} 週</span></div><div class="meter"><i style="width:${s.n?s.done/s.n*100:0}%"></i></div>`+
   items.map(it=>{const d=isDone(it),head=it.g!==g?`<div class="tg">${esc(it.g)}</div>`:'';g=it.g;return head+`<label class="todo ${d?'done':''}"><input type="checkbox" data-td="${it.s}" data-k="${esc(it.k)}" ${d?'checked':''} ${it.auto?'disabled':''}><span><span class="tt">${it.lv?`<span class="dot d-${it.lv}" style="display:inline-block;width:10px;height:10px;margin:0 6px 1px 0;vertical-align:middle"></span>`:''}${esc(it.t)}</span>${it.d?`<br><span class="small mute">${esc(it.d)}</span>`:''}${it.url?` <a class="src" href="${it.url}" target="_blank" rel="noopener">來源 ↗</a>`:''}</span><span class="cost">${it.cost?nt(it.cost):''}${it.wk?`<br><span class="mute">${it.wk} 週</span>`:''}</span></label>`}).join('');
 }
@@ -1635,6 +1673,7 @@ function start(data){
   syncInputs();
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
   renderSteps();render(true);homeBoot();
+  if(scenActive())$('scenBox').open=true;
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
