@@ -22,7 +22,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": ""
+   "note": "台灣、韓國、中國、新加坡、歐盟、美國的清單已核對；日本的完整清單是圖片檔，還無法核對"
   },
   {
    "type": "rule",
@@ -55,9 +55,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "hf-claim",
    "name": "保健功效宣稱限制",
-   "source": "",
-   "verified": null,
-   "by": "",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0040012",
+   "verified": "2026-12-21",
+   "by": "七國各自核對：台灣健康食品管理法、日本消費者廳、韓國法制處、中國食品安全法、美國 FDA、歐盟法規 1924/2006、新加坡 SFA",
    "note": ""
   },
   {
@@ -73,9 +73,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "dg",
    "name": "危險品運輸：易燃液體",
-   "source": "https://www.iata.org/en/programs/cargo/dgr/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf",
+   "verified": "2026-10-26",
+   "by": "國際航空運輸協會 IATA：2026 年鋰電池指引；DHL：香水寄送說明",
    "note": ""
   },
   {
@@ -289,10 +289,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "kr-kc",
    "name": "KC 認證（電波法＋電氣安全）",
-   "source": "https://www.rra.go.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.jetro.go.jp/world/qa/04A-000A21.html",
+   "verified": "2026-12-18",
+   "by": "日本貿易振興機構 JETRO：韓國電氣用品安全管理；韓國檢測機構 Element：電波法適合性評估",
+   "note": "來源沒有逐項列出充電器，出貨前請確認商品是否列管"
   },
   {
    "type": "rule",
@@ -307,9 +307,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "kr-food",
    "name": "進口食品安全管理特別法",
-   "source": "https://impfood.mfds.go.kr/",
-   "verified": null,
-   "by": "",
+   "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2",
+   "verified": "2026-11-18",
+   "by": "韓國法制處生活法令：進口食品申報、海外製造廠登錄、食品標示",
    "note": ""
   },
   {
@@ -325,10 +325,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "kr-fc",
    "name": "器具及容器包裝規格",
-   "source": "https://www.mfds.go.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2",
+   "verified": "2026-11-18",
+   "by": "韓國法制處生活法令：進口申報與器具標示；食藥處檢驗指示",
+   "note": "鉛、鎘的限量數字依材質不同，請以檢驗機構為準"
   },
   {
    "type": "rule",
@@ -361,18 +361,18 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "cn-ccc",
    "name": "CCC 強制性產品認證",
-   "source": "https://www.cnca.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://tuv.com/ae-en/market-access-services/regulations-and-standards/china-2026-version-ccc-implementation-rules-for-power-bank-lithium-ion-cells-and-20394",
+   "verified": "2026-12-22",
+   "by": "檢驗機構 TÜV：中國 2026 年版行動電源、鋰電池 CCC 規則",
+   "note": "只核對了行動電源和鋰電池，其他電子產品請查 CCC 目錄"
   },
   {
    "type": "rule",
    "id": "cn-cos",
    "name": "化妝品監督管理條例（NMPA）",
-   "source": "https://www.nmpa.gov.cn/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5447414.htm",
+   "verified": "2026-11-14",
+   "by": "中國海關總署公告 2018 年第 194 號；化妝品監督管理條例第 17、23 條",
    "note": ""
   },
   {
@@ -577,10 +577,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "jp-quasi",
    "name": "醫藥部外品承認",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.jcia.org/user/common/download/business/advertising/JCIA20200615_ADguide.pdf",
+   "verified": "2026-12-22",
+   "by": "日本化粧品工業連合會：化粧品適正廣告指引；厚生勞動省：化粧品功效範圍",
+   "note": "核對的是 2020 年版指引"
   },
   {
    "type": "rule",
@@ -617,6 +617,15 @@ window.CG_SOURCES={
    "verified": "2026-12-22",
    "by": "新加坡衛生科學局 HSA：化妝品規範總覽",
    "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "dg-ok",
+   "name": "禁運品檢查（一般商品）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "這是程式依商品類別判斷的結果，不是單一法規"
   },
   {
    "type": "tariff",
@@ -1963,10 +1972,10 @@ window.CG_SOURCES={
    "type": "platform",
    "id": "CN",
    "name": "天貓國際 抽成",
-   "source": "https://www.tmall.hk/",
-   "verified": null,
-   "by": "",
-   "note": "尚未查證，程式標示為公開資料或需詢價"
+   "source": "https://www.worldfirst.com/au/insight/ecommerce-seller-resources/selling-on-tmall-global-australia/",
+   "verified": "2026-12-22",
+   "by": "第三方整理的天貓國際費用（2026 年 12 月更新）",
+   "note": "佣金一般 2–4%，正式費率請向平台招商詢問"
   },
   {
    "type": "platform",
