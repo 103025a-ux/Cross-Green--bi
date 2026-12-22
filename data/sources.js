@@ -13,7 +13,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": ""
+   "note": "這是提醒你填成分，不是法規，不需要查證"
   },
   {
    "type": "rule",
@@ -22,7 +22,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": ""
+   "note": "台灣、韓國、中國、新加坡、歐盟、美國的清單已核對；日本的完整清單是圖片檔，還無法核對"
   },
   {
    "type": "rule",
@@ -31,7 +31,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": ""
+   "note": "這是程式比對成分關鍵字的結果，不是單一法規"
   },
   {
    "type": "rule",
@@ -46,18 +46,18 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "phyto",
    "name": "植物檢疫證明",
-   "source": "https://www.aphia.gov.tw/",
-   "verified": null,
-   "by": "",
+   "source": "https://kmweb.moa.gov.tw/knowledgebase.php?id=20838",
+   "verified": "2026-12-22",
+   "by": "農業部農業知識入口網：輸出檢疫",
    "note": ""
   },
   {
    "type": "rule",
    "id": "hf-claim",
    "name": "保健功效宣稱限制",
-   "source": "",
-   "verified": null,
-   "by": "",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0040012",
+   "verified": "2026-12-21",
+   "by": "七國各自核對：台灣健康食品管理法、日本消費者廳、韓國法制處、中國食品安全法、美國 FDA、歐盟法規 1924/2006、新加坡 SFA",
    "note": ""
   },
   {
@@ -73,9 +73,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "dg",
    "name": "危險品運輸：易燃液體",
-   "source": "https://www.iata.org/en/programs/cargo/dgr/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf",
+   "verified": "2026-10-26",
+   "by": "國際航空運輸協會 IATA：2026 年鋰電池指引；DHL：香水寄送說明",
    "note": ""
   },
   {
@@ -109,10 +109,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "jp-pse",
    "name": "電氣用品安全法（PSE）＋電波法（技適）",
-   "source": "https://www.meti.go.jp/policy/consumer/seian/denan/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.meti.go.jp/product_safety/tokuteiyunyu/tokuteiyunyu.html",
+   "verified": "2026-12-22",
+   "by": "日本經濟產業省：特定輸入事業者制度；總務省：技適標誌問答",
+   "note": "特定電氣用品還要通過登錄檢驗機構的檢查"
   },
   {
    "type": "rule",
@@ -199,10 +199,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "eu-epr",
    "name": "包裝 EPR 註冊",
-   "source": "https://eur-lex.europa.eu/eli/reg/2025/40/oj",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.verpackungsregister.org/en/knowledge-bases/mail-order-companies-and-online-retailers",
+   "verified": "2026-12-22",
+   "by": "德國包裝登記處 LUCID：網路賣家說明；歐盟法規 2025/40 第 44、45 條",
+   "note": "各國登記要分開辦"
   },
   {
    "type": "rule",
@@ -262,9 +262,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "us-fc",
    "name": "FDA 食品接觸＋加州 Prop 65",
-   "source": "https://www.p65warnings.ca.gov/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.p65warnings.ca.gov/business-resources/frequently-asked-questions-businesses",
+   "verified": "2026-12-20",
+   "by": "加州 Prop 65 企業問答；美國 FDA：食器的鉛",
    "note": ""
   },
   {
@@ -289,63 +289,63 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "kr-kc",
    "name": "KC 認證（電波法＋電氣安全）",
-   "source": "https://www.rra.go.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.jetro.go.jp/world/qa/04A-000A21.html",
+   "verified": "2026-12-18",
+   "by": "日本貿易振興機構 JETRO：韓國電氣用品安全管理；韓國檢測機構 Element：電波法適合性評估",
+   "note": "來源沒有逐項列出充電器，出貨前請確認商品是否列管"
   },
   {
    "type": "rule",
    "id": "kr-cos",
    "name": "化粧品法：責任販賣業者",
-   "source": "https://www.mfds.go.kr/",
-   "verified": null,
-   "by": "",
+   "source": "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=1301&ccfNo=4&cciNo=1&cnpClsNo=2",
+   "verified": "2026-11-18",
+   "by": "韓國法制處生活法令：化粧品標示、責任販賣業者遵守事項",
    "note": ""
   },
   {
    "type": "rule",
    "id": "kr-food",
    "name": "進口食品安全管理特別法",
-   "source": "https://impfood.mfds.go.kr/",
-   "verified": null,
-   "by": "",
+   "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2",
+   "verified": "2026-11-18",
+   "by": "韓國法制處生活法令：進口食品申報、海外製造廠登錄、食品標示",
    "note": ""
   },
   {
    "type": "rule",
    "id": "kr-tex",
    "name": "電氣用品及生活用品安全管理法",
-   "source": "https://www.safetykorea.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://kats.go.kr/content.do?cmsid=553",
+   "verified": "2026-12-22",
+   "by": "韓國國家技術標準院：安全標準遵守制度",
+   "note": "這類商品不貼 KC 標誌，只標安全標準規定的事項"
   },
   {
    "type": "rule",
    "id": "kr-fc",
    "name": "器具及容器包裝規格",
-   "source": "https://www.mfds.go.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2",
+   "verified": "2026-11-18",
+   "by": "韓國法制處生活法令：進口申報與器具標示；食藥處檢驗指示",
+   "note": "鉛、鎘的限量數字依材質不同，請以檢驗機構為準"
   },
   {
    "type": "rule",
    "id": "kr-epr",
    "name": "資源回收法：包裝標示",
-   "source": "https://www.me.go.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1452/1-2-1-19/parsed/content.view.html",
+   "verified": "2026-12-21",
+   "by": "韓國法制處生活法令：包裝限制；環境部 2020 年公告：分類回收標示",
+   "note": "化妝品包裝空間上限 10–15%，加工食品 15%，最多兩層"
   },
   {
    "type": "rule",
    "id": "kr-claim",
    "name": "環境性表示・廣告管理制度",
-   "source": "https://www.me.go.kr/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.bkl.co.kr/law/insight/newsletter/6879",
+   "verified": "2026-12-22",
+   "by": "韓國法律事務所 BKL：2026 年 11 月環境性標示與廣告指引整理",
    "note": ""
   },
   {
@@ -361,54 +361,54 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "cn-ccc",
    "name": "CCC 強制性產品認證",
-   "source": "https://www.cnca.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://tuv.com/ae-en/market-access-services/regulations-and-standards/china-2026-version-ccc-implementation-rules-for-power-bank-lithium-ion-cells-and-20394",
+   "verified": "2026-12-22",
+   "by": "檢驗機構 TÜV：中國 2026 年版行動電源、鋰電池 CCC 規則",
+   "note": "只核對了行動電源和鋰電池，其他電子產品請查 CCC 目錄"
   },
   {
    "type": "rule",
    "id": "cn-cos",
    "name": "化妝品監督管理條例（NMPA）",
-   "source": "https://www.nmpa.gov.cn/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5447414.htm",
+   "verified": "2026-11-14",
+   "by": "中國海關總署公告 2018 年第 194 號；化妝品監督管理條例第 17、23 條",
    "note": ""
   },
   {
    "type": "rule",
    "id": "cn-food",
    "name": "進口食品：境外生產企業註冊＋中文標籤",
-   "source": "https://cifer.singlewindow.cn/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.gov.cn/gongbao/2025/issue_12426/202511/content_7049741.html",
+   "verified": "2026-12-21",
+   "by": "中國海關總署令第 280 號；食品安全法第 97 條；GB 7718",
+   "note": "新版標籤標準 GB 7718-2025 從 2027 年 3 月 16 日起適用"
   },
   {
    "type": "rule",
    "id": "cn-tex",
    "name": "GB 18401 紡織品基本安全技術規範",
-   "source": "https://openstd.samr.gov.cn/",
-   "verified": null,
-   "by": "",
+   "source": "https://ticmall.sgs.com/en/service_details/sl-gb-18401-national-general-safety-technical-code-for-textile-products",
+   "verified": "2026-12-02",
+   "by": "檢驗機構 SGS：GB 18401 說明",
    "note": ""
   },
   {
    "type": "rule",
    "id": "cn-fc",
    "name": "GB 4806 食品接觸材料標準",
-   "source": "https://openstd.samr.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://codeofchina.com/standard/GB4806.4-2016.html",
+   "verified": "2026-12-22",
+   "by": "第三方標準網站：GB 4806.4 陶瓷制品",
+   "note": "只核對了陶瓷的鉛、鎘限量，塑膠製品適用其他分項標準"
   },
   {
    "type": "rule",
    "id": "cn-claim",
    "name": "廣告法：禁用絕對化用語",
-   "source": "https://www.samr.gov.cn/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm",
+   "verified": "2026-12-22",
+   "by": "中國政府網：廣告法第 9、28、57 條",
    "note": ""
   },
   {
@@ -451,10 +451,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-bsmi",
    "name": "BSMI 商品檢驗",
-   "source": "https://www.bsmi.gov.tw/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.bsmi.gov.tw/wSite/public/Data/f1480570439326.pdf",
+   "verified": "2026-12-22",
+   "by": "標準檢驗局：電源供應器與 3C 電池充電器檢驗規定",
+   "note": "文件是 2016 年公告，最新品目請到標準檢驗局網站查詢"
   },
   {
    "type": "rule",
@@ -469,9 +469,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-fc",
    "name": "食品器具容器包裝衛生標準",
-   "source": "https://www.fda.gov.tw/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636995812243874164",
+   "verified": "2026-11-12",
+   "by": "食藥署：食品器具標示問答；衛福部：陶瓷器具安全管理",
    "note": ""
   },
   {
@@ -532,18 +532,18 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "sg-imda",
    "name": "IMDA 無線設備註冊",
-   "source": "https://www.imda.gov.sg/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.imda.gov.sg/-/media/imda/files/regulations-and-licensing/regulations/frameworks-and-policies/dealer-and-equipment-registration/equipment-registration-framework/eqrguide-june2024.pdf",
+   "verified": "2026-12-22",
+   "by": "新加坡 IMDA：設備註冊指南（2024 年 6 月）",
+   "note": "指南沒有提到無線充電，出貨前請向 IMDA 確認"
   },
   {
    "type": "rule",
    "id": "sg-claim",
    "name": "消費者保護（公平交易）法",
-   "source": "https://www.cccs.gov.sg/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/study-on-greenwashing-in-online-marketing-funded-by-cccs-finds-use-of-vague-environmental-claims-and-confusing-technical-jargon/",
+   "verified": "2026-12-22",
+   "by": "新加坡競爭與消費者委員會：漂綠研究公告",
    "note": ""
   },
   {
@@ -577,27 +577,27 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "jp-quasi",
    "name": "醫藥部外品承認",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.jcia.org/user/common/download/business/advertising/JCIA20200615_ADguide.pdf",
+   "verified": "2026-12-22",
+   "by": "日本化粧品工業連合會：化粧品適正廣告指引；厚生勞動省：化粧品功效範圍",
+   "note": "核對的是 2020 年版指引"
   },
   {
    "type": "rule",
    "id": "kr-func",
    "name": "機能性化粧品（기능성화장품）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=3&cciNo=3&cnpClsNo=1",
+   "verified": "2026-11-18",
+   "by": "韓國法制處生活法令：機能性化粧品審查與報告",
+   "note": "已公告的品項只要提交報告，不用審查"
   },
   {
    "type": "rule",
    "id": "cn-spcos",
    "name": "特殊化妝品註冊",
-   "source": "",
-   "verified": null,
-   "by": "",
+   "source": "https://www.gov.cn/gongbao/content/2020/content_5525087.htm?eqid=9da476960004480b00000004646315a0",
+   "verified": "2026-11-14",
+   "by": "中國政府網：化妝品監督管理條例第 16、17、23 條",
    "note": ""
   },
   {
@@ -613,10 +613,19 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "sg-cosclaim",
    "name": "化妝品功效宣稱（新加坡）",
+   "source": "https://www.hsa.gov.sg/cosmetic-products/overview/",
+   "verified": "2026-12-22",
+   "by": "新加坡衛生科學局 HSA：化妝品規範總覽",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "dg-ok",
+   "name": "禁運品檢查（一般商品）",
    "source": "",
    "verified": null,
    "by": "",
-   "note": ""
+   "note": "這是程式依商品類別判斷的結果，不是單一法規"
   },
   {
    "type": "tariff",
@@ -1720,10 +1729,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8507.60|CN",
    "name": "鋰電池、行動電源（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/8507600090",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1828,10 +1837,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "9503.00|CN",
    "name": "玩具（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/9503008900",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1882,10 +1891,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4911.91|CN",
    "name": "印刷品、明信片、海報（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/4911910090",
+   "verified": "2026-12-13",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對；該頁另列 2026 年暫定稅率 0%，出貨前請向報關行確認"
   },
   {
    "type": "tariff",
@@ -1963,10 +1972,10 @@ window.CG_SOURCES={
    "type": "platform",
    "id": "CN",
    "name": "天貓國際 抽成",
-   "source": "https://www.tmall.hk/",
-   "verified": null,
-   "by": "",
-   "note": "尚未查證，程式標示為公開資料或需詢價"
+   "source": "https://www.worldfirst.com/au/insight/ecommerce-seller-resources/selling-on-tmall-global-australia/",
+   "verified": "2026-12-22",
+   "by": "第三方整理的天貓國際費用（2026 年 12 月更新）",
+   "note": "佣金一般 2–4%，正式費率請向平台招商詢問"
   },
   {
    "type": "platform",
