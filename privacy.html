@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隱私權政策｜CrossGreen BI</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0b1611);--ink:light-dark(#11211b,#e6f1e9);--mute:light-dark(#5b6b63,#94ad9f);--card:light-dark(#fff,#12211a);--line:light-dark(#e1e8e3,#25392e);--g:light-dark(#14603f,#4fd08a);--soft:light-dark(#e8f3ee,#16271f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Public Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:18px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:26px 0 6px;color:var(--g)}h3{font-size:16px;margin:16px 0 4px}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--soft);color:var(--g);margin-right:6px}
+.tag.future{background:light-dark(#fff3d6,#3a2d12);color:light-dark(#9a6200,#f3b84a)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+a{color:var(--g)}
+.ph{background:light-dark(#fff3d6,#3a2d12);padding:0 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← 回到 CrossGreen BI</a>
+<div class="card">
+<h1>隱私權政策</h1>
+<p class="mute">營運者：<span class="ph">【營運者名稱】</span>　聯絡信箱：<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>　生效日期：<span class="ph">【生效日期】</span></p>
+<p>CrossGreen BI（以下稱「本服務」）是協助台灣品牌試算跨境出口毛利、合規與認證的工具。本政策說明我們會取得哪些資料、怎麼使用、存在哪裡，以及你可以怎麼刪除。</p>
+<p>為了讓你清楚知道現在和未來的差別，下面每一段都會標示：</p>
+<p><span class="tag">目前</span>現在的版本就是這樣運作。<br><span class="tag future">開放帳號後</span>之後推出 Email 註冊登入時才會適用，推出前我們會再更新本政策並通知你。</p>
+
+<h2>一、我們取得的資料</h2>
+<table>
+<tr><th style="width:34%">資料</th><th>說明</th></tr>
+<tr><td>你輸入的商品資料</td><td><span class="tag">目前</span>商品名稱、類別、售價、生產成本、月銷量、成分、材質等。這些是你自己填的，屬於營業資訊，可能具商業機密性。</td></tr>
+<tr><td>操作設定</td><td><span class="tag">目前</span>你選的步驟、目標國家、勾選的待辦事項、匯率等。</td></tr>
+<tr><td>Email 與登入資訊</td><td><span class="tag future">開放帳號後</span>註冊用的 Email。密碼由 Google Firebase Authentication 處理，我們看不到你的密碼。</td></tr>
+<tr><td>使用統計</td><td><span class="tag">目前</span>不收集。<br><span class="tag future">開放帳號後</span>如果加入 Google Analytics 等統計工具，只用來了解哪個步驟最多人離開，加入前會更新本政策並提供拒絕的方式。</td></tr>
+</table>
+<p>我們不會要求你提供身分證字號、銀行帳號或信用卡資料。</p>
+
+<h2>二、資料存在哪裡</h2>
+<h3><span class="tag">目前</span></h3>
+<ul>
+<li>直接用瀏覽器開啟本工具時，商品資料只存在<b>你這台裝置的瀏覽器</b>（localStorage），不會上傳。清除瀏覽器資料就會刪除。</li>
+<li>登入 Claude 開啟公開網頁時，商品資料除了存在瀏覽器，也會<b>存到你自己的 Claude 帳號底下</b>，方便你換裝置繼續使用。每個人的資料分開存放，其他訪客和頁面擁有者都看不到。這部分的儲存由 Anthropic 處理，並適用 Anthropic 的隱私權政策。</li>
+<li>不想存到帳號的話，可以下載 <code>index.html</code> 用瀏覽器開啟，資料就只會存在你的裝置。</li>
+<li>Excel 與 PDF 報告是在你的瀏覽器裡產生的，不會經過我們的伺服器。</li>
+</ul>
+<h3><span class="tag future">開放帳號後</span></h3>
+<ul>
+<li>帳號和商品資料會存在 Google Firebase（Authentication 與 Cloud Firestore），每位使用者只能讀寫自己的資料。</li>
+<li>資料可能存放在台灣以外的 Google 資料中心。</li>
+</ul>
+
+<h2>三、資料怎麼使用</h2>
+<ul>
+<li>計算毛利、合規分數、認證建議、運費與定價，並產生報告。</li>
+<li><b>用 AI 寫上架文案</b><span class="tag">目前</span>只有在你按下按鈕時，才會把該商品的名稱、類別、材質、特色等傳給 AI 模型（Claude）產生文案；不按就不會傳送。</li>
+<li><span class="tag future">開放帳號後</span>用 Email 寄送帳號驗證、重設密碼，以及你自己選擇訂閱的法規更新通知。</li>
+</ul>
+<p>我們<b>不會</b>出售你的資料，也不會把你的商品成本或售價提供給第三方行銷使用。</p>
+
+<h2>四、第三方服務</h2>
+<table>
+<tr><th style="width:34%">服務</th><th>用途與會取得的資料</th></tr>
+<tr><td>Google Fonts、cdnjs</td><td><span class="tag">目前</span>載入字型與 Excel、PDF 程式庫。這些網站會看到你的 IP 位址和瀏覽器資訊，不會取得你的商品資料。</td></tr>
+<tr><td>Anthropic（Claude）</td><td><span class="tag">目前</span>在 Claude 平台開啟時的頁面託管、把商品資料存到你自己的帳號，以及你按下「用 AI 寫」時的文案產生。</td></tr>
+<tr><td>Google Firebase</td><td><span class="tag future">開放帳號後</span>帳號登入、資料儲存與網站託管。</td></tr>
+</table>
+<p>本服務內的官方來源連結會帶你到政府機關、驗證機構或電商平台網站，那些網站的隱私權政策由各自負責。</p>
+
+<h2>五、保存期間與刪除</h2>
+<ul>
+<li><span class="tag">目前</span>按第 1 步的「清空全部」或清除瀏覽器資料，就會刪除存在你裝置上的資料。登入 Claude 使用時，按「清空全部」或刪除商品，也會刪除存在你帳號底下的那份資料；只清除瀏覽器資料不會刪除帳號裡的資料。</li>
+<li><span class="tag future">開放帳號後</span>帳號存在期間保存你的資料。你可以隨時在帳號設定中刪除帳號，或寫信到<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>要求刪除；我們會在 30 天內刪除帳號與所有商品資料，備份會在 90 天內一併清除。</li>
+</ul>
+
+<h2>六、你的權利</h2>
+<p>依《個人資料保護法》第 3 條，你可以向我們請求查詢、閱覽、取得副本、補充或更正、停止蒐集處理利用，以及刪除你的個人資料。請寫信到<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>，我們會在 15 天內回覆，必要時得延長 15 天並通知你。</p>
+
+<h2>七、資料安全</h2>
+<p>網站全程使用 HTTPS 加密傳輸。<span class="tag future">開放帳號後</span>資料庫會設定存取規則，只有登入的本人能讀寫自己的資料。不過網路傳輸無法保證百分之百安全，請不要在商品欄位填入身分證字號、帳號密碼等敏感資料。</p>
+
+<h2>八、未成年人</h2>
+<p>本服務以企業與品牌經營者為對象，不針對未滿 18 歲的使用者設計。</p>
+
+<h2>九、政策更新</h2>
+<p>本政策更新時會修改上方的生效日期；有重大變更（例如開放帳號、加入使用統計）時，會在網站上明顯公告<span class="tag future">開放帳號後</span>並以 Email 通知。</p>
+
+<h2>十、聯絡我們</h2>
+<p><span class="ph">【營運者名稱】</span>　<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a></p>
+</div>
+<p class="mute" style="margin-top:16px">另見：<a href="disclaimer.html">免責聲明</a></p>
+</main>
+</body>
+</html>
