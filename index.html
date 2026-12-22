@@ -170,16 +170,97 @@ button.pri,.btn.pri{background:var(--g);border-color:var(--g);color:var(--onG)}b
 .tlinks{display:flex;gap:4px;flex-wrap:wrap}.tlinks button{border:0;background:none;font-size:13.5px;font-weight:500;min-height:36px;padding:6px 10px}
 .topbar .pri{min-height:36px;padding:6px 14px;font-size:14px}
 .mainc .wrap{max-width:1040px;padding:0 32px}
-.herox{position:relative;margin:28px 32px 0;max-width:976px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);min-height:290px}
-.herox img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;opacity:.95}
-.herox::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--card) 38%,color-mix(in srgb,var(--card) 70%,transparent) 60%,transparent 85%);pointer-events:none}
-.herox .in{position:relative;z-index:1;padding:34px 34px 30px;max-width:620px}
-.herox .lockup{display:flex;align-items:center;gap:10px;margin-bottom:18px;font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--ink);letter-spacing:-.01em}.herox .lockup img{position:static;height:44px;width:auto;opacity:1;flex:none}
-.herox .eb{font-size:12.5px;font-weight:700;color:var(--g);letter-spacing:.03em}
-.herox h1{font-size:clamp(26px,3.2vw,34px);margin:8px 0 10px;line-height:1.25}
-.herox p{color:var(--mute);font-size:15px}
-.herox .note{font-size:12.5px}
-body:not([data-step="1"]) .herox{display:none}
+.side a.brand{color:var(--ink);text-decoration:none}.side .brand .bh{display:none}
+/* ---------- 首頁 ---------- */
+::selection{background:color-mix(in srgb,var(--leaf) 35%,transparent)}
+a:focus-visible{outline:3px solid #2a7de1;outline-offset:2px;border-radius:4px}
+body[data-view="home"] .app{display:none}
+body:not([data-view="home"]) .home{display:none}
+.home{min-height:100vh;display:flex;flex-direction:column}
+.hnav{position:sticky;top:0;z-index:8;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(20px,calc((100% - 1240px)/2));background:var(--card);border-bottom:1px solid var(--line)}
+.hnav .brand{display:flex;align-items:center;gap:10px;font:800 21px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.hnav .brand img{height:34px;width:auto;display:block}
+.hnav .hlinks{position:static;display:flex;gap:32px;background:none;backdrop-filter:none;border:0}
+.hlinks a{color:var(--mute);font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}
+.hlinks a:hover{color:var(--ink)}
+.hnav .pri{min-height:44px;padding:10px 20px;font-size:15px;font-weight:700}
+.hmain{flex:1;width:100%;padding:36px 20px 0}
+.sheet{max-width:1240px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -36px rgba(10,63,53,.45);overflow:hidden}
+.sheet .sh{padding:24px 48px 26px}
+.sheet .r1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet .lk{display:flex;align-items:center;gap:8px;font:800 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+.sheet .lk img{height:28px;width:auto;display:block}
+.sheet .tag{font-size:13px;font-weight:700;color:var(--g2);text-align:right}
+.home h1{font:900 clamp(30px,4vw,46px)/1.2 "Noto Sans TC",sans-serif;letter-spacing:0;margin:24px 0 8px;text-wrap:balance;word-break:keep-all}
+.home .lead{font-size:17px;color:var(--mute);max-width:none;margin:0}
+.fill{display:grid;grid-template-columns:minmax(0,1fr) auto 220px auto;align-items:end;gap:12px 14px;margin-top:22px}
+.fill label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.fill input,.fill select{height:56px;font-size:18px;border:1.5px solid color-mix(in srgb,var(--line) 55%,var(--mute));border-radius:10px;padding:0 16px}
+.fill input::placeholder{color:var(--mute);opacity:1}
+.fill input[aria-invalid="true"]{border-color:var(--red)}
+.fill .arr{width:26px;height:26px;color:var(--teal);margin-bottom:15px}
+.fill .go{height:56px;font-size:18px;font-weight:700;padding:0 28px;white-space:nowrap}
+.herr{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
+.hint{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;padding:10px 12px 10px 16px;background:var(--soft);border-radius:12px;font-size:15px}
+.resume[hidden]{display:none}.resume b{font-weight:700}
+.resume button{min-height:40px;margin-left:auto}
+.lnk{border:0;background:none;padding:0;min-height:0;color:var(--g2);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sheet .rule{height:5px;background:linear-gradient(90deg,var(--leaf),var(--teal))}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:20px 48px 0;font-size:14px;color:var(--mute)}
+.demo-tag{font:800 12px "Noto Sans TC",sans-serif;background:var(--ambbg);color:var(--amb);border-radius:999px;padding:3px 10px}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 48px 0}
+.q4 .q{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px}
+.q4 .qh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.q4 .n{font:700 16px "JetBrains Mono",monospace;color:var(--g)}
+.q4 .qh b{font:900 17px "Noto Sans TC",sans-serif}
+.q4 .pill{margin-left:auto;font-size:12px;padding:2px 10px}
+.q4 .v{font:900 18px/1.35 "Noto Sans TC",sans-serif;word-break:keep-all;text-wrap:pretty}
+.q4 p{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+.toc{margin:24px 48px 0;padding:18px 0 30px;border-top:1px solid var(--line)}
+.toc h2,.hsec h2,.hend h2{font-family:"Noto Sans TC",sans-serif;font-weight:900;color:var(--ink);letter-spacing:0}
+.toc h2{font-size:17px;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
+.toc li{padding:8px 12px;background:var(--bg);border-radius:8px;font-size:14px}
+#report,#how,#limits{scroll-margin-top:88px}
+.hsec{max-width:1240px;margin:0 auto;padding:72px 0 0}
+.hsec h2{font-size:clamp(24px,3vw,32px);line-height:1.25;margin:0 0 6px}
+.hsec .sub{color:var(--mute);margin:0 0 20px}
+.hsteps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hsteps li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.3fr);gap:14px 28px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
+.hsteps .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--g2);display:grid;place-items:center}
+.hsteps .ic svg{width:22px;height:22px}
+.hsteps h3{font:900 19px/1.35 "Noto Sans TC",sans-serif;margin:7px 0 0}
+.hsteps p{margin:6px 0 0;font-size:15px;line-height:1.7}
+.hsteps p b{color:var(--g2)}
+.hsec.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.hsec.two ul{margin:0;padding-left:1.2em}
+.hsec.two li{margin:8px 0;font-size:15.5px;line-height:1.7}
+.limits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--line)}
+.limits li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7}
+.limits b{display:block;font-size:16.5px}
+.hend{max-width:1240px;margin:72px auto 0;padding:32px 40px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.hend h2{font-size:clamp(22px,2.6vw,28px);margin:0}
+.hend p{margin:4px 0 0;color:var(--mute)}
+.hend .pri{min-height:52px;font-size:17px;font-weight:700;padding:0 28px}
+.hfoot{max-width:1240px;width:calc(100% - 40px);margin:48px auto 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+@media(max-width:1000px){
+ .fill{grid-template-columns:minmax(0,1fr) 200px}.fill .arr{display:none}.fill .go{grid-column:1/-1}
+ .q4,.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hsteps li{grid-template-columns:44px minmax(0,1fr)}.hsteps li>p{grid-column:2;margin:0}
+}
+@media(max-width:700px){
+ .hnav .hlinks{display:none}
+ .hnav{height:60px;padding:0 14px}.hnav .brand{font-size:19px}.hnav .brand img{height:30px}
+ .hmain{padding:14px 12px 0}
+ .sheet .sh{padding:18px 18px 22px}.sheet .tag{font-size:12px}
+ .home h1{margin-top:18px}
+ .fill{grid-template-columns:1fr}
+ .dh{padding:16px 18px 0}.q4{grid-template-columns:1fr;padding:10px 18px 0}.toc{margin:20px 18px 0;padding-bottom:22px}
+ .hsec{padding-top:52px}.hsec.two,.limits{grid-template-columns:1fr}
+ .hend{margin-top:52px;padding:24px 20px}.hend .pri{width:100%}
+ .hfoot{width:calc(100% - 24px)}
+}
 .kpi .l{font-weight:500;font-size:13px;opacity:.8}
 .kpi.hot{background:#0A3F35!important;color:#fff}
 section.step>h2{margin-top:6px}
@@ -188,21 +269,104 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 @media(max-width:900px){
  .app{grid-template-columns:1fr}
  .side{position:sticky;top:0;z-index:7;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
- .side .brand{padding:10px 16px}.side .lbl,.side .tgt,.side .foot{display:none}
+ .side .brand{padding:10px 16px}.side .brand .bh{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:700 14px "Noto Sans TC",sans-serif;color:var(--g2)}#tHome{display:none}.side .lbl,.side .tgt,.side .foot{display:none}
  .steps{flex-direction:row!important;overflow-x:auto;padding:0 10px 8px!important;gap:4px}
  .steps button{display:flex!important;flex:none;gap:6px;align-items:center;padding:8px 10px;white-space:nowrap}.steps small{display:none}.steps strong{font-size:13.5px}
  .topbar{position:static;padding:8px 12px;flex-wrap:nowrap;gap:6px}.crumb{display:none}.tlinks{flex-wrap:nowrap;gap:0}.tlinks button{padding:6px 8px;font-size:13px}.topbar .pri{white-space:nowrap;font-size:13px;padding:6px 10px}
- .mainc .wrap{padding:0 16px}.herox{margin:16px 16px 0}.herox img{width:100%;opacity:.35}.herox::after{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 70%,transparent),var(--card))}.herox .in{padding:24px 20px}
+ .mainc .wrap{padding:0 16px}
  footer{margin:30px 16px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.steps button{font-size:12.5px}.bar{grid-template-columns:6em minmax(0,1fr) 5em;font-size:13px}}
 </style>
 </head>
-<body>
+<body data-view="home">
+<div class="home" id="home">
+<div class="hnav" role="banner">
+  <a class="brand" href="#top" id="hTop"><img src="assets/logo.png" width="59" height="34" alt=""><span>CrossGreen</span></a>
+  <nav class="hlinks" aria-label="首頁內容"><a href="#how">四個步驟</a><a href="#report">報告內容</a><a href="#limits">資料與限制</a></nav>
+  <button class="pri" id="navStart">開始體檢</button>
+</div>
+<main class="hmain">
+  <section class="sheet" aria-labelledby="hTitle">
+    <div class="sh">
+      <div class="r1"><div class="lk"><img src="assets/logo.png" width="49" height="28" alt=""><span>CrossGreen</span></div><div class="tag">出口體檢報告 · 一頁總結</div></div>
+      <h1 id="hTitle">你的商品，能不能賣到國外？</h1>
+      <p class="lead">填上商品和想賣的國家，CrossGreen 幫你算毛利、查法規、找綠色標章、比較寄法，整理成這份報告。</p>
+      <form class="fill" id="homeForm" novalidate>
+        <div><label for="hName">商品名稱</label><input id="hName" autocomplete="off" placeholder="例如：凍頂烏龍茶葉禮盒" aria-describedby="hErr"></div>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <div><label for="hCty">想賣去哪裡</label><select id="hCty"></select></div>
+        <button class="pri go" type="submit">產生我的體檢報告 →</button>
+      </form>
+      <p class="herr" id="hErr" role="alert" hidden>請先填商品名稱，再按「產生我的體檢報告」。</p>
+      <p class="hint">可選台灣、日本、韓國、中國、新加坡、歐盟、美國・不用註冊・資料存在你的瀏覽器・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button></p>
+      <div class="resume" id="hResume" hidden><span>上次的體檢：<b id="hResumeTxt"></b></span><button type="button" id="hContinue">繼續體檢</button></div>
+    </div>
+    <div class="rule"></div>
+    <div id="demoWrap">
+      <div class="dh"><span class="demo-tag">示範資料</span><span id="demoCap"></span></div>
+      <div class="q4" id="demoQ"></div>
+    </div>
+    <div class="toc" id="report">
+      <h2>第 2 頁起的詳細內容</h2>
+      <ol><li>一、全店毛利</li><li>二、各市場合規分數</li><li>三、法規檢查與官方來源</li><li>四、推薦認證</li><li>五、運費比較</li><li>六、定價建議</li><li>七、出口待辦清單</li><li>八、上架文案</li></ol>
+    </div>
+  </section>
+
+  <section class="hsec" id="how" aria-labelledby="howT">
+    <h2 id="howT">四個步驟，從算錢到出貨</h2>
+    <p class="sub">每一步都可以回頭改，資料會自動存好。</p>
+    <ol class="hsteps">
+      <li><span class="ic"></span><h3>第 1 步・算毛利</h3><p><b>你要填：</b>商品名稱、類別、售價、生產成本、月銷量。包材、運費、平台抽成、廣告和退貨先用類別常見值，之後可以改。</p><p><b>你會得到：</b>每月營收、實際賺多少、毛利率和碳排，並標出賣越多虧越多的「毒藥商品」。</p></li>
+      <li><span class="ic"></span><h3>第 2 步・查法規</h3><p><b>你要填：</b>要賣的商品和國家。食品和保養品再填成分。</p><p><b>你會得到：</b>紅黃綠燈清單和改善建議，附官方來源連結；也會比對禁用成分、添加物和過敏原。</p></li>
+      <li><span class="ic"></span><h3>第 3 步・申請認證</h3><p><b>你要填：</b>沿用前兩步的商品和國家，勾選手上已有的文件。</p><p><b>你會得到：</b>適合的綠色標章和國際認證、參考費用與政府補助、還缺的文件，以及英文詢問信草稿。</p></li>
+      <li><span class="ic"></span><h3>第 4 步・上架出貨</h3><p><b>你要填：</b>要寄幾件、目標毛利，用預設值也可以。</p><p><b>你會得到：</b>三種寄法的每件成本和碳排、HS 稅則號列與關稅、建議售價、出口待辦清單，並可匯出 PDF 和 Excel。</p></li>
+    </ol>
+  </section>
+
+  <section class="hsec two" aria-label="適合誰和會拿到什麼">
+    <div>
+      <h2>適合誰</h2>
+      <ul>
+        <li>沒有專職外貿人員、想自己先評估能不能出口的台灣中小品牌老闆。</li>
+        <li>在台灣已經有商品在賣，想知道賣到日本、韓國、中國、新加坡、歐盟或美國還賺不賺錢。</li>
+        <li>要找報關行、認證機構、物流商或顧問之前，想先把問題整理清楚的人。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>你會拿到</h2>
+      <ul>
+        <li>PDF 出口體檢報告：第一頁是一頁總結，後面是完整的計算、檢查和建議。</li>
+        <li>Excel：商品毛利、各國法規檢查、認證建議、運費、定價和待辦。</li>
+        <li>英文詢問信草稿，可以直接寄給認證機構。</li>
+        <li>在 Claude 頁面開啟時，可以用 AI 寫目標國家語言的上架文案。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hsec" id="limits" aria-labelledby="limT">
+    <h2 id="limT">資料與限制</h2>
+    <p class="sub">出口前請把這份報告當成討論的起點，不是最後的答案。</p>
+    <ul class="limits">
+      <li><b>都是估算</b>金額、碳排、關稅和法規判斷都依公式估算，不是官方認證或報價。</li>
+      <li><b>附官方來源</b>法規檢查附官方來源連結；認證費用會標示依據：官方收費標準、公開資料，或業界估算需詢價。</li>
+      <li><b>成分是關鍵字比對</b>正式出口前，請向原料商和主管機關確認。</li>
+      <li><b>資料存在你的瀏覽器</b>不用註冊。在 Claude 頁面開啟時，也會同步給共用的編輯者。</li>
+    </ul>
+  </section>
+
+  <section class="hend" aria-labelledby="endT">
+    <div><h2 id="endT">先用一個商品試試看</h2><p>只要填商品名稱和國家就能開始，其他的到第 1 步再補。</p></div>
+    <button class="pri" id="endStart">開始體檢</button>
+  </section>
+</main>
+<footer class="hfoot">CrossGreen BI · 跨境合規與綠標體檢 · 所有數字為估算。</footer>
+</div>
+
 <div class="app">
 <aside class="side">
-  <div class="brand"><img src="assets/logo.png" width="52" height="30" alt=""><span>CrossGreen</span></div>
+  <a class="brand" href="#" id="toHome" aria-label="CrossGreen，回首頁"><img src="assets/logo.png" width="52" height="30" alt=""><span>CrossGreen</span><span class="bh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>首頁</span></a>
   <div class="lbl">出口診斷流程</div>
   <nav><div class="steps" id="steps"></div></nav>
   <div class="tgt">
@@ -217,19 +381,8 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 <div class="mainc">
   <div class="topbar">
     <div class="crumb">出口體檢工作台 /<b id="crumb"></b></div>
-    <div class="tlinks"><button id="tImport">匯入 CSV</button><button id="tXls">下載 Excel</button><button id="tourBtn">使用指南</button></div>
+    <div class="tlinks"><button id="tHome">首頁</button><button id="tImport">匯入 CSV</button><button id="tXls">下載 Excel</button><button id="tourBtn">使用指南</button></div>
     <button class="pri" id="tPdf">匯出體檢報告</button>
-  </div>
-  <div class="herox">
-    <img src="assets/hero.jpg" alt="" loading="lazy">
-    <div class="in">
-      <div class="lockup"><img src="assets/logo.png" width="77" height="44" alt=""><span>CrossGreen</span></div>
-      <div class="eb">跨境出口診斷 · 環境 E · 社會 S · 治理 G</div>
-      <h1>你的商品真的有賺錢嗎？<br>能不能賣到國外？</h1>
-      <p>很多賣家只看營收，卻不知道廣告、平台抽成、運費和退貨把錢吃光了。先算清楚每件商品的真實毛利和碳排，再接著查各國法規、認證標章與補助，最後產出上架文案和物流報價。</p>
-      <div class="row" style="margin-top:16px"><button class="pri" id="startBtn">＋ 開始：填我的商品</button><button id="heroImport">從 Excel／CSV 匯入</button></div>
-      <p class="note mute" style="margin-top:12px">金額、碳排、關稅和法規判斷都是依公式估算的參考值，不是官方認證或報價。</p>
-    </div>
   </div>
 <main class="wrap">
 
@@ -471,7 +624,7 @@ $('sideProd').addEventListener('change',e=>{S.sel=e.target.value;S.label=null;re
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){S.cty=b.dataset.sc;S.label=null;render(true);renderSide();save()}});
 $('tXls').addEventListener('click',()=>$('xlsBtn').click());
 $('tPdf').addEventListener('click',()=>$('pdfBtn').click());
-for(const id of['tImport','heroImport'])$(id).addEventListener('click',()=>{if(S.step!==1)go(1);const d=$('importBox');d.open=true;d.scrollIntoView({block:'center'})});
+for(const id of['tImport','hImport'])$(id).addEventListener('click',()=>{if(document.body.dataset.view==='home')setView('tool',true);if(S.step!==1)go(1);const d=$('importBox');d.open=true;d.scrollIntoView({block:'center'})});
 function go(k){
   S.step=+k;
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
@@ -1401,7 +1554,6 @@ let ti=0;function showTour(){const[t,b]=TOUR[ti];$('tourN').textContent=`${ti+1}
 $('tourBtn').addEventListener('click',()=>{ti=0;showTour();$('tour').showModal()});
 $('tourNext').addEventListener('click',()=>{if(ti<TOUR.length-1){ti++;showTour()}else{$('tour').close();go(1)}});
 $('tourClose').addEventListener('click',()=>$('tour').close());
-$('startBtn').addEventListener('click',()=>{go(1);const f=S.products.find(p=>!p.name);if(f)$(`f-${f.id}-name`)?.focus()});
 
 function syncInputs(){syncTm();$('scPrice').value=S.sc.price;$('scAd').value=S.sc.ad;$('scShip').value=S.sc.ship;$('scDrop').checked=S.sc.drop}
 function render(full){
@@ -1414,15 +1566,75 @@ function render(full){
   if(S.step===2)renderS2();if(S.step===3)renderS3();if(S.step===4)renderS4();
   renderSide();
 }
+/* ---------- 首頁 ---------- */
+const DEMO={o:0,id:'demo',name:'凍頂烏龍茶葉禮盒',cat:'食品',price:680,cogs:220,qty:300,mat:'',ing:'烏龍茶葉',tags:[],feat:'',copy:{},cons:{}},DEMO_C='JP';
+function renderDemo(){
+  const p=E(DEMO),c=DEMO_C,r=calc(p),st=status(p,r),Ev=evalRules(p,c);
+  const open=Ev.R.filter(x=>Ev.lv(x)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1));
+  const L=labelsFor(p,c,1).slice(0,3);
+  const sub=l=>subsFor(l).filter(s=>s.labs!=='*'&&s.rate).sort((a,b)=>b.rate-a.rate)[0];
+  const l0=L[0],k=1-((l0&&sub(l0))?.rate||0);
+  const lo=Ev.cost+(l0?l0.cost[0]*k:0),hi=Ev.cost+(l0?l0.cost[1]*k:0),wk=Math.max(Ev.wk,l0?l0.wk[1]:0);
+  const sell=Ev.cnt.red?[`還不能賣：${Ev.cnt.red} 個紅燈`,'p-red']:Ev.cnt.amb?['可以小量試賣','p-amb']:['可以賣','p-grn'];
+  const cntTxt=[Ev.cnt.red?`紅燈 ${Ev.cnt.red} 項`:'',Ev.cnt.amb?`黃燈 ${Ev.cnt.amb} 項`:''].filter(Boolean).join('、');
+  const box=(n,q,pill,v,t)=>`<div class="q"><div class="qh"><span class="n">${n}</span><b>${q}</b>${pill?`<span class="pill ${pill[1]}">${pill[0]}</span>`:''}</div><div class="v">${v}</div>${t?`<p>${t}</p>`:''}</div>`;
+  $('demoCap').textContent=`${DEMO.name}（售價 NT$${DEMO.price}、成本 NT$${DEMO.cogs}、月銷 ${DEMO.qty} 件）→ ${CTY[c]}。你的報告第一頁就是這四個問題，換成你的商品算出的答案。`;
+  $('demoQ').innerHTML=
+    box(1,'能不能賺？',st,`每月實賺 ${nt(r.month)}`,`毛利率 ${pct(r.margin)}，每件實賺 ${nt(r.unit)}`)+
+    box(2,'能不能賣？',sell,`${CTY[c]}合規 ${Ev.score} 分`,open.length?`${cntTxt}，先處理${open.slice(0,2).map(x=>esc(x.name)).join('、')}${open.length>2?` 等 ${open.length} 項`:''}`:'沒有需要處理的紅黃燈')+
+    box(3,'該申請什麼？',L.length?[`推薦 ${L.length} 項`,'p-grn']:null,L.length?esc(L[0].name):'沒有找到合適的認證',L.length>1?`另有 ${L.slice(1).map(l=>esc(l.name)).join('、')}`:'')+
+    box(4,'要花多少？',null,`約 NT$${r100(lo).toLocaleString()}–${r100(hi).toLocaleString()}`,`補齊法規加第一張認證，準備約 ${wk} 週`);
+}
+function renderResume(){
+  const got=S.products.filter(hasData),L=list();
+  $('hResume').hidden=!got.length;if(!got.length)return;
+  const first=(L[0]||got[0]).name||'未命名商品';
+  $('hResumeTxt').textContent=`${first}${got.length>1?` 等 ${got.length} 個商品`:''}・${CTY[S.cty]}・第 ${S.step} 步 ${STEPS[S.step-1]}`;
+}
+function setView(v,push){
+  document.body.dataset.view=v;
+  if(push){try{history.pushState({cg:v},'')}catch{}}
+  window.scrollTo({top:0});
+  if(v==='home'){renderResume();$('hCty').value=S.cty}
+}
+let wantSel=null;
+$('plist').addEventListener('input',()=>{if(wantSel&&list().some(x=>x.id===wantSel)){S.sel=wantSel;wantSel=null;save()}});
+$('homeForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=$('hName'),name=inp.value.trim();
+  if(!name){inp.setAttribute('aria-invalid','true');$('hErr').hidden=false;inp.focus();return}
+  inp.removeAttribute('aria-invalid');$('hErr').hidden=true;
+  S.cty=$('hCty').value;S.label=null;
+  let p=S.products.find(x=>(x.name||'').trim()===name);const dup=!!p;
+  if(!p){p=S.products.find(x=>!hasData(x));if(!p){p=blank();S.products.push(p)}p.name=name;dbPush(p)}
+  wantSel=p.id;if(list().some(x=>x.id===p.id)){S.sel=p.id;wantSel=null}
+  inp.value='';
+  setView('tool',true);go(1);
+  if(dup){$(`c-${p.id}`)?.scrollIntoView({block:'center'});toast('這個商品已經在清單裡了',2600)}
+  else $(`f-${p.id}-cat`)?.focus();
+});
+$('hName').addEventListener('input',()=>{if(!$('hErr').hidden&&$('hName').value.trim()){$('hErr').hidden=true;$('hName').removeAttribute('aria-invalid')}});
+$('hContinue').addEventListener('click',()=>{setView('tool',true);go(S.step)});
+for(const id of['navStart','endStart'])$(id).addEventListener('click',()=>{const i=$('hName');i.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});i.focus({preventScroll:true})});
+for(const id of['tHome','toHome'])$(id).addEventListener('click',e=>{e.preventDefault();setView('home',true)});
+addEventListener('popstate',e=>{const v=e.state?.cg==='tool'?'tool':'home';if(document.body.dataset.view!==v)setView(v,false)});
+function homeBoot(){
+  $('hCty').innerHTML=Object.entries(CTY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  document.querySelectorAll('.hsteps .ic').forEach((el,i)=>el.innerHTML=SI[i]);
+  try{renderDemo()}catch{$('demoWrap').hidden=true}
+  let v='home';try{if(history.state?.cg==='tool')v='tool'}catch{}
+  document.body.dataset.view=v;renderResume();$('hCty').value=S.cty;
+}
+
 const KEY='crossgreen-bi-v2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}try{renderSide()}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}try{renderSide()}catch{}try{if(document.body.dataset.view==='home')renderResume()}catch{}}
 function start(data){
   let d=data&&data.v===2?data:null;
   if(!d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.v===2)d=x}catch{}}
   if(d&&Array.isArray(d.products)&&d.products.length)S={...S,...d,sc:{...S.sc,...d.sc}};
   syncInputs();
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
-  renderSteps();render(true);
+  renderSteps();render(true);homeBoot();
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
