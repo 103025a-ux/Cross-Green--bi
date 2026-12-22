@@ -415,10 +415,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-label",
    "name": "商品標示法：中文標示",
-   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0150007",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：商品標示法第 6、11 條",
+   "note": "原本的連結指到別的法規，已改正"
   },
   {
    "type": "rule",
@@ -460,10 +460,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-ncc",
    "name": "NCC 低功率射頻器材審驗",
-   "source": "https://www.ncc.gov.tw/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：電信管制射頻器材審驗管理辦法第 5、18、19 條",
+   "note": "符合性聲明只適用主管機關公告的項目"
   },
   {
    "type": "rule",
@@ -2044,19 +2044,19 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "eco",
    "name": "エコマーク（日本生態標章）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://ecomark.jp/pdf/2025/IF250401fee.pdf",
+   "verified": "2026-12-22",
+   "by": "日本環境協會：2025 年 10 月起的收費公告",
+   "note": "只查證官方規費；總費用區間含檢測，仍是估算"
   },
   {
    "type": "labelfee",
    "id": "bio",
    "name": "USDA BioPreferred 生物基標章",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.rd.usda.gov/programs-services/biopreferred-program/about-biopreferred/faqs",
+   "verified": "2026-12-22",
+   "by": "美國農業部：BioPreferred 常見問題",
+   "note": "檢測約 US$400 是每個樣品，運費另計"
   },
   {
    "type": "labelfee",
@@ -2080,10 +2080,10 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "lb",
    "name": "Leaping Bunny 無動物實驗",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.leapingbunny.org/Web/Web/content/company-faq.aspx",
+   "verified": "2026-12-21",
+   "by": "Leaping Bunny：企業常見問題",
+   "note": "總費用區間仍是估算"
   },
   {
    "type": "labelfee",
@@ -2116,10 +2116,10 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "kreco",
    "name": "韓國環境標誌（환경표지）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1403/2-1-2-10/parsed/content.view.html",
+   "verified": "2026-12-21",
+   "by": "韓國法制處生活法令：環境標誌認證申請",
+   "note": "只查證申請規費；標章使用費未查到，總費用區間仍是估算"
   },
   {
    "type": "labelfee",
