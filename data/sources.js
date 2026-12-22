@@ -628,6 +628,15 @@ window.CG_SOURCES={
    "note": "這是程式依商品類別判斷的結果，不是單一法規"
   },
   {
+   "type": "rule",
+   "id": "eu-nickel",
+   "name": "REACH 鎳釋出量限制（飾品）",
+   "source": "https://webgate.ec.europa.eu/reqs2/public/v2/requirement/auxi/eu/32006R1907_cherest_annex_17_nickel_27.pdf",
+   "verified": "2026-12-22",
+   "by": "歐盟執委會公開的 REACH 附件 XVII 第 27 項",
+   "note": ""
+  },
+  {
    "type": "tariff",
    "id": "6109.10|JP",
    "name": "棉質 T 恤（針織）（JP）",
@@ -1942,13 +1951,121 @@ window.CG_SOURCES={
    "note": "2026-12 查證時尚未生效，程式未採用"
   },
   {
+   "type": "tariff",
+   "id": "7117.19|JP",
+   "name": "金屬飾品（非貴金屬）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_71.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 3.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|KR",
+   "name": "金屬飾品（非貴金屬）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=7117191000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|CN",
+   "name": "金屬飾品（非貴金屬）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/7117190000",
+   "verified": "2026-12-13",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "8%；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|SG",
+   "name": "金屬飾品（非貴金屬）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|EU",
+   "name": "金屬飾品（非貴金屬）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "4%"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|US",
+   "name": "金屬飾品（非貴金屬）（US）",
+   "source": "https://tarifftrust.com/hts/7117199000/",
+   "verified": "2026-12-22",
+   "by": "第三方稅則網站 tarifftrust（HTS 2026 第 24 版 General 稅率）",
+   "note": "7117.19.90 為 11%；官方 HTS 網頁這次讀不到內容，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|JP",
+   "name": "銀飾（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_71.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 5.2%"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|KR",
+   "name": "銀飾（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=7113110000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|CN",
+   "name": "銀飾（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/7113119090",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "8%；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|SG",
+   "name": "銀飾（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|EU",
+   "name": "銀飾（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "2.5%"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|US",
+   "name": "銀飾（US）",
+   "source": "https://www.landedfees.com/hts/7113-11-50-00",
+   "verified": "2026-12-21",
+   "by": "第三方稅則網站 landedfees（HTS 2026 第 23 版 General 稅率）",
+   "note": "7113.11.50（每打超過 18 美元）為 5%，更便宜的銀飾稅率較高；台灣貨另有 Section 301，總稅率至少 10%；官方 HTS 網頁這次讀不到內容，出貨前請再查"
+  },
+  {
    "type": "platform",
    "id": "TW",
    "name": "蝦皮購物 抽成",
-   "source": "https://www.4gamers.com.tw/saged/detail/qex04n1664g99r",
-   "verified": "2026-12-19",
-   "by": "新聞報導（2026 年費率）",
-   "note": ""
+   "source": "https://www.digitalorigin.tw/tools/shopee-fee-calculator/",
+   "verified": "2026-12-22",
+   "by": "業者整理蝦皮官方費率表",
+   "note": "2026-12-11 起的新費率：一般賣家成交手續費美食多為 6.1%，其他類別多在 6–8.5%，加金流手續費 2.5%"
   },
   {
    "type": "platform",
@@ -2741,6 +2858,60 @@ window.CG_SOURCES={
    "verified": "2026-12-19",
    "by": "新聞報導（115 年 10 月 30 日截止）",
    "note": ""
+  },
+  {
+   "type": "channel",
+   "id": "pinkoi",
+   "name": "Pinkoi 平台服務費",
+   "source": "https://uptogo.com.tw/%E5%9C%8B%E9%9A%9B/pinkoi%E6%98%AF%E5%93%AA%E5%9C%8B%E7%9A%84%EF%BC%9F/",
+   "verified": "2026-12-22",
+   "by": "業者整理；15% 加 15 元與 Pinkoi 官方跨境訂單說明相同",
+   "note": "15% 加 15 元，另加 5% 營業稅。官方說明頁只寫跨境訂單的費率，國內訂單以你的合約為準。"
+  },
+  {
+   "type": "channel",
+   "id": "market",
+   "name": "市集攤位費",
+   "source": "https://howdy-creative.co/creative-market-budget/",
+   "verified": "2026-12-22",
+   "by": "業者整理的文創市集行情（2025 年 7 月）",
+   "note": "文創市集場地租金約每天 500–5,000 元，程式先用 1,500 元；一天賣幾件和顧攤時數沒有公開統計，是估算。"
+  },
+  {
+   "type": "channel",
+   "id": "consign",
+   "name": "寄賣抽成",
+   "source": "https://www.tlm.taichung.gov.tw/df_ufiles/b/%E8%87%BA%E4%B8%AD%E6%96%87%E5%AD%B8%E9%A4%A8%E6%96%87%E5%89%B5%E5%B0%8F%E8%88%96%E5%95%86%E5%93%81%E5%AF%84%E5%94%AE%E5%95%86%E5%93%81%E4%BD%9C%E6%A5%AD%E8%A6%81%E9%BB%9E.pdf",
+   "verified": "2026-12-22",
+   "by": "臺中文學館與新北十三行博物館的寄售作業要點",
+   "note": "兩間公立館所都是一般商品抽 40%、館方主題商品抽 30%；一般店家約抽 30–50%。"
+  },
+  {
+   "type": "channel",
+   "id": "wholesale",
+   "name": "批發價折數",
+   "source": "https://blog.pinkoi.com/tw/become-designer/1rhkuhay/",
+   "verified": "2026-12-22",
+   "by": "Pinkoi 給設計師的定價教學（2021 年）",
+   "note": "定價教學的算法是批發價等於零售價的一半，實際折數由你和店家談。"
+  },
+  {
+   "type": "channel",
+   "id": "farm",
+   "name": "農民直銷站管理費",
+   "source": "https://www.newsmarket.com.tw/blog/131889/",
+   "verified": "2026-12-22",
+   "by": "上下游新聞報導玉溪農會；農業知識入口網也寫平均 15%",
+   "note": "玉溪農會生鮮收 15%、加工品收 20%，其他農會可能不同。"
+  },
+  {
+   "type": "wage",
+   "id": "TW",
+   "name": "台灣最低時薪",
+   "source": "https://www.thenewslens.com/article/271852",
+   "verified": "2026-12-22",
+   "by": "新聞報導（引用勞動部公告）",
+   "note": "2026 年每小時 196 元，2027-01-01 起 205 元"
   }
  ]
 };
