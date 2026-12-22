@@ -2008,37 +2008,37 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "cpf",
    "name": "Amazon Climate Pledge Friendly",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://evolveamz.com/climate-pledge-friendly-certification-guide/",
+   "verified": "2026-12-22",
+   "by": "Evolve（Amazon 顧問公司）：Climate Pledge Friendly 說明",
+   "note": "第三方整理；認證費依選的標章而定，區間是估算"
   },
   {
    "type": "labelfee",
    "id": "oeko",
    "name": "OEKO-TEX STANDARD 100",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.millscout.com/answers/oeko-tex-standard-100-cost",
+   "verified": "2026-12-22",
+   "by": "MillScout：OEKO-TEX 費用",
+   "note": "第三方整理；OEKO-TEX 不公開價目"
   },
   {
    "type": "labelfee",
    "id": "gots",
    "name": "GOTS 全球有機紡織品標準",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://global-standards.org/resources/q-a",
+   "verified": "2026-12-22",
+   "by": "GOTS 官方問答：認證費用",
+   "note": "GOTS 給的是一般範圍，實際由驗證機構報價"
   },
   {
    "type": "labelfee",
    "id": "fsc",
    "name": "FSC 森林認證",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.fsc-deutschland.de/wp-content/uploads/FSC-POL-20-005-V3-6-EN-AAF-Policy.pdf",
+   "verified": "2026-12-22",
+   "by": "FSC：年度管理費政策 V3-6（2026 年 1 月生效）",
+   "note": "只查證 FSC 年費；稽核費是估算"
   },
   {
    "type": "labelfee",
@@ -2074,16 +2074,16 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "已查 Carbon Trust 官網與公開資料，沒有公開價格，需要詢價"
   },
   {
    "type": "labelfee",
    "id": "cosmos",
    "name": "COSMOS Organic／Natural",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://icea.bio/wp-content/uploads/documenti/M6.04.09-LIST-OF-FEES-COSMOS-Ed.02-Rev.00-09.06.2022.pdf",
+   "verified": "2026-12-22",
+   "by": "ICEA（驗證機構）：COSMOS 收費表",
+   "note": "只查證年費；稽核費是估算"
   },
   {
    "type": "labelfee",
@@ -2098,28 +2098,28 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "ra",
    "name": "Rainforest Alliance 雨林聯盟",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.rainforest-alliance.org/business/certification/how-much-does-rainforest-alliance-certification-cost/",
+   "verified": "2026-12-21",
+   "by": "雨林聯盟：認證費用說明；CERES：永續標準價目表",
+   "note": "只查證計費方式和每日費率；總費用區間是估算"
   },
   {
    "type": "labelfee",
    "id": "jas",
    "name": "有機 JAS",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://nourin.iijan.or.jp/hubfs/nourin/info/certification-fees.pdf",
+   "verified": "2026-12-22",
+   "by": "長野縣農林研究財團：認證手續費（2025 年 4 月起）",
+   "note": "這是日本國內收費；海外總費用是估算"
   },
   {
    "type": "labelfee",
    "id": "cn10",
    "name": "中國環境標誌（十環）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://mepcec.com/rzfw/hjbz/ixhjbz/gkwj/2021/2899.shtml",
+   "verified": "2026-12-22",
+   "by": "中環聯合：環境標誌產品認證收費分項規定",
+   "note": "收費標準自 2013 年起適用；檢測費是估算"
   },
   {
    "type": "labelfee",
@@ -2134,73 +2134,73 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "sggl",
    "name": "Singapore Green Label",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://sgls.sec.org.sg/fees-validity/",
+   "verified": "2026-12-22",
+   "by": "新加坡環境理事會：Green Label 收費",
+   "note": "檢測費是估算"
   },
   {
    "type": "labelfee",
    "id": "iso14001",
    "name": "ISO 14001 環境管理系統",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.odimorgan.com/news/2344.html",
+   "verified": "2026-12-22",
+   "by": "歐迪摩根（顧問公司）：2026 年 ISO 費用行情",
+   "note": "顧問公司整理的行情，沒有官方定價"
   },
   {
    "type": "labelfee",
    "id": "bsci",
    "name": "amfori BSCI／SMETA 社會責任稽核",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://chinahandbagfactory.com/bsci-vs-sedex-audits-for-buyers-complete-comparison-guide-2026/",
+   "verified": "2026-12-22",
+   "by": "China Handbag Factory（製造商）：BSCI 與 Sedex 比較",
+   "note": "製造商整理的行情，沒有註明出處"
   },
   {
    "type": "labelfee",
    "id": "fair",
    "name": "Fairtrade 公平貿易",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.flocert.net/app/uploads/2026/07/CERT-FeeSystem-ED-16-en.pdf",
+   "verified": "2026-12-21",
+   "by": "FLOCERT：公平貿易收費制度（2026 年 7 月版）",
+   "note": "區間以小型貿易商計算"
   },
   {
    "type": "labelfee",
    "id": "bcorp",
    "name": "B Corp 共益企業",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://bcorpsea.org/certification-fees/",
+   "verified": "2026-12-22",
+   "by": "B Corp 東南亞：認證費用",
+   "note": "台灣沒有查到公開費率，以東南亞費率代替"
   },
   {
    "type": "labelfee",
    "id": "iso9001",
    "name": "ISO 9001 品質管理系統",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.odimorgan.com/news/2344.html",
+   "verified": "2026-12-22",
+   "by": "歐迪摩根（顧問公司）：2026 年 ISO 費用行情",
+   "note": "顧問公司整理的行情，沒有官方定價"
   },
   {
    "type": "labelfee",
    "id": "gmp",
    "name": "ISO 22716 化妝品 GMP",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.ce100.com.tw/blog/detail/127",
+   "verified": "2026-12-22",
+   "by": "台灣標準顧問（顧問公司）：ISO 22716 費用",
+   "note": "顧問公司整理的行情，沒有官方定價"
   },
   {
    "type": "labelfee",
    "id": "haccp",
    "name": "HACCP／ISO 22000",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.gsfg.com.tw/post/haccp-cost-verification-training",
+   "verified": "2026-12-22",
+   "by": "綠盾食護（顧問公司）：HACCP 費用；穀研所：ISO 22000 收費",
+   "note": "顧問公司整理的行情，不是官方定價"
   },
   {
    "type": "labelfee",
@@ -2215,136 +2215,136 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "halal",
    "name": "清真 Halal 認證",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.thida.org/halal/document/fees.html",
+   "verified": "2026-12-22",
+   "by": "台灣清真產業品質保證推廣協會：驗證費用（2020 年 4 月）",
+   "note": "其他清真機構收費可能不同；多類商品的上限是估算"
   },
   {
    "type": "labelfee",
    "id": "vegan",
    "name": "Vegan 純素認證",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://vegan.org/certification",
+   "verified": "2026-12-22",
+   "by": "Vegan Action：認證費用",
+   "note": "其他純素標章收費不同，例如 Vegan Society 單一產品約 £300 起"
   },
   {
    "type": "labelfee",
    "id": "cas",
    "name": "CAS 台灣優良農產品",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg027102/ch07/type1/gov62/num33/images/Eg01.pdf",
+   "verified": "2026-12-22",
+   "by": "行政院公報：優良農產品驗證機構收費上限（2021 年 6 月）",
+   "note": "公報列的是收費上限，實際收費可能較低"
   },
   {
    "type": "labelfee",
    "id": "tap",
    "name": "TAP 產銷履歷",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://taft.moa.gov.tw/dl-1895-b8b9338bd8d2459eb1f369fc937a4a45.html",
+   "verified": "2026-12-22",
+   "by": "農業部產銷履歷農產品資訊網：驗證收費上限表",
+   "note": "文件沒有標示日期"
   },
   {
    "type": "labelfee",
    "id": "twog",
    "name": "台灣有機驗證",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://taft.moa.gov.tw/dl-1816-5bf1678a16064e17b91ede10d19e7f08.html",
+   "verified": "2026-12-22",
+   "by": "農業部網站：有機農產品驗證收費上限表",
+   "note": "區間上限是估算；文件沒有標示日期"
   },
   {
    "type": "labelfee",
    "id": "usdaorg",
    "name": "USDA Organic 美國有機",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.ams.usda.gov/services/organic-certification/becoming-certified",
+   "verified": "2026-12-05",
+   "by": "美國農業部：如何取得有機認證",
+   "note": "官方只給大概範圍，新台幣金額是換算估計"
   },
   {
    "type": "labelfee",
    "id": "euorg",
    "name": "EU 有機標章（歐盟葉子標）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.ceres-cert.de/docs/transfer/3-3-0_EN.pdf",
+   "verified": "2026-12-21",
+   "by": "CERES（驗證機構）：有機驗證價目表（2026 年 9 月起）",
+   "note": "只查證每日費率；總費用區間是估算"
   },
   {
    "type": "labelfee",
    "id": "cnorg",
    "name": "中國有機產品認證",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.ofcc.org.cn/file/File/1426589646.pdf",
+   "verified": "2026-12-22",
+   "by": "中綠華夏有機產品認證中心：收費管理細則",
+   "note": "文件沒有標示日期；總費用區間是估算"
   },
   {
    "type": "labelfee",
    "id": "brc",
    "name": "BRCGS 食品安全",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://certify.consulting/blog/how-much-does-sqf-brcgs-certification-cost-small-us-food-company/",
+   "verified": "2026-12-22",
+   "by": "Certify Consulting（美國顧問公司）：BRCGS 費用；歐迪摩根：輔導行情",
+   "note": "顧問公司整理的行情，沒有對照官方價目"
   },
   {
    "type": "labelfee",
    "id": "fssc",
    "name": "FSSC 22000",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://governancedocs.com/fssc-22000-certification-cost/",
+   "verified": "2026-12-22",
+   "by": "GovernanceDocs：FSSC 22000 費用；歐迪摩根：輔導行情",
+   "note": "第三方整理的行情"
   },
   {
    "type": "labelfee",
    "id": "sqf",
    "name": "SQF 食品安全",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://certify.consulting/blog/how-much-does-sqf-brcgs-certification-cost-small-us-food-company/",
+   "verified": "2026-12-22",
+   "by": "Certify Consulting（美國顧問公司）：SQF 費用；歐迪摩根：輔導行情",
+   "note": "顧問公司整理的行情，沒有對照官方價目"
   },
   {
    "type": "labelfee",
    "id": "ifs",
    "name": "IFS Food",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://summumcalidad.es/blog/2026-03-10-cuanto-cuesta-preparar-la-certificacion-ifs-food",
+   "verified": "2026-12-22",
+   "by": "Summum Calidad（西班牙顧問公司）：IFS Food 費用",
+   "note": "西班牙行情，台灣可能不同"
   },
   {
    "type": "labelfee",
    "id": "jfs",
    "name": "JFS 日本食品安全規格",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://trust-navi.jp/standards/jfs/cost",
+   "verified": "2026-12-22",
+   "by": "トラストナビ：JFS 費用行情；JFSM：料金表",
+   "note": "區間以 JFS-B 計算；只有登錄費是官方金額"
   },
   {
    "type": "labelfee",
    "id": "kinou",
    "name": "機能性表示食品",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://ksk-lab.co.jp/foods-with-function-claims/",
+   "verified": "2026-12-22",
+   "by": "機能食品研究所（顧問公司）：申報費用",
+   "note": "顧問公司整理的行情；區間以文獻回顧計算"
   },
   {
    "type": "labelfee",
    "id": "tokuho",
    "name": "特定保健用食品（トクホ）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://chiken-japan.co.jp/blog/foshu-clinical-trial/",
+   "verified": "2026-12-22",
+   "by": "臨床試驗公司 chiken-japan：トクホ臨床試驗",
+   "note": "業者整理的行情；政府手續費金額未查到"
   },
   {
    "type": "labelfee",
@@ -2353,88 +2353,88 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "韓國政府網站無法開啟，沒有查到規費金額"
   },
   {
    "type": "labelfee",
    "id": "krhfs",
    "name": "健康機能食品（건강기능식품）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://medivibe.co.kr/insights/individually-recognized-ingredient-approval-process",
+   "verified": "2026-12-22",
+   "by": "Medivibe：個別認定型原料費用（引用韓國政府 24）",
+   "note": "第三方整理；試驗費是估算"
   },
   {
    "type": "labelfee",
    "id": "cngreen",
    "name": "中國綠色食品標誌",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://news.cnhnb.com/rdzx/detail/424496/",
+   "verified": "2026-12-22",
+   "by": "惠農網：綠色食品標誌認證收費",
+   "note": "第三方轉載；標誌使用費金額未查到"
   },
   {
    "type": "labelfee",
    "id": "cnbh",
    "name": "中國保健食品（藍帽子）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://zwfw.samr.gov.cn/scjg/wyb/sp/2024072302581168998/",
+   "verified": "2026-12-22",
+   "by": "中國國家市場監督管理總局：保健食品註冊",
+   "note": "只查證註冊不收費；試驗費是估算"
   },
   {
    "type": "labelfee",
    "id": "hcs",
    "name": "Healthier Choice Symbol",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://isomer-user-content.by.gov.sg/484/96b062e5-1163-4e7e-a0f0-ddff15a01631/hcs-faq_companies_may-2023_(final).pdf",
+   "verified": "2026-12-22",
+   "by": "新加坡保健促進局：HCS 業者問答（2023 年 5 月）",
+   "note": "檢驗費是估算"
   },
   {
    "type": "labelfee",
    "id": "nongmo",
    "name": "Non-GMO Project Verified",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.nongmoproject.org/verification-faq/",
+   "verified": "2026-12-21",
+   "by": "Non-GMO Project：驗證常見問題",
+   "note": "只查證每項產品費用；審查機構費用是估算"
   },
   {
    "type": "labelfee",
    "id": "nutri",
    "name": "Nutri-Score 營養評分",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.santepubliquefrance.fr/en/nutrition-and-physical-activity/nutri-score",
+   "verified": "2026-12-22",
+   "by": "法國公共衛生署：Nutri-Score",
+   "note": "檢驗費是估算"
   },
   {
    "type": "labelfee",
    "id": "pdo",
    "name": "歐盟 PDO／PGI 地理標示",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://ec.europa.eu/smart-regulation/impact/ia_carried_out/docs/ia_2010/sec_2010_1525_2_en.pdf",
+   "verified": "2026-11-06",
+   "by": "歐盟執委會：產品品質政策影響評估（2010 年）",
+   "note": "準備費用是 2010 年的調查，現在可能不同"
   },
   {
    "type": "labelfee",
    "id": "cns",
    "name": "正字標記（CNS）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0100022",
+   "verified": "2026-11-18",
+   "by": "全國法規資料庫：正字標記規費收費準則",
+   "note": "只查證官方規費；查核與檢驗費是估算"
   },
   {
    "type": "labelfee",
    "id": "tweco2",
    "name": "第二類環保標章",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0010014",
+   "verified": "2026-12-14",
+   "by": "全國法規資料庫：環境部環境保護產品證書規費收費標準",
+   "note": "只查證證書費；驗證與檢測費是估算"
   },
   {
    "type": "labelfee",
@@ -2443,34 +2443,34 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "官方要點沒有列出費用；2025 年 3 月的新辦法也沒有提到減量標籤，申請前請先向環境部確認"
   },
   {
    "type": "labelfee",
    "id": "greenfac",
    "name": "綠色工廠標章",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030123",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：綠色工廠標章收費標準",
+   "note": "只查證官方規費；輔導與改善費是估算"
   },
   {
    "type": "labelfee",
    "id": "watersave",
    "name": "省水標章",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110106",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：省水標章使用許可規費收費標準",
+   "note": "只查證官方規費；測試費是估算"
   },
   {
    "type": "labelfee",
    "id": "qrtrace",
    "name": "農產品生產追溯（QR Code）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=variety&id=54945",
+   "verified": "2026-10-14",
+   "by": "農業知識入口網：國產農產品申請 QR code",
+   "note": "標籤印製費是估算"
   },
   {
    "type": "labelfee",
@@ -2479,7 +2479,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "各推廣團體自訂收費，沒有公開金額"
   },
   {
    "type": "labelfee",
@@ -2488,7 +2488,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "養蜂協會依核發張數收費，但沒有公開單價"
   },
   {
    "type": "labelfee",
@@ -2497,7 +2497,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "申請網站無法開啟，沒有查到是否收費"
   },
   {
    "type": "labelfee",
@@ -2506,16 +2506,16 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "農業部公開資料沒有寫標章單價"
   },
   {
    "type": "labelfee",
    "id": "seafood",
-   "name": "台灣優良水產品標章（海宴）",
+   "name": "海宴水產精品（漁業署評選）",
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "漁業署網站無法開啟，評選簡章沒有查到費用"
   },
   {
    "type": "labelfee",
@@ -2524,88 +2524,88 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "標章權人沒有公開收費"
   },
   {
    "type": "labelfee",
    "id": "iso14064",
    "name": "ISO 14064-1 溫室氣體盤查",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.isodiary.com/services/iso-14064.html",
+   "verified": "2026-12-22",
+   "by": "德宣管理顧問：ISO 14064 費用",
+   "note": "顧問公司整理的行情，沒有官方定價"
   },
   {
    "type": "labelfee",
    "id": "iso50001",
    "name": "ISO 50001 能源管理系統",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.odimorgan.com/news/2344.html",
+   "verified": "2026-12-22",
+   "by": "歐迪摩根（顧問公司）：2026 年 ISO 費用行情",
+   "note": "顧問公司整理的行情，沒有官方定價"
   },
   {
    "type": "labelfee",
    "id": "iso45001",
    "name": "ISO 45001 職業安全衛生管理",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.odimorgan.com/news/2344.html",
+   "verified": "2026-12-22",
+   "by": "歐迪摩根（顧問公司）：2026 年 ISO 費用行情",
+   "note": "顧問公司整理的行情，沒有官方定價"
   },
   {
    "type": "labelfee",
    "id": "sa8000",
    "name": "SA8000 社會責任",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://sa-intl.org/resources/sa8000-certification-costs/",
+   "verified": "2026-12-22",
+   "by": "SAI：SA8000 認證費用",
+   "note": "只查證自評費和稽核日薪；總費用區間是估算"
   },
   {
    "type": "labelfee",
    "id": "grs",
    "name": "GRS 全球回收標準",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://textileexchange.org/faq/what-is-the-cost-of-grs-or-rcs-certification/",
+   "verified": "2026-12-22",
+   "by": "Textile Exchange：GRS 認證費用",
+   "note": "官方給的是估計值"
   },
   {
    "type": "labelfee",
    "id": "bluesign",
    "name": "bluesign 紡織化學品管理",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.sts2030.ch/project/bluesign-system/?lang=en",
+   "verified": "2026-12-22",
+   "by": "瑞士永續紡織計畫 STS 2030：bluesign 費用",
+   "note": "bluesign 不公開價目，由此計畫頁面列出"
   },
   {
    "type": "labelfee",
    "id": "c2c",
    "name": "Cradle to Cradle Certified",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://cms.c2ccertified.org/assets/pol_c2c-certified-fees_final_05225_effective-1-july-2025.pdf",
+   "verified": "2026-12-22",
+   "by": "Cradle to Cradle：收費表（2025 年 7 月起）",
+   "note": "只查證官方規費；評估與檢測費是估算"
   },
   {
    "type": "labelfee",
    "id": "rspo",
    "name": "RSPO 永續棕櫚油",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://rspo.org/as-an-organisation/membership/membership-categories/supply-chain-associates/",
+   "verified": "2026-12-22",
+   "by": "RSPO：供應鏈會員",
+   "note": "只查證會員費；稽核費是估算"
   },
   {
    "type": "labelfee",
    "id": "msc",
    "name": "MSC 永續漁業／ASC 永續養殖",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.msc.org/for-business/use-the-blue-msc-label/apply",
+   "verified": "2026-12-22",
+   "by": "MSC：標章使用費",
+   "note": "只查證 MSC 標章費；稽核費是估算，ASC 未另外查證"
   },
   {
    "type": "labelfee",
@@ -2614,7 +2614,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "官方資料沒有寫評鑑費用"
   },
   {
    "type": "labelfee",
@@ -2623,25 +2623,25 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "note": "各產地自訂收費，查到的規範沒有列金額"
   },
   {
    "type": "labelfee",
    "id": "kosher",
    "name": "Kosher 猶太潔食",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://akckosher.org/faqs-2/",
+   "verified": "2026-12-22",
+   "by": "AKC Kosher：常見問題",
+   "note": "只查證最低年費；區間上限是估算"
   },
   {
    "type": "labelfee",
    "id": "veg",
    "name": "台灣素食標示（全素／蛋奶素／五辛素）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.mohw.gov.tw/cp-3162-27546-1.html",
+   "verified": "2026-12-22",
+   "by": "衛生福利部：素食五種標示",
+   "note": "來源是 2009 年公告；印刷費是估算"
   },
   {
    "type": "labelfee",
@@ -2656,37 +2656,37 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "twcfp",
    "name": "台灣碳足跡標籤",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.tari.gov.tw/scholars/100up/2-%E6%8A%80%E8%A1%93%E6%9C%8D%E5%8B%99/%E7%AC%AC109%E6%9C%9F/8.pdf",
+   "verified": "2026-12-22",
+   "by": "農業試驗所：碳標籤推動可行性（2017 年 3 月）",
+   "note": "2017 年的估計，現在的價格可能不同"
   },
   {
    "type": "labelfee",
    "id": "tqf",
    "name": "TQF 台灣優良食品",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://www.cgprdi.org.tw/Page?itemid=125&mid=1257",
+   "verified": "2026-12-22",
+   "by": "中華穀類食品工業技術研究所：TQF 驗證收費",
+   "note": "其他驗證機構收費可能不同；總費用區間是估算"
   },
   {
    "type": "labelfee",
    "id": "hf",
    "name": "健康食品（小綠人）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040127",
+   "verified": "2026-12-15",
+   "by": "全國法規資料庫：健康食品查驗登記審查費證書費收費標準",
+   "note": "只查證官方規費；試驗費是估算"
   },
   {
    "type": "labelfee",
    "id": "energy",
    "name": "節能標章",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "費用為業界行情估算，需向驗證機構詢價"
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0130029",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：節能標章規費收費標準",
+   "note": "只查證官方規費；測試費是估算"
   },
   {
    "type": "subsidy",
