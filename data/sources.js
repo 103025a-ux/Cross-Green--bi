@@ -496,36 +496,36 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-claim",
    "name": "公平交易法：不實廣告",
-   "source": "https://www.ftc.gov.tw/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.ftc.gov.tw/upload/promo/5-1140815.pdf",
+   "verified": "2026-12-21",
+   "by": "公平交易委員會：不實廣告規範與案例（公平交易法第 21、42 條）",
+   "note": "條文沒有特別列出環保宣稱，是依不實廣告的一般規定判斷"
   },
   {
    "type": "rule",
    "id": "sg-gst",
    "name": "進口商品服務稅（GST 9%）",
-   "source": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses",
+   "verified": "2026-12-22",
+   "by": "新加坡稅務局 IRAS：境外業者註冊；低價進口商品 GST",
+   "note": "GST 9% 由 IRAS 的計算範例核對"
   },
   {
    "type": "rule",
    "id": "sg-cos",
    "name": "HSA 化妝品通報",
-   "source": "https://www.hsa.gov.sg/cosmetic-products",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.hsa.gov.sg/cosmetic-products/notification/submit",
+   "verified": "2026-12-22",
+   "by": "新加坡衛生科學局 HSA：化妝品通報",
+   "note": "通報費每項 S$13–28"
   },
   {
    "type": "rule",
    "id": "sg-food",
    "name": "SFA 食品進口執照與許可證",
-   "source": "https://www.sfa.gov.sg/",
-   "verified": null,
-   "by": "",
+   "source": "https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food",
+   "verified": "2026-12-22",
+   "by": "新加坡食品局 SFA：食品商業進口須知",
    "note": ""
   },
   {
@@ -1396,10 +1396,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6912.00|CN",
    "name": "陶瓷餐具、杯子（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/6912001000",
+   "verified": "2026-10-02",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1450,10 +1450,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4602.11|CN",
    "name": "竹編製品（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/4602110000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對；該頁另列 2026 年暫定稅率 0%，出貨前請向報關行確認"
   },
   {
    "type": "tariff",
@@ -1504,10 +1504,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4419.90|CN",
    "name": "木製餐具、廚具（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/4419909090",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",

@@ -1008,12 +1008,12 @@ function rules(p,c){
     if(has(p,'食品接觸')) add('tw-fc','amb','食品器具容器包裝衛生標準','接觸食物的杯子、餐具要符合溶出試驗標準，並標示材質、耐熱溫度。','送檢溶出試驗，在包裝標示材質與耐熱溫度。',8000,2);
     if(has(p,'電池')) add('tw-bat','amb','廢電池回收責任','含電池的商品，電池的製造或輸入業者要登記並繳交回收清除處理費。','確認電池供應商已繳費，或向資源回收管理基金登記。',3000,2);
     add('tw-epr','grn','資源回收（容器責任業者）','一般包材多由包材製造商負責回收費；若自行輸入或製造列管容器（如塑膠容器、紙容器），要登記為責任業者。','確認包材供應商已繳回收清除處理費。',0,0);
-    if(has(p,'宣稱天然環保')) add('tw-claim','amb','公平交易法：不實廣告','「天然」「環保」「零碳」這類宣稱沒有根據，可能被公平會認定為不實廣告。','改成具體、可證明的說法，或先取得環保標章、碳足跡標籤。',0,1);
+    if(has(p,'宣稱天然環保')) add('tw-claim','amb','公平交易法：不實廣告','「天然」「環保」「零碳」這類宣稱沒有根據，可能被公平會認定為不實廣告，罰鍰 5 萬元起。','改成具體、可證明的說法，或先取得環保標章、碳足跡標籤。',0,1);
   }
   if(c==='SG'){
-    add('sg-gst','amb','進口商品服務稅（GST 9%）','新加坡對低價進口商品也課 9% GST，境外賣家年營業額超過門檻要註冊 OVR 代收。','透過 Shopee、Lazada 等平台代收代繳，或自行註冊 OVR。',0,1);
-    if(cat==='保養品') add('sg-cos','red','HSA 化妝品通報','化妝品上市前要由新加坡當地公司向衛生科學局（HSA）通報，並負責產品安全。','委託新加坡當地進口商完成 HSA 通報，準備成分表。',20000,3);
-    if(cat==='食品') add('sg-food','amb','SFA 食品進口執照與許可證','進口食品要由持有新加坡食品局（SFA）執照的進口商申請許可，標示要有英文。','找有 SFA 執照的進口商，準備英文標籤與成分資料。',15000,3);
+    add('sg-gst','amb','進口商品服務稅（GST 9%）','新加坡對低價進口商品也課 9% GST，境外賣家全球年營業額超過 100 萬新幣、且每年賣給新加坡消費者超過 10 萬新幣，要註冊 OVR 代收。','透過 Shopee、Lazada 等平台代收代繳，或自行註冊 OVR。',0,1);
+    if(cat==='保養品') add('sg-cos','red','HSA 化妝品通報','化妝品上市前要由製造商或進口商向衛生科學局（HSA）通報，通報需要新加坡當地公司的登記。','委託新加坡當地進口商完成 HSA 通報，準備成分表。',20000,3);
+    if(cat==='食品') add('sg-food','amb','SFA 食品進口執照與許可證','進口商要先向新加坡食品局（SFA）登記（加工食品）或取得執照（肉品、水產等），每一批進口都要申請許可，標示要符合 SFA 規定。','找已向 SFA 登記或有執照的進口商，準備英文標籤與成分資料。',15000,3);
     if(cat==='電子'&&wl) add('sg-imda','amb','IMDA 無線設備註冊','無線充電、藍牙等產品要向資訊通信媒體發展局（IMDA）登記。','準備 FCC 或 CE 測試報告，申請 IMDA 註冊。',25000,3);
     if(has(p,'宣稱天然環保')) add('sg-claim','amb','消費者保護（公平交易）法','誤導性的綠色宣稱屬不公平交易行為。','改成具體可證明的說法，例如材質比例、包材回收率。',0,1);
   }
@@ -1031,14 +1031,14 @@ function evalRules(p,c){
 /* 法規檢查項目的官方來源 */
 const SRC={
  'eu-eudr':'https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng','eu-duty':'https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng','phyto':'https://www.aphia.gov.tw/','tw-spcos':'https://www.fda.gov.tw/','jp-quasi':'https://www.mhlw.go.jp/','kr-func':'https://www.mfds.go.kr/','cn-spcos':'https://www.nmpa.gov.cn/','us-otc':'https://www.fda.gov/media/122882/download','eu-cosclaim':'https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng','sg-cosclaim':'https://www.hsa.gov.sg/cosmetic-products','hf-claim':'','us-lacey':'https://www.aphis.usda.gov/plant-imports/lacey-act',
- 'tw-label':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011','tw-tex':'https://law.moea.gov.tw/LawContent.aspx?id=GL000482','tw-cos':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013','tw-food':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001','tw-bsmi':'https://www.bsmi.gov.tw/','tw-ncc':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137','tw-fc':'https://www.fda.gov.tw/','tw-bat':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-epr':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-claim':'https://www.ftc.gov.tw/',
+ 'tw-label':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011','tw-tex':'https://law.moea.gov.tw/LawContent.aspx?id=GL000482','tw-cos':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013','tw-food':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001','tw-bsmi':'https://www.bsmi.gov.tw/','tw-ncc':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137','tw-fc':'https://www.fda.gov.tw/','tw-bat':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-epr':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-claim':'https://www.ftc.gov.tw/upload/promo/5-1140815.pdf',
  dg:'https://www.iata.org/en/programs/cargo/dgr/',
  'jp-fiber':'https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html','jp-pmd':'https://www.jetro.go.jp/world/qa/04M-010768.html','jp-food':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html','jp-pse':'https://www.meti.go.jp/policy/consumer/seian/denan/','jp-fc':'https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf','jp-epr':'https://www.jcpra.or.jp/law/duty/specified/','jp-claim':'https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation',
  'eu-gpsr':'https://eur-lex.europa.eu/eli/reg/2023/988/oj','eu-tex':'https://eur-lex.europa.eu/eli/reg/2011/1007/oj','eu-cos':'https://eur-lex.europa.eu/eli/reg/2009/1223/oj','eu-food':'https://eur-lex.europa.eu/eli/reg/2011/1169/oj','eu-ce':'https://eur-lex.europa.eu/eli/dir/2014/53/oj','eu-fc':'https://eur-lex.europa.eu/eli/reg/2004/1935/oj','eu-epr':'https://eur-lex.europa.eu/eli/reg/2025/40/oj','eu-claim':'https://eur-lex.europa.eu/eli/dir/2024/825/oj',
  'us-duty':'https://www.cbp.gov/trade/basic-import-export/e-commerce','us-tex':'https://www.ftc.gov/bamboo-textiles','us-mocra':'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra','us-fda':'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H','us-fcc':'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15','us-fc':'https://www.p65warnings.ca.gov/','us-claim':'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260/section-260.4',
  'kr-pccc':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html','kr-kc':'https://www.rra.go.kr/','kr-cos':'https://www.mfds.go.kr/','kr-food':'https://impfood.mfds.go.kr/','kr-tex':'https://www.safetykorea.kr/','kr-fc':'https://www.mfds.go.kr/','kr-epr':'https://www.me.go.kr/','kr-claim':'https://www.me.go.kr/',
  'cn-cbec':'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html','cn-ccc':'https://www.cnca.gov.cn/','cn-cos':'https://www.nmpa.gov.cn/','cn-food':'https://cifer.singlewindow.cn/','cn-tex':'https://openstd.samr.gov.cn/','cn-fc':'https://openstd.samr.gov.cn/','cn-claim':'https://www.samr.gov.cn/',
- 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)','sg-cos':'https://www.hsa.gov.sg/cosmetic-products','sg-food':'https://www.sfa.gov.sg/','sg-imda':'https://www.imda.gov.sg/','sg-claim':'https://www.cccs.gov.sg/'};
+ 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/','sg-claim':'https://www.cccs.gov.sg/'};
 const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
  食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
 const SRC_ALG={TW:'https://www.fda.gov.tw/',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'};
@@ -1251,9 +1251,9 @@ const HS=[
  {c:'1905.90',n:'糕餅、鳳梨酥、餅乾',cat:'食品',k:['酥','餅','蛋捲','蛋糕','麵包'],r:{JP:25.5,KR:8,CN:10,SG:0,EU:9,US:0},alt:[{re:/餅乾|曲奇/,r:{JP:15,KR:5}},{re:/仙貝|米果|米餅/,r:{JP:34}}]},
  {c:'2106.90',n:'保健食品、調製食品',cat:'食品',k:['膠原','益生菌','酵素','保健','錠','粉包'],r:{JP:15,KR:8,CN:12,SG:0,EU:12.8,US:6.4},alt:[{re:/維他命|維生素/,r:{JP:12.5}}]},
  {c:'2103.90',n:'醬料、調味料',cat:'食品',k:['醬','調味','辣油','沙茶'],r:{JP:7.2,KR:8,CN:12,SG:0,EU:7.7,US:6.4},alt:[{re:/粉|胡椒|香料/,r:{JP:10.5}}]},
- {c:'6912.00',n:'陶瓷餐具、杯子',cat:'居家',k:['陶','瓷','杯','碗','盤'],r:{JP:2.3,KR:8,CN:10,SG:0,EU:9,US:10}},
- {c:'4602.11',n:'竹編製品',cat:'居家',k:['竹','籐','編織籃'],r:{JP:7.9,KR:8,CN:10,SG:0,EU:3.7,US:6.6},alt:[{re:/扇/,r:{JP:3.4}}]},
- {c:'4419.90',n:'木製餐具、廚具',cat:'居家',k:['木','砧板','筷'],r:{JP:2.7,KR:8,CN:5,SG:0,EU:0,US:3.2}},
+ {c:'6912.00',n:'陶瓷餐具、杯子',cat:'居家',k:['陶','瓷','杯','碗','盤'],r:{JP:2.3,KR:8,CN:7,SG:0,EU:9,US:10}},
+ {c:'4602.11',n:'竹編製品',cat:'居家',k:['竹','籐','編織籃'],r:{JP:7.9,KR:8,CN:7,SG:0,EU:3.7,US:6.6},alt:[{re:/扇/,r:{JP:3.4}}]},
+ {c:'4419.90',n:'木製餐具、廚具',cat:'居家',k:['木','砧板','筷'],r:{JP:2.7,KR:8,CN:0,SG:0,EU:0,US:3.2}},
  {c:'3924.10',n:'塑膠餐具、廚房用品',cat:'居家',k:['塑膠','矽膠','保鮮'],r:{JP:3.9,KR:6.5,CN:6.5,SG:0,EU:6.5,US:3.4},alt:[{re:/盤|杯|碗/,r:{US:6.5}}]},
  {c:'8504.40',n:'充電器、電源供應器',cat:'電子',k:['充電','電源','變壓'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}},
  {c:'8518.30',n:'耳機',cat:'電子',k:['耳機'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}},
