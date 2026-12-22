@@ -1,0 +1,2667 @@
+/* CrossGreen BI 資料來源與最後查證日期
+ * verified 為 null 代表還沒有逐筆對照官方來源，畫面上請顯示「尚未查證」。
+ * 每月檢查流程見 docs/資料來源與查證.md
+ */
+window.CG_SOURCES={
+ "updated": "2026-12-22",
+ "checkEvery": "每月第一個工作天",
+ "items": [
+  {
+   "type": "rule",
+   "id": "ing-none",
+   "name": "成分檢查：還沒填成分",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "ing-alg",
+   "name": "過敏原標示",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "ing-ok",
+   "name": "成分檢查",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-eudr",
+   "name": "歐盟零毀林法規（EUDR）",
+   "source": "https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation",
+   "verified": "2026-12-20",
+   "by": "歐盟執委會 Access2Markets 公告＋產業媒體",
+   "note": "大型業者 2026-12-30、中小企業 2027-06-30 適用；歐盟仍可能再調整"
+  },
+  {
+   "type": "rule",
+   "id": "phyto",
+   "name": "植物檢疫證明",
+   "source": "https://www.aphia.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "hf-claim",
+   "name": "保健功效宣稱限制",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-lacey",
+   "name": "雷斯法案（Lacey Act）申報",
+   "source": "https://www.aphis.usda.gov/plant-imports/lacey-act",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "dg",
+   "name": "危險品運輸：易燃液體",
+   "source": "https://www.iata.org/en/programs/cargo/dgr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-fiber",
+   "name": "家庭用品品質表示法：纖維組成標示",
+   "source": "https://www.caa.go.jp/policies/policy/representation/household_goods/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-pmd",
+   "name": "藥機法：化妝品製造販賣業",
+   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-food",
+   "name": "食品衛生法：食品等輸入申報",
+   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/yunyu_kanshi/index.html",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-pse",
+   "name": "電氣用品安全法（PSE）＋電波法（技適）",
+   "source": "https://www.meti.go.jp/policy/consumer/seian/denan/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-fc",
+   "name": "食品衛生法：器具與容器包裝",
+   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kigu/index.html",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-epr",
+   "name": "容器包装リサイクル法（包材回收）",
+   "source": "https://www.env.go.jp/recycle/yoki/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "jp-claim",
+   "name": "景品表示法：避免誇大綠色用語",
+   "source": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-gpsr",
+   "name": "一般產品安全法規（GPSR）：歐盟負責人",
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-tex",
+   "name": "紡織品標示規則 1007/2011＋REACH",
+   "source": "https://eur-lex.europa.eu/eli/reg/2011/1007/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-cos",
+   "name": "化妝品法規 1223/2009",
+   "source": "https://eur-lex.europa.eu/eli/reg/2009/1223/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-food",
+   "name": "食品資訊法規 1169/2011",
+   "source": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-ce",
+   "name": "CE（LVD／EMC 指令）＋WEEE",
+   "source": "https://eur-lex.europa.eu/eli/dir/2014/53/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-fc",
+   "name": "食品接觸材料法規 1935/2004",
+   "source": "https://eur-lex.europa.eu/eli/reg/2004/1935/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-epr",
+   "name": "包裝 EPR 註冊",
+   "source": "https://eur-lex.europa.eu/eli/reg/2025/40/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "eu-claim",
+   "name": "反漂綠規定（ECGT 指令）",
+   "source": "https://eur-lex.europa.eu/eli/dir/2024/825/oj",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-duty",
+   "name": "關稅：小額免稅已取消",
+   "source": "https://www.cbp.gov/trade/basic-import-export/e-commerce",
+   "verified": "2026-12-19",
+   "by": "第三方整理（tariffstool、airliftusa），引用 EO 14324 與 CBP 公告",
+   "note": "美國小額免稅自 2025-08-29 暫停，2026-06 延長為無限期"
+  },
+  {
+   "type": "rule",
+   "id": "us-tex",
+   "name": "紡織纖維標示法（FTC）",
+   "source": "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-mocra",
+   "name": "化妝品法規現代化法（MoCRA）",
+   "source": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-fda",
+   "name": "FDA 食品工廠登錄＋事前通報",
+   "source": "https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/registration-food-facilities-and-other-submissions",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-fcc",
+   "name": "FCC Part 15B（SDoC）",
+   "source": "https://www.fcc.gov/engineering-technology/laboratory-division/general/equipment-authorization",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-fc",
+   "name": "FDA 食品接觸＋加州 Prop 65",
+   "source": "https://www.p65warnings.ca.gov/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "us-claim",
+   "name": "FTC 綠色指南（Green Guides）",
+   "source": "https://www.ftc.gov/news-events/topics/truth-advertising/green-guides",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-pccc",
+   "name": "個人通關：收件人個人通關固有符號",
+   "source": "https://unipass.customs.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-kc",
+   "name": "KC 認證（電波法＋電氣安全）",
+   "source": "https://www.rra.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-cos",
+   "name": "化粧品法：責任販賣業者",
+   "source": "https://www.mfds.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-food",
+   "name": "進口食品安全管理特別法",
+   "source": "https://impfood.mfds.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-tex",
+   "name": "電氣用品及生活用品安全管理法",
+   "source": "https://www.safetykorea.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-fc",
+   "name": "器具及容器包裝規格",
+   "source": "https://www.mfds.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-epr",
+   "name": "資源回收法：包裝標示",
+   "source": "https://www.me.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "kr-claim",
+   "name": "環境性表示・廣告管理制度",
+   "source": "https://www.me.go.kr/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-cbec",
+   "name": "跨境電商零售進口：正面清單與稅額",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-ccc",
+   "name": "CCC 強制性產品認證",
+   "source": "https://www.cnca.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-cos",
+   "name": "化妝品監督管理條例（NMPA）",
+   "source": "https://www.nmpa.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-food",
+   "name": "進口食品：境外生產企業註冊＋中文標籤",
+   "source": "https://cifer.singlewindow.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-tex",
+   "name": "GB 18401 紡織品基本安全技術規範",
+   "source": "https://openstd.samr.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-fc",
+   "name": "GB 4806 食品接觸材料標準",
+   "source": "https://openstd.samr.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "cn-claim",
+   "name": "廣告法：禁用絕對化用語",
+   "source": "https://www.samr.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-label",
+   "name": "商品標示法：中文標示",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0150007",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-tex",
+   "name": "紡織品標示基準",
+   "source": "https://www.bsmi.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-cos",
+   "name": "化粧品衛生安全管理法：產品登錄＋PIF",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-food",
+   "name": "食品安全衛生管理法：標示與業者登錄",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-bsmi",
+   "name": "BSMI 商品檢驗",
+   "source": "https://www.bsmi.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-ncc",
+   "name": "NCC 低功率射頻器材審驗",
+   "source": "https://www.ncc.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-fc",
+   "name": "食品器具容器包裝衛生標準",
+   "source": "https://www.fda.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-bat",
+   "name": "廢電池回收責任",
+   "source": "https://recycle.moenv.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-epr",
+   "name": "資源回收（容器責任業者）",
+   "source": "https://recycle.moenv.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "tw-claim",
+   "name": "公平交易法：不實廣告",
+   "source": "https://www.ftc.gov.tw/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-gst",
+   "name": "進口商品服務稅（GST 9%）",
+   "source": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-cos",
+   "name": "HSA 化妝品通報",
+   "source": "https://www.hsa.gov.sg/cosmetic-products",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-food",
+   "name": "SFA 食品進口執照與許可證",
+   "source": "https://www.sfa.gov.sg/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-imda",
+   "name": "IMDA 無線設備註冊",
+   "source": "https://www.imda.gov.sg/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "sg-claim",
+   "name": "消費者保護（公平交易）法",
+   "source": "https://www.cccs.gov.sg/",
+   "verified": null,
+   "by": "",
+   "note": ""
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|JP",
+   "name": "棉質 T 恤（針織）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|KR",
+   "name": "棉質 T 恤（針織）（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|CN",
+   "name": "棉質 T 恤（針織）（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|SG",
+   "name": "棉質 T 恤（針織）（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|EU",
+   "name": "棉質 T 恤（針織）（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6109.10|US",
+   "name": "棉質 T 恤（針織）（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|JP",
+   "name": "棉質毛衣、帽 T（針織）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|KR",
+   "name": "棉質毛衣、帽 T（針織）（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|CN",
+   "name": "棉質毛衣、帽 T（針織）（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|SG",
+   "name": "棉質毛衣、帽 T（針織）（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|EU",
+   "name": "棉質毛衣、帽 T（針織）（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6110.20|US",
+   "name": "棉質毛衣、帽 T（針織）（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|JP",
+   "name": "棉質毛巾、浴巾（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|KR",
+   "name": "棉質毛巾、浴巾（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|CN",
+   "name": "棉質毛巾、浴巾（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|SG",
+   "name": "棉質毛巾、浴巾（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|EU",
+   "name": "棉質毛巾、浴巾（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6302.60|US",
+   "name": "棉質毛巾、浴巾（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|JP",
+   "name": "布製提袋、包袋（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|KR",
+   "name": "布製提袋、包袋（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|CN",
+   "name": "布製提袋、包袋（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|SG",
+   "name": "布製提袋、包袋（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|EU",
+   "name": "布製提袋、包袋（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4202.92|US",
+   "name": "布製提袋、包袋（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|JP",
+   "name": "保養品（乳液、精華、面膜）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|KR",
+   "name": "保養品（乳液、精華、面膜）（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|CN",
+   "name": "保養品（乳液、精華、面膜）（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|SG",
+   "name": "保養品（乳液、精華、面膜）（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|EU",
+   "name": "保養品（乳液、精華、面膜）（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3304.99|US",
+   "name": "保養品（乳液、精華、面膜）（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|JP",
+   "name": "洗髮精（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|KR",
+   "name": "洗髮精（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|CN",
+   "name": "洗髮精（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|SG",
+   "name": "洗髮精（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|EU",
+   "name": "洗髮精（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3305.10|US",
+   "name": "洗髮精（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|JP",
+   "name": "香皂、手工皂（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|KR",
+   "name": "香皂、手工皂（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|CN",
+   "name": "香皂、手工皂（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|SG",
+   "name": "香皂、手工皂（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|EU",
+   "name": "香皂、手工皂（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3401.11|US",
+   "name": "香皂、手工皂（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|JP",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|KR",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|CN",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|SG",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|EU",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.30|US",
+   "name": "烏龍茶、紅茶（小包裝 3 公斤以下）（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|JP",
+   "name": "綠茶（小包裝 3 公斤以下）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|KR",
+   "name": "綠茶（小包裝 3 公斤以下）（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|CN",
+   "name": "綠茶（小包裝 3 公斤以下）（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|SG",
+   "name": "綠茶（小包裝 3 公斤以下）（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|EU",
+   "name": "綠茶（小包裝 3 公斤以下）（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0902.10|US",
+   "name": "綠茶（小包裝 3 公斤以下）（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|JP",
+   "name": "烘焙咖啡豆（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|KR",
+   "name": "烘焙咖啡豆（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|CN",
+   "name": "烘焙咖啡豆（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|SG",
+   "name": "烘焙咖啡豆（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|EU",
+   "name": "烘焙咖啡豆（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "0901.21|US",
+   "name": "烘焙咖啡豆（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|JP",
+   "name": "糖果、牛軋糖（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_17.htm",
+   "verified": "2026-12-19",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|KR",
+   "name": "糖果、牛軋糖（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|CN",
+   "name": "糖果、牛軋糖（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|SG",
+   "name": "糖果、牛軋糖（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|EU",
+   "name": "糖果、牛軋糖（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1704.90|US",
+   "name": "糖果、牛軋糖（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|JP",
+   "name": "糕餅、鳳梨酥、餅乾（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|KR",
+   "name": "糕餅、鳳梨酥、餅乾（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|CN",
+   "name": "糕餅、鳳梨酥、餅乾（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|SG",
+   "name": "糕餅、鳳梨酥、餅乾（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|EU",
+   "name": "糕餅、鳳梨酥、餅乾（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "1905.90|US",
+   "name": "糕餅、鳳梨酥、餅乾（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|JP",
+   "name": "保健食品、調製食品（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|KR",
+   "name": "保健食品、調製食品（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|CN",
+   "name": "保健食品、調製食品（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|SG",
+   "name": "保健食品、調製食品（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|EU",
+   "name": "保健食品、調製食品（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2106.90|US",
+   "name": "保健食品、調製食品（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|JP",
+   "name": "醬料、調味料（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|KR",
+   "name": "醬料、調味料（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|CN",
+   "name": "醬料、調味料（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|SG",
+   "name": "醬料、調味料（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|EU",
+   "name": "醬料、調味料（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "2103.90|US",
+   "name": "醬料、調味料（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|JP",
+   "name": "陶瓷餐具、杯子（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|KR",
+   "name": "陶瓷餐具、杯子（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|CN",
+   "name": "陶瓷餐具、杯子（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|SG",
+   "name": "陶瓷餐具、杯子（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|EU",
+   "name": "陶瓷餐具、杯子（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "6912.00|US",
+   "name": "陶瓷餐具、杯子（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|JP",
+   "name": "竹編製品（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|KR",
+   "name": "竹編製品（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|CN",
+   "name": "竹編製品（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|SG",
+   "name": "竹編製品（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|EU",
+   "name": "竹編製品（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4602.11|US",
+   "name": "竹編製品（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|JP",
+   "name": "木製餐具、廚具（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|KR",
+   "name": "木製餐具、廚具（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|CN",
+   "name": "木製餐具、廚具（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|SG",
+   "name": "木製餐具、廚具（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|EU",
+   "name": "木製餐具、廚具（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4419.90|US",
+   "name": "木製餐具、廚具（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|JP",
+   "name": "塑膠餐具、廚房用品（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|KR",
+   "name": "塑膠餐具、廚房用品（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|CN",
+   "name": "塑膠餐具、廚房用品（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|SG",
+   "name": "塑膠餐具、廚房用品（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|EU",
+   "name": "塑膠餐具、廚房用品（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "3924.10|US",
+   "name": "塑膠餐具、廚房用品（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|JP",
+   "name": "充電器、電源供應器（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|KR",
+   "name": "充電器、電源供應器（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|CN",
+   "name": "充電器、電源供應器（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|SG",
+   "name": "充電器、電源供應器（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|EU",
+   "name": "充電器、電源供應器（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8504.40|US",
+   "name": "充電器、電源供應器（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|JP",
+   "name": "耳機（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|KR",
+   "name": "耳機（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|CN",
+   "name": "耳機（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|SG",
+   "name": "耳機（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|EU",
+   "name": "耳機（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8518.30|US",
+   "name": "耳機（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|JP",
+   "name": "鋰電池、行動電源（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|KR",
+   "name": "鋰電池、行動電源（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|CN",
+   "name": "鋰電池、行動電源（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|SG",
+   "name": "鋰電池、行動電源（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|EU",
+   "name": "鋰電池、行動電源（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "8507.60|US",
+   "name": "鋰電池、行動電源（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|JP",
+   "name": "筆記本、手帳（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|KR",
+   "name": "筆記本、手帳（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|CN",
+   "name": "筆記本、手帳（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|SG",
+   "name": "筆記本、手帳（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|EU",
+   "name": "筆記本、手帳（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4820.10|US",
+   "name": "筆記本、手帳（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|JP",
+   "name": "玩具（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|KR",
+   "name": "玩具（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|CN",
+   "name": "玩具（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|SG",
+   "name": "玩具（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|EU",
+   "name": "玩具（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "9503.00|US",
+   "name": "玩具（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|JP",
+   "name": "印刷品、明信片、海報（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|KR",
+   "name": "印刷品、明信片、海報（KR）",
+   "source": "https://unipass.customs.go.kr/clip/index.do",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|CN",
+   "name": "印刷品、明信片、海報（CN）",
+   "source": "http://www.customs.gov.cn/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|SG",
+   "name": "印刷品、明信片、海報（SG）",
+   "source": "https://www.customs.gov.sg/businesses/valuation-duties-taxes-fees/duties-and-dutiable-goods/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|EU",
+   "name": "印刷品、明信片、海報（EU）",
+   "source": "https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "4911.91|US",
+   "name": "印刷品、明信片、海報（US）",
+   "source": "https://hts.usitc.gov/",
+   "verified": null,
+   "by": "",
+   "note": "參考值，尚未逐筆對照官方稅則"
+  },
+  {
+   "type": "tariff",
+   "id": "US-301",
+   "name": "美國對台 Section 301 附加稅（總稅率至少 10%）",
+   "source": "https://www.tariffstool.com/tariffs-from-taiwan",
+   "verified": "2026-12-19",
+   "by": "第三方整理，引用 FR Doc. 2026-15181",
+   "note": "2026-07-24 起生效；2026-11-25 另有 excess-capacity 提案尚未生效"
+  },
+  {
+   "type": "tariff",
+   "id": "US-TW-ART",
+   "name": "台美對等貿易協定 15%",
+   "source": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/february/fact-sheet-us-taiwan-agreement-reciprocal-trade",
+   "verified": "2026-12-19",
+   "by": "USTR 官方 Fact Sheet＋第三方整理",
+   "note": "2026-12 查證時尚未生效，程式未採用"
+  },
+  {
+   "type": "platform",
+   "id": "TW",
+   "name": "蝦皮購物 抽成",
+   "source": "https://www.4gamers.com.tw/saged/detail/qex04n1664g99r",
+   "verified": "2026-12-19",
+   "by": "新聞報導（2026 年費率）",
+   "note": ""
+  },
+  {
+   "type": "platform",
+   "id": "JP",
+   "name": "Amazon.co.jp 抽成",
+   "source": "https://stockcrew.co.jp/insights/amazon-fee-2026",
+   "verified": "2026-12-19",
+   "by": "業者整理，引用 Amazon 官方費率頁",
+   "note": ""
+  },
+  {
+   "type": "platform",
+   "id": "KR",
+   "name": "Coupang 抽成",
+   "source": "https://wing.coupang.com/",
+   "verified": null,
+   "by": "",
+   "note": "尚未查證，程式標示為公開資料或需詢價"
+  },
+  {
+   "type": "platform",
+   "id": "CN",
+   "name": "天貓國際 抽成",
+   "source": "https://www.tmall.hk/",
+   "verified": null,
+   "by": "",
+   "note": "尚未查證，程式標示為公開資料或需詢價"
+  },
+  {
+   "type": "platform",
+   "id": "SG",
+   "name": "Shopee 新加坡 抽成",
+   "source": "https://seller.shopee.sg/",
+   "verified": null,
+   "by": "",
+   "note": "尚未查證，程式標示為公開資料或需詢價"
+  },
+  {
+   "type": "platform",
+   "id": "EU",
+   "name": "Amazon.de 抽成",
+   "source": "https://sell.amazon.de/preise",
+   "verified": null,
+   "by": "",
+   "note": "尚未查證，程式標示為公開資料或需詢價"
+  },
+  {
+   "type": "platform",
+   "id": "US",
+   "name": "Amazon.com 抽成",
+   "source": "https://sell.amazon.com/pricing",
+   "verified": null,
+   "by": "",
+   "note": "尚未查證，程式標示為公開資料或需詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cpf",
+   "name": "Amazon Climate Pledge Friendly",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "oeko",
+   "name": "OEKO-TEX STANDARD 100",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "gots",
+   "name": "GOTS 全球有機紡織品標準",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "fsc",
+   "name": "FSC 森林認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "eu",
+   "name": "EU Ecolabel 歐盟生態標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "eco",
+   "name": "エコマーク（日本生態標章）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bio",
+   "name": "USDA BioPreferred 生物基標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "ct",
+   "name": "Carbon Trust 碳足跡標籤",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cosmos",
+   "name": "COSMOS Organic／Natural",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "lb",
+   "name": "Leaping Bunny 無動物實驗",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "ra",
+   "name": "Rainforest Alliance 雨林聯盟",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "jas",
+   "name": "有機 JAS",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cn10",
+   "name": "中國環境標誌（十環）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "kreco",
+   "name": "韓國環境標誌（환경표지）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "sggl",
+   "name": "Singapore Green Label",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso14001",
+   "name": "ISO 14001 環境管理系統",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bsci",
+   "name": "amfori BSCI／SMETA 社會責任稽核",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "fair",
+   "name": "Fairtrade 公平貿易",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bcorp",
+   "name": "B Corp 共益企業",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso9001",
+   "name": "ISO 9001 品質管理系統",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "gmp",
+   "name": "ISO 22716 化妝品 GMP",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "haccp",
+   "name": "HACCP／ISO 22000",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "mit",
+   "name": "MIT 微笑標章",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030125",
+   "verified": "2026-12-19",
+   "by": "全國法規資料庫：MIT 微笑標章審查及發證收費標準",
+   "note": ""
+  },
+  {
+   "type": "labelfee",
+   "id": "halal",
+   "name": "清真 Halal 認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "vegan",
+   "name": "Vegan 純素認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cas",
+   "name": "CAS 台灣優良農產品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tap",
+   "name": "TAP 產銷履歷",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twog",
+   "name": "台灣有機驗證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "usdaorg",
+   "name": "USDA Organic 美國有機",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "euorg",
+   "name": "EU 有機標章（歐盟葉子標）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cnorg",
+   "name": "中國有機產品認證",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "brc",
+   "name": "BRCGS 食品安全",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "fssc",
+   "name": "FSSC 22000",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "sqf",
+   "name": "SQF 食品安全",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "ifs",
+   "name": "IFS Food",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "jfs",
+   "name": "JFS 日本食品安全規格",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "kinou",
+   "name": "機能性表示食品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tokuho",
+   "name": "特定保健用食品（トクホ）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "krhaccp",
+   "name": "韓國 HACCP 認證（식약처）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "krhfs",
+   "name": "健康機能食品（건강기능식품）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cngreen",
+   "name": "中國綠色食品標誌",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cnbh",
+   "name": "中國保健食品（藍帽子）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "hcs",
+   "name": "Healthier Choice Symbol",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "nongmo",
+   "name": "Non-GMO Project Verified",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "nutri",
+   "name": "Nutri-Score 營養評分",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "pdo",
+   "name": "歐盟 PDO／PGI 地理標示",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "cns",
+   "name": "正字標記（CNS）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tweco2",
+   "name": "第二類環保標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twcr",
+   "name": "減碳標籤",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "greenfac",
+   "name": "綠色工廠標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "watersave",
+   "name": "省水標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "qrtrace",
+   "name": "農產品生產追溯（QR Code）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "friendly",
+   "name": "友善環境耕作",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twhoney",
+   "name": "台灣國產蜂產品證明標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twpork",
+   "name": "台灣豬證明標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "milk",
+   "name": "鮮乳標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "seafood",
+   "name": "台灣優良水產品標章（海宴）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twtowel",
+   "name": "台灣製產品產地證明標章（毛巾、襪子等）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso14064",
+   "name": "ISO 14064-1 溫室氣體盤查",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso50001",
+   "name": "ISO 50001 能源管理系統",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "iso45001",
+   "name": "ISO 45001 職業安全衛生管理",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "sa8000",
+   "name": "SA8000 社會責任",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "grs",
+   "name": "GRS 全球回收標準",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "bluesign",
+   "name": "bluesign 紡織化學品管理",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "c2c",
+   "name": "Cradle to Cradle Certified",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "rspo",
+   "name": "RSPO 永續棕櫚油",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "msc",
+   "name": "MSC 永續漁業／ASC 永續養殖",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "craft",
+   "name": "台灣優良工藝品評鑑",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "gi",
+   "name": "產地證明標章（地理標示）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "kosher",
+   "name": "Kosher 猶太潔食",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "veg",
+   "name": "台灣素食標示（全素／蛋奶素／五辛素）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "twgreen",
+   "name": "環保標章（台灣綠色標章）",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0010014",
+   "verified": "2026-12-19",
+   "by": "全國法規資料庫：環境部環境保護產品證書規費收費標準",
+   "note": ""
+  },
+  {
+   "type": "labelfee",
+   "id": "twcfp",
+   "name": "台灣碳足跡標籤",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "tqf",
+   "name": "TQF 台灣優良食品",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "hf",
+   "name": "健康食品（小綠人）",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "labelfee",
+   "id": "energy",
+   "name": "節能標章",
+   "source": "",
+   "verified": null,
+   "by": "",
+   "note": "費用為業界行情估算，需向驗證機構詢價"
+  },
+  {
+   "type": "subsidy",
+   "id": "organic",
+   "name": "有機驗證及檢驗費補助",
+   "source": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/398/RelFile/73411/520579/0f37c9ad-1a73-4600-b6c9-b7e83a0b7151.pdf",
+   "verified": "2026-12-19",
+   "by": "115 年度補助作業規定（地方政府轉載）",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "tap",
+   "name": "產銷履歷驗證費用補助",
+   "source": "https://www.moa.gov.tw/redirect_files.php?id=57295",
+   "verified": "2026-12-19",
+   "by": "農業部作業規定（含修正草案）",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "mit-waiver",
+   "name": "MIT 微笑標章規費減免",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030125",
+   "verified": "2026-12-19",
+   "by": "全國法規資料庫",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "moea-carbon",
+   "name": "服務業節能減碳輔導（含碳足跡盤查）",
+   "source": "https://www.moea.gov.tw/MNS/populace/news/EpaperDetail.aspx?volume=20260309",
+   "verified": "2026-12-19",
+   "by": "經濟部電子報（115 年 3 月 31 日截止）",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "sme-netzero",
+   "name": "中小企業淨零＋數位一站式服務",
+   "source": "https://www.moea.gov.tw/MNS/populace/news/EpaperDetail.aspx?volume=20260309",
+   "verified": "2026-12-19",
+   "by": "經濟部電子報",
+   "note": ""
+  },
+  {
+   "type": "subsidy",
+   "id": "boft-channel",
+   "name": "補助企業布建海外通路計畫",
+   "source": "https://udn.com/news/story/7243/9601217",
+   "verified": "2026-12-19",
+   "by": "新聞報導（115 年 10 月 30 日截止）",
+   "note": ""
+  }
+ ]
+};
+window.CG_verified=function(type,id){var x=(window.CG_SOURCES.items||[]).find(function(i){return i.type===type&&i.id===id});return x||null};
+window.CG_verifiedLabel=function(type,id){var x=window.CG_verified(type,id);if(!x||!x.verified)return '尚未查證';return '最後查證 '+x.verified};
