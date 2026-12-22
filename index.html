@@ -299,6 +299,9 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.steps button{font-size:12.5px}.bar{grid-template-columns:6em minmax(0,1fr) 5em;font-size:13px}}
 .estb{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:6px;background:#fff4d6;color:#8a5a00;margin-right:2px}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.hardnote{font-size:12.5px;color:var(--amb);margin:6px 0 0}
 </style>
 </head>
 <body data-view="home">
@@ -321,7 +324,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
         <button class="pri go" type="submit">產生我的體檢報告 →</button>
       </form>
       <p class="herr" id="hErr" role="alert" hidden>請先填商品名稱，再按「產生我的體檢報告」。</p>
-      <p class="hint">可選台灣、日本、韓國、中國、新加坡、歐盟、美國・不用註冊・在 Claude 公開頁面填的商品，登入 Claude 的訪客也看得到，請勿填機密資料・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button></p>
+      <p class="hint">可選台灣、日本、韓國、中國、新加坡、歐盟、美國・不用註冊・你填的商品只有你自己看得到・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button></p>
       <div class="resume" id="hResume" hidden><span>上次的體檢：<b id="hResumeTxt"></b></span><button type="button" id="hContinue">繼續體檢</button></div>
     </div>
     <div class="rule"></div>
@@ -373,7 +376,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
       <li><b>都是估算</b>金額、碳排、關稅和法規判斷都依公式估算，不是官方認證或報價。</li>
       <li><b>附官方來源</b>法規檢查附官方來源連結；認證費用會標示依據：官方收費標準、公開資料，或業界估算需詢價。</li>
       <li><b>成分是關鍵字比對</b>正式出口前，請向原料商和主管機關確認。</li>
-      <li><b>不用註冊</b>資料會存在你的瀏覽器。在 Claude 公開頁面開啟時，商品資料也會同步到共用資料庫，登入 Claude 的訪客都看得到，請勿填機密資料。</li>
+      <li><b>只有你看得到</b>資料存在你的瀏覽器；登入 Claude 開啟時，也會存到你自己的 Claude 帳號，其他訪客和頁面擁有者都看不到。</li>
     </ul>
   </section>
 
@@ -397,7 +400,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
     <div class="small mute" style="margin:12px 0 6px">目標市場</div>
     <div class="cgrid" id="sideCty"></div>
   </div>
-  <div class="foot">資料自動儲存在這台裝置的瀏覽器；在 Claude 公開頁面開啟時也會同步到共用資料庫，登入 Claude 的訪客都看得到。數字都是估算，僅供評估參考。</div>
+  <div class="foot">資料自動儲存在這台裝置的瀏覽器；登入 Claude 開啟時也會存到你自己的帳號，只有你看得到。數字都是估算，僅供評估參考。</div>
 </aside>
 <div class="mainc">
   <div class="topbar">
@@ -409,7 +412,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 
 <section class="step" id="s1">
   <h2>第 1 步：先看哪些商品真的賺錢</h2>
-  <div class="io">只要填 <b>名稱、類別、售價、成本、月銷量</b> 就能算。沒填的會先估算：售價、成本、重量依商品種類，運費、關稅、抽成依你選的國家，估算值都標「估」，想更準再自己填。</div>
+  <div class="io">只要填 <b>商品名稱</b> 就能先算，類別會依名稱自動判斷。沒填的會先估算：售價、成本、重量依商品種類，運費、關稅、抽成依你選的國家，估算值都標「估」，想更準再自己填。</div>
 
   <div class="grid kpis" id="kpis"></div>
 
@@ -536,7 +539,7 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
   </div>
   <div class="card" style="margin-top:22px">
     <h3>匯出出口體檢報告</h3>
-    <p class="mute small">PDF 報告包含全店毛利、6 個市場的合規分數、紅黃綠燈與官方來源、推薦認證、運費、定價建議、出口待辦清單和上架文案，可以直接拿給老闆或顧問看。</p>
+    <p class="mute small">PDF 報告包含全店毛利、7 個市場的合規分數、紅黃綠燈與官方來源、推薦認證、運費、定價建議、出口待辦清單和上架文案，可以直接拿給老闆或顧問看。</p>
     <div class="row"><button class="pri" id="pdfBtn">匯出 PDF 體檢報告</button><button id="xlsBtn">匯出 Excel</button><button id="copyAll">複製文字摘要</button></div>
     <p class="small" id="expMsg"></p>
   </div>
@@ -620,7 +623,11 @@ const SUBKW=[[/茶|咖啡|可可/,'茶與咖啡'],[/膠原|益生菌|酵素|保�
  [/毛巾|浴巾|寢具|床|被|枕/,'毛巾與寢具'],[/機能|涼感|排汗|防潑水/,'機能布料'],[/包|袋|帽|圍巾|襪/,'包袋與配件'],[/t恤|衣|褲|裙|外套|tee/,'服飾'],
  [/杯|碗|盤|筷|鍋|餐具|砧板|保鮮/,'餐廚用品（會接觸食品）'],[/桌|椅|櫃|架|家具/,'家具與木製品'],[/收納|清潔|刷|拖把/,'清潔與收納用具'],
  [/藍牙|無線|耳機|喇叭/,'無線（藍牙、無線充電）'],[/行動電源|電池|手電筒/,'含電池'],[/充電|線|插座|轉接/,'不含電池（充電器、線材等）'],
- [/陶|瓷/,'陶瓷'],[/竹|木|籐/,'竹木'],[/藍染|布作|拼布|刺繡/,'藍染與布作'],[/筆記|手帳|卡片|明信片|貼紙|紙/,'紙品與文具'],[/玩具|公仔|積木|拼圖/,'玩具']];
+ [/玩具|公仔|積木|拼圖/,'玩具'],[/陶|瓷/,'陶瓷'],[/竹|木|籐/,'竹木'],[/藍染|布作|拼布|刺繡/,'藍染與布作'],[/筆記|手帳|卡片|明信片|貼紙|紙/,'紙品與文具'],[/玩具|公仔|積木|拼圖/,'玩具']];
+const SUB2CAT=Object.fromEntries(Object.entries(SUBC).flatMap(([c,l])=>l.map(x=>[x,c])));
+/* 從商品名稱猜類別和細類（不限類別，依 SUBKW 的順序，例如「竹纖維毛巾」先對到毛巾） */
+function guessCatSub(name){const t=(name||'').toLowerCase();for(const [r,x] of SUBKW)if(r.test(t))return {cat:SUB2CAT[x],sub:x};return null}
+function autoCat(p){if(p.catSet)return false;const g=guessCatSub(p.name);if(!g||(g.cat===p.cat&&g.sub===p.sub))return false;p.cat=g.cat;p.sub=g.sub;p.autoCat=1;return true}
 const CATP={紡織:700,保養品:800,食品:450,居家:600,電子:900,其他:600};
 function guessSub(p){const s=subOf(p);if(s)return s;const t=((p.name||'')+' '+(p.mat||'')).toLowerCase(),ok=SUBC[p.cat]||[];for(const [r,x] of SUBKW)if(ok.includes(x)&&r.test(t))return x;return ''}
 function prof(p){
@@ -642,10 +649,17 @@ function E(p,c=S.cty){
   const price=g('price',Math.round(f.price*(MKTX[c]||1)/10)*10),cogs=g('cogs',Math.round((numOf(p,'price')==null?f.price:price/(MKTX[c]||1))*f.cr)),qty=g('qty',QTY_EST);
   const b={...p,price,cogs,qty,w:g('w',f.w),ad:g('ad',f.ad),ret:g('ret',f.ret),co2:g('co2',f.co2),tags:p.tags||[]};
   b.pack=g('pack',consSum(p));
-  const M=ships(b,c,S.qty),best=M.find(m=>m.best)||M[0];
+  const M=ships(b,c,S.qty),best=M.reduce((a,m)=>m.ship+m.hand<a.ship+a.hand?m:a);
   b.fee=g('fee',platFee(p.cat,c));
-  b.ship=g('ship',best.ship+best.hand);b.tax=best.tax;b.mode=best.n;b.cty=c;b.est=est;b.prof=f;
+  b.ship=g('ship',best.ship+best.hand);b.mode=best.n;b.cty=c;b.est=est;b.prof=f;
+  const t=taxOf(b,c);b.tax=t.tax;b.duty=t.d;b.vat=t.vat;
   return b;
+}
+/* 關稅＋進口消費稅／VAT：以申報價值（生產成本×1.3）計算，不論哪種寄法都算進成本（郵政小包是買家收貨時付，一樣會反映在售價上） */
+function taxOf(b,c){
+  if(c==='TW')return {tax:0,d:0,vat:0};
+  const d=dutyOf(b,c).d,vat=GEO[c].vat,cv=b.cogs*1.3;
+  return {tax:cv*d+cv*(1+d)*vat,d,vat};
 }
 const ready=p=>!!(p.name||'').trim()&&!(numOf(p,'price')!=null&&numOf(p,'price')<=0);
 const list=()=>S.products.filter(ready).map(p=>E(p));
@@ -739,7 +753,8 @@ function estNote(p){
   const c=p.cty,f=p.prof,mk=k=>p.est.includes(k);
   const own=['price','cogs','qty'].filter(mk).map(k=>ESTN[k]);
   const how=[];
-  if(mk('ship'))how.push(c==='TW'?`運費用${p.mode}估`:`運費和關稅用寄到${CTY[c]}最便宜的「${p.mode}」估（重量 ${Math.round(p.w)}g、出貨 ${S.qty.toLocaleString()} 件，可在第 4 步改）${p.tax?'':c==='TW'?'':'，這種寄法關稅由買家收貨時付'}`);
+  if(mk('ship'))how.push(c==='TW'?`運費用${p.mode}估`:`運費和關稅用寄到${CTY[c]}最便宜的「${p.mode}」估（重量 ${Math.round(p.w)}g、出貨 ${S.qty.toLocaleString()} 件，可在第 4 步改）`);
+  if(c!=='TW')how.push(`關稅 ${+(p.duty*100).toFixed(1)}%＋進口${c==='JP'?'消費稅':c==='US'?'稅':'加值稅'} ${+(p.vat*100).toFixed(1)}%，以申報價值（生產成本×1.3）計算，不論哪種寄法都算進成本；售價視為不含${CTY[c]}當地的銷售稅`);
   if(mk('fee'))how.push(`抽成用${PLAT[c].n}的 ${p.fee}%`);
   const rest=['w','ad','ret','pack'].filter(mk).map(k=>ESTN[k]);
   if(rest.length)how.push(`${rest.join('、')}用${f.sub?`「${f.sub}」${f.guess?'（從商品名稱判斷）':''}`:'類別'}的常見值`);
@@ -752,7 +767,7 @@ function cardHtml(p,i){
   <div class="erow">
    <div class="full"><label for="f-${p.id}-name">商品名稱</label><input id="f-${p.id}-name" data-k="name" data-id="${p.id}" value="${esc(p.name)}" placeholder="例如：竹纖維毛巾組"></div>
    <div class="full"><label for="f-${p.id}-cat">類別</label><select id="f-${p.id}-cat" data-k="cat" data-id="${p.id}">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
-   <div class="full"><label for="f-${p.id}-sub">細類（選了法規和標章會更準）</label><select id="f-${p.id}-sub" data-k="sub" data-id="${p.id}"><option value="">還沒選</option>${(SUBC[p.cat]||[]).map(s=>`<option ${s===p.sub?'selected':''}>${s}</option>`).join('')}</select></div>
+   <div class="full"><label for="f-${p.id}-sub">細類（選了法規和標章會更準）</label><select id="f-${p.id}-sub" data-k="sub" data-id="${p.id}"><option value="">還沒選</option>${(SUBC[p.cat]||[]).map(s=>`<option ${s===p.sub?'selected':''}>${s}</option>`).join('')}</select>${p.autoCat?`<span class="small mute" style="display:block;margin-top:4px"><b class="estb">自動判斷</b> 依商品名稱判斷為「${esc(p.cat)}／${esc(p.sub)}」，不對請直接改。</span>`:''}</div>
    <div class="n3">
     <div><label for="f-${p.id}-price">售價</label><input id="f-${p.id}-price" data-k="price" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.price)}" placeholder="估 ${dz.price} 元"></div>
     <div><label for="f-${p.id}-cogs">生產成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="估 ${d.cogs} 元"></div>
@@ -786,11 +801,12 @@ $('plist').addEventListener('input',e=>{
   const t=e.target;if(!t.dataset.id)return;const p=P(t.dataset.id);if(!p)return;
   if(t.dataset.cons!=null){p.cons=p.cons||{};p.cons[t.dataset.cons]=t.checked;dbPush(p);const el=$(`f-${p.id}-pack`);if(el)el.placeholder='估 '+consSum(p)}
   else if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag);dbPush(p)}
-  else if(t.dataset.k){p[t.dataset.k]=t.value;if(t.dataset.k==='cat')p.sub='';dbPush(p);if(t.dataset.k==='sub'){save();renderSide();return}if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
+  else if(t.dataset.k){p[t.dataset.k]=t.value;if(t.dataset.k==='cat'||t.dataset.k==='sub'){p.catSet=1;delete p.autoCat}if(t.dataset.k==='cat')p.sub='';dbPush(p);if(t.dataset.k==='sub'){save();renderSide();return}if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
     if(t.dataset.k==='qty'||t.dataset.k==='w'){const el=$(`f-${p.id}-pack`);if(el)el.placeholder='估 '+consSum(p);const cb=$(`cons-${p.id}`);if(cb)cb.innerHTML=consHtml(p)}
     if(['price','name','w','qty'].includes(t.dataset.k))estPh(p)}
   renderS1(false);save();
 });
+$('plist').addEventListener('change',e=>{const t=e.target;if(t.dataset.k!=='name')return;const p=P(t.dataset.id);if(p&&autoCat(p)){dbPush(p);renderS1(true);save();renderSide()}});
 $('plist').addEventListener('click',e=>{
   const d=e.target.closest('[data-del]');if(!d)return;
   dbDel(d.dataset.del);S.products=S.products.filter(p=>p.id!==d.dataset.del);if(!S.products.length)S.products=[blank()];
@@ -1118,6 +1134,8 @@ const LABELS=[
 {t:'F',id:'tqf',name:'TQF 台灣優良食品',mk:['TW'],cats:['食品'],desc:'台灣優良食品發展協會的驗證（前身為 GMP 食品），驗證工廠與產品的品質管理，台灣通路很認得。',cost:[100000,300000],wk:[12,24],docs:['工廠品質管理制度文件','產品檢驗報告','驗證機構到廠稽核'],fit:p=>2,why:p=>'台灣食品工廠最常見的品質驗證'},
 {t:'F',id:'hf',name:'健康食品（小綠人）',mk:['TW'],cats:['食品'],desc:'衛福部核可的健康食品標章，商品才能宣稱特定保健功效。需要做安全評估與功效試驗，時間長、費用高。',cost:[1500000,5000000],wk:[52,150],docs:['安全評估與毒性試驗報告','保健功效評估試驗（動物或人體）','衛福部查驗登記'],fit:p=>1,why:p=>'只有想宣稱保健功效時才需要，投入很大'},
 {t:'E',id:'energy',name:'節能標章',mk:['TW'],cats:['電子'],desc:'經濟部能源署的節能標章，證明能源效率優於國家標準，適用充電器、電源供應器等產品。',cost:[30000,100000],wk:[6,12],docs:['能源效率測試報告','產品規格資料','向能源署線上申請'],fit:p=>2,why:p=>'電子產品的台灣官方節能證明'}];
+/* 要上游（茶園、農場、漁場、原料商）先取得認證，品牌主自己無法單獨申請的標章，排序往後 */
+const HARD={ra:'要先由茶園或農場取得認證，品牌主無法自己單獨申請',fair:'要先由生產者組織取得認證，品牌主無法自己單獨申請',msc:'要先由漁場或養殖場取得認證',rspo:'棕櫚油原料商要先取得認證',gots:'整條紡織供應鏈都要先取得認證',bluesign:'染整廠要先加入 bluesign 系統'};
 function labelsFor(p,c,all){
   return LABELS.filter(l=>l.mk.includes(c)&&l.cats.includes(p.cat)&&(all||!LT[S.ltype]||l.t===S.ltype)).map(l=>{
     let f=l.fit?l.fit(p):2;
@@ -1136,8 +1154,10 @@ function labelsFor(p,c,all){
      if(s==='特定用途化粧品（防曬、染髮、美白等）')up(['gmp'],3);
      if(s==='玩具')up(['cns'],2);}
     if(l.id==='ct')f=p.co2*p.qty>2000?2:1;
-    return {...l,f};
-  }).filter(l=>l.f>0).sort((a,b)=>b.f-a.f||a.cost[0]-b.cost[0]);
+    const hard=!!HARD[l.id];
+    const sc=f-(hard?1.5:0)+(l.cost[1]<=30000?.5:0)-(l.cost[0]>=150000?.5:0);
+    return {...l,f,sc,hard:hard?HARD[l.id]:''};
+  }).filter(l=>l.f>0).sort((a,b)=>b.sc-a.sc||a.cost[0]-b.cost[0]);
 }
 const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
@@ -1148,7 +1168,7 @@ function renderS3(){
   const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
-  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p><div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px;margin:8px 0"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span></div><p class="mute small">${esc(l.desc)}</p><p class="small"><b>為什麼推薦：</b>${esc(l.why(p))}</p>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="kv"><span class="mute">估計費用（含檢測、稽核）</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><p class="small mute" style="margin:2px 0 0">費用依據：${feeOf(l).b}${feeOf(l).u?` <a class="src" href="${feeOf(l).u}" target="_blank" rel="noopener">${feeOf(l).b==='需詢價'?'官方網站':'來源'} ↗</a>`:''}</p>${subsFor(l).filter(s=>s.labs!=='*').map(s=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg)"><div class="small"><b>補助：</b>${esc(s.name)} <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span></div><div style="color:#0C5A4A;font-weight:700">${esc(s.amt(l))}</div>${s.rate?`<div class="small">補助後約 <b>${ntR(l.cost,1-s.rate)}</b>（${esc(s.rn)}）</div>`:''}</div>`).join('')}<div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div><button class="${l.id===S.label?'pri':''}" data-lab="${l.id}" style="margin-top:10px">${l.id===S.label?'✓ 已選這個':'選這個'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
   $('labels').innerHTML=AL.slice(0,3).map(card).join('')||none;
   $('labelsAll').innerHTML=L.map(card).join('')||none;$('labN').textContent=AL.length;$('labAll').hidden=AL.length<=3;
   const l=L.find(x=>x.id===S.label);
@@ -1418,7 +1438,7 @@ ${M.map(m=>`- ${m.n}：每件 NT$${Math.round(m.unit)}，${m.t}，每件 ${m.co2
 const FX={TW:[1,'台幣','NT$'],JP:[4.8,'日圓','¥'],KR:[44,'韓圜','₩'],CN:[.22,'人民幣','¥'],SG:[.041,'新幣','S$'],EU:[.029,'歐元','€'],US:[.031,'美元','$']};
 const fxOf=c=>{const v=+S.fx?.[c];return v>0?v:FX[c][0]};
 function minPrice(cost,p,fee=p.fee){const k=1-(fee+p.ad+p.ret+S.tm)/100;return k>0.02?Math.ceil(cost/k/10)*10:0}
-function priceRows(p,c){return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.unit,mp=minPrice(cost,p,c===p.cty?p.fee:numOf(P(p.id)||p,'fee')??platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
+function priceRows(p,c){const tx=taxOf(p,c).tax;return ships(p,c,S.qty).map(m=>{const cost=p.cogs+p.pack+m.ship+m.hand+tx,mp=minPrice(cost,p,c===p.cty?p.fee:numOf(P(p.id)||p,'fee')??platFee(p.cat,c));return {m,cost,mp,loc:mp*fxOf(c)}})}
 const locFmt=(v,c)=>{const [,n,s]=FX[c];return v>=1000||c==='TW'?`${s}${Math.round(v).toLocaleString()}`:`${s}${v.toFixed(2)}`};
 function renderPrice(){
   const p=curP(),c=S.cty,rows=priceRows(p,c),ok=rows.filter(r=>r.mp);
@@ -1461,11 +1481,13 @@ function renderTodo(){
 $('todo').addEventListener('change',e=>{const t=e.target.closest('[data-td]');if(!t)return;const m={ok:'ok',docs:'docs',todo:'todo'}[t.dataset.td];S[m]=S[m]||{};S[m][t.dataset.k]=t.checked;save();renderTodo()});
 document.addEventListener('change',e=>{const t=e.target.closest('[data-doc]');if(!t)return;S.docs=S.docs||{};S.docs[t.dataset.doc]=t.checked;save()});
 
-/* ---------- 雲端同步（共用資料） ---------- */
-let db=null,dbReady=false,dbWritable=true,pendingRemote=null;
+/* ---------- 雲端同步（每個人自己的資料） ---------- */
+/* 每個人的商品存在自己的私人路徑 data/users/<id>，別人（包括頁面擁有者）都看不到 */
+let db=null,dbReady=false,dbWritable=true,pendingRemote=null,PCOL='';
+const col=()=>db.collection(PCOL);
 const wq={},wt={};
 function setSync(s){
-  const m={local:['自動儲存在這台裝置','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這台裝置','p-amb'],ok:['☁ 已自動儲存到雲端，有權限的人看到同一份資料','p-grn'],readonly:['你只能查看共用資料，修改只會存在這台裝置','p-amb']}[s];
+  const m={local:['自動儲存在這台裝置','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這台裝置','p-amb'],ok:['☁ 已存到你的 Claude 帳號，只有你看得到','p-grn'],readonly:['雲端無法儲存，資料先存在這台裝置','p-amb']}[s];
   const t=$('syncTag');if(t){t.textContent=m[0];t.className='pill '+m[1]}
 }
 const hasData=p=>!!(p.name&&p.name.trim())||(p.price!==''&&p.price!=null);
@@ -1475,7 +1497,7 @@ function dbPush(p){
   clearTimeout(wt[p.id]);
   wt[p.id]=setTimeout(()=>{
     const id=p.id;
-    wq[id]=(wq[id]||Promise.resolve()).then(()=>{const cur=S.products.find(x=>x.id===id);if(!cur)return;return db.collection('products').doc(id).set(clean(cur))}).catch(e=>{
+    wq[id]=(wq[id]||Promise.resolve()).then(()=>{const cur=S.products.find(x=>x.id===id);if(!cur)return;return col().doc(id).set(clean(cur))}).catch(e=>{
       if(e?.code==='invalid_argument'){dbWritable=false;setSync('readonly')}
       else if(e?.code==='quota_exceeded')toast('雲端空間已滿，新的資料只存在這台裝置',4000);
     });
@@ -1483,7 +1505,7 @@ function dbPush(p){
 }
 function dbDel(id){
   if(!db||!dbReady||!dbWritable)return;clearTimeout(wt[id]);
-  wq[id]=(wq[id]||Promise.resolve()).then(()=>db.collection('products').doc(id).delete()).catch(()=>{});
+  wq[id]=(wq[id]||Promise.resolve()).then(()=>col().doc(id).delete()).catch(()=>{});
 }
 function applyRemote(remote){
   if(document.activeElement&&$('plist').contains(document.activeElement)){pendingRemote=remote;return}
@@ -1498,10 +1520,13 @@ function applyRemote(remote){
 $('plist').addEventListener('focusout',()=>setTimeout(()=>{if(pendingRemote&&!$('plist').contains(document.activeElement))applyRemote(pendingRemote)},50));
 (async()=>{
   db=await window.claude?.use?.('db').catch(()=>null);
-  if(!db){setSync('local');return}
+  const me=db&&await window.claude?.use?.('user').catch(()=>null);
+  const uid=me&&await Promise.resolve(me.id?.()).catch(()=>null);
+  if(!db||!uid){db=null;setSync('local');return}
+  PCOL='data/users/'+uid;
   setSync('loading');
   const timer=setTimeout(()=>{if(!dbReady)setSync('slow')},10000);
-  db.collection('products').onSnapshot(snap=>{
+  col().onSnapshot(snap=>{
     const remote=snap.docs.map(d=>{const x=JSON.parse(JSON.stringify(d.data()||{}));x.id=d.id;return x}).filter(x=>x&&typeof x.name==='string');
     if(!dbReady){
       if(snap.metadata.fromCache)return;
@@ -1660,9 +1685,9 @@ function render(full){
   renderSide();
 }
 /* ---------- 首頁 ---------- */
-const DEMO={o:0,id:'demo',name:'凍頂烏龍茶葉禮盒',cat:'食品',price:680,cogs:220,qty:300,mat:'',ing:'烏龍茶葉',tags:[],feat:'',copy:{},cons:{}},DEMO_C='JP';
+const DEMO={o:0,id:'demo',name:'凍頂烏龍茶葉禮盒',cat:'食品',sub:'茶與咖啡',price:950,cogs:220,qty:300,mat:'',ing:'烏龍茶葉',tags:[],feat:'',copy:{},cons:{}},DEMO_C='JP';
 function renderDemo(){
-  const p=E(DEMO),c=DEMO_C,r=calc(p),st=status(p,r),Ev=evalRules(p,c);
+  const c=DEMO_C,p=E(DEMO,c),r=calc(p),st=status(p,r),Ev=evalRules(p,c);
   const open=Ev.R.filter(x=>Ev.lv(x)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1));
   const L=labelsFor(p,c,1).slice(0,3);
   const sub=l=>subsFor(l).filter(s=>s.labs!=='*'&&s.rate).sort((a,b)=>b.rate-a.rate)[0];
@@ -1699,7 +1724,7 @@ $('homeForm').addEventListener('submit',e=>{
   inp.removeAttribute('aria-invalid');$('hErr').hidden=true;
   S.cty=$('hCty').value;S.label=null;
   let p=S.products.find(x=>(x.name||'').trim()===name);const dup=!!p;
-  if(!p){p=S.products.find(x=>!hasData(x));if(!p){p=blank();S.products.push(p)}p.name=name;dbPush(p)}
+  if(!p){p=S.products.find(x=>!hasData(x));if(!p){p=blank();S.products.push(p)}p.name=name;autoCat(p);dbPush(p)}
   wantSel=p.id;if(list().some(x=>x.id===p.id)){S.sel=p.id;wantSel=null}
   inp.value='';
   setView('tool',true);go(1);
