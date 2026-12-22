@@ -931,15 +931,15 @@ function rules(p,c){
   const sub=subOf(p),wl=!sub||has(p,'無線'),txt=(p.name+' '+(p.mat||'')+' '+(p.ing||''));
   const eudr=c!=='EU'?0:cat==='食品'?/咖啡|可可|巧克力/.test(txt)||/(大豆|黃豆|棕櫚)(油|粉)?$/.test(p.name):cat==='保養品'?/皂/.test(p.name)&&/棕櫚/.test(txt):['居家','其他'].includes(cat)&&sub!=='玩具'&&!/竹|再生紙/.test(txt)&&(sub==='家具與木製品'||sub==='紙品與文具'||/木|天然橡膠/.test(txt));
   if(eudr)add('eu-eudr','amb','歐盟零毀林法規（EUDR）','咖啡、可可與巧克力、大豆、棕櫚油、木製品、紙製品和天然橡膠製品，要提出原料產地座標與零毀林的盡職調查聲明。2026 年 12 月 30 日起適用；2024 年底前成立的微型與小型業者延到 2027 年 6 月 30 日。即溶咖啡和含棕櫚油的香皂從 2027 年 12 月 30 日起納入。','向原料供應商取得產地地理座標與合法性文件，委託歐盟進口商提交盡職調查聲明。',15000,4);
-  if(sub==='生鮮農產'&&c!=='TW')add('phyto','amb','植物檢疫證明',`生鮮蔬果、茶菁、穀物等出口到${CTY[c]}，要先由動植物防疫檢疫署開立輸出檢疫證明，部分品項${CTY[c]}另有禁止或限制輸入規定。`,'查詢動植物防疫檢疫署的各國輸入檢疫條件，出貨前申請輸出檢疫。',3000,2);
+  if(sub==='生鮮農產'&&c!=='TW')add('phyto','amb','植物檢疫證明',`生鮮蔬果、茶菁、穀物等出口到${CTY[c]}，如果${CTY[c]}要求檢疫證明，要先向動植物防疫檢疫署申請輸出檢疫；部分品項${CTY[c]}另有禁止或限制輸入規定。`,'查詢動植物防疫檢疫署的各國輸入檢疫條件，出貨前申請輸出檢疫。',3000,2);
   if(sub==='特定用途化粧品（防曬、染髮、美白等）'){
     const SP={TW:['tw-spcos','red','特定用途化粧品：查驗登記','防曬、染髮、燙髮、止汗制臭、美白牙齒等特定用途化粧品，上市前要向 TFDA 申請查驗登記取得許可證。','準備成分、安定性與功效資料，向 TFDA 申請查驗登記。',50000,16],
      JP:['jp-quasi','red','醫藥部外品承認','在日本宣稱美白、防曬以外的藥用效果，要以醫藥部外品申請承認；一般防曬可以化妝品上市。','確認宣稱屬化妝品或醫藥部外品，必要時由日本製造販賣業者申請承認。',150000,26],
      KR:['kr-func','amb','機能性化粧品（기능성화장품）','美白、抗皺、防曬、染髮等機能性化粧品，要向食藥處（MFDS）報告或審查後才能宣稱功效。','由韓國責任販賣業者提出機能性化粧品報告或審查。',80000,12],
-     CN:['cn-spcos','red','特殊化妝品註冊','染髮、燙髮、祛斑美白、防曬、防脫髮等特殊化妝品，要向國家藥監局註冊取得批准文號，跨境電商以外的通路都適用。','委託境內責任人準備安全評估與功效評價，向 NMPA 申請註冊。',300000,52],
+     CN:['cn-spcos','red','特殊化妝品註冊','染髮、燙髮、祛斑美白、防曬、防脫髮等特殊化妝品，要先向國家藥監局註冊才能進口，並指定中國境內的企業辦理。','委託境內責任人準備安全評估與功效評價，向 NMPA 申請註冊。',300000,52],
      US:['us-otc','red','防曬產品屬 OTC 藥品','在美國，防曬與止汗產品屬非處方藥（OTC），要符合 FDA 專論、工廠藥品登錄與藥品成分標示。','確認配方符合 FDA OTC 專論，完成工廠藥品登錄與 NDC 列名。',150000,16],
      EU:['eu-cosclaim','amb','化妝品宣稱規範','防曬係數、美白等宣稱要有測試佐證，並符合歐盟化妝品宣稱共同準則；防曬依歐盟建議標示低、中、高、極高四級。','保留 SPF 等功效測試報告，標示依歐盟建議格式。',30000,4],
-     SG:['sg-cosclaim','amb','化妝品功效宣稱','防曬、美白等宣稱要有佐證，不可宣稱醫療效果。','保留功效測試報告，檢查宣稱用語。',10000,2]}[c];
+     SG:['sg-cosclaim','amb','化妝品功效宣稱','防曬、美白等宣稱要有科學佐證並符合東協化妝品宣稱準則，不可宣稱治療疾病或改變生理機能。','保留功效測試報告，檢查宣稱用語。',10000,2]}[c];
     if(SP)add(...SP);
   }
   if(sub==='保健食品')add('hf-claim','amb','保健功效宣稱限制',{TW:'一般食品不可宣稱療效或易生誤解的保健功效，要宣稱特定保健功效須取得健康食品許可。',JP:'一般食品不能寫保健功效，要宣稱功效須走機能性表示食品或特保。',KR:'要宣稱保健功效須登記為健康機能食品。',CN:'一般食品不可宣稱保健功能，宣稱須取得保健食品註冊或備案。',US:'可以用結構功能宣稱，但要加 FDA 免責聲明，不可宣稱治療疾病。',EU:'只能使用歐盟核准清單上的健康宣稱（Regulation 1924/2006）。',SG:'不可宣稱醫療效果，健康宣稱要符合 SFA 規定。'}[c],'檢查包裝與上架文案，把功效說法改成當地允許的用語。',0,1);
@@ -966,7 +966,7 @@ function rules(p,c){
     if(cat==='電子'&&!wl) add('eu-ce','red','CE（LVD／EMC 指令）＋WEEE','電子產品要符合電磁相容指令，接市電（交流 50–1000 V）的還要符合低電壓指令，才能貼 CE；並在每個販售國做電子廢棄物（WEEE）註冊。','送檢 LVD／EMC，準備技術文件與符合性聲明，完成 WEEE 註冊。',40000,4);
     if(cat==='電子'&&wl) add('eu-ce','red','CE（RED 無線設備指令）＋WEEE','無線充電器要符合 RED 指令取得 CE，並在販售國做電子廢棄物（WEEE）註冊。','送檢 RED／EMC／安規，取得 CE 技術文件；向德國等販售國做 WEEE 註冊。',90000,8);
     if(has(p,'食品接觸')) add('eu-fc','amb','食品接觸材料法規 1935/2004','會接觸食物的商品需有符合性聲明（DoC）。','送檢鉛鎘溶出，取得符合性聲明。',12000,2);
-    add('eu-epr','amb','包裝 EPR 註冊','德國（LUCID）、法國等要求賣家註冊包材回收並付費，平台會檢查註冊號碼。','在主要販售國做包裝 EPR 註冊，或交給平台的代辦服務。',8000,2);
+    add('eu-epr','amb','包裝 EPR 註冊','歐盟各國要求賣家登記包材回收並付費，平台會檢查登記證明。德國要在 LUCID 登記，歐盟以外的賣家還要指定當地授權代表。','在主要販售國做包裝 EPR 註冊，或交給平台的代辦服務。',8000,2);
     if(has(p,'宣稱天然環保')) add('eu-claim','amb','反漂綠規定（ECGT 指令）','「環保」「eco-friendly」這類籠統綠色宣稱，沒有公認的優良環境表現佐證就不能使用，2026 年 9 月 27 日起適用。','改寫為具體、可證明的說法，或先取得第三方標章。',0,1);
   }
   if(c==='US'){
@@ -976,7 +976,7 @@ function rules(p,c){
     if(cat==='食品') add('us-fda','amb','FDA 食品工廠登錄＋事前通報','食品工廠要向 FDA 登錄（免費，要有美國代理人，每逢雙數年的 10–12 月更新），每批進口要事前通報（Prior Notice），標示要有英文營養標示。','完成 FDA 登錄、指定美國代理人，製作 Nutrition Facts 標示。',30000,4);
     if(cat==='電子'&&!wl) add('us-fcc','amb','FCC Part 15B（SDoC）','不發射電波的電子產品也要符合 FCC 電磁干擾規定，用供應商符合性聲明（SDoC）即可。','送檢 Part 15B 電磁干擾測試，準備 SDoC 文件。',15000,2);
     if(cat==='電子'&&wl) add('us-fcc','red','FCC 認證','無線充電器屬 FCC 管制的射頻設備，需取得認證才能進口販售。','送 FCC 認可實驗室測試，取得 FCC ID 或 SDoC。',70000,6);
-    if(has(p,'食品接觸')) add('us-fc','amb','FDA 食品接觸＋加州 Prop 65','陶瓷食器的鉛、鎘溶出要符合 FDA 標準；賣到加州可能要加 Prop 65 警語。','送檢鉛鎘溶出，視結果加註警語。',10000,2);
+    if(has(p,'食品接觸')) add('us-fc','amb','FDA 食品接觸＋加州 Prop 65','陶瓷食器的鉛、鎘溶出要符合 FDA 標準；賣到加州、員工 10 人以上的業者，商品含列管物質時要加 Prop 65 警語。','送檢鉛鎘溶出，視結果加註警語。',10000,2);
     if(has(p,'宣稱天然環保')) add('us-claim','amb','FTC 綠色指南（Green Guides）','「eco-friendly」「natural」等籠統說法容易被認定誤導。','改成具體說法，例如「包材 80% 為再生紙」，並保留證明。',0,1);
   }
   if(c==='KR'){
@@ -984,26 +984,26 @@ function rules(p,c){
     if(cat==='電子') add('kr-kc','red','KC 認證（電波法＋電氣安全）','無線、充電類電子產品要取得 KC 認證才能在韓國販售。','送韓國認可實驗室測試，取得 KC 認證號碼並標示在產品上。',70000,6);
     if(cat==='保養品') add('kr-cos','red','化粧品法：責任販賣業者','化妝品進口要由在韓國登記的「化粧品責任販賣業者」負責，並有韓文全成分標示。','找韓國有登記的代理進口商，製作韓文標籤。',50000,6);
     if(cat==='食品') add('kr-food','amb','進口食品安全管理特別法','進口食品要事先登錄海外製造廠，並向食藥處（MFDS）申報，標示要有韓文。','完成海外製造廠登錄，準備成分與檢驗資料，製作韓文標示。',25000,4);
-    if(cat==='紡織') add('kr-tex','amb','電氣用品及生活用品安全管理法','紡織品屬「安全標準準拠」品項，要符合有害物質標準並用韓文標示纖維組成。','做甲醛、pH 等檢測，製作韓文洗標。',12000,2);
+    if(cat==='紡織') add('kr-tex','amb','電氣用品及生活用品安全管理法','家用紡織品屬於「安全標準遵守」品項，不用貼 KC 標誌，但要符合有害物質標準，並標示纖維組成。','做甲醛、pH 等檢測，製作韓文洗標。',12000,2);
     if(has(p,'食品接觸')) add('kr-fc','amb','器具及容器包裝規格','接觸食物的杯子、餐具要符合溶出規格，進口時需申報。','送檢鉛鎘溶出，保留報告。',10000,2);
     add('kr-epr','amb','資源回收法：包裝標示','包裝材要標示分類回收標誌，過度包裝也有限制。','在包材上加註回收分類標示，減少多層包裝。',5000,1);
-    if(has(p,'宣稱天然環保')) add('kr-claim','amb','環境性表示・廣告管理制度','「環保」「天然」等綠色宣稱需有根據，韓國環境部會取締漂綠廣告。','改成具體可證明的說法，或先取得韓國環境標誌。',0,1);
+    if(has(p,'宣稱天然環保')) add('kr-claim','amb','環境性表示・廣告管理制度','「環保」「天然」等綠色宣稱需有根據，韓國氣候能源環境部和公平交易委員會會取締漂綠廣告，可命令改正或處以罰款。','改成具體可證明的說法，或先取得韓國環境標誌。',0,1);
   }
   if(c==='CN'){
     add('cn-cbec','amb','跨境電商零售進口：正面清單與稅額','走跨境電商零售進口時，商品要在正面清單內，單次 5,000 元、年度 26,000 元人民幣限額內關稅 0%，增值稅與消費稅按 70% 徵收。','確認商品在正面清單內，透過天貓國際、京東國際等平台的保稅或直郵模式出貨。',0,1);
     if(cat==='電子') add('cn-ccc','red','CCC 強制性產品認證','列入目錄的電子產品，一般貿易進口要先取得 CCC 認證。跨境電商零售進口可能不需要，但很多平台還是會要求。','先確認商品是否在 CCC 目錄，再決定走一般貿易或跨境電商。',90000,10);
     if(cat==='保養品') add('cn-cos','amb','化妝品監督管理條例（NMPA）','一般貿易進口化妝品要向國家藥監局註冊或備案；跨境電商零售進口可以先不用，但要符合禁限用成分規定。','先走跨境電商測試市場，量大再辦 NMPA 備案，並確認成分沒有中國禁用物質。',80000,12);
-    if(cat==='食品') add('cn-food','amb','進口食品：境外生產企業註冊＋中文標籤','進口食品的境外生產企業要向海關總署註冊，標籤要符合 GB 7718 中文標示規定。','向海關總署（GACC）完成工廠註冊，製作簡體中文標籤。',30000,8);
-    if(cat==='紡織') add('cn-tex','amb','GB 18401 紡織品基本安全技術規範','紡織品要符合甲醛、pH、色牢度等安全標準，並有中文成分標示。','送檢 GB 18401 項目，製作簡體中文吊牌。',12000,2);
-    if(has(p,'食品接觸')) add('cn-fc','amb','GB 4806 食品接觸材料標準','接觸食物的陶瓷、塑膠製品要符合 GB 4806 系列的遷移限量。','送檢 GB 4806 遷移試驗，標示「食品接觸用」。',12000,2);
-    if(has(p,'宣稱天然環保')) add('cn-claim','amb','廣告法：禁用絕對化用語','「最」「國家級」「純天然」這類絕對化或無法證明的用語會被罰。','改成具體可證明的說法，例如成分比例、產地。',0,1);
+    if(cat==='食品') add('cn-food','amb','進口食品：境外生產企業註冊＋中文標籤','進口食品的境外生產企業要向海關總署註冊，標籤要有中文並符合 GB 7718，包裝上還要標註冊編號。','向海關總署（GACC）完成工廠註冊，製作簡體中文標籤。',30000,8);
+    if(cat==='紡織') add('cn-tex','amb','GB 18401 紡織品基本安全技術規範','紡織品要符合甲醛、pH、色牢度等安全標準：直接接觸皮膚的至少要 B 類，嬰幼兒用品要 A 類。','送檢 GB 18401 項目，製作簡體中文吊牌。',12000,2);
+    if(has(p,'食品接觸')) add('cn-fc','amb','GB 4806 食品接觸材料標準','接觸食物的製品要符合 GB 4806 系列的遷移限量，陶瓷要測鉛和鎘。','送檢 GB 4806 遷移試驗，標示「食品接觸用」。',12000,2);
+    if(has(p,'宣稱天然環保')) add('cn-claim','amb','廣告法：禁用絕對化用語','禁止使用「最佳」「最高級」「國家級」這類用語，廣告主可罰 20–100 萬人民幣；無法證明的「純天然」也可能算虛假廣告。','改成具體可證明的說法，例如成分比例、產地。',0,1);
   }
   if(c==='TW'){
     add('tw-label','amb','商品標示法：中文標示','在台灣販售的商品要有中文標示：商品名稱、廠商名稱地址電話、原產地、主要成分或材料、淨重或數量、製造年月；進口商品還要標國外製造商名稱。','製作中文標籤，進口原料商品要標示原產地。',3000,1);
     if(cat==='紡織') add('tw-tex','amb','服飾與織品標示基準','服飾和毛巾、寢具等織品要標示廠商名稱地址電話、原產地、纖維成分、尺寸和洗燙方法；產地、成分和洗燙方法原則上要縫在商品上。','依服飾或織品標示基準製作洗標。',3000,1);
     if(cat==='保養品') add('tw-cos','amb','化粧品衛生安全管理法：產品登錄＋PIF','一般化粧品上市前要在 TFDA 系統完成產品登錄，並建立產品資訊檔案（PIF），製造廠要符合化粧品 GMP。','完成產品登錄，委託安全資料簽署人員建立 PIF。',30000,6);
     if(cat==='食品') add('tw-food','amb','食品安全衛生管理法：標示與業者登錄','包裝食品要有中文品名、內容物、淨重、有效日期、過敏原與營養標示；食品業者要在非登不可完成登錄。','完成食品業者登錄，製作符合規定的中文標示與營養標示。',8000,2);
-    if(cat==='電子') add('tw-bsmi','red','BSMI 商品檢驗','列入應施檢驗品目的電子產品（如充電器、電源供應器）要先取得 BSMI 驗證登錄，貼商品安全標章才能販售。','送標準檢驗局認可實驗室測試，申請驗證登錄。',50000,6);
+    if(cat==='電子') add('tw-bsmi','red','BSMI 商品檢驗','列入應施檢驗品目的電子產品（如充電器、電源供應器）要先取得 BSMI 驗證登錄，標示商品檢驗標識才能販售。','送標準檢驗局認可實驗室測試，申請驗證登錄。',50000,6);
     if(cat==='電子'&&wl) add('tw-ncc','amb','NCC 低功率射頻器材審驗','無線充電、藍牙等會發射電波的產品，要先通過 NCC 審驗（型式認證，公告項目可用符合性聲明），標示合格標籤和型號才能販賣；網路販售也要在網頁上標示。','送 NCC 認可的驗證機構測試，取得審驗合格標籤。',40000,4);
     if(has(p,'食品接觸')) add('tw-fc','amb','食品器具容器包裝衛生標準','接觸食物的杯子、餐具要符合溶出試驗標準，並標示材質、耐熱溫度。','送檢溶出試驗，在包裝標示材質與耐熱溫度。',8000,2);
     if(has(p,'電池')) add('tw-bat','amb','廢電池回收責任','含電池的商品，電池的製造或輸入業者要登記並繳交回收清除處理費。','確認電池供應商已繳費，或向資源回收管理基金登記。',3000,2);
@@ -1014,8 +1014,8 @@ function rules(p,c){
     add('sg-gst','amb','進口商品服務稅（GST 9%）','新加坡對低價進口商品也課 9% GST，境外賣家全球年營業額超過 100 萬新幣、且每年賣給新加坡消費者超過 10 萬新幣，要註冊 OVR 代收。','透過 Shopee、Lazada 等平台代收代繳，或自行註冊 OVR。',0,1);
     if(cat==='保養品') add('sg-cos','red','HSA 化妝品通報','化妝品上市前要由製造商或進口商向衛生科學局（HSA）通報，通報需要新加坡當地公司的登記。','委託新加坡當地進口商完成 HSA 通報，準備成分表。',20000,3);
     if(cat==='食品') add('sg-food','amb','SFA 食品進口執照與許可證','進口商要先向新加坡食品局（SFA）登記（加工食品）或取得執照（肉品、水產等），每一批進口都要申請許可，標示要符合 SFA 規定。','找已向 SFA 登記或有執照的進口商，準備英文標籤與成分資料。',15000,3);
-    if(cat==='電子'&&wl) add('sg-imda','amb','IMDA 無線設備註冊','無線充電、藍牙等產品要向資訊通信媒體發展局（IMDA）登記。','準備 FCC 或 CE 測試報告，申請 IMDA 註冊。',25000,3);
-    if(has(p,'宣稱天然環保')) add('sg-claim','amb','消費者保護（公平交易）法','誤導性的綠色宣稱屬不公平交易行為。','改成具體可證明的說法，例如材質比例、包材回收率。',0,1);
+    if(cat==='電子'&&wl) add('sg-imda','amb','IMDA 無線設備註冊','藍牙、Wi-Fi 等無線產品販售前，要由持有電信設備經銷商執照的新加坡業者，向資訊通信媒體發展局（IMDA）登記。','準備 FCC 或 CE 測試報告，申請 IMDA 註冊。',25000,3);
+    if(has(p,'宣稱天然環保')) add('sg-claim','amb','消費者保護（公平交易）法','誤導性的綠色宣稱可能構成不公平交易行為，主管機關正在制定環保宣稱指引。','改成具體可證明的說法，例如材質比例、包材回收率。',0,1);
   }
   return R;
 }
@@ -1030,15 +1030,15 @@ function evalRules(p,c){
 
 /* 法規檢查項目的官方來源 */
 const SRC={
- 'eu-eudr':'https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng','eu-duty':'https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng','phyto':'https://www.aphia.gov.tw/','tw-spcos':'https://www.fda.gov.tw/','jp-quasi':'https://www.mhlw.go.jp/','kr-func':'https://www.mfds.go.kr/','cn-spcos':'https://www.nmpa.gov.cn/','us-otc':'https://www.fda.gov/media/122882/download','eu-cosclaim':'https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng','sg-cosclaim':'https://www.hsa.gov.sg/cosmetic-products','hf-claim':'','us-lacey':'https://www.aphis.usda.gov/plant-imports/lacey-act',
- 'tw-label':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011','tw-tex':'https://law.moea.gov.tw/LawContent.aspx?id=GL000482','tw-cos':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013','tw-food':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001','tw-bsmi':'https://www.bsmi.gov.tw/','tw-ncc':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137','tw-fc':'https://www.fda.gov.tw/','tw-bat':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-epr':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-claim':'https://www.ftc.gov.tw/upload/promo/5-1140815.pdf',
+ 'eu-eudr':'https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng','eu-duty':'https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng','phyto':'https://kmweb.moa.gov.tw/knowledgebase.php?id=20838','tw-spcos':'https://www.fda.gov.tw/','jp-quasi':'https://www.mhlw.go.jp/','kr-func':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=3&cciNo=3&cnpClsNo=1','cn-spcos':'https://www.gov.cn/gongbao/content/2020/content_5525087.htm?eqid=9da476960004480b00000004646315a0','us-otc':'https://www.fda.gov/media/122882/download','eu-cosclaim':'https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng','sg-cosclaim':'https://www.hsa.gov.sg/cosmetic-products/overview/','hf-claim':'','us-lacey':'https://www.aphis.usda.gov/plant-imports/lacey-act',
+ 'tw-label':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011','tw-tex':'https://law.moea.gov.tw/LawContent.aspx?id=GL000482','tw-cos':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013','tw-food':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001','tw-bsmi':'https://www.bsmi.gov.tw/wSite/public/Data/f1480570439326.pdf','tw-ncc':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137','tw-fc':'https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636995812243874164','tw-bat':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-epr':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-claim':'https://www.ftc.gov.tw/upload/promo/5-1140815.pdf',
  dg:'https://www.iata.org/en/programs/cargo/dgr/',
- 'jp-fiber':'https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html','jp-pmd':'https://www.jetro.go.jp/world/qa/04M-010768.html','jp-food':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html','jp-pse':'https://www.meti.go.jp/policy/consumer/seian/denan/','jp-fc':'https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf','jp-epr':'https://www.jcpra.or.jp/law/duty/specified/','jp-claim':'https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation',
- 'eu-gpsr':'https://eur-lex.europa.eu/eli/reg/2023/988/oj','eu-tex':'https://eur-lex.europa.eu/eli/reg/2011/1007/oj','eu-cos':'https://eur-lex.europa.eu/eli/reg/2009/1223/oj','eu-food':'https://eur-lex.europa.eu/eli/reg/2011/1169/oj','eu-ce':'https://eur-lex.europa.eu/eli/dir/2014/53/oj','eu-fc':'https://eur-lex.europa.eu/eli/reg/2004/1935/oj','eu-epr':'https://eur-lex.europa.eu/eli/reg/2025/40/oj','eu-claim':'https://eur-lex.europa.eu/eli/dir/2024/825/oj',
- 'us-duty':'https://www.cbp.gov/trade/basic-import-export/e-commerce','us-tex':'https://www.ftc.gov/bamboo-textiles','us-mocra':'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra','us-fda':'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H','us-fcc':'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15','us-fc':'https://www.p65warnings.ca.gov/','us-claim':'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260/section-260.4',
- 'kr-pccc':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html','kr-kc':'https://www.rra.go.kr/','kr-cos':'https://www.mfds.go.kr/','kr-food':'https://impfood.mfds.go.kr/','kr-tex':'https://www.safetykorea.kr/','kr-fc':'https://www.mfds.go.kr/','kr-epr':'https://www.me.go.kr/','kr-claim':'https://www.me.go.kr/',
- 'cn-cbec':'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html','cn-ccc':'https://www.cnca.gov.cn/','cn-cos':'https://www.nmpa.gov.cn/','cn-food':'https://cifer.singlewindow.cn/','cn-tex':'https://openstd.samr.gov.cn/','cn-fc':'https://openstd.samr.gov.cn/','cn-claim':'https://www.samr.gov.cn/',
- 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/','sg-claim':'https://www.cccs.gov.sg/'};
+ 'jp-fiber':'https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html','jp-pmd':'https://www.jetro.go.jp/world/qa/04M-010768.html','jp-food':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html','jp-pse':'https://www.meti.go.jp/product_safety/tokuteiyunyu/tokuteiyunyu.html','jp-fc':'https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf','jp-epr':'https://www.jcpra.or.jp/law/duty/specified/','jp-claim':'https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation',
+ 'eu-gpsr':'https://eur-lex.europa.eu/eli/reg/2023/988/oj','eu-tex':'https://eur-lex.europa.eu/eli/reg/2011/1007/oj','eu-cos':'https://eur-lex.europa.eu/eli/reg/2009/1223/oj','eu-food':'https://eur-lex.europa.eu/eli/reg/2011/1169/oj','eu-ce':'https://eur-lex.europa.eu/eli/dir/2014/53/oj','eu-fc':'https://eur-lex.europa.eu/eli/reg/2004/1935/oj','eu-epr':'https://www.verpackungsregister.org/en/knowledge-bases/mail-order-companies-and-online-retailers','eu-claim':'https://eur-lex.europa.eu/eli/dir/2024/825/oj',
+ 'us-duty':'https://www.cbp.gov/trade/basic-import-export/e-commerce','us-tex':'https://www.ftc.gov/bamboo-textiles','us-mocra':'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra','us-fda':'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H','us-fcc':'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15','us-fc':'https://www.p65warnings.ca.gov/business-resources/frequently-asked-questions-businesses','us-claim':'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260/section-260.4',
+ 'kr-pccc':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html','kr-kc':'https://www.rra.go.kr/','kr-cos':'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=1301&ccfNo=4&cciNo=1&cnpClsNo=2','kr-food':'https://impfood.mfds.go.kr/','kr-tex':'https://kats.go.kr/content.do?cmsid=553','kr-fc':'https://www.mfds.go.kr/','kr-epr':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1452/1-2-1-19/parsed/content.view.html','kr-claim':'https://www.bkl.co.kr/law/insight/newsletter/6879',
+ 'cn-cbec':'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html','cn-ccc':'https://www.cnca.gov.cn/','cn-cos':'https://www.nmpa.gov.cn/','cn-food':'https://www.gov.cn/gongbao/2025/issue_12426/202511/content_7049741.html','cn-tex':'https://ticmall.sgs.com/en/service_details/sl-gb-18401-national-general-safety-technical-code-for-textile-products','cn-fc':'https://codeofchina.com/standard/GB4806.4-2016.html','cn-claim':'https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm',
+ 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/-/media/imda/files/regulations-and-licensing/regulations/frameworks-and-policies/dealer-and-equipment-registration/equipment-registration-framework/eqrguide-june2024.pdf','sg-claim':'https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/study-on-greenwashing-in-online-marketing-funded-by-cccs-finds-use-of-vague-environmental-claims-and-confusing-technical-jargon/'};
 const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
  食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
 const SRC_ALG={TW:'https://www.fda.gov.tw/',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'};
@@ -1257,10 +1257,10 @@ const HS=[
  {c:'3924.10',n:'塑膠餐具、廚房用品',cat:'居家',k:['塑膠','矽膠','保鮮'],r:{JP:3.9,KR:6.5,CN:6.5,SG:0,EU:6.5,US:3.4},alt:[{re:/盤|杯|碗/,r:{US:6.5}}]},
  {c:'8504.40',n:'充電器、電源供應器',cat:'電子',k:['充電','電源','變壓'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}},
  {c:'8518.30',n:'耳機',cat:'電子',k:['耳機'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}},
- {c:'8507.60',n:'鋰電池、行動電源',cat:'電子',k:['行動電源','電池'],r:{JP:0,KR:8,CN:6,SG:0,EU:2.7,US:3.4}},
+ {c:'8507.60',n:'鋰電池、行動電源',cat:'電子',k:['行動電源','電池'],r:{JP:0,KR:8,CN:10,SG:0,EU:2.7,US:3.4}},
  {c:'4820.10',n:'筆記本、手帳',cat:'其他',k:['筆記','手帳','本子'],r:{JP:0,KR:0,CN:5,SG:0,EU:0,US:0}},
  {c:'9503.00',n:'玩具',cat:'其他',k:['玩具','公仔','積木','拼圖'],r:{JP:0,KR:8,CN:0,SG:0,EU:4.7,US:0},alt:[{re:/木/,r:{EU:0}}]},
- {c:'4911.91',n:'印刷品、明信片、海報',cat:'其他',k:['明信片','海報','貼紙','印刷'],r:{JP:0,KR:0,CN:0,SG:0,EU:0,US:0}}
+ {c:'4911.91',n:'印刷品、明信片、海報',cat:'其他',k:['明信片','海報','貼紙','印刷'],r:{JP:0,KR:0,CN:6,SG:0,EU:0,US:0}}
 ];
 const HS_SRC={JP:'https://www.customs.go.jp/english/tariff/',KR:'https://unipass.customs.go.kr/clip/index.do',CN:'http://www.customs.gov.cn/',SG:'https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/',EU:'https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en',US:'https://hts.usitc.gov/'};
 const US301='https://www.tariffstool.com/tariffs-from-taiwan';
