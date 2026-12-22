@@ -185,7 +185,7 @@ details.sec>summary .sv.bad{color:var(--amb)}
 .chs{display:grid;gap:8px}details.fold.ch{border:1px solid var(--line);border-radius:12px;padding:0 14px}details.fold.ch>summary{display:flex;align-items:center;gap:8px;min-height:60px;cursor:pointer;padding:8px 0}details.fold.ch>summary::before{margin:0 6px 0 2px}.ch .cn{font-weight:700}.ch .cv{margin-left:auto;text-align:right}.ch .cv b{font-size:18px;font-variant-numeric:tabular-nums}.ch .cv small{display:block;color:var(--mute);font-size:12.5px}details.fold.ch[open]{padding-bottom:12px}
 body[data-mode=tw] [data-only=ex],body[data-mode=ex] [data-only=tw]{display:none!important}
 .msw{display:inline-flex;padding:4px;gap:4px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}.msw button{border:0;background:transparent;min-height:44px;padding:0 20px;border-radius:10px;font-weight:700;color:var(--mute)}.msw button.on{background:var(--g);color:var(--onG)}
-.mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}.pick{margin-top:20px}.pick>b{display:block;margin-bottom:8px;font-size:16px}@media(max-width:600px){.msw{display:flex}.msw button{flex:1}.mbar .msw{width:100%}}
+.mbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}.pick{margin-top:16px}.pick>b{display:block;margin-bottom:8px;font-size:16px}@media(max-width:600px){.msw{display:flex}.msw button{flex:1}.mbar .msw{width:100%}}
 details.sec[open]>summary{border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
 details.sec>.in{padding:16px 16px 18px}
 details.fold>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--g2)}
@@ -208,14 +208,10 @@ body:not([data-view="home"]) .home{display:none}
 .hlinks a{color:var(--mute);font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}
 .hlinks a:hover{color:var(--ink)}
 .hnav .pri{min-height:44px;padding:10px 20px;font-size:15px;font-weight:700}
-.hmain{flex:1;width:100%;padding:36px 20px 0}
+.hmain{flex:1;width:100%;padding:24px 20px 0}
 .sheet{max-width:1240px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -36px rgba(10,63,53,.45);overflow:hidden}
 .sheet .sh{padding:24px 48px 26px}
-.sheet .r1{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.sheet .lk{display:flex;align-items:center;gap:8px;font:800 17px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
-.sheet .lk img{height:28px;width:auto;display:block}
-.sheet .tag{font-size:13px;font-weight:700;color:var(--g2);text-align:right}
-.home h1{font:900 clamp(30px,4vw,46px)/1.2 "Noto Sans TC",sans-serif;letter-spacing:0;margin:24px 0 8px;text-wrap:balance;word-break:keep-all}
+.home h1{font:900 clamp(26px,2.9vw,36px)/1.2 "Noto Sans TC",sans-serif;letter-spacing:0;margin:0 0 8px;text-wrap:balance;word-break:keep-all}
 .home .lead{font-size:17px;color:var(--mute);max-width:none;margin:0}
 .fill{display:grid;grid-template-columns:minmax(0,1fr) auto 220px auto;align-items:end;gap:12px 14px;margin-top:22px}
 body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) auto}
@@ -225,6 +221,7 @@ body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) auto}
 .fill input[aria-invalid="true"]{border-color:var(--red)}
 .fill .arr{width:26px;height:26px;color:var(--teal);margin-bottom:15px}
 .fill .go{height:56px;font-size:18px;font-weight:700;padding:0 28px;white-space:nowrap}
+.hnote{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-weight:700;font-size:15px}.hnote[hidden]{display:none}
 .herr{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
 .hint{font-size:13.5px;color:var(--mute);margin:10px 0 0}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;padding:10px 12px 10px 16px;background:var(--soft);border-radius:12px;font-size:15px}
@@ -269,26 +266,27 @@ body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) auto}
 .hend p{margin:4px 0 0;color:var(--mute)}
 .hend .pri{min-height:52px;font-size:17px;font-weight:700;padding:0 28px}
 .hfoot{max-width:1240px;width:calc(100% - 40px);margin:48px auto 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
-/* 首頁輪播橫幅：字放在深綠漸層上，圖片在右邊；手機版字在下方，橫幅不超過半個螢幕高 */
-.hero{position:relative;flex:none;height:clamp(440px,62vh,600px);overflow:hidden;background:var(--deep);color:#fff;isolation:isolate}
+/* 首頁輪播橫幅：字放在深綠漸層上，圖片在右邊；手機版圖在上、字在下。高度依螢幕扣掉下面的表單，讓填商品的地方留在第一個畫面 */
+.hero{position:relative;flex:none;height:clamp(300px,calc(100vh - 424px),520px);overflow:hidden;background:var(--deep);color:#fff;isolation:isolate}
 .hero .hslides{position:absolute;inset:0;touch-action:pan-y}
 .hero .hs{position:absolute;inset:0;opacity:0;transition:opacity .8s cubic-bezier(.22,1,.36,1)}
 .hero .hs.on{opacity:1;z-index:2}.hero .hs.was{opacity:1;z-index:1;transition:none}
 .hero .hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,70%) var(--fy,50%);transform:scale(1.05);transition:transform 7s cubic-bezier(.22,1,.36,1)}
 .hero .hs.on img,.hero .hs.was img{transform:none}
 .hero .hs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,63,53,.95) 0%,rgba(10,63,53,.9) 34%,rgba(10,63,53,.64) 52%,rgba(10,63,53,.14) 72%,rgba(10,63,53,0) 84%)}
-.hero .hx{position:relative;z-index:1;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 max(20px,calc((100% - 1240px)/2)) 84px}
+.hero .hx{position:relative;z-index:1;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 max(20px,calc((100% - 1240px)/2))}
 .hero .hx>*{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
 .hero .hs.on .hx>*{opacity:1;transform:none}.hero .hs.on .hx>:nth-child(2){transition-delay:.08s}.hero .hs.on .hx>:nth-child(3){transition-delay:.16s}
-.hero h2{font:900 clamp(32px,3.5vw,52px)/1.22 "Noto Sans TC",sans-serif;letter-spacing:.01em;color:#fff;margin:0;max-width:14em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
-.hero .hx p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.7;color:rgba(255,255,255,.92);max-width:30em;margin:16px 0 0;text-wrap:pretty}
-.hero .hcta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 22px 0 24px;border:0;border-radius:10px;background:#fff;color:var(--deep);font:700 16.5px "Noto Sans TC",sans-serif;box-shadow:0 12px 28px -14px rgba(0,0,0,.5)}
+.hero h2{font:900 clamp(30px,3vw,46px)/1.22 "Noto Sans TC",sans-serif;letter-spacing:.01em;color:#fff;margin:0;max-width:14em;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.hero .hx p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.7;color:rgba(255,255,255,.92);max-width:30em;margin:12px 0 0;text-wrap:pretty}
+.hero .hbtns{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:22px}
+.hero .hcta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 24px;border:0;border-radius:10px;background:#fff;color:var(--deep);font:700 16.5px "Noto Sans TC",sans-serif;box-shadow:0 12px 28px -14px rgba(0,0,0,.5)}
 .hero .hcta svg{width:18px;height:18px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .hero .hcta:hover{background:#e3f4ea}.hero .hcta:hover svg{transform:translateX(3px)}
 .hero button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.hero .hctl{position:absolute;z-index:3;left:max(20px,calc((100% - 1240px)/2));bottom:28px;display:flex;align-items:center;gap:8px}
-.hero .hctl button{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(10,63,53,.4);color:#fff}
-.hero .hctl button:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.hero .hctl{position:absolute;z-index:3;right:max(20px,calc((100% - 1240px)/2));bottom:18px;display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:999px;background:rgba(10,63,53,.82)}
+.hero .hctl button{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:0;background:none;color:#fff}
+.hero .hctl button:hover{background:rgba(255,255,255,.18)}
 .hero .hctl svg{width:18px;height:18px;display:block}
 .hero .hp .i-play,.hero.stopped .hp .i-pause{display:none}.hero.stopped .hp .i-play{display:block}
 .hero .hdots{display:flex;align-items:center;margin:0 4px}
@@ -309,20 +307,23 @@ body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) auto}
  .hero .hx p{max-width:26em}
 }
 @media(max-width:700px){
- .hero{height:min(50vh,440px);height:min(50svh,440px)}
- .hero .hs::after{background:linear-gradient(180deg,rgba(10,63,53,.2) 0%,rgba(10,63,53,.5) 22%,rgba(10,63,53,.9) 46%,rgba(10,63,53,.96) 100%)}
- .hero .hs img{object-position:var(--mx,72%) 50%}
- .hero .hx{justify-content:flex-end;padding:0 16px 72px}
+ .hero{height:clamp(300px,calc(100vh - 400px),400px);height:clamp(300px,calc(100svh - 400px),400px)}
+ .hero .hs{background:var(--deep)}
+ .hero .hs::after{background:linear-gradient(180deg,rgba(10,63,53,0) 0%,rgba(10,63,53,.08) 32%,rgba(10,63,53,.86) 53%,rgba(10,63,53,1) 62%)}
+ .hero .hs img{height:62%;object-position:var(--mx,72%) 50%}
+ .hero .hx{justify-content:flex-end;padding:0 16px 62px}
  .hero h2{font-size:clamp(23px,6.6vw,28px);line-height:1.3}
- .hero .hx p{font-size:14.5px;line-height:1.6;margin-top:8px}
- .hero .hcta{margin-top:14px;min-height:46px;padding:0 18px;font-size:15.5px}
- .hero .hctl{left:16px;right:16px;bottom:14px;gap:6px}.hero .hctl .hprev{margin-left:auto}
+ .hero .hx p{display:none}
+ .hero .hbtns{margin-top:12px}.hero .hcta{min-height:46px;padding:0 18px;font-size:15.5px}
+ .hero .hctl{left:10px;right:10px;bottom:6px;padding:0;background:none}.hero .hctl .hprev{margin-left:auto}
+ .home .lead{display:none}
 }
+@media(max-width:700px) and (max-height:740px){.hero .hs::after{background:linear-gradient(180deg,rgba(10,63,53,0) 0%,rgba(10,63,53,.08) 18%,rgba(10,63,53,.84) 38%,rgba(10,63,53,1) 58%)}.hero .hs img{height:58%}}
 @media(max-height:560px) and (orientation:landscape){
- .hero{height:50vh;height:50svh}
- .hero .hx{padding-bottom:62px}.hero .hx p{display:none}
- .hero h2{font-size:24px}.hero .hcta{margin-top:12px;min-height:42px}
- .hero .hctl{bottom:10px}
+ .hero{height:max(170px,50vh);height:max(170px,50svh)}
+ .hero .hx{justify-content:center;padding-bottom:0}.hero .hx p{display:none}
+ .hero h2{font-size:24px}.hero .hbtns{margin-top:12px}.hero .hcta{min-height:44px}
+ .hero .hctl{left:auto;right:12px;bottom:8px;padding:3px 6px;background:rgba(10,63,53,.82)}
 }
 @media(max-width:1000px){
  .fill,body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) 200px}.fill .arr{display:none}.fill .go{grid-column:1/-1}
@@ -333,8 +334,7 @@ body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) auto}
  .hnav .hlinks{display:none}
  .hnav{height:60px;padding:0 14px}.hnav .brand{font-size:19px}.hnav .brand img{height:30px}
  .hmain{padding:14px 12px 0}
- .sheet .sh{padding:18px 18px 22px}.sheet .tag{font-size:12px}
- .home h1{margin-top:18px}
+ .sheet .sh{padding:18px 18px 22px}
  .fill,body[data-mode=tw] .fill{grid-template-columns:1fr}
  .dh{padding:16px 18px 0}.q4{grid-template-columns:1fr;padding:10px 18px 0}.toc{margin:20px 18px 0;padding-bottom:22px}
  .hsec{padding-top:52px}.hsec.two,.limits{grid-template-columns:1fr}
@@ -412,35 +412,35 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <button type="button" id="heroNext" aria-controls="heroSlides" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="hslides" id="heroSlides" aria-live="off">
-    <div class="hs on" role="group" aria-roledescription="slide" aria-label="第 1 張，共 5 張" style="--mx:84%">
+    <div class="hs on" role="group" aria-roledescription="slide" aria-label="第 1 張，共 5 張" style="--mx:100%">
       <img src="assets/banner-label.jpg" width="1600" height="660" alt="" fetchpriority="high">
-      <div class="hx"><h2>綠色標章怎麼選？先看最適合你的</h2><p>依你的商品和要賣的市場，排出適合的綠色標章和認證，附參考費用、政府補助、還缺的文件和詢問信草稿。</p><button type="button" class="hcta" data-hgo="label">看適合的綠色標章<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+      <div class="hx"><h2>綠色標章怎麼選？先看最適合你的</h2><p>依你的商品和要賣的市場，排出適合的綠色標章和認證，附參考費用、政府補助、還缺的文件和詢問信草稿。</p><div class="hbtns"><button type="button" class="hcta" data-hgo="label">看適合的綠色標章<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
     <div class="hs" role="group" aria-roledescription="slide" aria-label="第 2 張，共 5 張" style="--mx:82%" inert>
       <img src="assets/banner-port.jpg" width="1600" height="660" alt="" loading="lazy" decoding="async">
-      <div class="hx"><h2>在台灣賣，還是賣到國外？</h2><p>先選方向，毛利、法規和標章都照這個方向算；之後要切換，商品也不用重填。</p><button type="button" class="hcta" data-hgo="pick">選擇銷售方向<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button></div>
+      <div class="hx"><h2>在台灣賣，還是賣到國外？</h2><p>選好方向，毛利、法規和標章都照這個方向算；之後要切換，商品也不用重填。</p><div class="hbtns"><button type="button" class="hcta" data-hgo="tw">在台灣賣</button><button type="button" class="hcta" data-hgo="ex">賣到國外</button></div></div>
     </div>
     <div class="hs" role="group" aria-roledescription="slide" aria-label="第 3 張，共 5 張" style="--mx:78%" inert>
       <img src="assets/banner-tea.jpg" width="1600" height="660" alt="" loading="lazy" decoding="async">
-      <div class="hx"><h2>給在地小農：先算清楚，賣到哪裡最賺</h2><p>填上售價和成本，第 1 步會把台灣通路和六個國外市場放在一起，比較每件各賺多少。</p><button type="button" class="hcta" data-hgo="1">到第 1 步算毛利<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+      <div class="hx"><h2>給在地小農：先算清楚，賣到哪裡最賺</h2><p>填上售價和成本，第 1 步會把台灣通路和六個國外市場放在一起，比較每件各賺多少。</p><div class="hbtns"><button type="button" class="hcta" data-hgo="farm">到第 1 步算毛利<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
     <div class="hs" role="group" aria-roledescription="slide" aria-label="第 4 張，共 5 張" style="--fy:62%;--mx:70%" inert>
       <img src="assets/hero.jpg" width="1200" height="670" alt="" loading="lazy" decoding="async">
-      <div class="hx"><h2>給文創品牌：把你的工錢也算進成本</h2><p>填上做一件要幾分鐘、時薪和開模費，工錢會攤進每件成本，看扣完之後還賺不賺。</p><button type="button" class="hcta" data-hgo="1">到第 1 步算工錢<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+      <div class="hx"><h2>給文創品牌：把你的工錢也算進成本</h2><p>填上做一件要幾分鐘、時薪和開模費，工錢會攤進每件成本，看扣完之後還賺不賺。</p><div class="hbtns"><button type="button" class="hcta" data-hgo="craft">到第 1 步算工錢<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
     <div class="hs" role="group" aria-roledescription="slide" aria-label="第 5 張，共 5 張" style="--mx:70%" inert>
       <img src="assets/banner-rules.jpg" width="1600" height="660" alt="" loading="lazy" decoding="async">
-      <div class="hx"><h2>法規和關稅，附上查證日期</h2><p>法規檢查附官方來源連結，法規和關稅都標出最後查證日期；還沒查證的會直接標示。</p><button type="button" class="hcta" data-hgo="2">到第 2 步查法規<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+      <div class="hx"><h2>法規和關稅，附上查證日期</h2><p>法規檢查附官方來源連結，法規和關稅都標出最後查證日期；還沒查證的會直接標示。</p><div class="hbtns"><button type="button" class="hcta" data-hgo="rules">到第 2 步查法規<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
     </div>
   </div>
 </section>
 <main class="hmain">
   <section class="sheet" aria-labelledby="hTitle">
     <div class="sh">
-      <div class="r1"><div class="lk"><img src="assets/logo.png" width="49" height="28" alt=""><span>CrossGreen</span></div><div class="tag"><span data-only="tw">國內銷售體檢報告</span><span data-only="ex">出口體檢報告</span> · 一頁總結</div></div>
       <h1 id="hTitle"><span data-only="tw">你的商品，在台灣怎麼賣才賺錢？</span><span data-only="ex">你的商品，能不能賣到國外？</span></h1>
       <p class="lead"><span data-only="tw">填上商品，CrossGreen 幫你算成本和毛利、查台灣法規、找適合的標章和補助，再比較市集、寄賣、批發和網路賣場哪個最賺。</span><span data-only="ex">填上商品和想賣的國家，CrossGreen 幫你算毛利、查法規、找綠色標章、比較寄法，整理成這份報告。</span></p>
       <div class="pick" id="hPick"><b>先選要賣去哪裡</b><div class="msw" role="group" aria-label="先選要賣去哪裡"><button type="button" data-mset="tw">在台灣賣</button><button type="button" data-mset="ex">賣到國外</button></div></div>
+      <p class="hnote" id="hNote" role="status" hidden>先填一個商品名稱，按「產生我的體檢報告」就會直接帶你看法規檢查。</p>
       <form class="fill" id="homeForm" novalidate>
         <div><label for="hName">商品名稱</label><input id="hName" autocomplete="off" placeholder="例如：凍頂烏龍茶葉禮盒" aria-describedby="hErr"></div>
         <svg class="arr" data-only="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -2123,7 +2123,7 @@ function setView(v,push){
   window.scrollTo({top:0});
   if(v==='home'){renderResume();$('hCty').value=S.exc||'JP'}
 }
-let wantSel=null;
+let wantSel=null,homeStep=1;/* homeStep：首頁表單送出後要去第幾步 */
 $('plist').addEventListener('input',()=>{if(wantSel&&list().some(x=>x.id===wantSel)){S.sel=wantSel;wantSel=null;save()}});
 $('homeForm').addEventListener('submit',e=>{
   e.preventDefault();
@@ -2135,7 +2135,9 @@ $('homeForm').addEventListener('submit',e=>{
   if(!p){p=S.products.find(x=>!hasData(x));if(!p){p=blank();S.products.push(p)}p.name=name;autoCat(p);dbPush(p)}
   wantSel=p.id;if(list().some(x=>x.id===p.id)){S.sel=p.id;wantSel=null}
   inp.value='';
-  setView('tool',true);go(1);
+  const k=homeStep;homeStep=1;$('hNote').hidden=true;
+  setView('tool',true);go(k);
+  if(k>1)return;
   if(dup){$(`c-${p.id}`)?.scrollIntoView({block:'center'});toast('這個商品已經在清單裡了',2600)}
   else $(`f-${p.id}-cat`)?.focus();
 });
@@ -2167,14 +2169,26 @@ for(const id of['tHome','toHome'])$(id).addEventListener('click',e=>{e.preventDe
   hero.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
   hero.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)show(cur+(dx<0?1:-1))},{passive:true});
   rm.addEventListener?.('change',()=>{if(rm.matches){stop=true;sync()}});
-  /* 按鈕：綠標那張有商品就到第 3 步，還沒有就先到第 1 步填商品；「選擇銷售方向」捲到首頁「先選要賣去哪裡」；其他張進到對應的步驟 */
+  /* 捲到首頁的表單；有滑鼠的裝置直接把游標放進商品名稱，手機不搶著叫出鍵盤 */
+  const toForm=()=>{const p=$('hPick'),f=matchMedia('(hover:hover)').matches?$('hName'):p.querySelector('button.on');
+    p.scrollIntoView({block:'center',behavior:rm.matches?'auto':'smooth'});f.focus({preventScroll:true});
+    p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');clearTimeout(flT);flT=setTimeout(()=>p.classList.remove('flash'),1800)};
+  /* 打開第 1 步（在台灣賣）；還沒填過的空白商品先帶入常用類別，craft 另外打開工時欄位 */
+  const toStep1=(cat,lab)=>{
+    if(!TWM())setCty('TW');
+    const p=curP()||S.products[0];if(!hasData(p)&&!p.catSet){p.cat=cat;p.sub=''}
+    if(lab)OPEN.add('lab-'+p.id);
+    setView('tool',true);go(1);
+    const n=$(`f-${p.id}-name`),t=lab&&hasData(p)?document.querySelector(`[data-fold="lab-${p.id}"]`):null;
+    if(t)t.scrollIntoView({block:'center'});else if(!hasData(p)&&matchMedia('(hover:hover)').matches)n?.focus({preventScroll:true})};
   hero.addEventListener('click',e=>{const b=e.target.closest('[data-hgo]');if(!b)return;const k=b.dataset.hgo;
-    if(k==='label'){setView('tool',true);if(list().length){go(3);return}
-      go(1);const f=S.products[0]&&$(`f-${S.products[0].id}-name`);f?.focus();toast('先填好商品，第 3 步就會列出適合的綠色標章',3200);return}
-    if(k==='pick'){const p=$('hPick'),t=p.querySelector('button.on')||p.querySelector('button');
-      p.scrollIntoView({block:'center',behavior:rm.matches?'auto':'smooth'});t.focus({preventScroll:true});
-      p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');clearTimeout(flT);flT=setTimeout(()=>p.classList.remove('flash'),1800);return}
-    setView('tool',true);go(+k)});
+    homeStep=1;$('hNote').hidden=true;
+    if(k==='tw'||k==='ex'){if((k==='tw')!==TWM())setCty(k==='tw'?'TW':(S.exc||'JP'));toForm()}
+    else if(k==='farm')toStep1('食品');
+    else if(k==='craft')toStep1('文創商品',true);
+    else{const s=k==='label'?3:2;/* 綠標那張到第 3 步，法規那張到第 2 步；還沒有商品就先填名稱，送出後直接帶到那一步 */
+      if(list().length){setView('tool',true);go(s)}
+      else{homeStep=s;$('hNote').textContent=`先填一個商品名稱，按「產生我的體檢報告」就會直接帶你看${s===3?'適合的綠色標章':'法規檢查'}。`;$('hNote').hidden=false;toForm()}}});
   sync();
 }
 addEventListener('popstate',e=>{const v=e.state?.cg==='tool'?'tool':'home';if(document.body.dataset.view!==v)setView(v,false)});
