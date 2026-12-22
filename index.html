@@ -980,7 +980,7 @@ function rules(p,c){
     if(has(p,'宣稱天然環保')) add('us-claim','amb','FTC 綠色指南（Green Guides）','「eco-friendly」「natural」等籠統說法容易被認定誤導。','改成具體說法，例如「包材 80% 為再生紙」，並保留證明。',0,1);
   }
   if(c==='KR'){
-    add('kr-pccc','amb','個人通關：收件人個人通關固有符號','韓國海關要求跨境包裹的收件人提供「個人通關固有符號」，沒有會卡關。','在商品頁和結帳頁提醒買家填寫個人通關號碼（개인통관고유부호）。',0,1);
+    add('kr-pccc','amb','個人通關：收件人個人通關固有符號','韓國海關要求跨境包裹的收件人提供「個人通關固有符號」，150 美元以下的包裹也要填。','在商品頁和結帳頁提醒買家填寫個人通關號碼（개인통관고유부호）。',0,1);
     if(cat==='電子') add('kr-kc','red','KC 認證（電波法＋電氣安全）','無線、充電類電子產品要取得 KC 認證才能在韓國販售。','送韓國認可實驗室測試，取得 KC 認證號碼並標示在產品上。',70000,6);
     if(cat==='保養品') add('kr-cos','red','化粧品法：責任販賣業者','化妝品進口要由在韓國登記的「化粧品責任販賣業者」負責，並有韓文全成分標示。','找韓國有登記的代理進口商，製作韓文標籤。',50000,6);
     if(cat==='食品') add('kr-food','amb','進口食品安全管理特別法','進口食品要事先登錄海外製造廠，並向食藥處（MFDS）申報，標示要有韓文。','完成海外製造廠登錄，準備成分與檢驗資料，製作韓文標示。',25000,4);
@@ -1036,8 +1036,8 @@ const SRC={
  'jp-fiber':'https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html','jp-pmd':'https://www.jetro.go.jp/world/qa/04M-010768.html','jp-food':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html','jp-pse':'https://www.meti.go.jp/policy/consumer/seian/denan/','jp-fc':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kigu/index.html','jp-epr':'https://www.jcpra.or.jp/law/duty/specified/','jp-claim':'https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation',
  'eu-gpsr':'https://eur-lex.europa.eu/eli/reg/2023/988/oj','eu-tex':'https://eur-lex.europa.eu/eli/reg/2011/1007/oj','eu-cos':'https://eur-lex.europa.eu/eli/reg/2009/1223/oj','eu-food':'https://eur-lex.europa.eu/eli/reg/2011/1169/oj','eu-ce':'https://eur-lex.europa.eu/eli/dir/2014/53/oj','eu-fc':'https://eur-lex.europa.eu/eli/reg/2004/1935/oj','eu-epr':'https://eur-lex.europa.eu/eli/reg/2025/40/oj','eu-claim':'https://eur-lex.europa.eu/eli/dir/2024/825/oj',
  'us-duty':'https://www.cbp.gov/trade/basic-import-export/e-commerce','us-tex':'https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts','us-mocra':'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra','us-fda':'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H','us-fcc':'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15','us-fc':'https://www.p65warnings.ca.gov/','us-claim':'https://www.ftc.gov/news-events/topics/truth-advertising/green-guides',
- 'kr-pccc':'https://unipass.customs.go.kr/','kr-kc':'https://www.rra.go.kr/','kr-cos':'https://www.mfds.go.kr/','kr-food':'https://impfood.mfds.go.kr/','kr-tex':'https://www.safetykorea.kr/','kr-fc':'https://www.mfds.go.kr/','kr-epr':'https://www.me.go.kr/','kr-claim':'https://www.me.go.kr/',
- 'cn-cbec':'http://www.customs.gov.cn/','cn-ccc':'https://www.cnca.gov.cn/','cn-cos':'https://www.nmpa.gov.cn/','cn-food':'https://cifer.singlewindow.cn/','cn-tex':'https://openstd.samr.gov.cn/','cn-fc':'https://openstd.samr.gov.cn/','cn-claim':'https://www.samr.gov.cn/',
+ 'kr-pccc':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html','kr-kc':'https://www.rra.go.kr/','kr-cos':'https://www.mfds.go.kr/','kr-food':'https://impfood.mfds.go.kr/','kr-tex':'https://www.safetykorea.kr/','kr-fc':'https://www.mfds.go.kr/','kr-epr':'https://www.me.go.kr/','kr-claim':'https://www.me.go.kr/',
+ 'cn-cbec':'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html','cn-ccc':'https://www.cnca.gov.cn/','cn-cos':'https://www.nmpa.gov.cn/','cn-food':'https://cifer.singlewindow.cn/','cn-tex':'https://openstd.samr.gov.cn/','cn-fc':'https://openstd.samr.gov.cn/','cn-claim':'https://www.samr.gov.cn/',
  'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)','sg-cos':'https://www.hsa.gov.sg/cosmetic-products','sg-food':'https://www.sfa.gov.sg/','sg-imda':'https://www.imda.gov.sg/','sg-claim':'https://www.cccs.gov.sg/'};
 const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
  食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
@@ -1290,7 +1290,7 @@ const PLAT={
  CN:{n:'天貓國際',f:{all:5},b:'需詢價',note:'技術服務費依類別約 2–5%，另有保證金和年費，需向平台招商詢問',u:'https://www.tmall.hk/'},
  SG:{n:'Shopee 新加坡',f:{all:10},b:'需詢價',note:'佣金加交易手續費約 8–12%，依類別與是否加入免運、回饋方案而定',u:'https://seller.shopee.sg/'},
  EU:{n:'Amazon.de',f:{食品:15,保養品:15,紡織:15,居家:15,電子:7,其他:15},b:'公開資料',note:'食品、美妝售價 10 歐元以下為 8%；以 Amazon 歐洲站費率表為準',u:'https://sell.amazon.de/preise'},
- US:{n:'Amazon.com',f:{食品:15,保養品:15,紡織:17,居家:15,電子:8,其他:15},b:'公開資料',note:'食品、美妝售價 15 美元以下為 8%；服飾 20 美元以上為 17%',u:'https://sell.amazon.com/pricing'}
+ US:{n:'Amazon.com',f:{食品:15,保養品:15,紡織:17,居家:15,電子:8,其他:15},b:'公開資料',note:'食品售價 15 美元以下、美妝 10 美元以下為 8%；服飾超過 20 美元為 17%，15 美元以下 5%；電子配件 100 美元以內為 15%',u:'https://sell.amazon.com/pricing'}
 };
 const platFee=(cat,c)=>{const x=PLAT[c];return x.f[cat]??x.f.all??15};
 

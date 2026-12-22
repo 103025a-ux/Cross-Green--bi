@@ -280,10 +280,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "kr-pccc",
    "name": "個人通關：收件人個人通關固有符號",
-   "source": "https://unipass.customs.go.kr/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html",
+   "verified": "2026-12-17",
+   "by": "韓國法制處生活法令：個人通關固有符號",
+   "note": "150 美元以下的目錄通關也必須填寫"
   },
   {
    "type": "rule",
@@ -352,10 +352,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "cn-cbec",
    "name": "跨境電商零售進口：正面清單與稅額",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html",
+   "verified": "2026-12-21",
+   "by": "中國財政部等：財關稅〔2016〕18 號；限額依 2018 年 12 月調整通知（gov.cn）",
+   "note": "只剩一件商品且超過單次限額、未超過年度限額時，仍可走跨境電商，但全額課稅"
   },
   {
    "type": "rule",
@@ -1072,10 +1072,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "0902.10|CN",
    "name": "綠茶（小包裝 3 公斤以下）（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/0902109000",
+   "verified": "2026-12-22",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1991,9 +1991,9 @@ window.CG_SOURCES={
    "id": "US",
    "name": "Amazon.com 抽成",
    "source": "https://sell.amazon.com/pricing",
-   "verified": null,
-   "by": "",
-   "note": "尚未查證，程式標示為公開資料或需詢價"
+   "verified": "2026-12-22",
+   "by": "Amazon 官方費率表",
+   "note": "手機充電線等電子配件：100 美元以內的部分是 15%"
   },
   {
    "type": "labelfee",
