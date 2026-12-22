@@ -118,10 +118,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "jp-fc",
    "name": "食品衛生法：器具與容器包裝",
-   "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kigu/index.html",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf",
+   "verified": "2026-12-21",
+   "by": "日本消費者廳：食品、添加物等規格基準（器具及容器包裝）",
+   "note": "陶瓷和玻璃的鉛、鎘限量依容量與是否加熱而不同"
   },
   {
    "type": "rule",
@@ -226,9 +226,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "us-tex",
    "name": "紡織纖維標示法（FTC）",
-   "source": "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts",
-   "verified": null,
-   "by": "",
+   "source": "https://www.ftc.gov/bamboo-textiles",
+   "verified": "2026-12-21",
+   "by": "美國聯邦貿易委員會 FTC：竹纖維紡織品與纖維標示指引",
    "note": ""
   },
   {
@@ -271,10 +271,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "us-claim",
    "name": "FTC 綠色指南（Green Guides）",
-   "source": "https://www.ftc.gov/news-events/topics/truth-advertising/green-guides",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260/section-260.4",
+   "verified": "2026-10-22",
+   "by": "美國聯邦法規 16 CFR 260.4",
+   "note": "「Eco-friendly: made with recycled materials」這種有清楚限定的說法可以用"
   },
   {
    "type": "rule",
@@ -424,10 +424,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-tex",
    "name": "紡織品標示基準",
-   "source": "https://www.bsmi.gov.tw/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://law.moea.gov.tw/LawContent.aspx?id=GL000482",
+   "verified": "2026-12-21",
+   "by": "經濟部：服飾標示基準、織品標示基準（2023 年 5 月 18 日施行）",
+   "note": "毛巾、寢具等適用織品標示基準：https://law.moea.gov.tw/LawContent.aspx?id=GL000486"
   },
   {
    "type": "rule",
@@ -443,9 +443,9 @@ window.CG_SOURCES={
    "id": "tw-food",
    "name": "食品安全衛生管理法：標示與業者登錄",
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：食品安全衛生管理法第 8、22 條；衛福部過敏原標示規定",
+   "note": "登錄依公告的類別和規模適用"
   },
   {
    "type": "rule",
@@ -478,19 +478,19 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-bat",
    "name": "廢電池回收責任",
-   "source": "https://recycle.moenv.gov.tw/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123",
+   "verified": "2026-12-22",
+   "by": "環境部：應負回收清除處理責任之業者範圍（2025 年 7 月修正）",
+   "note": "年度應繳費用 100 元以下免登記"
   },
   {
    "type": "rule",
    "id": "tw-epr",
    "name": "資源回收（容器責任業者）",
-   "source": "https://recycle.moenv.gov.tw/",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123",
+   "verified": "2026-12-22",
+   "by": "環境部：應負回收清除處理責任之業者範圍（2025 年 7 月修正）",
+   "note": "年度應繳費用 100 元以下免登記"
   },
   {
    "type": "rule",
@@ -604,9 +604,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "us-otc",
    "name": "防曬產品屬 OTC 藥品",
-   "source": "",
-   "verified": null,
-   "by": "",
+   "source": "https://www.fda.gov/media/122882/download",
+   "verified": "2026-12-13",
+   "by": "美國 FDA：防曬產品規範分析文件；OTC 藥品進口說明",
    "note": ""
   },
   {
@@ -1288,10 +1288,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "2106.90|CN",
    "name": "保健食品、調製食品（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/2106909090",
+   "verified": "2026-11-29",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1612,10 +1612,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "8504.40|CN",
    "name": "充電器、電源供應器（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/8504409999",
+   "verified": "2026-12-19",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1774,10 +1774,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4820.10|CN",
    "name": "筆記本、手帳（CN）",
-   "source": "http://www.customs.gov.cn/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.htshub.com/cn-hs/detail/4820100000",
+   "verified": "2026-12-16",
+   "by": "第三方稅則查詢網站 HTSHub（2026 年稅則）",
+   "note": "海關官方網站無法開啟，以第三方資料核對"
   },
   {
    "type": "tariff",
@@ -1954,10 +1954,10 @@ window.CG_SOURCES={
    "type": "platform",
    "id": "KR",
    "name": "Coupang 抽成",
-   "source": "https://wing.coupang.com/",
-   "verified": null,
-   "by": "",
-   "note": "尚未查證，程式標示為公開資料或需詢價"
+   "source": "https://www.windly.cc/blog/coupang-fees",
+   "verified": "2026-12-22",
+   "by": "第三方整理的 Coupang 費率（2024 年基準）",
+   "note": "沒有找到公開的官方費率表，請以 Coupang Wing 後台為準"
   },
   {
    "type": "platform",
@@ -1972,19 +1972,19 @@ window.CG_SOURCES={
    "type": "platform",
    "id": "SG",
    "name": "Shopee 新加坡 抽成",
-   "source": "https://seller.shopee.sg/",
-   "verified": null,
-   "by": "",
-   "note": "尚未查證，程式標示為公開資料或需詢價"
+   "source": "https://www.getonecart.com/shopee-seller-fees/",
+   "verified": "2026-12-21",
+   "by": "第三方整理的 Shopee 新加坡 2026 年費率",
+   "note": "一般賣家；新賣家前 120 天免佣金，正式費率以 Shopee 賣家中心為準"
   },
   {
    "type": "platform",
    "id": "EU",
    "name": "Amazon.de 抽成",
-   "source": "https://sell.amazon.de/preise",
-   "verified": null,
-   "by": "",
-   "note": "尚未查證，程式標示為公開資料或需詢價"
+   "source": "https://sell.amazon.de/en/preisgestaltung",
+   "verified": "2026-12-22",
+   "by": "Amazon.de 官方費率表",
+   "note": "電子配件 100 歐元以內的部分是 15%"
   },
   {
    "type": "platform",
