@@ -766,10 +766,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3304.99|JP",
    "name": "保養品（乳液、精華、面膜）（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_33.htm",
+   "verified": "2026-12-21",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
   },
   {
    "type": "tariff",
@@ -820,10 +820,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "3305.10|JP",
    "name": "洗髮精（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_33.htm",
+   "verified": "2026-12-21",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率免稅"
   },
   {
    "type": "tariff",
@@ -1306,10 +1306,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "6912.00|JP",
    "name": "陶瓷餐具、杯子（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_69.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 2.3%"
   },
   {
    "type": "tariff",
@@ -1360,10 +1360,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4602.11|JP",
    "name": "竹編製品（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_46.htm",
+   "verified": "2026-12-17",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "竹籃等竹編品 7.9%；竹扇 3.4%"
   },
   {
    "type": "tariff",
@@ -1738,10 +1738,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "9503.00|JP",
    "name": "玩具（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_95.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
   },
   {
    "type": "tariff",
@@ -1792,10 +1792,10 @@ window.CG_SOURCES={
    "type": "tariff",
    "id": "4911.91|JP",
    "name": "印刷品、明信片、海報（JP）",
-   "source": "https://www.customs.go.jp/english/tariff/",
-   "verified": null,
-   "by": "",
-   "note": "參考值，尚未逐筆對照官方稅則"
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_49.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "基本稅率免稅"
   },
   {
    "type": "tariff",
