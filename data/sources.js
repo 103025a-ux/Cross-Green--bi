@@ -434,9 +434,9 @@ window.CG_SOURCES={
    "id": "tw-cos",
    "name": "化粧品衛生安全管理法：產品登錄＋PIF",
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：化粧品衛生安全管理法第 4、7、8、10 條",
+   "note": "登錄、PIF 與優良製造準則依主管機關公告的種類和規模適用"
   },
   {
    "type": "rule",
@@ -568,10 +568,10 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "tw-spcos",
    "name": "特定用途化粧品：查驗登記",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": ""
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：化粧品衛生安全管理法第 5 條",
+   "note": "核准並取得許可證後才能製造或輸入"
   },
   {
    "type": "rule",
