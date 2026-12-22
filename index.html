@@ -365,7 +365,11 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 .cmpr small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.cmpr .cn{min-width:0}.cmpr .cv{margin-left:auto;text-align:right;white-space:nowrap}.cmpr .cv b{font-size:18px;font-variant-numeric:tabular-nums}
 /* 標章卡片 */
 .lab{display:flex;flex-direction:column;gap:8px}.lab h3,.lab p{margin:0}.lab>button{margin-top:auto}
-.lk{display:flex;gap:18px}.lk small{display:block;color:var(--mute);font-size:12.5px}.lk b{font-variant-numeric:tabular-nums}.subl{font-size:14.5px;color:var(--g2)}.subl.mute{color:var(--mute)}
+.lk{display:flex;gap:18px}.lk small{display:block;color:var(--mute);font-size:12.5px}.lk b{font-variant-numeric:tabular-nums}.subl{font-size:14.5px;color:var(--g2)}
+.subl.pay{color:var(--ink)}.subl.neg{color:var(--amb)}
+.lgrp{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:14px}.lgrp:first-child{margin-top:0}
+.lgrp h4{margin:0;font-size:17px;font-weight:800}.lgrp-e{grid-column:1/-1;margin:0}
+.prenote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--ambbg);font-size:14.5px}.subl.mute{color:var(--mute)}
 .mcty{display:none}
 @media(max-width:900px){
  /* 手機第 1 步先看到填商品的地方，總計排在商品後面 */
@@ -398,28 +402,33 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="hctl">
     <button type="button" class="hp" id="heroPlay" aria-controls="heroSlides" aria-label="暫停自動播放"><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13l10-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     <div class="hdots" role="group" aria-label="選擇要看哪一張">
-      <button type="button" aria-controls="heroSlides" aria-current="true" aria-label="第 1 張：在台灣賣，還是賣到國外"><i></i></button>
-      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 2 張：給在地小農"><i></i></button>
-      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 3 張：給文創品牌"><i></i></button>
-      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 4 張：法規和關稅"><i></i></button>
+      <button type="button" aria-controls="heroSlides" aria-current="true" aria-label="第 1 張：綠色標章怎麼選"><i></i></button>
+      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 2 張：在台灣賣，還是賣到國外"><i></i></button>
+      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 3 張：給在地小農"><i></i></button>
+      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 4 張：給文創品牌"><i></i></button>
+      <button type="button" aria-controls="heroSlides" aria-current="false" aria-label="第 5 張：法規和關稅"><i></i></button>
     </div>
     <button type="button" class="hprev" id="heroPrev" aria-controls="heroSlides" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" id="heroNext" aria-controls="heroSlides" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="hslides" id="heroSlides" aria-live="off">
-    <div class="hs on" role="group" aria-roledescription="slide" aria-label="第 1 張，共 4 張" style="--mx:82%">
-      <img src="assets/banner-port.jpg" width="1600" height="660" alt="" fetchpriority="high">
+    <div class="hs on" role="group" aria-roledescription="slide" aria-label="第 1 張，共 5 張" style="--mx:84%">
+      <img src="assets/banner-label.jpg" width="1600" height="660" alt="" fetchpriority="high">
+      <div class="hx"><h2>綠色標章怎麼選？先看最適合你的</h2><p>依你的商品和要賣的市場，排出適合的綠色標章和認證，附參考費用、政府補助、還缺的文件和詢問信草稿。</p><button type="button" class="hcta" data-hgo="label">看適合的綠色標章<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 2 張，共 5 張" style="--mx:82%" inert>
+      <img src="assets/banner-port.jpg" width="1600" height="660" alt="" loading="lazy" decoding="async">
       <div class="hx"><h2>在台灣賣，還是賣到國外？</h2><p>先選方向，毛利、法規和標章都照這個方向算；之後要切換，商品也不用重填。</p><button type="button" class="hcta" data-hgo="pick">選擇銷售方向<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button></div>
     </div>
-    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 2 張，共 4 張" style="--mx:78%" inert>
+    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 3 張，共 5 張" style="--mx:78%" inert>
       <img src="assets/banner-tea.jpg" width="1600" height="660" alt="" loading="lazy" decoding="async">
       <div class="hx"><h2>給在地小農：先算清楚，賣到哪裡最賺</h2><p>填上售價和成本，第 1 步會把台灣通路和六個國外市場放在一起，比較每件各賺多少。</p><button type="button" class="hcta" data-hgo="1">到第 1 步算毛利<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
     </div>
-    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 3 張，共 4 張" style="--fy:62%;--mx:70%" inert>
+    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 4 張，共 5 張" style="--fy:62%;--mx:70%" inert>
       <img src="assets/hero.jpg" width="1200" height="670" alt="" loading="lazy" decoding="async">
       <div class="hx"><h2>給文創品牌：把你的工錢也算進成本</h2><p>填上做一件要幾分鐘、時薪和開模費，工錢會攤進每件成本，看扣完之後還賺不賺。</p><button type="button" class="hcta" data-hgo="1">到第 1 步算工錢<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
     </div>
-    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 4 張，共 4 張" style="--mx:70%" inert>
+    <div class="hs" role="group" aria-roledescription="slide" aria-label="第 5 張，共 5 張" style="--mx:70%" inert>
       <img src="assets/banner-rules.jpg" width="1600" height="660" alt="" loading="lazy" decoding="async">
       <div class="hx"><h2>法規和關稅，附上查證日期</h2><p>法規檢查附官方來源連結，法規和關稅都標出最後查證日期；還沒查證的會直接標示。</p><button type="button" class="hcta" data-hgo="2">到第 2 步查法規<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
     </div>
@@ -609,7 +618,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
-  <div class="top3" id="labTop"><h3>適合的認證標章（<span id="labN"></span> 項）</h3><span class="small mute">依適合程度排序，同樣適合的先列費用低的</span></div>
+  <div class="top3" id="labTop"><h3>適合的認證標章（<span id="labN"></span> 項）</h3><span class="small mute">綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序</span></div>
   <div class="chips" id="ltype" style="margin-top:12px"></div>
   <div class="labels" id="labels"></div>
   <p class="small mute" style="margin-top:10px">費用是第一次取得認證的參考行情，包含規費、檢測與稽核，不含顧問費；多數認證每年還有年費或追蹤稽核。實際金額請以驗證機構報價為準。</p>
@@ -1416,29 +1425,44 @@ function labelsFor(p,c,all){
 }
 const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
+/* 綠色標章（E 環保）優先：適配度中以上的綠標排最前面，其他認證接在後面，各自維持原本「適合程度→費用」的順序 */
+const GRN=l=>l.t==='E';
+function labelsRanked(p,c,all){const A=labelsFor(p,c,all),g=l=>GRN(l)&&l.f>=2;return [...A.filter(g),...A.filter(l=>!g(l))]}
+/* 回本：第一次取得認證的費用 ÷ 第 1 步算出的每件利潤 = 要多賣幾件；每件不賺錢時無法回本 */
+const payN=(cost,u)=>u>0?[Math.ceil(cost[0]/u),Math.ceil(cost[1]/u)]:null;
 
 function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b>${TWM()?'，在台灣賣':` → <b>${CTY[S.cty]}</b>`}<button data-go="2">換商品${TWM()?'':'或國家'}（第 2 步）</button>`}
 function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
-  const p=curP(),L=labelsFor(p,S.cty),AL=labelsFor(p,S.cty,1);
+  const p=curP(),L=labelsRanked(p,S.cty),AL=labelsRanked(p,S.cty,1),G=AL.filter(GRN),O=AL.filter(l=>!GRN(l)),u=calc(p).unit,q=p.qty;
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
   const subLine=l=>{const B=subsFor(l).filter(x=>x.labs!=='*'),o=B.filter(x=>!/截止/.test(x.st));if(!B.length)return '<p class="subl mute">補助：沒有專屬補助</p>';if(!o.length)return '<p class="subl mute">補助：今年已截止</p>';const x=o.find(x=>x.rate)||o[0];return `<p class="subl">${x.rate?`<b>補助後約</b> ${ntR(l.cost,1-x.rate)}`:`<b>補助：</b>${/不發現金/.test(x.amt(l))?'免費輔導，不發現金':esc(x.amt(l).replace(/[（；].*/,''))}`}</p>`};
-  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span>${top.includes(l.id)?'<span class="pill p-grn">最推薦</span>':''}</div>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="lk"><div><small>費用（估）</small><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div><small>時間</small><b>${l.wk[0]}–${l.wk[1]} 週</b></div></div>${subLine(l)}<button class="${l.id===S.label?'pri':''}" data-lab="${l.id}">${l.id===S.label?'✓ 已選這個':'選這個，看怎麼申請'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
-  const top=AL.slice(0,3).map(l=>l.id);
-  $('labels').innerHTML=L.map(card).join('')||none;$('labN').textContent=AL.length;
+  const nf=x=>x.toLocaleString(),mo=x=>x<10?String(Math.round(x*10)/10):nf(Math.round(x));
+  const payTxt=cost=>{const n=payN(cost,u);if(!n)return null;if(!cost[1])return '費用很低，幾乎不用多賣';
+    const rng=cost[0]&&n[0]!==n[1],lo=n[0]/q,hi=n[1]/q;
+    const mt=!(q>0)?'':hi<1?'，不到 1 個月的銷量':rng&&lo>=1?`，約 ${mo(lo)}–${mo(hi)} 個月的銷量`:rng?`，最多約 ${mo(hi)} 個月的銷量`:`，約 ${mo(hi)} 個月的銷量`;
+    return `${cost[0]?'要多賣約':'最多要多賣約'} ${rng?`${nf(n[0])}–${nf(n[1])}`:nf(n[1])} 件${mt}`};
+  const payLine=l=>{const t=payTxt(l.cost);return `<p class="subl pay${t?'':' neg'}"><b>回本：</b>${t||'目前每件不賺錢，先回第 1 步調整售價或成本'}</p>`};
+  const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span>${top.includes(l.id)?'<span class="pill p-grn">最推薦</span>':''}</div>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="lk"><div><small>費用（估）</small><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div><div><small>時間</small><b>${l.wk[0]}–${l.wk[1]} 週</b></div></div>${payLine(l)}${subLine(l)}<button class="${l.id===S.label?'pri':''}" data-lab="${l.id}">${l.id===S.label?'✓ 已選這個':'選這個，看怎麼申請'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
+  const top=G.filter(l=>l.f>=2).slice(0,3).map(l=>l.id);
+  /* 看「全部」時分兩區：綠色標章在前，其他認證在後；選了某個類別就只列那一類 */
+  const grp=(h,sub,A,empty)=>`<div class="lgrp"><h4>${h}（${A.length}）</h4><span class="small mute">${sub}</span></div>${A.length?A.map(card).join(''):`<p class="mute lgrp-e">${empty}</p>`}`;
+  $('labels').innerHTML=!LT[S.ltype]&&AL.length?grp('綠色標章','環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證','食品安全、品質、宗教飲食和社會責任等',O,''):''):L.map(card).join('')||none;$('labN').textContent=AL.length;
   const l=L.find(x=>x.id===S.label);
   $('labBack').hidden=!l;$('labPick').textContent=l?`已選：${l.name}`:'';
   if(!l){$('labDetail').innerHTML='';return}
   const fe=feeOf(l),sb=subsFor(l),sr=sb.filter(s=>s.rate).sort((a,b)=>b.rate-a.rate)[0];
+  const pt=payTxt(l.cost),ps=sr?payTxt(l.cost.map(x=>Math.round(x*(1-sr.rate)))):null;
   const subHtml=fold('sub',`<h3>費用與補助</h3><span class="sv">${sr?`補助後約 ${ntR(l.cost,1-sr.rate)}`:`NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}`}</span>`,`<div class="in">
    <div class="kv"><span class="mute">估計費用</span><b>NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}</b></div>
    <p class="small mute" style="margin:4px 0">${fe.b}：${esc(fe.n)}${fe.u?` <a class="src" href="${fe.u}" target="_blank" rel="noopener">${fe.b==='大約金額'?'官方網站':'來源'} ↗</a>`:''} ${vtag('labelfee',l.id)}</p>
    <div class="kv"><span class="mute">估計時間</span><b>${l.wk[0]}–${l.wk[1]} 週</b></div>
+   ${pt?`<div class="kv"><span class="mute">回本估算</span><b style="text-align:right">${pt}</b></div><p class="small mute" style="margin:4px 0">用第 1 步算出的每件實賺 NT$${nf(Math.round(u))}、每月賣 ${nf(q)} 件估算，只算第一次取得認證的費用，不含年費。${ps?`有補助的話：${ps}。`:''}</p>`:`<p class="small" style="color:var(--amb);margin:4px 0">回本：目前每件不賺錢，先回第 1 步調整售價或成本。</p>`}
    ${sr?`<div class="kv"><span class="mute">補助後約（${sr.rn}）</span><b style="color:#0C5A4A">${ntR(l.cost,1-sr.rate)}</b></div>`:''}
    ${sb.map(s=>`<div style="border-top:1px solid #d0e3d6;margin-top:10px;padding-top:10px"><b>${esc(s.name)}</b> <span class="pill ${/截止/.test(s.st)?'p-gry':'p-grn'}">${/截止/.test(s.st)?'已截止':'可申請'}</span><div class="small mute">${esc(s.org)}</div>${s.amt?`<div class="kv"><span class="mute">大約金額</span><b style="color:#0C5A4A;text-align:right">${esc(s.amt(l))}</b></div>`:''}<p class="small" style="margin:4px 0">${esc(s.cov)}。上限：${esc(s.cap)}。${esc(s.st)}。 <a class="src" href="${s.u}" target="_blank" rel="noopener">來源 ↗</a> ${vtag('subsidy','',s.name)}</p></div>`).join('')}
    <p class="small mute" style="margin-top:8px">補助資訊整理至 2026 年 12 月，每年公告內容可能不同，申請前請看主管機關最新公告。</p></div>`,'sec');
-  $('labDetail').innerHTML=`<div class="card"><h3>${esc(l.name)}是什麼</h3><p>${esc(l.desc)}</p><p style="margin-bottom:0"><b>為什麼推薦：</b>${esc(l.why(p))}</p>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}</div>`+subHtml+`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" data-doc="${p.id}|${S.cty}|${l.id}|${i}" ${S.docs?.[`${p.id}|${S.cty}|${l.id}|${i}`]?'checked':''} style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
+  $('labDetail').innerHTML=`<div class="card"><h3>${esc(l.name)}是什麼</h3><p>${esc(l.desc)}</p><p style="margin-bottom:0"><b>為什麼推薦：</b>${esc(l.why(p))}</p>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}${GRN(l)?'<p class="prenote"><b>拿到證書或核准之前：</b>不要在包裝、網頁或廣告上使用這個標章，也不要先寫「環保」「低碳」「永續」這類籠統說法；很多市場都會取締沒有證明的環保宣稱。</p>':''}</div>`+subHtml+`<div class="card" style="margin-top:18px"><h3>申請 ${esc(l.name)} 還缺什麼</h3><div style="margin-top:8px">${l.docs.map((d,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="doc-${l.id}-${i}" data-doc="${p.id}|${S.cty}|${l.id}|${i}" ${S.docs?.[`${p.id}|${S.cty}|${l.id}|${i}`]?'checked':''} style="width:22px;height:22px;min-height:0"> ${esc(d)}</label>`).join('')}</div>
   </div>`+fold('mail',`<h3>${TWM()?'':'英文'}詢問信草稿</h3><span class="sv">寄給 ${esc(l.name)}</span>`,`<div class="in"><p class="small mute" style="margin:0 0 10px">填上你的${TWM()?'':'英文'}名字和公司名稱，信裡的空格會自動換掉。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:14px"><div><label class="f" for="mContact">你的${TWM()?'':'英文'}名字</label><input id="mContact"></div><div><label class="f" for="mCompany">公司${TWM()?'':'英文'}名稱</label><input id="mCompany"></div></div><div class="hd" style="margin-top:14px"><span></span><button id="cpMail">複製信件</button></div><pre class="copy" id="mail"></pre></div>`,'sec');
   $('mContact').value=S.contact||'';$('mCompany').value=S.company||'';
   const upd=()=>{S.contact=$('mContact').value;S.company=$('mCompany').value;$('mail').textContent=mail(p,l);save()};
@@ -1833,7 +1857,7 @@ $('toCh').addEventListener('click',()=>{if(!list().length){toast('請先填好�
 function todoItems(p,c){
   const Ev=evalRules(p,c),items=[];
   Ev.R.filter(r=>r.lv!=='grn').forEach(r=>items.push({k:`${p.id}|${c}|${r.id}`,s:'ok',g:r.lv==='red'?'1. 先處理紅燈（不改不能賣）':'2. 補齊黃燈',t:r.name,d:r.fix,cost:r.cost,wk:r.wk,lv:r.lv,url:srcOf(r,c,p)}));
-  const L=labelsFor(p,c,1),l=L.find(x=>x.id===S.label)||L[0];
+  const L=labelsRanked(p,c,1),l=L.find(x=>x.id===S.label)||L[0];
   if(l)l.docs.forEach((d,i)=>items.push({k:`${p.id}|${c}|${l.id}|${i}`,s:'docs',g:`3. 申請認證：${l.name}`,t:d,d:i===0?`整個認證約 NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}、${l.wk[0]}–${l.wk[1]} 週`:'',cost:i===0?l.cost[0]:0,wk:i===0?l.wk[0]:0}));
   const pr=priceRows(p,c).filter(r=>r.mp),best=pr.length?pr.reduce((a,b)=>b.mp<a.mp?b:a):null;
   if(best)items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:`設定${c==='TW'?'':CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`,d:'',cost:0,wk:0});
@@ -1929,7 +1953,7 @@ async function exportXlsx(msgEl){
   const X=window.XLSX,wb=X.utils.book_new();
   const prod=list().map(p=>{const r=calc(p);return {'商品名稱':p.name,'類別':p.cat,'細類':subOf(p),'售價':p.price,'生產成本':p.cogs,'工錢':Math.round(p.lab),'開模打樣攤提':Math.round(p.dieU),'包材耗材':p.pack,'運費':Math.round(p.ship),'關稅與進口稅':Math.round(p.tax),'目標國家':CTY[p.cty],'平台抽成%':p.fee,'廣告費%':p.ad,'退貨率%':p.ret,'月銷量':p.qty,'每件賺':Math.round(r.unit),'毛利率%':+r.margin.toFixed(1),'一個月賺':Math.round(r.month),'月碳排kg':Math.round(r.co2m),'狀態':status(p,r)[0],'估算的欄位':p.est.map(k=>ESTN[k]).join('、'),'材質':p.mat||'','成分':p.ing||''}});
   const reg=[];list().forEach(p=>mkts().forEach(c=>{const Ev=evalRules(p,c);Ev.R.forEach(r=>reg.push({'商品':p.name,'國家':CTY[c],'合規分數':Ev.score,'項目':r.name,'燈號':LVT[Ev.lv(r)],'說明':r.desc,'改善建議':r.fix,'估計費用':r.cost,'估計週數':r.wk,'官方來源':srcOf(r,c,p)||''}))}));
-  const p=curP(),cert=labelsFor(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'費用依據':feeOf(l).b,'費用來源':feeOf(l).u,'可申請補助':subsFor(l).filter(s=>s.labs!=='*').map(s=>`${s.name}（${s.org}，${s.st}）${s.amt?'：'+s.amt(l):''}`).join('；'),'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
+  const p=curP(),cert=labelsRanked(p,S.cty,1).map(l=>({'商品':p.name,'國家':CTY[S.cty],'分類':LT[l.t][0],'認證':l.name,'適配度':FIT[l.f][0],'費用下限':l.cost[0],'費用上限':l.cost[1],'費用依據':feeOf(l).b,'費用來源':feeOf(l).u,'可申請補助':subsFor(l).filter(s=>s.labs!=='*').map(s=>`${s.name}（${s.org}，${s.st}）${s.amt?'：'+s.amt(l):''}`).join('；'),'週數':`${l.wk[0]}-${l.wk[1]}`,'需要準備':l.docs.join('；')}));
   const sh=ships(p,S.cty,S.qty).map(m=>({'商品':p.name,'國家':CTY[S.cty],'件數':S.qty,'寄法':m.n,'每件總成本':Math.round(m.unit),'運費':Math.round(m.ship),'HS 稅則號列':hsOf(p)?.c||'',['關稅率%']:+(dutyOf(p,S.cty).d*100).toFixed(1),'關稅依據':dutyOf(p,S.cty).how,'關稅與進口稅':Math.round(m.tax),'處理倉儲':Math.round(m.hand),'全部總成本':Math.round(m.total),'天數':m.t,'每件碳排kg':+m.co2.toFixed(2),'總碳排kg':Math.round(m.tc)}));
   const todo=todoItems(p,S.cty).map(it=>({'分類':it.g,'待辦':it.t,'說明':it.d,'估計費用':it.cost,'估計週數':it.wk,'完成':isDone(it)?'✓':'','來源':it.url||''}));
   const price=priceRows(p,S.cty).map(r=>({'寄法':r.m.n,'平台':PLAT[S.cty].n,'平台抽成%':platFee(p.cat,S.cty),'抽成依據':PLAT[S.cty].b,'每件總成本':Math.round(r.cost),'目標毛利%':S.tm,'最低售價(NT$)':r.mp||'',['最低售價('+FX[S.cty][1]+')']:r.mp?+r.loc.toFixed(2):'','匯率':fxOf(S.cty)}));
@@ -1948,7 +1972,7 @@ function summaryHtml(){
   const p=curP(),c=S.cty,r=calc(p),st=status(p,r),Ev=evalRules(p,c);
   const open=Ev.R.filter(x=>Ev.lv(x)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)).slice(0,3);
   const best=mkts().map(k=>({k,s:evalRules(p,k).score})).sort((a,b)=>b.s-a.s)[0];
-  const L=labelsFor(p,c,1).slice(0,3);
+  const L=labelsRanked(p,c,1).slice(0,3);
   const pr=priceRows(p,c).filter(x=>x.mp).sort((a,b)=>a.mp-b.mp)[0];
   const ship=ships(p,c,S.qty).find(m=>m.best);
   const sub=l=>subsFor(l).filter(s=>s.labs!=='*'&&s.rate).sort((a,b)=>b.rate-a.rate)[0];
@@ -1972,7 +1996,7 @@ function summaryHtml(){
      (TWM()?'':kv('分數最高的市場',`${CTY[best.k]} ${best.s} 分`))+
      (open.length?`<div style="margin-top:8px;color:#5b6b63">要先處理：</div>`+open.map(x=>`<div style="padding:2px 0">${Ev.lv(x)==='red'?'🔴':'🟡'} ${esc(x.name)}</div>`).join(''):'<div style="margin-top:8px">沒有需要處理的紅黃燈。</div>'))}
    ${box('3','該申請什麼？',v(!!L.length,1,L.length?`推薦 ${L.length} 項`:'沒有找到合適的認證'),
-     L.map((l,i)=>{const s=sub(l);return `<div style="padding:5px 0;border-bottom:1px dashed #e3ebe6"><b>${i+1}. ${esc(l.name)}</b>　<span style="color:#5b6b63">${FIT[l.f][0]}・NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}・${l.wk[0]}–${l.wk[1]} 週</span>${s?`<div style="color:#0F7A62">有補助：${esc(s.name)}，補助後約 ${ntR(l.cost,1-s.rate)}</div>`:''}</div>`}).join('')||'請換一個市場或類別再看看。')}
+     L.map((l,i)=>{const s=sub(l);return `<div style="padding:5px 0;border-bottom:1px dashed #e3ebe6"><b>${i+1}. ${esc(l.name)}</b>${GRN(l)?'　<span style="color:#0F7A62;font-weight:700">綠色標章</span>':''}　<span style="color:#5b6b63">${FIT[l.f][0]}・NT$${l.cost[0].toLocaleString()}–${l.cost[1].toLocaleString()}・${l.wk[0]}–${l.wk[1]} 週${(n=>n&&l.cost[1]?`・回本約多賣 ${l.cost[0]&&n[0]!==n[1]?n[0].toLocaleString()+'–':''}${n[1].toLocaleString()} 件`:'')(payN(l.cost,r.unit))}</span>${s?`<div style="color:#0F7A62">有補助：${esc(s.name)}，補助後約 ${ntR(l.cost,1-s.rate)}</div>`:''}</div>`}).join('')||'請換一個市場或類別再看看。')}
    ${box('4','要花多少？',v(1,0,`約 NT$${r100(totLo).toLocaleString()}–${r100(totHi).toLocaleString()}`),
      kv('補齊法規（標示、檢驗、登錄）',nt(Ev.cost))+
      (l0?kv(`第一張認證：${l0.name}${s0?'（已扣補助）':''}`,`${ntR([certLo,certHi],1)}`):'')+
@@ -1989,7 +2013,7 @@ function reportHtml(){
   const dot=l=>`<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${{red:'#d93a2b',amb:'#e7a614',grn:'#2aa35b'}[l]};margin-right:6px"></span>`;
   const th='style="text-align:left;padding:6px 8px;background:#e5f4ee;font-size:12px"',td='style="padding:6px 8px;border-bottom:1px solid #dde7e0;font-size:12px;vertical-align:top"';
   let hn=0;const no=()=>'一二三四五六七八九'[hn++];
-  const cert=labelsFor(p,S.cty,1).slice(0,8),copyT=P(p.id)?.copy?.[S.cty];
+  const cert=labelsRanked(p,S.cty,1).slice(0,8),copyT=P(p.id)?.copy?.[S.cty];
   return `<div style="width:794px;background:#fff;color:#14261d;font-family:'Noto Sans TC',Manrope,sans-serif;line-height:1.55">
   <div style="padding:24px 40px 18px"><div style="display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><img src="${LOGO}" style="height:30px;width:auto" alt=""><b style="font-size:17px;color:#0f201b;letter-spacing:-.01em">CrossGreen</b></div><div style="font-size:12px;font-weight:700;color:#0C5A4A">${RPT()}・詳細內容</div></div><div style="font-size:28px;font-weight:900;margin:14px 0 2px;color:#0f201b">${RPT()}・詳細內容</div><div style="font-size:13px;color:#55695f">${esc(p.name)}${TWM()?'':` → ${CTY[S.cty]}`}　·　${today()}</div></div><div style="height:5px;background:linear-gradient(90deg,#38C473,#1E977C)"></div>
   <div style="padding:24px 40px">
@@ -2073,7 +2097,7 @@ const DEMO={o:0,id:'demo',name:'凍頂烏龍茶葉禮盒',cat:'食品',sub:'茶�
 function renderDemo(){
   const c=TWM()?'TW':S.cty||'JP',p=E(DEMO,c),r=calc(p),st=status(p,r),Ev=evalRules(p,c);
   const open=Ev.R.filter(x=>Ev.lv(x)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1));
-  const L=labelsFor(p,c,1).slice(0,3);
+  const L=labelsRanked(p,c,1).slice(0,3);
   const sub=l=>subsFor(l).filter(s=>s.labs!=='*'&&s.rate).sort((a,b)=>b.rate-a.rate)[0];
   const l0=L[0],k=1-((l0&&sub(l0))?.rate||0);
   const lo=Ev.cost+(l0?l0.cost[0]*k:0),hi=Ev.cost+(l0?l0.cost[1]*k:0),wk=Math.max(Ev.wk,l0?l0.wk[1]:0);
@@ -2143,8 +2167,10 @@ for(const id of['tHome','toHome'])$(id).addEventListener('click',e=>{e.preventDe
   hero.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
   hero.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)show(cur+(dx<0?1:-1))},{passive:true});
   rm.addEventListener?.('change',()=>{if(rm.matches){stop=true;sync()}});
-  /* 按鈕：第 1 張捲到首頁「先選要賣去哪裡」，其他張進到對應的步驟 */
+  /* 按鈕：綠標那張有商品就到第 3 步，還沒有就先到第 1 步填商品；「選擇銷售方向」捲到首頁「先選要賣去哪裡」；其他張進到對應的步驟 */
   hero.addEventListener('click',e=>{const b=e.target.closest('[data-hgo]');if(!b)return;const k=b.dataset.hgo;
+    if(k==='label'){setView('tool',true);if(list().length){go(3);return}
+      go(1);const f=S.products[0]&&$(`f-${S.products[0].id}-name`);f?.focus();toast('先填好商品，第 3 步就會列出適合的綠色標章',3200);return}
     if(k==='pick'){const p=$('hPick'),t=p.querySelector('button.on')||p.querySelector('button');
       p.scrollIntoView({block:'center',behavior:rm.matches?'auto':'smooth'});t.focus({preventScroll:true});
       p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');clearTimeout(flT);flT=setTimeout(()=>p.classList.remove('flash'),1800);return}
