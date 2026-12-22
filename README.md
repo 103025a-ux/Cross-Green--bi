@@ -30,6 +30,8 @@
 | 認證補助 | `const SUBS=` |
 | 工時、最低時薪、批量單價 | `const LAB=`、`const WAGE=`、`function batchRows(` |
 | 台灣國內通路比較 | `const CHD=`、`function chans(` |
+| 每個市場分開的售價、銷量、運費、抽成 | `const MF=`、`function V(`（存在 `p.mk[市場]`） |
+| 台灣通路和國外市場一起排名 | `function cmpRows(` |
 
 ## 儲存、共用與匯出
 

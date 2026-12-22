@@ -1951,6 +1951,114 @@ window.CG_SOURCES={
    "note": "2026-12 查證時尚未生效，程式未採用"
   },
   {
+   "type": "tariff",
+   "id": "7117.19|JP",
+   "name": "金屬飾品（非貴金屬）（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_71.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 3.7%"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|KR",
+   "name": "金屬飾品（非貴金屬）（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=7117191000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|CN",
+   "name": "金屬飾品（非貴金屬）（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/7117190000",
+   "verified": "2026-12-13",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "8%；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|SG",
+   "name": "金屬飾品（非貴金屬）（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|EU",
+   "name": "金屬飾品（非貴金屬）（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "4%"
+  },
+  {
+   "type": "tariff",
+   "id": "7117.19|US",
+   "name": "金屬飾品（非貴金屬）（US）",
+   "source": "https://tarifftrust.com/hts/7117199000/",
+   "verified": "2026-12-22",
+   "by": "第三方稅則網站 tarifftrust（HTS 2026 第 24 版 General 稅率）",
+   "note": "7117.19.90 為 11%；官方 HTS 網頁這次讀不到內容，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|JP",
+   "name": "銀飾（JP）",
+   "source": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_71.htm",
+   "verified": "2026-12-22",
+   "by": "日本海關官方稅則（2026-12-03 版）",
+   "note": "WTO 協定稅率 5.2%"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|KR",
+   "name": "銀飾（KR）",
+   "source": "https://www.customs.go.kr/ftaportalkor/ad/ftaCnvn/AllTariffRate.do?hsNo=7113110000",
+   "verified": "2026-12-22",
+   "by": "韓國關稅廳 FTA 入口網稅率表",
+   "note": "基本稅率 8%；官方表目前列到 2025 年底"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|CN",
+   "name": "銀飾（CN）",
+   "source": "https://www.htshub.com/cn-hs/detail/7113119090",
+   "verified": "2026-12-22",
+   "by": "第三方稅則資料庫 htshub（2026-01-18 版最惠國稅率）",
+   "note": "8%；官方稅則 PDF 這次打不開，出貨前請再查"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|SG",
+   "name": "銀飾（SG）",
+   "source": "https://customs.gov.sg/businesses/valuation-duties-taxes-and-fees/duties-and-dutiable-goods/",
+   "verified": "2026-12-22",
+   "by": "新加坡海關官方說明",
+   "note": "只有酒類、菸草、汽機車、石油與生質柴油要課關稅，這項不在其中；另有 9% GST"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|EU",
+   "name": "銀飾（EU）",
+   "source": "https://eur-lex.europa.eu/eli/reg_impl/2025/1926/oj/eng",
+   "verified": "2026-12-22",
+   "by": "歐盟公報：2026 年合併稅則（執行規則 2025/1926）協定稅率",
+   "note": "2.5%"
+  },
+  {
+   "type": "tariff",
+   "id": "7113.11|US",
+   "name": "銀飾（US）",
+   "source": "https://www.landedfees.com/hts/7113-11-50-00",
+   "verified": "2026-12-21",
+   "by": "第三方稅則網站 landedfees（HTS 2026 第 23 版 General 稅率）",
+   "note": "7113.11.50（每打超過 18 美元）為 5%，更便宜的銀飾稅率較高；台灣貨另有 Section 301，總稅率至少 10%；官方 HTS 網頁這次讀不到內容，出貨前請再查"
+  },
+  {
    "type": "platform",
    "id": "TW",
    "name": "蝦皮購物 抽成",
