@@ -369,6 +369,13 @@ footer{background:none;color:var(--mute);border-top:1px solid var(--line);margin
 .subl.pay{color:var(--ink)}.subl.neg{color:var(--amb)}
 .lgrp{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:14px}.lgrp:first-child{margin-top:0}
 .lgrp h4{margin:0;font-size:17px;font-weight:800}.lgrp-e{grid-column:1/-1;margin:0}
+/* 手機版：標章類別按鈕排成一排左右滑，延伸到螢幕邊緣；右邊淡出提示還有更多 */
+@media(max-width:700px){
+ #ltype{flex-wrap:nowrap;overflow-x:auto;position:relative;margin-inline:-16px;padding:4px 16px;scroll-padding-inline:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+ #ltype::-webkit-scrollbar{display:none}
+ #ltype.end{-webkit-mask-image:none;mask-image:none}
+ #ltype button{flex:none;white-space:nowrap}
+}
 .prenote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--ambbg);font-size:14.5px}.subl.mute{color:var(--mute)}
 .mcty{display:none}
 @media(max-width:900px){
@@ -1467,6 +1474,7 @@ function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
   const p=curP(),L=labelsRanked(p,S.cty),AL=labelsRanked(p,S.cty,1),G=AL.filter(GRN),O=AL.filter(l=>!GRN(l)),u=calc(p).unit,q=p.qty;
   $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
+  ltFix();
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
   const subLine=l=>{const B=subsFor(l).filter(x=>x.labs!=='*'),o=B.filter(x=>!/截止/.test(x.st));if(!B.length)return '<p class="subl mute">補助：沒有專屬補助</p>';if(!o.length)return '<p class="subl mute">補助：今年已截止</p>';const x=o.find(x=>x.rate)||o[0];return `<p class="subl">${x.rate?`<b>補助後約</b> ${ntR(l.cost,1-x.rate)}`:`<b>補助：</b>${/不發現金/.test(x.amt(l))?'免費輔導，不發現金':esc(x.amt(l).replace(/[（；].*/,''))}`}</p>`};
   const nf=x=>x.toLocaleString(),mo=x=>x<10?String(Math.round(x*10)/10):nf(Math.round(x));
@@ -1547,6 +1555,13 @@ ${who}
 ${co}`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){S.ltype=t.dataset.lt;S.label=null;renderS3();save()}});
+/* 手機版類別按鈕排成一排可以左右滑：滑到最右邊就拿掉右側的淡出提示 */
+function ltEnd(){const c=$('ltype');c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-2)}
+/* 選中的類別在畫面外時，橫向捲到看得見（只捲這一排，不動整頁）。第 3 步還沒顯示時量不到寬度，所以顯示出來或尺寸改變時再算一次 */
+function ltFix(){const c=$('ltype'),b=c.querySelector('.on');if(!c.clientWidth)return;
+  if(b&&c.scrollWidth>c.clientWidth&&(b.offsetLeft<c.scrollLeft||b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=b.offsetLeft-16;ltEnd()}
+$('ltype').addEventListener('scroll',ltEnd,{passive:true});
+if(window.ResizeObserver)new ResizeObserver(ltFix).observe($('ltype'));else addEventListener('resize',ltFix);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save();$('labBack').scrollIntoView({block:'start'})}});
 $('labUp').addEventListener('click',()=>$('labTop').scrollIntoView({block:'start'}));
 
