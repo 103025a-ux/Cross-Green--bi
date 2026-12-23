@@ -222,6 +222,14 @@ body[data-mode=tw] .fill{grid-template-columns:minmax(0,1fr) auto}
 .fill .arr{width:26px;height:26px;color:var(--teal);margin-bottom:15px}
 .fill .go{height:56px;font-size:18px;font-weight:700;padding:0 28px;white-space:nowrap}
 .hnote{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-weight:700;font-size:15px}.hnote[hidden]{display:none}
+/* 使用統計公告：只在公開網站、而且這個瀏覽器會被記錄時出現；按「知道了」就不再出現 */
+.gcnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:10px 16px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--ink);font-size:14px;line-height:1.6}
+.gcnote[hidden]{display:none}
+.gcnote p{margin:0;max-width:60em}
+.gcnote a{color:var(--g2);font-weight:700;white-space:nowrap}
+.gcnote button{flex:none;font:inherit;font-weight:700;min-height:44px;padding:6px 18px;border-radius:999px;border:1.5px solid var(--g);background:var(--card);color:var(--g2);cursor:pointer}
+@media(max-width:700px){.gcnote{justify-content:flex-start}}
+@media print{.gcnote{display:none!important}}
 .herr{color:var(--red);font-weight:700;font-size:14px;margin:8px 0 0}
 .hint{font-size:13.5px;color:var(--mute);margin:10px 0 0}
 .resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;padding:10px 12px 10px 16px;background:var(--soft);border-radius:12px;font-size:15px}
@@ -406,6 +414,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
 </style>
 </head>
 <body data-view="home" data-mode="ex">
+<div class="gcnote" id="gcNote" role="region" aria-label="使用統計公告" hidden><p><b>公告：</b>從 2026 年 12 月 23 日起，本網站用 GoatCounter 記錄匿名的使用次數，例如走到第幾步、選了哪個市場。不用 cookie，也不記錄你的商品資料。<a href="privacy.html#stats">隱私權政策和拒絕方式</a></p><button type="button" id="gcOk">知道了</button></div>
 <div class="home" id="home">
 <div class="hnav" role="banner">
   <a class="brand" href="#top" id="hTop"><img src="assets/logo.png" width="59" height="34" alt=""><span>CrossGreen</span></a>
@@ -746,8 +755,37 @@ const ALL=['TW','JP','KR','CN','SG','EU','US'];
 const EXC=Object.entries(CTY).filter(([k])=>k!=='TW');
 const TWM=()=>S.cty==='TW';
 const mkts=()=>TWM()?['TW']:EXC.map(([k])=>k);
+/* ---------- 使用統計（GoatCounter，後台：https://crossgreen.goatcounter.com） ----------
+   只在公開網站上送出；只送頁面路徑和固定的事件名稱（例如「走到第 3 步」「賣到國外：日本」），
+   不送商品名稱、價格或任何使用者輸入的文字。瀏覽器開啟「不要追蹤」或 GPC，
+   或在隱私權政策頁按了「不要把這個瀏覽器列入統計」（localStorage 的 skipgc）時，完全不送。 */
+const GC_HOST='crossgreen.github.io';
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const GC_ON=location.hostname===GC_HOST&&!navigator.webdriver&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'&&window.doNotTrack!=='1'&&lsGet('skipgc')!=='t';
+function gcSend(o){
+  if(!GC_ON)return;
+  const q=new URLSearchParams();
+  Object.entries({...o,s:screen.width,rnd:Math.random().toString(36).slice(2,7)}).forEach(([k,v])=>{if(v!==''&&v!=null)q.set(k,v)});
+  const u='https://crossgreen.goatcounter.com/count?'+q;
+  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))new Image().src=u}catch{}
+}
+const gcSeen=new Set();
+/* 記一個事件；once 為真時，同一次開網頁只記一次 */
+function gc(ev,once){if(once){if(gcSeen.has(ev))return;gcSeen.add(ev)}gcSend({p:ev,t:ev,e:'true'})}
+/* 在工具畫面時，記下走到第幾步、選的市場和商品類別 */
+function gcStep(){
+  if(document.body.dataset.view!=='tool')return;
+  gc(`走到第 ${S.step} 步`,1);
+  gc(TWM()?'在台灣賣':`賣到國外：${CTY[S.cty]||'其他'}`,1);
+  list().forEach(p=>gc(`商品類別：${CATS.includes(p.cat)?p.cat:'其他'}`,1));
+}
+gcSend({p:location.pathname.replace(/index\.html$/,''),t:document.title,r:document.referrer,q:location.search});
+if(GC_ON&&lsGet('cg-gcnote')!=='1'){
+  $('gcNote').hidden=false;
+  $('gcOk').addEventListener('click',()=>{$('gcNote').hidden=true;try{localStorage.setItem('cg-gcnote','1')}catch{}});
+}
 function syncMode(){document.body.dataset.mode=TWM()?'tw':'ex';if(!TWM())S.exc=S.cty;document.querySelectorAll('[data-mset]').forEach(b=>{const on=b.dataset.mset===document.body.dataset.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function setCty(c){S.cty=c;S.ccm=null;S.label=null;S.ltype='all';syncMode();renderSteps();render(true);try{renderDemo()}catch{}renderClaim();save()}
+function setCty(c){S.cty=c;S.ccm=null;S.label=null;S.ltype='all';syncMode();renderSteps();render(true);try{renderDemo()}catch{}renderClaim();save();gcStep()}
 const LANG={TW:'繁體中文',JP:'日文',KR:'韓文',CN:'簡體中文',SG:'英文',EU:'英文',US:'英文'};
 const MKT={TW:['Traditional Chinese (Taiwan)','momo / Shopee Taiwan / PChome','Taiwan'],JP:['Japanese','Amazon.co.jp / Rakuten','Japan'],KR:['Korean','Coupang / Naver Smart Store','South Korea'],CN:['Simplified Chinese','Tmall Global / JD Worldwide','mainland China'],SG:['English','Shopee / Lazada Singapore','Singapore'],EU:['English','Amazon EU','the European Union'],US:['English','Amazon.com','the United States']};
 /* 類別預設值：使用者沒填的欄位用這些 */
@@ -934,6 +972,7 @@ function go(k){
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
   renderSteps();render(true);save();
   window.scrollTo({top:0});
+  gcStep();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
@@ -1547,7 +1586,7 @@ ${who}
 ${co}`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){S.ltype=t.dataset.lt;S.label=null;renderS3();save()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save();$('labBack').scrollIntoView({block:'start'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save();$('labBack').scrollIntoView({block:'start'});const l=LABELS.find(x=>x.id===b.dataset.lab);if(l)gc('看標章：'+l.name,1)}});
 $('labUp').addEventListener('click',()=>$('labTop').scrollIntoView({block:'start'}));
 
 /* ---------- step 4 ---------- */
@@ -2096,8 +2135,8 @@ async function exportPdf(msgEl){
   }catch(e){msgEl.textContent='報告產生失敗，請再試一次。'}
   finally{box.remove();btn.disabled=false}
 }
-$('pdfBtn').addEventListener('click',()=>exportPdf($('expMsg')));
-$('xlsBtn').addEventListener('click',()=>exportXlsx($('expMsg')));
+$('pdfBtn').addEventListener('click',()=>{gc('匯出 PDF');exportPdf($('expMsg'))});
+$('xlsBtn').addEventListener('click',()=>{gc('匯出 Excel');exportXlsx($('expMsg'))});
 $('xlsBtn1').addEventListener('click',()=>exportXlsx({set textContent(v){toast(v,3000)}}));
 $('repClose').addEventListener('click',()=>$('repDlg').close());
 
@@ -2342,7 +2381,7 @@ function renderClaim(from){
 const CCD='100% 天然無毒的環保杯套，使用回收材質，可自然分解。零碳製程，通過國際認證，愛地球的永續首選！';
 let ccT=0;
 CCB.forEach(b=>{
-  b.querySelector('textarea').addEventListener('input',e=>{S.cct=e.target.value;clearTimeout(ccT);ccT=setTimeout(()=>{renderClaim(e.target);save()},250)});
+  b.querySelector('textarea').addEventListener('input',e=>{S.cct=e.target.value;clearTimeout(ccT);ccT=setTimeout(()=>{renderClaim(e.target);save();if((S.cct||'').trim())gc('環保文案檢查',1)},250)});
   b.addEventListener('click',e=>{
     const q=s=>e.target.closest(s);let x;
     if(x=q('[data-ccm]')){S.ccm=x.dataset.ccm;renderClaim();save()}
@@ -2352,7 +2391,7 @@ CCB.forEach(b=>{
     else if(x=q('[data-cca]')){const a=x.dataset.cca;
       if(a==='fill'&&!claimFill())return toast('上面還沒有文案，先寫好或直接貼在這裡',2600);
       if(a==='demo')S.cct=CCD;if(a==='clear'){S.cct='';b.querySelector('textarea').focus()}
-      renderClaim();save()}
+      renderClaim();save();if(a!=='clear'&&(S.cct||'').trim())gc('環保文案檢查',1)}
   })});
 /* 把第 4 步的標題和賣點帶進來；都沒寫就用商品特色 */
 function claimFill(){const p=curP(),r=p&&P(p.id),k=r?.copy?.[S.cty],t=[k?.t,k?.b].filter(Boolean).join('\n')||r?.feat||'';if(!t.trim())return false;S.cct=t;S.ccm=S.cty;return true}
@@ -2390,6 +2429,7 @@ function setView(v,push){
   if(push){try{history.pushState({cg:v},'')}catch{}}
   window.scrollTo({top:0});
   if(v==='home'){renderResume();$('hCty').value=S.exc||'JP'}
+  setTimeout(gcStep);/* 等呼叫的地方接著 go() 換好步驟再記 */
 }
 let wantSel=null,homeStep=1;/* homeStep：首頁表單送出後要去第幾步 */
 $('plist').addEventListener('input',()=>{if(wantSel&&list().some(x=>x.id===wantSel)){S.sel=wantSel;wantSel=null;save()}});

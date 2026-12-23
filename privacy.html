@@ -17,6 +17,7 @@ h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:26px 0 6px;color:var(-
 table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 a{color:var(--g)}
 .ph{background:light-dark(#fff3d6,#3a2d12);padding:0 4px;border-radius:4px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--g);background:var(--card);color:var(--g);cursor:pointer}
 </style>
 </head>
 <body>
@@ -24,7 +25,7 @@ a{color:var(--g)}
 <a href="index.html">← 回到 CrossGreen BI</a>
 <div class="card">
 <h1>隱私權政策</h1>
-<p class="mute">營運者：CrossGreen BI 團隊　聯絡信箱：<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>　生效日期：2026 年 12 月 22 日</p>
+<p class="mute">營運者：CrossGreen BI 團隊　聯絡信箱：<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>　生效日期：2026 年 12 月 23 日</p>
 <p>CrossGreen BI（以下稱「本服務」）是協助台灣品牌試算跨境出口毛利、合規與認證的工具。本政策說明我們會取得哪些資料、怎麼使用、存在哪裡，以及你可以怎麼刪除。</p>
 <p>為了讓你清楚知道現在和未來的差別，下面每一段都會標示：</p>
 <p><span class="tag">目前</span>現在的版本就是這樣運作。<br><span class="tag future">開放帳號後</span>之後推出 Email 註冊登入時才會適用，推出前我們會再更新本政策並通知你。</p>
@@ -35,7 +36,7 @@ a{color:var(--g)}
 <tr><td>你輸入的商品資料</td><td><span class="tag">目前</span>商品名稱、類別、售價、生產成本、月銷量、成分、材質等。這些是你自己填的，屬於營業資訊，可能具商業機密性。</td></tr>
 <tr><td>操作設定</td><td><span class="tag">目前</span>你選的步驟、目標國家、勾選的待辦事項、匯率等。</td></tr>
 <tr><td>Email 與登入資訊</td><td><span class="tag future">開放帳號後</span>註冊用的 Email。密碼由 Google Firebase Authentication 處理，我們看不到你的密碼。</td></tr>
-<tr><td>使用統計</td><td><span class="tag">目前</span>不收集。<br><span class="tag future">開放帳號後</span>如果加入 Google Analytics 等統計工具，只用來了解哪個步驟最多人離開，加入前會更新本政策並提供拒絕的方式。</td></tr>
+<tr><td>使用統計</td><td><span class="tag">目前</span>在公開網站（crossgreen.github.io）上，用 GoatCounter 記錄匿名的使用次數：有多少人打開網站、從哪個網站連過來，以及用了哪些功能，例如走到第幾步、選了哪個市場和商品類別、看了哪個標章、匯出 PDF 或 Excel、用了環保文案檢查。<b>不記錄</b>商品名稱、價格、成本或你輸入的任何文字，也不使用 cookie。在 Claude 裡開啟，或下載 index.html 在自己的電腦開啟時，都不會記錄。不想被記錄的話，請看<a href="#stats">「六、你的權利」</a>。</td></tr>
 </table>
 <p>我們不會要求你提供身分證字號、銀行帳號或信用卡資料。</p>
 
@@ -46,6 +47,7 @@ a{color:var(--g)}
 <li>登入 Claude 開啟公開網頁時，商品資料除了存在瀏覽器，也會<b>存到你自己的 Claude 帳號底下</b>，方便你換裝置繼續使用。每個人的資料分開存放，其他訪客和頁面擁有者都看不到。這部分的儲存由 Anthropic 處理，並適用 Anthropic 的隱私權政策。</li>
 <li>不想存到帳號的話，可以下載 <code>index.html</code> 用瀏覽器開啟，資料就只會存在你的裝置。</li>
 <li>Excel 與 PDF 報告是在你的瀏覽器裡產生的，不會經過我們的伺服器。</li>
+<li>在公開網站上，匿名的使用統計會送到 GoatCounter（見「四、第三方服務」），不包含你的商品資料。</li>
 </ul>
 <h3><span class="tag future">開放帳號後</span></h3>
 <ul>
@@ -65,6 +67,7 @@ a{color:var(--g)}
 <table>
 <tr><th style="width:34%">服務</th><th>用途與會取得的資料</th></tr>
 <tr><td>Google Fonts、cdnjs</td><td><span class="tag">目前</span>載入字型與 Excel、PDF 程式庫。這些網站會看到你的 IP 位址和瀏覽器資訊，不會取得你的商品資料。</td></tr>
+<tr><td>GoatCounter</td><td><span class="tag">目前</span>公開網站的匿名使用統計。會收到上面「使用統計」列出的項目和螢幕寬度，以及瀏覽器連線時一定會送出的 IP 位址和瀏覽器資訊。GoatCounter 用這些資訊算出大概的國家或地區、瀏覽器、作業系統和語言，只保存統計數字，<b>不保存 IP 位址</b>，也不使用 cookie。為了分辨是不是同一次造訪，會在記憶體裡暫存一組由 IP 位址和瀏覽器資訊產生的代碼，最多 8 小時。資料存放在 Hetzner 位於芬蘭和德國的伺服器。詳見 <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">GoatCounter 隱私權政策</a>。</td></tr>
 <tr><td>Anthropic（Claude）</td><td><span class="tag">目前</span>在 Claude 平台開啟時的頁面託管、把商品資料存到你自己的帳號，以及你按下「用 AI 寫」時的文案產生。</td></tr>
 <tr><td>Google Firebase</td><td><span class="tag future">開放帳號後</span>帳號登入、資料儲存與網站託管。</td></tr>
 </table>
@@ -74,10 +77,14 @@ a{color:var(--g)}
 <ul>
 <li><span class="tag">目前</span>按第 1 步的「清空全部」或清除瀏覽器資料，就會刪除存在你裝置上的資料。登入 Claude 使用時，按「清空全部」或刪除商品，也會刪除存在你帳號底下的那份資料；只清除瀏覽器資料不會刪除帳號裡的資料。</li>
 <li><span class="tag future">開放帳號後</span>帳號存在期間保存你的資料。你可以隨時在帳號設定中刪除帳號，或寫信到<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>要求刪除；我們會在 30 天內刪除帳號與所有商品資料，備份會在 90 天內一併清除。</li>
+<li><span class="tag">目前</span>使用統計是匿名的統計數字，沒辦法對應到個人，所以也沒辦法依個人查詢或刪除。</li>
 </ul>
 
 <h2>六、你的權利</h2>
 <p>依《個人資料保護法》第 3 條，你可以向我們請求查詢、閱覽、取得副本、補充或更正、停止蒐集處理利用，以及刪除你的個人資料。請寫信到<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>，我們會在 15 天內回覆，必要時得延長 15 天並通知你。</p>
+<h3 id="stats">不想被列入使用統計</h3>
+<p>瀏覽器開啟「不要追蹤」（Do Not Track）或「全球隱私控制」（Global Privacy Control）時，本網站不會送出使用統計。你也可以按下面的按鈕，讓這個瀏覽器不列入統計；這個設定存在你的瀏覽器裡，清除瀏覽器資料、換瀏覽器或換裝置後要再按一次。</p>
+<p><button type="button" id="gcOpt" hidden></button> <span id="gcState" role="status"></span></p>
 
 <h2>七、資料安全</h2>
 <p>網站全程使用 HTTPS 加密傳輸。<span class="tag future">開放帳號後</span>資料庫會設定存取規則，只有登入的本人能讀寫自己的資料。不過網路傳輸無法保證百分之百安全，請不要在商品欄位填入身分證字號、帳號密碼等敏感資料。</p>
@@ -87,11 +94,29 @@ a{color:var(--g)}
 
 <h2>九、政策更新</h2>
 <p>本政策更新時會修改上方的生效日期；有重大變更（例如開放帳號、加入使用統計）時，會在網站上明顯公告<span class="tag future">開放帳號後</span>並以 Email 通知。</p>
+<p>更新紀錄：2026 年 12 月 23 日，加入匿名的使用統計（GoatCounter），並在網站上公告。</p>
 
 <h2>十、聯絡我們</h2>
 <p>CrossGreen BI 團隊　<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a></p>
 </div>
 <p class="mute" style="margin-top:16px">另見：<a href="disclaimer.html">免責聲明</a></p>
 </main>
+<script>
+/* 使用統計的拒絕開關：和工具共用同一個設定（localStorage 的 skipgc） */
+(()=>{
+  const b=document.getElementById('gcOpt'),s=document.getElementById('gcState');
+  const dnt=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
+  const off=()=>{try{return localStorage.getItem('skipgc')==='t'}catch{return null}};
+  function show(){
+    const o=off();
+    if(dnt){s.textContent='你的瀏覽器已經開啟「不要追蹤」或「全球隱私控制」，本網站不會記錄這個瀏覽器的使用。';return}
+    if(o===null){s.textContent='這個瀏覽器不能儲存設定，請改用瀏覽器的「不要追蹤」設定。';return}
+    b.hidden=false;b.textContent=o?'恢復列入統計':'不要把這個瀏覽器列入統計';
+    s.textContent=o?'目前：這個瀏覽器不列入統計。':'目前：這個瀏覽器會列入統計。';
+  }
+  b.addEventListener('click',()=>{try{off()?localStorage.removeItem('skipgc'):localStorage.setItem('skipgc','t')}catch{}show()});
+  show();
+})();
+</script>
 </body>
 </html>
