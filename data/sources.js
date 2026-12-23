@@ -2128,7 +2128,7 @@ window.CG_SOURCES={
    "source": "https://evolveamz.com/climate-pledge-friendly-certification-guide/",
    "verified": "2026-12-22",
    "by": "Evolve（Amazon 顧問公司）：Climate Pledge Friendly 說明",
-   "note": "第三方整理；認證費依選的標章而定，區間是估算"
+   "note": "第三方整理；認證費依選的標章而定"
   },
   {
    "type": "labelfee",
@@ -2155,7 +2155,7 @@ window.CG_SOURCES={
    "source": "https://www.fsc-deutschland.de/wp-content/uploads/FSC-POL-20-005-V3-6-EN-AAF-Policy.pdf",
    "verified": "2026-12-22",
    "by": "FSC：年度管理費政策 V3-6（2026 年 1 月生效）",
-   "note": "只查證 FSC 年費；稽核費是估算"
+   "note": "只查證 FSC 年費；稽核費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2164,7 +2164,7 @@ window.CG_SOURCES={
    "source": "https://eur-lex.europa.eu/eli/reg/2013/782/oj/eng",
    "verified": "2026-12-22",
    "by": "歐盟公報：782/2013（EU Ecolabel 收費）",
-   "note": "這是官方規費；檢測、查核和顧問費是估算"
+   "note": "這是官方規費；檢測、查核和顧問費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2173,7 +2173,7 @@ window.CG_SOURCES={
    "source": "https://ecomark.jp/pdf/2025/IF250401fee.pdf",
    "verified": "2026-12-22",
    "by": "日本環境協會：2025 年 10 月起的收費公告",
-   "note": "只查證官方規費；總費用區間含檢測，仍是估算"
+   "note": "只查證官方規費"
   },
   {
    "type": "labelfee",
@@ -2191,7 +2191,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "已查 Carbon Trust 官網與公開資料，沒有公開價格，需要詢價"
+   "note": "Carbon Trust 沒有公開價格（2026 年 11 月和 12 月的兩份比較文章也寫查不到），需要詢價"
   },
   {
    "type": "labelfee",
@@ -2200,7 +2200,7 @@ window.CG_SOURCES={
    "source": "https://icea.bio/wp-content/uploads/documenti/M6.04.09-LIST-OF-FEES-COSMOS-Ed.02-Rev.00-09.06.2022.pdf",
    "verified": "2026-12-22",
    "by": "ICEA（驗證機構）：COSMOS 收費表",
-   "note": "只查證年費；稽核費是估算"
+   "note": "只查證年費；稽核費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2209,7 +2209,7 @@ window.CG_SOURCES={
    "source": "https://www.leapingbunny.org/Web/Web/content/company-faq.aspx",
    "verified": "2026-12-21",
    "by": "Leaping Bunny：企業常見問題",
-   "note": "總費用區間仍是估算"
+   "note": ""
   },
   {
    "type": "labelfee",
@@ -2218,7 +2218,7 @@ window.CG_SOURCES={
    "source": "https://www.rainforest-alliance.org/business/certification/how-much-does-rainforest-alliance-certification-cost/",
    "verified": "2026-12-21",
    "by": "雨林聯盟：認證費用說明；CERES：永續標準價目表",
-   "note": "只查證計費方式和每日費率；總費用區間是估算"
+   "note": "只查證計費方式和每日費率"
   },
   {
    "type": "labelfee",
@@ -2227,7 +2227,7 @@ window.CG_SOURCES={
    "source": "https://nourin.iijan.or.jp/hubfs/nourin/info/certification-fees.pdf",
    "verified": "2026-12-22",
    "by": "長野縣農林研究財團：認證手續費（2025 年 4 月起）",
-   "note": "這是日本國內收費；海外總費用是估算"
+   "note": "這是日本國內收費"
   },
   {
    "type": "labelfee",
@@ -2236,7 +2236,7 @@ window.CG_SOURCES={
    "source": "https://mepcec.com/rzfw/hjbz/ixhjbz/gkwj/2021/2899.shtml",
    "verified": "2026-12-22",
    "by": "中環聯合：環境標誌產品認證收費分項規定",
-   "note": "收費標準自 2013 年起適用；檢測費是估算"
+   "note": "收費標準自 2013 年起適用；檢測費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2245,7 +2245,7 @@ window.CG_SOURCES={
    "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1403/2-1-2-10/parsed/content.view.html",
    "verified": "2026-12-21",
    "by": "韓國法制處生活法令：環境標誌認證申請",
-   "note": "只查證申請規費；標章使用費未查到，總費用區間仍是估算"
+   "note": "只查證申請規費；標章使用費未查到"
   },
   {
    "type": "labelfee",
@@ -2254,7 +2254,7 @@ window.CG_SOURCES={
    "source": "https://sgls.sec.org.sg/fees-validity/",
    "verified": "2026-12-22",
    "by": "新加坡環境理事會：Green Label 收費",
-   "note": "檢測費是估算"
+   "note": "檢測費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2335,7 +2335,7 @@ window.CG_SOURCES={
    "source": "https://www.thida.org/halal/document/fees.html",
    "verified": "2026-12-22",
    "by": "台灣清真產業品質保證推廣協會：驗證費用（2020 年 4 月）",
-   "note": "其他清真機構收費可能不同；多類商品的上限是估算"
+   "note": "其他清真機構收費可能不同"
   },
   {
    "type": "labelfee",
@@ -2371,7 +2371,7 @@ window.CG_SOURCES={
    "source": "https://taft.moa.gov.tw/dl-1816-5bf1678a16064e17b91ede10d19e7f08.html",
    "verified": "2026-12-22",
    "by": "農業部網站：有機農產品驗證收費上限表",
-   "note": "區間上限是估算；文件沒有標示日期"
+   "note": "文件沒有標示日期"
   },
   {
    "type": "labelfee",
@@ -2389,7 +2389,7 @@ window.CG_SOURCES={
    "source": "https://www.ceres-cert.de/docs/transfer/3-3-0_EN.pdf",
    "verified": "2026-12-21",
    "by": "CERES（驗證機構）：有機驗證價目表（2026 年 9 月起）",
-   "note": "只查證每日費率；總費用區間是估算"
+   "note": "只查證每日費率"
   },
   {
    "type": "labelfee",
@@ -2398,7 +2398,7 @@ window.CG_SOURCES={
    "source": "https://www.ofcc.org.cn/file/File/1426589646.pdf",
    "verified": "2026-12-22",
    "by": "中綠華夏有機產品認證中心：收費管理細則",
-   "note": "文件沒有標示日期；總費用區間是估算"
+   "note": "文件沒有標示日期"
   },
   {
    "type": "labelfee",
@@ -2467,10 +2467,10 @@ window.CG_SOURCES={
    "type": "labelfee",
    "id": "krhaccp",
    "name": "韓國 HACCP 認證（식약처）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "韓國政府網站無法開啟，沒有查到規費金額"
+   "source": "https://www.gov.kr/mw/AA020InfoCappView.do?HighCtgCD=A06003&CappBizCD=14700000014",
+   "verified": "2026-12-08",
+   "by": "韓國政府 24：HACCP 認證申請",
+   "note": "每個食品類型 200,000 韓元；廠房改善與輔導費另計"
   },
   {
    "type": "labelfee",
@@ -2479,7 +2479,7 @@ window.CG_SOURCES={
    "source": "https://medivibe.co.kr/insights/individually-recognized-ingredient-approval-process",
    "verified": "2026-12-22",
    "by": "Medivibe：個別認定型原料費用（引用韓國政府 24）",
-   "note": "第三方整理；試驗費是估算"
+   "note": "第三方整理；試驗費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2497,7 +2497,7 @@ window.CG_SOURCES={
    "source": "https://zwfw.samr.gov.cn/scjg/wyb/sp/2024072302581168998/",
    "verified": "2026-12-22",
    "by": "中國國家市場監督管理總局：保健食品註冊",
-   "note": "只查證註冊不收費；試驗費是估算"
+   "note": "只查證註冊不收費；試驗費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2506,7 +2506,7 @@ window.CG_SOURCES={
    "source": "https://isomer-user-content.by.gov.sg/484/96b062e5-1163-4e7e-a0f0-ddff15a01631/hcs-faq_companies_may-2023_(final).pdf",
    "verified": "2026-12-22",
    "by": "新加坡保健促進局：HCS 業者問答（2023 年 5 月）",
-   "note": "檢驗費是估算"
+   "note": "檢驗費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2515,7 +2515,7 @@ window.CG_SOURCES={
    "source": "https://www.nongmoproject.org/verification-faq/",
    "verified": "2026-12-21",
    "by": "Non-GMO Project：驗證常見問題",
-   "note": "只查證每項產品費用；審查機構費用是估算"
+   "note": "只查證每項產品費用；審查機構費用另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2524,7 +2524,7 @@ window.CG_SOURCES={
    "source": "https://www.santepubliquefrance.fr/en/nutrition-and-physical-activity/nutri-score",
    "verified": "2026-12-22",
    "by": "法國公共衛生署：Nutri-Score",
-   "note": "檢驗費是估算"
+   "note": "檢驗費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2542,7 +2542,7 @@ window.CG_SOURCES={
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0100022",
    "verified": "2026-11-18",
    "by": "全國法規資料庫：正字標記規費收費準則",
-   "note": "只查證官方規費；查核與檢驗費是估算"
+   "note": "只查證官方規費；查核與檢驗費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2551,7 +2551,7 @@ window.CG_SOURCES={
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0010014",
    "verified": "2026-12-14",
    "by": "全國法規資料庫：環境部環境保護產品證書規費收費標準",
-   "note": "只查證證書費；驗證與檢測費是估算"
+   "note": "只查證證書費；驗證與檢測費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2560,7 +2560,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "官方要點沒有列出費用；2025 年 3 月的新辦法也沒有提到減量標籤，申請前請先向環境部確認"
+   "note": "環境部的管理要點和管理辦法都沒有列出費用"
   },
   {
    "type": "labelfee",
@@ -2569,7 +2569,7 @@ window.CG_SOURCES={
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030123",
    "verified": "2026-12-22",
    "by": "全國法規資料庫：綠色工廠標章收費標準",
-   "note": "只查證官方規費；輔導與改善費是估算"
+   "note": "只查證官方規費；輔導與改善費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2578,7 +2578,7 @@ window.CG_SOURCES={
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110106",
    "verified": "2026-12-22",
    "by": "全國法規資料庫：省水標章使用許可規費收費標準",
-   "note": "只查證官方規費；測試費是估算"
+   "note": "只查證官方規費；測試費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2587,7 +2587,7 @@ window.CG_SOURCES={
    "source": "https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=variety&id=54945",
    "verified": "2026-10-14",
    "by": "農業知識入口網：國產農產品申請 QR code",
-   "note": "標籤印製費是估算"
+   "note": "標籤印製費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2605,7 +2605,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "養蜂協會依核發張數收費，但沒有公開單價"
+   "note": "養蜂協會依核發張數收標章費，要點沒有寫單價，另有履約保證金"
   },
   {
    "type": "labelfee",
@@ -2614,7 +2614,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "申請網站無法開啟，沒有查到是否收費"
+   "note": "中央畜產會的公開說明沒有寫費用"
   },
   {
    "type": "labelfee",
@@ -2623,7 +2623,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "農業部公開資料沒有寫標章單價"
+   "note": "鮮乳標章核發使用要點沒有寫費用"
   },
   {
    "type": "labelfee",
@@ -2677,7 +2677,7 @@ window.CG_SOURCES={
    "source": "https://sa-intl.org/resources/sa8000-certification-costs/",
    "verified": "2026-12-22",
    "by": "SAI：SA8000 認證費用",
-   "note": "只查證自評費和稽核日薪；總費用區間是估算"
+   "note": "只查證自評費和稽核日薪"
   },
   {
    "type": "labelfee",
@@ -2704,7 +2704,7 @@ window.CG_SOURCES={
    "source": "https://cms.c2ccertified.org/assets/pol_c2c-certified-fees_final_05225_effective-1-july-2025.pdf",
    "verified": "2026-12-22",
    "by": "Cradle to Cradle：收費表（2025 年 7 月起）",
-   "note": "只查證官方規費；評估與檢測費是估算"
+   "note": "只查證官方規費；評估與檢測費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2713,7 +2713,7 @@ window.CG_SOURCES={
    "source": "https://rspo.org/as-an-organisation/membership/membership-categories/supply-chain-associates/",
    "verified": "2026-12-22",
    "by": "RSPO：供應鏈會員",
-   "note": "只查證會員費；稽核費是估算"
+   "note": "只查證會員費；稽核費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2722,7 +2722,7 @@ window.CG_SOURCES={
    "source": "https://www.msc.org/for-business/use-the-blue-msc-label/apply",
    "verified": "2026-12-22",
    "by": "MSC：標章使用費",
-   "note": "只查證 MSC 標章費；稽核費是估算，ASC 未另外查證"
+   "note": "只查證 MSC 標章費；稽核費另計，要詢價，ASC 未另外查證"
   },
   {
    "type": "labelfee",
@@ -2731,16 +2731,16 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "官方資料沒有寫評鑑費用"
+   "note": "公開的評鑑報導和簡章資料查不到費用"
   },
   {
    "type": "labelfee",
    "id": "gi",
    "name": "產地證明標章（地理標示）",
-   "source": "",
-   "verified": null,
-   "by": "",
-   "note": "各產地自訂收費，查到的規範沒有列金額"
+   "source": "https://ianthro.ioe.sinica.edu.tw/wp-content/uploads/2021/01/TJA17-2-3.pdf",
+   "verified": "2026-12-16",
+   "by": "臺灣人類學刊論文引用池上米標章使用規約（2015 年）",
+   "note": "只有池上米的例子，其他產地收費自訂"
   },
   {
    "type": "labelfee",
@@ -2749,7 +2749,7 @@ window.CG_SOURCES={
    "source": "https://akckosher.org/faqs-2/",
    "verified": "2026-12-22",
    "by": "AKC Kosher：常見問題",
-   "note": "只查證最低年費；區間上限是估算"
+   "note": "只查證最低年費"
   },
   {
    "type": "labelfee",
@@ -2758,7 +2758,7 @@ window.CG_SOURCES={
    "source": "https://www.mohw.gov.tw/cp-3162-27546-1.html",
    "verified": "2026-12-22",
    "by": "衛生福利部：素食五種標示",
-   "note": "來源是 2009 年公告；印刷費是估算"
+   "note": "來源是 2009 年公告；印刷費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2785,7 +2785,7 @@ window.CG_SOURCES={
    "source": "https://www.cgprdi.org.tw/Page?itemid=125&mid=1257",
    "verified": "2026-12-22",
    "by": "中華穀類食品工業技術研究所：TQF 驗證收費",
-   "note": "其他驗證機構收費可能不同；總費用區間是估算"
+   "note": "其他驗證機構收費可能不同"
   },
   {
    "type": "labelfee",
@@ -2794,7 +2794,7 @@ window.CG_SOURCES={
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040127",
    "verified": "2026-12-15",
    "by": "全國法規資料庫：健康食品查驗登記審查費證書費收費標準",
-   "note": "只查證官方規費；試驗費是估算"
+   "note": "只查證官方規費；試驗費另計，要詢價"
   },
   {
    "type": "labelfee",
@@ -2803,7 +2803,7 @@ window.CG_SOURCES={
    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0130029",
    "verified": "2026-12-22",
    "by": "全國法規資料庫：節能標章規費收費標準",
-   "note": "只查證官方規費；測試費是估算"
+   "note": "只查證官方規費；測試費另計，要詢價"
   },
   {
    "type": "subsidy",
@@ -2875,7 +2875,7 @@ window.CG_SOURCES={
    "source": "https://howdy-creative.co/creative-market-budget/",
    "verified": "2026-12-22",
    "by": "業者整理的文創市集行情（2025 年 7 月）",
-   "note": "文創市集場地租金約每天 500–5,000 元，程式先用 1,500 元；一天賣幾件和顧攤時數沒有公開統計，是估算。"
+   "note": "場地租金每天 500–5,000 元，顧攤 8–10 小時；一天賣幾件沒有公開統計，由你自己填"
   },
   {
    "type": "channel",
@@ -3128,6 +3128,258 @@ window.CG_SOURCES={
    "verified": "2026-12-20",
    "by": "美國農業部 AMS",
    "note": ""
+  },
+  {
+   "type": "ship",
+   "id": "epac",
+   "name": "國際 e 小包資費",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=1521427719836",
+   "verified": "2026-12-23",
+   "by": "中華郵政：國際 e 小包資費表（2026-04-01 起）",
+   "note": "亞洲首 100 公克 100 元、每續 100 公克 20 元；歐洲 160／25；美國 200／40"
+  },
+  {
+   "type": "ship",
+   "id": "ems",
+   "name": "國際快捷（EMS）商品資費與天數",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010207",
+   "verified": "2026-12-22",
+   "by": "中華郵政：國際快捷資費表（2021-03-08 起）、寄達天數表、美國資費表",
+   "note": "日本、韓國用「亞洲其他國家」的價格；不含緊急附加費"
+  },
+  {
+   "type": "ship",
+   "id": "airp",
+   "name": "國際航空包裹資費",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index_list_all.jsp?ID=2030205",
+   "verified": "2026-12-22",
+   "by": "中華郵政：國際航空包裹常用資費表（2021-03-08 起）",
+   "note": "不含緊急附加費"
+  },
+  {
+   "type": "ship",
+   "id": "seap",
+   "name": "國際水陸包裹資費",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index_list_all.jsp?ID=2030207",
+   "verified": "2026-12-23",
+   "by": "中華郵政：國際水陸包裹常用資費表（2021-03-08 起）",
+   "note": "只列日本、新加坡、美國；不含緊急附加費"
+  },
+  {
+   "type": "ship",
+   "id": "cn-epac",
+   "name": "兩岸郵政 e 小包資費",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=1404380075391",
+   "verified": "2026-12-22",
+   "by": "中華郵政：兩岸郵政 e 小包資費表",
+   "note": "用第 1 區價格"
+  },
+  {
+   "type": "ship",
+   "id": "cn-ems",
+   "name": "兩岸郵政快捷資費",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2010404",
+   "verified": "2026-12-23",
+   "by": "中華郵政：兩岸郵政速遞資費表（2016-11-24 起）",
+   "note": "用第 2 區空運價格；海運暫停收寄"
+  },
+  {
+   "type": "ship",
+   "id": "post-dom",
+   "name": "郵局國內包裹資費",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=2030103",
+   "verified": "2026-12-22",
+   "by": "中華郵政：國內包裹資費表",
+   "note": "用不同縣市互寄的宅配價"
+  },
+  {
+   "type": "ship",
+   "id": "tcat",
+   "name": "黑貓宅急便常溫運費",
+   "source": "https://shipmeow.com.tw/service/tcat-room/",
+   "verified": "2026-12-19",
+   "by": "第三方整理的黑貓宅急便運費",
+   "note": "本島互寄的一般價，簽約價另談"
+  },
+  {
+   "type": "ship",
+   "id": "c711",
+   "name": "7-11 交貨便運費",
+   "source": "https://www.money101.com.tw/blog/7-11-店到店寄貨教學-尺寸多大運費多少錢",
+   "verified": "2026-12-23",
+   "by": "第三方整理，引用 7-ELEVEN 交貨便（2026-10-30）",
+   "note": "依申報價值分五級，60–100 元"
+  },
+  {
+   "type": "ship",
+   "id": "us-duty",
+   "name": "寄美國郵件預付關稅",
+   "source": "https://www.cna.com.tw/news/ahel/202605250170.aspx",
+   "verified": "2026-12-22",
+   "by": "中央社：2026-06-01 起寄美國郵件由寄件人預付關稅",
+   "note": "代辦報關費的金額報導沒有寫"
+  },
+  {
+   "type": "fx",
+   "id": "gc331",
+   "name": "海關報關匯率",
+   "source": "https://tradepiloter.com/exchange-rates",
+   "verified": "2026-12-23",
+   "by": "第三方轉載海關每旬匯率（GC331）",
+   "note": "適用 2026-12-21 到 12-31，每旬更新；海關原始頁面無法自動開啟"
+  },
+  {
+   "type": "tax",
+   "id": "wto",
+   "name": "用售價當課稅價格",
+   "source": "https://www.wto.org/english/docs_e/legal_e/20-val_01_e.htm",
+   "verified": "2026-12-23",
+   "by": "WTO 估價協定第 1 條：以交易價格為準",
+   "note": "有些國家會把運費也算進課稅價格，實際以海關核定為準"
+  },
+  {
+   "type": "tax",
+   "id": "jp-ct",
+   "name": "日本消費稅 10%、食品 8%",
+   "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm",
+   "verified": "2026-12-22",
+   "by": "日本國稅廳：消費稅輕減稅率說明",
+   "note": "食品（酒類除外）8%；政府預告 2027 年 4 月起食品稅率會調整"
+  },
+  {
+   "type": "tax",
+   "id": "jp-min",
+   "name": "日本 1 萬日圓以下免稅",
+   "source": "https://www.customs.go.jp/tetsuzuki/c-answer/imtsukan/1006_jr.htm",
+   "verified": "2026-12-23",
+   "by": "日本海關：課稅價格 1 萬日圓以下的免稅說明",
+   "note": "針織衣物、皮革包袋和鞋類等不適用"
+  },
+  {
+   "type": "tax",
+   "id": "kr-vat",
+   "name": "韓國附加價值稅 10%",
+   "source": "https://www.customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do?mi=2853",
+   "verified": "2026-12-23",
+   "by": "韓國關稅廳：海外直購稅額計算",
+   "note": ""
+  },
+  {
+   "type": "tax",
+   "id": "kr-min",
+   "name": "韓國 150 美元以下自用品免稅",
+   "source": "https://www.customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do?mi=2853",
+   "verified": "2026-12-23",
+   "by": "韓國關稅廳：海外直購稅額計算",
+   "note": "超過時整筆課稅"
+  },
+  {
+   "type": "tax",
+   "id": "cn-vat",
+   "name": "中國進口增值稅 13%、農產品 9%",
+   "source": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html",
+   "verified": "2026-12-22",
+   "by": "中國增值稅法第 10 條（2026-01-01 施行）",
+   "note": "跨境電商零售進口按 70% 徵收；消費稅沒有算進去"
+  },
+  {
+   "type": "tax",
+   "id": "eu-vat",
+   "name": "德國增值稅 19%、食品 7%",
+   "source": "https://www.gtai.de/en/invest/investment-guide/value-added-tax-561538",
+   "verified": "2026-10-22",
+   "by": "德國貿易投資署 GTAI：增值稅",
+   "note": "歐盟各國稅率不同，這裡用 Amazon.de 所在的德國；飲料等例外請再確認"
+  },
+  {
+   "type": "co2",
+   "id": "air",
+   "name": "空運碳排係數與機場距離",
+   "source": "https://carbonprice.co.uk/ghg-conversion-factors",
+   "verified": "2026-12-23",
+   "by": "第三方轉載英國政府 2026 年溫室氣體係數；機場座標取自 OurAirports 開放資料",
+   "note": "長程航空貨運含輻射強迫，每公噸公里 0.89939 kg CO₂e"
+  },
+  {
+   "type": "pack",
+   "id": "wash",
+   "name": "洗標單價",
+   "source": "https://www.print1689.com.tw/information.asp?id=116",
+   "verified": "2026-12-23",
+   "by": "印刷廠公開報價",
+   "note": "單色單面 500 片 3,000 元，折合每片 6 元"
+  },
+  {
+   "type": "pack",
+   "id": "sticker",
+   "name": "貼紙單價",
+   "source": "https://stick.regis.com.tw/stick_price.asp",
+   "verified": "2026-12-23",
+   "by": "印刷廠公開價目表",
+   "note": "5×5 公分銅版亮膜 500 張 570 元"
+  },
+  {
+   "type": "pack",
+   "id": "box",
+   "name": "牛皮飛機盒單價",
+   "source": "https://www.bagbag.com.tw/product-detail-3277598.html",
+   "verified": "2026-12-23",
+   "by": "包材行公開售價",
+   "note": "12.5×12.5×4 公分，每包 10 個 140 元"
+  },
+  {
+   "type": "pack",
+   "id": "carton",
+   "name": "出貨紙箱單價",
+   "source": "https://www.boxes.com.tw/item.html",
+   "verified": "2026-12-22",
+   "by": "包材行公開價目表",
+   "note": "3A1（A4 大小）1–99 個每個 29 元，500 個以上 23 元"
+  },
+  {
+   "type": "pack",
+   "id": "bubble",
+   "name": "氣泡袋單價",
+   "source": "https://www.boxes.com.tw/i_package.php",
+   "verified": "2026-12-23",
+   "by": "包材行公開價目表",
+   "note": "17×25 公分 2 元、25×35 公分 3 元、33×45 公分 5 元"
+  },
+  {
+   "type": "pack",
+   "id": "anti",
+   "name": "抗靜電氣泡袋單價",
+   "source": "https://www.boxes.com.tw/i_package.php",
+   "verified": "2026-12-23",
+   "by": "包材行公開價目表",
+   "note": "15×20 公分 4 元"
+  },
+  {
+   "type": "pack",
+   "id": "desic",
+   "name": "乾燥劑單價",
+   "source": "https://www.da-sing.com/products_detail/532",
+   "verified": "2026-12-23",
+   "by": "包材行公開售價",
+   "note": "10 公克 100 包 263 元"
+  },
+  {
+   "type": "pack",
+   "id": "opp",
+   "name": "OPP 自黏袋單價",
+   "source": "https://tw.bid.yahoo.com/item/100167067735",
+   "verified": "2026-10-24",
+   "by": "拍賣賣場公開售價",
+   "note": "100 個 60 元，尺寸請問賣家"
+  },
+  {
+   "type": "pack",
+   "id": "vac",
+   "name": "食品級真空袋單價",
+   "source": "https://www.da-sing.com/products_detail/20",
+   "verified": "2026-12-23",
+   "by": "包材行公開售價",
+   "note": "小尺寸 100 個 51–142 元，這裡用最低價"
   }
  ]
 };
