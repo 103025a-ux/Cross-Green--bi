@@ -124,6 +124,7 @@ dialog::backdrop{background:rgba(10,14,18,.55)}
 .erow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px 10px;padding:14px 16px 8px}
 .erow .full{grid-column:1/-1}
 .erow label{font-size:13px;font-weight:700;color:var(--mute);display:block}
+.erow .cgh{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-size:13px;line-height:1.5;color:var(--mute)}.erow .cgh b{display:block;font-size:15px;color:var(--ink)}.erow .cgh+.n3{align-items:end}
 .erow input,.erow select{margin-top:2px}
 .n3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .res{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:4px 16px 12px;font-size:15px}
@@ -526,7 +527,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
         <li>PDF 體檢報告：第一頁是一頁總結，後面是完整的計算、檢查和建議。</li>
         <li>Excel：商品毛利、<span data-only="tw">台灣法規檢查、認證建議、運費、定價、通路比較和待辦</span><span data-only="ex">各國法規檢查、認證建議、運費、定價和待辦</span>。</li>
         <li><span data-only="ex">英文</span>詢問信草稿，可以直接寄給認證機構。</li>
-        <li>在 Claude 頁面開啟時，可以用 AI 寫<span data-only="tw">中文</span><span data-only="ex">目標國家語言的</span>上架文案。</li>
+        <li>在 Claude 頁面開啟時，可以用 AI 寫<span data-only="tw">中文</span><span data-only="ex">目標國家語言的</span>上架文案；在其他地方開啟時，可以產生文案範本，或複製提示詞貼到 AI 使用。</li>
       </ul>
     </div>
   </section>
@@ -643,7 +644,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
   <div class="chips" id="ctyChips"></div></div>
   <div class="score" id="score"></div>
   <div id="checks"></div>
-  <p class="small mute" style="margin-top:14px">這是依商品類別和屬性做的初步篩檢，不是法律意見。法規會更新，出貨前請再查<span data-only="tw">主管機關</span><span data-only="ex">目標國家</span>的官方規定或問專業顧問。如果商品含電池、液體、會接觸食物，或文案有「天然／環保」字眼，請在第 1 步該商品的「更多費用」勾選，判斷會更準。</p>
+  <p class="small mute" style="margin-top:14px">這是依商品類別和屬性做的初步篩檢，不是法律意見。法規會更新，出貨前請再查<span data-only="tw">主管機關</span><span data-only="ex">目標國家</span>的官方規定或問專業顧問。如果商品含電池、液體、會接觸食物，或文案有「天然／環保」字眼，請在第 1 步該商品的「商品屬性」勾選，判斷會更準。</p>
   </div>
   <div class="nav2"><button data-go="1">← 回第 1 步</button><button class="pri" data-go="3">下一步：看能申請哪些認證 →</button></div>
 </section>
@@ -680,7 +681,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
     <div><label class="f" for="brandEn">品牌名稱（<span data-only="ex">外文，</span>可空白）</label><input id="brandEn" placeholder="例如：Formosa Craft"></div>
     <div><label class="f" for="feat">這個商品的特色（中文隨便寫，越具體越好）</label><input id="feat" placeholder="例如：竹纖維70%、吸水快乾、34×80cm、3條一組"></div>
   </div>
-  <div class="row" style="margin-top:12px"><button class="pri" id="aiBtn">用 AI 寫<span class="lang"></span>文案</button><button id="aiStop" hidden>停止</button><span class="small mute" id="aiMsg"></span></div>
+  <div class="row" style="margin-top:12px"><button class="pri" id="aiBtn">用 AI 寫<span class="lang"></span>文案</button><button id="aiStop" hidden>停止</button><button class="pri" id="cpTplBtn" hidden>產生<span class="lang"></span>文案範本</button><button id="promptBtn" hidden>複製 AI 提示詞</button><span class="small mute" id="aiMsg"></span></div>
   <div class="hd"><h3>商品標題（<span class="lang"></span>）</h3><button id="cpTitle">複製標題</button></div>
   <textarea class="out" id="outTitle" rows="2"></textarea>
   <div class="hd"><h3>商品賣點（<span class="lang"></span>）</h3><button id="cpBullets">複製賣點</button></div>
@@ -821,6 +822,8 @@ const bulk=q=>q>=2000?.75:q>=1000?.85:q>=300?1:1.3;
 const bulkTxt=q=>q>=2000?'月銷 2,000 件以上，批量價約 75 折':q>=1000?'月銷 1,000 件以上，批量價約 85 折':q>=300?'月銷 300 件以上，一般批量價':'月銷不到 300 件，小量叫貨約貴 3 成';
 const itemCost=(p,b,per)=>{const w=val(p,'w'),q=+p.qty||+p.qEst||0;return Math.round((b+per*w/100)*bulk(q)*10)/10};
 const consSum=p=>Math.round((CONS[p.cat]||CONS.其他).reduce((a,[n,b,per,d])=>a+(consOn(p,n,d)?itemCost(p,b,per):0),0));
+/* 第 1 步商品卡直接顯示的費用欄位，其他的放在「商品屬性」折疊區 */
+const CK=['pack','ship','fee','ad','ret','w'];
 const ADV=[['pack','包材耗材合計（元）'],['ship','運費（元，每件）'],['fee','平台抽成 %'],['ad','廣告費 %'],['ret','退貨率 %'],['w','重量（g）'],['co2','單件碳排（kg）']];
 /* 手作工時與批量：填了才會算進成本 */
 const WAGE=new Date().getFullYear()>=2027?205:196;/* 台灣最低時薪：2026 年 196 元、2027-01-01 起 205 元 */
@@ -1053,7 +1056,8 @@ const labPh=(k,d)=>({mins:'例如 40',wage:`最低時薪 ${WAGE}`,die:'沒有就
 /* 這個市場的售價、成本和銷量都不填時的估算值，用來當輸入框的提示 */
 const estOf=p=>E({...p,cogs:'',mk:{...p.mk,[S.cty]:{}}});
 function cardHtml(p,i){
-  const d=E(p),dz=estOf(p),v=V(p),cn=CTY[S.cty],ingCat=p.cat==='食品'||p.cat==='保養品';
+  const d=E(p),dz=estOf(p),v=V(p),cn=CTY[S.cty],ingCat=p.cat==='食品'||p.cat==='保養品',
+    advF=on=>ADV.filter(([k])=>CK.includes(k)===!!on).map(([k,l])=>`<div><label for="f-${p.id}-${k}">${MF.includes(k)?cn:''}${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(v[k]??'')}" placeholder="估 ${Math.round(d[k]*10)/10}"></div>`).join('');
   return `<div class="prod" id="c-${p.id}">
   <div class="erow">
    <div class="full"><label for="f-${p.id}-name">商品名稱</label><input id="f-${p.id}-name" data-k="name" data-id="${p.id}" value="${esc(p.name)}" placeholder="例如：竹纖維毛巾組"></div>
@@ -1064,21 +1068,22 @@ function cardHtml(p,i){
     <div><label for="f-${p.id}-cogs">生產成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="估 ${d.cogs} 元"></div>
     <div><label for="f-${p.id}-qty">${cn}月銷量</label><input id="f-${p.id}-qty" data-k="qty" data-id="${p.id}" type="number" inputmode="numeric" min="0" value="${esc(v.qty)}" placeholder="估 ${dz.qty} 件"></div>
    </div>
+   <div class="full cgh"><b>其他費用</b>沒填的先用框裡灰色的估計值，自己填會更準。重量會影響運費。</div>
+   <div class="n3">${advF(1)}</div>
   </div>
   ${ingCat?`<div class="erow" style="padding-top:0"><div class="full"><label for="f-${p.id}-ing">${p.cat==='食品'?'成分（用逗號分隔，含添加物）':'全成分（用逗號分隔）'}</label><textarea id="f-${p.id}-ing" data-k="ing" data-id="${p.id}" rows="2" style="min-height:64px;font-family:inherit;font-size:16px" placeholder="${p.cat==='食品'?'例如：麥芽糖、奶粉、花生、鹽、檸檬黃':'例如：水、甘油、玫瑰花萃取、對羥基苯甲酸甲酯、香料'}">${esc(p.ing||'')}</textarea><span class="small mute">第 2 步會檢查${p.cat==='食品'?'禁用添加物和過敏原':'禁用和限用成分'}。</span></div></div>`:''}
   <div class="res" id="r-${p.id}">${resHtml(p)}</div>
   ${fold(`lab-${p.id}`,'自己做的？把工錢算進來，比較做幾件最划算',`<p class="small mute" style="margin:0 0 8px">上面的「生產成本」只要填材料和外包的錢，自己或員工的工錢填在這裡。如果生產成本已經含工錢，就不要再填分鐘數。</p>
    <div class="n3 lbr">${LAB.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" min="0" step="any" value="${esc(p[k]??'')}" placeholder="${labPh(k,d)}"></div>`).join('')}</div>
    <div id="lab-${p.id}">${labHtml(p)}</div>`,'more')}
-  <details class="more"><summary>更多費用與商品屬性（可不填）</summary>
+  ${fold(`attr-${p.id}`,'商品屬性：材質、包材、含電池或液體等',`
    <div class="erow" style="padding:0">
-    <div class="n3">${ADV.map(([k,l])=>`<div><label for="f-${p.id}-${k}">${MF.includes(k)?cn:''}${l}</label><input id="f-${p.id}-${k}" data-k="${k}" data-id="${p.id}" type="number" inputmode="decimal" step="any" value="${esc(v[k]??'')}" placeholder="估 ${Math.round(d[k]*10)/10}"></div>`).join('')}</div>
+    <div class="n3">${advF(0)}</div>
     <div class="full" id="cons-${p.id}">${consHtml(p)}</div>
     <div class="full"><label for="f-${p.id}-mat">材質</label><input id="f-${p.id}-mat" data-k="mat" data-id="${p.id}" value="${esc(p.mat)}" placeholder="例如：竹漿嫘縈70%、棉30%"></div>
     <div class="tags">${TAGS.map(t=>`<label><input type="checkbox" data-tag="${t}" data-id="${p.id}" ${(p.tags||[]).includes(t)?'checked':''}> ${t==='宣稱天然環保'?'文案有「天然／環保」':'含'+t.replace(/^含/,'')}</label>`).join('')}</div>
    </div>
-   <div class="row" style="margin-top:8px"><button class="x" data-del="${p.id}">刪除這個商品</button></div>
-  </details></div>`;
+   <div class="row" style="margin-top:8px"><button class="x" data-del="${p.id}">刪除這個商品</button></div>`,'more')}</div>`;
 }
 /* 同一件商品在台灣各通路和六個國外市場的每件利潤、合規分數，賺最多的排前面 */
 function cmpRows(raw){
@@ -1783,13 +1788,24 @@ function ships(p,c,q){
   return M;
 }
 
+/* 文案範本：依商品類別和語言排好 5 個賣點。商品的材質、成分、特色會自動放進去；
+   不知道的資料（尺寸、容量等）用【】標出來給賣家補，不替商品編造認證、數字或效果。 */
+const CPT={
+  TW:{sep:'：',dot:'・',or:'／',mat:'材質',ing:'成分',ingC:'全成分',size:'尺寸',vol:'容量',care:'保養方式',use:'使用方式',keep:'保存方式',best:'保存期限',spec:'規格',power:'電壓與插頭',story:'設計故事',fit:'適合',ship:'台灣製造，台灣在地出貨'},
+  JP:{sep:'：',dot:'・',or:'／',mat:'素材',ing:'原材料名',ingC:'全成分',size:'サイズ',vol:'内容量',care:'お手入れ',use:'使い方',keep:'保存方法',best:'賞味期限',spec:'仕様',power:'電圧・プラグ形状',story:'デザインについて',fit:'おすすめ',ship:'台湾製。台湾から発送、お届けまで約5〜9日（目安）'},
+  KR:{sep:': ',dot:'• ',or:' / ',mat:'소재',ing:'원재료',ingC:'전성분',size:'사이즈',vol:'용량',care:'관리 방법',use:'사용 방법',keep:'보관 방법',best:'소비기한',spec:'사양',power:'전압·플러그',story:'디자인 이야기',fit:'추천',ship:'대만산, 대만에서 발송'},
+  CN:{sep:'：',dot:'• ',or:'／',mat:'材质',ing:'配料',ingC:'全成分',size:'尺寸',vol:'净含量',care:'保养方式',use:'使用方法',keep:'储存方法',best:'保质期',spec:'规格',power:'电压与插头',story:'设计故事',fit:'适合',ship:'台湾制造，台湾发货'},
+  EN:{sep:': ',dot:'• ',or:' / ',mat:'Material',ing:'Ingredients',ingC:'Full ingredients',size:'Size',vol:'Net contents',care:'Care',use:'How to use',keep:'Storage',best:'Best before',spec:'Specifications',power:'Voltage & plug',story:'Design story',fit:'Great for',ship:'Made in Taiwan, ships from Taiwan'}
+};
+const CPH={mat:'【材質】',ing:'【成分】',ingC:'【全成分】',size:'【尺寸】',vol:'【容量或重量】',care:'【清洗或保養方式】',use:'【使用方式】',keep:'【常溫／冷藏／冷凍】',best:'【保存期限】',spec:'【主要規格】',power:'【電壓、插頭規格】',story:'【設計理念或創作故事】',fit:'【適合誰、什麼場合】'};
+const CPS={紡織:['mat','size','care'],保養品:['ingC','vol','use'],食品:['ing','vol','bk'],文創商品:['story','mat','size'],居家:['mat','size','use'],電子:['spec','power','size'],其他:['mat','size','fit']};
 function fallbackCopy(p){
-  const be=S.brandEn.trim();
-  if(S.cty==='JP') return {t:`${be?`【${be}】`:''}${p.name}｜台湾製`,b:[p.mat?`素材：${p.mat}`:'素材：','台湾から発送、お届けまで約5〜9日（目安）'].map(x=>'・'+x).join('\n')};
-  if(S.cty==='TW') return {t:`${be?`【${be}】`:''}${p.name}｜台灣製造`,b:[p.mat?`材質：${p.mat}`:'材質：','台灣在地出貨'].map(x=>'・'+x).join('\n')};
-  if(S.cty==='KR') return {t:`${be?`[${be}] `:''}${p.name} | 대만산`,b:[p.mat?`소재: ${p.mat}`:'소재: ','대만에서 발송'].map(x=>'• '+x).join('\n')};
-  if(S.cty==='CN') return {t:`${be?be+' ':''}${p.name}｜台湾制造`,b:[p.mat?`材质：${p.mat}`:'材质：','台湾发货'].map(x=>'• '+x).join('\n')};
-  return {t:`${be?be+' ':''}${p.name} | Made in Taiwan`,b:[p.mat?`Material: ${p.mat}`:'Material: ','Ships from Taiwan'].map(x=>'• '+x).join('\n')};
+  const c=S.cty,be=S.brandEn.trim(),T=CPT[c]||CPT.EN,raw=P(p.id)||p,feat=String(raw.feat||'').trim();
+  const t=c==='JP'?`${be?`【${be}】`:''}${p.name}｜台湾製`:c==='TW'?`${be?`【${be}】`:''}${p.name}｜台灣製造`:c==='KR'?`${be?`[${be}] `:''}${p.name} | 대만산`:c==='CN'?`${be?be+' ':''}${p.name}｜台湾制造`:`${be?be+' ':''}${p.name} | Made in Taiwan`;
+  const val={mat:raw.mat,ing:raw.ing,ingC:raw.ing},
+    line=k=>k==='bk'?`${T.best}${T.sep}${CPH.best}${T.or}${T.keep}${T.sep}${CPH.keep}`:`${T[k]}${T.sep}${String(val[k]||'').trim()||CPH[k]}`,
+    lead=feat?(c==='TW'||c==='CN'?feat:`【把「${feat}」翻成${LANG[c]}】`):'【這個商品的主要特色】';
+  return {t,b:[lead,...(CPS[raw.cat]||CPS.其他).map(line),T.ship].map(x=>T.dot+x).join('\n')};
 }
 
 function renderHs(p){
@@ -1815,9 +1831,9 @@ function renderS4(){
   const c=raw.copy?.[S.cty];
   if(document.activeElement!==$('outTitle'))$('outTitle').value=c?c.t:'';
   if(document.activeElement!==$('outBullets'))$('outBullets').value=c?c.b:'';
-  const f=fallbackCopy(p);$('outTitle').placeholder=f.t;$('outBullets').placeholder=f.b+'\n\n（按上面的按鈕讓 AI 寫，或直接在這裡打字）';
+  const f=fallbackCopy(p);$('outTitle').placeholder=f.t;$('outBullets').placeholder=f.b+'\n\n（用上面的按鈕產生，或直接在這裡打字）';
   const notes=[];
-  if(!c)notes.push(`還沒有${LANG[S.cty]}文案：按「用 AI 寫」，或直接在框裡輸入。`);
+  if(!c)notes.push(`還沒有${LANG[S.cty]}文案：用上面的按鈕產生，或直接在框裡輸入。`);
   if(S.cty==='EU')notes.push('歐盟各國要用當地語言標示，德國、法國等市場請再翻成德文、法文。');
   if(p.tags.includes('宣稱天然環保'))notes.push('AI 會避開「天然」「環保」這類籠統說法（對應第 2 步的黃燈）。');
   $('copyNote').textContent=notes.join(' ');
@@ -1832,7 +1848,7 @@ function renderS4(){
   <div class="kv"><span>全部寄完要花</span><b>${nt(m.total)}</b></div><div class="kv"><span>要寄多久</span><b>${m.t}</b></div><div class="kv"><span>碳排（每件）</span><b>${m.co2.toFixed(2)} kg CO₂e</b></div><div class="kv"><span>總碳排</span><b>${kg(m.tc)}</b></div>
   ${m.unit>r.price*.45?`<p class="warn">這個寄法每件物流成本超過售價的 45%，${TWM()?'':'國外'}售價要再拉高。</p>`:''}${(p.tags.includes('易燃')||p.tags.includes('電池'))&&m!==M[1]?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問物流商。</p>`:''}</div>`).join('');
 }
-function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?'已有文案':'還沒寫'}
+function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?(/【/.test((c.t||'')+(c.b||''))?'還有【】要補':'已有文案'):'還沒寫'}
 for(const id of['outTitle','outBullets'])$(id).addEventListener('input',copySumUpd);
 const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t)||(t==='食品接觸'&&p.cat==='文創商品'&&/杯|碗|盤|碟|壺|筷|餐具|茶具|酒器/.test((p.name||'').replace(/杯墊|杯套/g,'')));
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
@@ -1843,7 +1859,7 @@ $('cpTitle').addEventListener('click',()=>copy($('outTitle').value||$('outTitle'
 $('cpBullets').addEventListener('click',()=>copy($('outBullets').value,'賣點已複製'));
 
 let sample=null,ctl=null;
-(async()=>{sample=await window.claude?.use?.('sample').catch(()=>null);if(!sample){$('aiBtn').hidden=true;$('aiMsg').textContent='這個檢視無法使用 AI，請直接在下面的框裡輸入文案。'}})();
+(async()=>{sample=await window.claude?.use?.('sample').catch(()=>null);if(!sample)noAI();})();
 $('aiBtn').addEventListener('click',async()=>{
   if(!sample)return;
   const p=curP(),raw=P(p.id),Ev=evalRules(p,S.cty),lang=MKT[S.cty][0];
@@ -1870,10 +1886,55 @@ Reply with only JSON: {"title":"...","bullets":["...","..."]}`;
     save();$('aiMsg').textContent='完成，可以直接在框裡修改。';renderS4();
   }catch(e){
     const m={cancelled:'已停止。',not_granted:'你沒有允許使用 AI，請直接在框裡輸入文案。',rate_limited:'用量太多，請稍後再試。',invalid_json:'AI 回覆格式不對，請再按一次。'}[e?.code]||'AI 暫時無法使用，請稍後再試，或直接在框裡輸入。';
-    $('aiMsg').textContent=m;if(e?.code==='not_granted'||e?.code==='sampling_disabled')$('aiBtn').hidden=true;
+    $('aiMsg').textContent=m;if(e?.code==='not_granted'||e?.code==='sampling_disabled')noAI();
   }finally{$('aiBtn').disabled=false;$('aiStop').hidden=true}
 });
 $('aiStop').addEventListener('click',()=>ctl?.abort());
+/* 沒有內建 AI 時（公開網站，或使用者沒允許）：改成「產生文案範本」和「複製 AI 提示詞」 */
+function noAI(){
+  $('aiBtn').hidden=true;$('cpTplBtn').hidden=$('promptBtn').hidden=false;
+  $('aiMsg').textContent='這裡沒有內建 AI：可以先產生文案範本再修改；想要更完整的文案，可以複製提示詞，貼到 Claude、ChatGPT 等 AI，再把寫好的標題和賣點貼回下面的框。';
+}
+$('cpTplBtn').addEventListener('click',()=>{
+  const p=curP();if(!p)return;
+  const raw=P(p.id),f=fallbackCopy(p),cur=raw.copy?.[S.cty]||{},has=k=>String(cur[k]||'').trim();
+  if(has('t')&&has('b'))return toast('框裡已經有文案了；想換成範本，請先清空標題和賣點',2800);
+  raw.copy=raw.copy||{};raw.copy[S.cty]={t:has('t')?cur.t:f.t,b:has('b')?cur.b:f.b};dbPush(raw);save();renderS4();
+  $('aiMsg').textContent='已產生範本：把【】換成你的資料'+(S.cty==='TW'?'':S.cty==='CN'?'，繁體字記得轉成簡體字':`，中文的商品名稱、材質、成分和特色記得翻成${LANG[S.cty]}`)+'。';
+});
+$('promptBtn').addEventListener('click',()=>{
+  const p=curP();if(!p)return;
+  copy(aiPrompt(p),'已複製提示詞，貼到 AI 聊天就能用');
+  $('aiMsg').textContent='已複製提示詞。貼到 AI 後，把回覆的標題貼到「商品標題」框、賣點貼到「商品賣點」框。';
+});
+/* 給外部 AI 用的中文提示詞：規則和內建 AI 相同（只用提供的資料、缺的用【】、避免籠統的環保說法） */
+function aiPrompt(p){
+  const c=S.cty,raw=P(p.id),Ev=evalRules(p,c),be=S.brandEn.trim();
+  const flags=Ev.R.filter(r=>Ev.lv(r)!=='grn').map(r=>`- ${r.name}：${r.fix}`).join('\n');
+  return [
+    `請幫我寫電商上架文案。我是台灣賣家，商品要在${CTY[c]}的 ${MKT[c][1]} 上架。`,
+    `請用${LANG[c]}寫 1 個商品標題和 4 到 5 個賣點。`,
+    '',
+    '規則：',
+    '- 只用下面的資料，不要加上我沒給的認證、檢測結果、尺寸、數字或成分。缺少的重要資料，寫成讓我自己補的句子，缺的部分用【】標出來。',
+    '- 除非下面寫了取得的認證，不要用「天然」「環保」「eco-friendly」「エコ」「친환경」這類籠統的環保說法。',
+    ...(c==='CN'?['- 中國大陸的廣告法禁止「最」「第一」「國家級」這類絕對用語，不要用。']:[]),
+    ...(/竹/.test((p.mat||'')+(raw.feat||''))?['- 如果材質是竹子做的黏液纖維，英文寫 rayon made from bamboo，日文寫「竹由来レーヨン」，中文寫「竹纤维（粘胶）」，韓文寫「대나무 레이온」。']:[]),
+    '',
+    '商品資料：',
+    `- 品牌（有的話放在標題最前面）：${be||'沒有'}`,
+    `- 商品名稱：${p.name}`,
+    `- 類別：${p.cat}`,
+    `- 材質或成分：${p.mat||'沒有提供'}`,
+    `- 商品特色（我的中文筆記）：${raw.feat||'沒有提供'}`,
+    '- 台灣製造，從台灣出貨。',
+    '',
+    '要注意的法規：',
+    flags||'- 沒有',
+    '',
+    `請只回覆文案：第一行是標題，接下來每行一個賣點，開頭加「${c==='JP'?'・':'• '}」。`
+  ].join('\n');
+}
 
 $('copyAll').addEventListener('click',()=>{
   const p=curP(),r=calc(p),Ev=evalRules(p,S.cty),l=labelsFor(p,S.cty).find(x=>x.id===S.label),M=ships(p,S.cty,S.qty),t=totals(null);
@@ -1952,7 +2013,7 @@ function todoItems(p,c){
   if(best)items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:`設定${c==='TW'?'':CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`,d:'',cost:0,wk:0});
   items.push({k:`${p.id}|${c}|ship`,s:'todo',g:'4. 定價與物流',t:`向物流商詢價：${best?best.m.n:'國際物流'}`,d:`以 ${S.qty.toLocaleString()} 件估算每件約 NT$${best?Math.round(best.m.unit):'—'}，請拿實際報價回來更新`,cost:0,wk:1});
   const cp=P(p.id)?.copy?.[c];
-  items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在上面按「用 AI 寫」或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t)});
+  items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在第 4 步用按鈕產生，或自己輸入',cost:0,wk:0,auto:!!(cp&&cp.t&&!/【/.test(cp.t+(cp.b||'')))});
   items.push({k:`${p.id}|${c}|list`,s:'todo',g:'5. 上架',t:c==='TW'?'選好通路，上架或鋪貨第一批':`在${MKT[c][1]}開店並上架第一批`,d:'',cost:0,wk:1});
   return items.map((x,i)=>[x,i]).sort((a,b)=>a[0].g<b[0].g?-1:a[0].g>b[0].g?1:a[1]-b[1]).map(x=>x[0]);
 }
@@ -2162,7 +2223,7 @@ $('repClose').addEventListener('click',()=>$('repDlg').close());
 /* ---------- misc ---------- */
 let tt;function toast(m,ms=1800){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();toast(ok?msg:'無法自動複製，請長按文字手動複製')}}
-const TOURS={ex:[['第 1 步：算毛利','直接在頁面上填商品的名稱、類別、售價、成本和月銷量。其他費用先用類別的常見值，想更準再展開修改。每個市場的售價分開記，下面的「賣到哪裡每件賺最多」會把台灣和國外排在一起比。'],['第 2 步：查法規','選一個想賣出國的商品和國家，得到紅黃綠燈清單和改善建議。處理好就打勾，分數會更新。'],['第 3 步：申請認證','依商品類別、成分和國家推薦綠標，以及品質、社會責任、清真等認證，分類篩選，列出缺的文件和參考費用，並產生一封英文詢問信。'],['第 4 步：上架出貨','寫幾個中文特色，按一下讓 AI 寫出當地語言的上架文案，比較三種寄法的成本和碳排，最後匯出 PDF 體檢報告或 Excel。']],
+const TOURS={ex:[['第 1 步：算毛利','直接在頁面上填商品的名稱、類別、售價、成本和月銷量。其他費用先用類別的常見值，想更準再展開修改。每個市場的售價分開記，下面的「賣到哪裡每件賺最多」會把台灣和國外排在一起比。'],['第 2 步：查法規','選一個想賣出國的商品和國家，得到紅黃綠燈清單和改善建議。處理好就打勾，分數會更新。'],['第 3 步：申請認證','依商品類別、成分和國家推薦綠標，以及品質、社會責任、清真等認證，分類篩選，列出缺的文件和參考費用，並產生一封英文詢問信。'],['第 4 步：上架出貨','寫幾個中文特色，產生當地語言的上架文案（在 Claude 裡開啟可以直接用 AI 寫；公開網站可以產生文案範本，或複製提示詞貼到 AI），比較三種寄法的成本和碳排，最後匯出 PDF 體檢報告或 Excel。']],
  tw:[['第 1 步：算毛利','填商品名稱就能先算，售價、成本和月銷量自己填會更準。自己做的商品可以打開「把工錢算進來」，看每小時賺多少、一次做幾件最划算。下面的「賣到哪裡每件賺最多」會把台灣和國外排在一起比。'],['第 2 步：查台灣法規','得到紅黃綠燈清單和改善建議，例如中文標示、食品和化粧品的規定。處理好就打勾，分數會更新。'],['第 3 步：申請標章','依商品類別推薦台灣本土標章和其他認證，列出費用、可以申請的補助和缺的文件，並產生一封詢問信。'],['第 4 步：選通路和上架','比較蝦皮、Pinkoi、市集、寄賣和批發每件各賺多少，再看寄法、建議售價和上架文案，最後匯出 PDF 或 Excel。']]};
 const TOUR={get length(){return 4},at:i=>TOURS[TWM()?'tw':'ex'][i]};
 let ti=0;function showTour(){const[t,b]=TOUR.at(ti);$('tourN').textContent=`${ti+1} / ${TOUR.length}`;$('tourT').textContent=t;$('tourB').textContent=b;$('tourNext').textContent=ti<TOUR.length-1?'下一張':'開始填商品'}
