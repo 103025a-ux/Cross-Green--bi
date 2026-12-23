@@ -541,9 +541,9 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "sg-claim",
    "name": "消費者保護（公平交易）法",
-   "source": "https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/study-on-greenwashing-in-online-marketing-funded-by-cccs-finds-use-of-vague-environmental-claims-and-confusing-technical-jargon/",
+   "source": "https://www.ccs.gov.sg/consumer-protection/legislation-and-guidelines/guide-on-quality-related-claims/",
    "verified": "2026-12-22",
-   "by": "新加坡競爭與消費者委員會：漂綠研究公告",
+   "by": "新加坡競爭與消費者委員會：商品品質宣稱指南（2025 年 10 月）",
    "note": ""
   },
   {
@@ -2939,6 +2939,195 @@ window.CG_SOURCES={
    "verified": "2026-12-23",
    "by": "愛爾蘭國家標準局（NSAI）：碳盤查查證說明",
    "note": "ISO 官網拒絕自動讀取，沒有直接對照 ISO 原文"
+  },
+  {
+   "type": "claim",
+   "id": "tw-ftc",
+   "name": "公平交易委員會：不實廣告規範",
+   "source": "https://www.ftc.gov.tw/upload/promo/5-1140815.pdf",
+   "verified": "2026-12-21",
+   "by": "公平交易法第 21、42 條",
+   "note": "條文沒有特別列出環保宣稱，是依不實廣告的一般規定判斷；台灣目前沒有專門的漂綠法"
+  },
+  {
+   "type": "claim",
+   "id": "tw-moenv",
+   "name": "環境部：反漂綠指引（草案）",
+   "source": "https://service.cca.gov.tw/File/Get/cca/zh-tw/ojotSa77TBK2BMx",
+   "verified": "2026-12-23",
+   "by": "環境部氣候變遷署 2026-11-04 說明會簡報",
+   "note": "還是草案，對象是企業使用永續獎項與標章，正式內容可能調整"
+  },
+  {
+   "type": "claim",
+   "id": "tw-org",
+   "name": "有機農業促進法",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0030093",
+   "verified": "2026-12-23",
+   "by": "全國法規資料庫：第 16、31 條",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "tw-food",
+   "name": "食品安全衛生管理法",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001",
+   "verified": "2026-12-22",
+   "by": "全國法規資料庫：第 28、45 條",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "tw-nat",
+   "name": "食藥署食品標示問答",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?cid=42306&id=f639057138540044743",
+   "verified": "2026-12-22",
+   "by": "衛福部食藥署：Q17 天然蘋果汁",
+   "note": "問答是針對還原果汁的案例"
+  },
+  {
+   "type": "claim",
+   "id": "tw-wash",
+   "name": "食藥署：食品用洗潔劑標示",
+   "source": "https://www.fda.gov.tw/TC/siteListContent.aspx?id=51210",
+   "verified": "2026-12-22",
+   "by": "衛福部食藥署 2024-04-16 文章",
+   "note": "是食藥署文章的摘要，不是法規條文"
+  },
+  {
+   "type": "claim",
+   "id": "jp-moe",
+   "name": "環境省《環境表示ガイドライン》",
+   "source": "https://www.env.go.jp/content/000390026.pdf",
+   "verified": "2026-12-22",
+   "by": "日本環境省：令和 8 年 3 月版",
+   "note": "這是指引；實際處分依景品表示法"
+  },
+  {
+   "type": "claim",
+   "id": "jp-bio",
+   "name": "日本消費者廳：生分解性改正命令",
+   "source": "https://www.caa.go.jp/notice/assets/representation_cms207_221223_01.pdf",
+   "verified": "2026-12-23",
+   "by": "日本消費者廳 2022-12-23 公告",
+   "note": "這一份是其中兩家業者的命令"
+  },
+  {
+   "type": "claim",
+   "id": "jp-org",
+   "name": "農林水產省：有機食品檢查認證制度",
+   "source": "https://www.maff.go.jp/j/jas/jas_kikaku/yuuki.html",
+   "verified": "2026-12-22",
+   "by": "日本農林水產省",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "jp-nopest",
+   "name": "特別栽培農產物標示指引",
+   "source": "https://www.pref.kagoshima.jp/ag04/kurashi-kankyo/syoku/hyozi/gaiyo/documents/553_20220317091538-1.pdf",
+   "verified": "2026-12-23",
+   "by": "農林水產省說明資料（平成 19 年 3 月修正），鹿兒島縣網站轉載",
+   "note": "農林水產省 Q&A（平成 20 年 6 月）問 6 說法相同"
+  },
+  {
+   "type": "claim",
+   "id": "kr-guide",
+   "name": "韓國環境宣稱聯合指引（新聞報導）",
+   "source": "https://view.asiae.co.kr/article/2026113010281145899",
+   "verified": "2026-11-30",
+   "by": "亞洲經濟 2026-11-30：氣候能源環境部、公平交易委員會聯合指引",
+   "note": "讀的是新聞報導，不是指引原文；指引是自我檢查用，不是最終法律判斷"
+  },
+  {
+   "type": "claim",
+   "id": "kr-org",
+   "name": "親環境農漁業法：標示限制",
+   "source": "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1007&ccfNo=3&cciNo=2&cnpClsNo=1",
+   "verified": "2026-11-11",
+   "by": "韓國法制處 easylaw：第 30、60 條",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "cn-ad",
+   "name": "中國廣告法",
+   "source": "https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm",
+   "verified": "2026-12-23",
+   "by": "中國政府網：第 4、9、11、28、55、57 條",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "cn-org",
+   "name": "有機產品認證管理辦法",
+   "source": "https://www.gov.cn/zhengce/2022-10/25/content_5723496.htm",
+   "verified": "2026-12-21",
+   "by": "中國政府網：第 35、50 條",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "cn-noadd",
+   "name": "GB 7718-2025 預包裝食品標籤通則",
+   "source": "https://scjgj.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/ywgz/202605/P020260507404214105782.pdf",
+   "verified": "2026-12-22",
+   "by": "泉州市市場監管局轉載標準與解讀：4.4.2.2、A.5.3",
+   "note": "實施日 2027 年 3 月 16 日依光明網 2026-11-20 報導"
+  },
+  {
+   "type": "claim",
+   "id": "sg-ccs",
+   "name": "新加坡 CCS 商品品質宣稱指南",
+   "source": "https://www.ccs.gov.sg/consumer-protection/legislation-and-guidelines/guide-on-quality-related-claims/",
+   "verified": "2026-12-22",
+   "by": "新加坡競爭與消費者委員會：2025 年 10 月指南全文",
+   "note": "違反時依消費者保護（公平交易）法處理"
+  },
+  {
+   "type": "claim",
+   "id": "sg-org",
+   "name": "新加坡食品局：有機宣稱",
+   "source": "https://ask.gov.sg/sfa/questions/cmvhqftxr01un2w0141shx66n",
+   "verified": "2026-12-23",
+   "by": "新加坡食品局 SFA 問答：食品規例 9B(5)",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "eu-ecgt",
+   "name": "歐盟指令 2024/825",
+   "source": "https://eur-lex.europa.eu/eli/dir/2024/825/oj",
+   "verified": "2026-12-23",
+   "by": "歐盟公報全文：前言第 9、10 點，附件第 2a、4a、4b、4c、10a 點",
+   "note": "各會員國再轉成國內法執行"
+  },
+  {
+   "type": "claim",
+   "id": "eu-org",
+   "name": "歐盟有機規則 2018/848",
+   "source": "https://eur-lex.europa.eu/eli/reg/2018/848/oj",
+   "verified": "2026-12-23",
+   "by": "歐盟公報：第 30 條",
+   "note": ""
+  },
+  {
+   "type": "claim",
+   "id": "us-green",
+   "name": "FTC 綠色指南 16 CFR 260",
+   "source": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260",
+   "verified": "2026-12-23",
+   "by": "美國 eCFR：260.2 到 260.13",
+   "note": "讀的是保存副本；這是 FTC 的解釋性指南"
+  },
+  {
+   "type": "claim",
+   "id": "us-org",
+   "name": "USDA 有機標示規則",
+   "source": "https://www.ams.usda.gov/rules-regulations/organic/labeling",
+   "verified": "2026-12-20",
+   "by": "美國農業部 AMS",
+   "note": ""
   }
  ]
 };
