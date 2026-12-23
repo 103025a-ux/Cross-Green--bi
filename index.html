@@ -480,7 +480,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
       </form>
       <p class="herr" id="hErr" role="alert" hidden>請先填商品名稱，再按「產生我的體檢報告」。</p>
       <p class="hint"><span data-only="ex">可選日本、韓國、中國、新加坡、歐盟、美國・</span>不用註冊・你填的商品只有你自己看得到・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button>・<button type="button" class="lnk" data-ccgo="home">只想檢查環保文案</button></p>
-      <div class="resume" id="hResume" hidden><span>上次的體檢：<b id="hResumeTxt"></b></span><button type="button" id="hContinue">繼續體檢</button></div>
+      <div class="resume" id="hResume" hidden><span>進行中的體檢：<b id="hResumeTxt"></b></span><button type="button" id="hContinue">繼續體檢</button></div>
     </div>
     <div class="rule"></div>
     <div id="demoWrap">
@@ -539,7 +539,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
       <li><b>數字從哪來</b>每個數字不是你填的，就是有公開來源的，或是由這兩種算出來的。沒有來源的會留白，不用猜的補上。算出來的結果不是官方認證或報價。</li>
       <li><b>附官方來源</b><span class="srcStat"></span>法規檢查附官方來源連結；認證費用會標示依據：官方收費標準、公開資料或市場行情；查不到的寫「無公開價格」。</li>
       <li><b>成分是關鍵字比對</b>正式<span data-only="tw">上市</span><span data-only="ex">出口</span>前，請向原料商和主管機關確認。</li>
-      <li><b>只有你看得到</b>資料存在你的瀏覽器；登入 Claude 開啟時，也會存到你自己的 Claude 帳號，其他訪客和頁面擁有者都看不到。</li>
+      <li><b>只有你看得到</b>資料只存在這個瀏覽器分頁，關掉分頁就清除；登入 Claude 開啟時，也會存到你自己的 Claude 帳號。其他訪客和頁面擁有者都看不到。</li>
     </ul>
   </section>
 
@@ -563,7 +563,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
     <div data-only="ex"><div class="small mute" style="margin:12px 0 6px">目標市場</div>
     <div class="cgrid" id="sideCty"></div></div>
   </div>
-  <div class="foot">資料自動儲存在這台裝置的瀏覽器；登入 Claude 開啟時也會存到你自己的帳號，只有你看得到。計算結果僅供評估參考。<br><span class="srcStat"></span></div>
+  <div class="foot">資料只存在這個瀏覽器分頁，關掉分頁就清除；登入 Claude 開啟時也會存到你自己的帳號，只有你看得到。計算結果僅供評估參考。<br><span class="srcStat"></span></div>
 </aside>
 <div class="mainc">
   <div class="topbar">
@@ -593,7 +593,7 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
     <p class="small mute" style="margin:4px 0 10px">台灣通路和六個國外市場放在一起排名。點一列就會切過去看細節、改那個市場的售價。</p>
     <div id="cmpOut"></div>
   </div>
-  <p class="small" style="margin-top:8px"><span class="pill p-gry" id="syncTag">自動儲存在這台裝置</span></p>
+  <p class="small" style="margin-top:8px"><span class="pill p-gry" id="syncTag">關掉分頁就會清除，要留資料請先匯出 Excel</span></p>
 
   <details class="how" id="importBox">
     <summary>商品很多？從 Excel／CSV 匯入</summary>
@@ -1183,6 +1183,7 @@ $('csvFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f
 $('pasteGo').addEventListener('click',()=>{try{const a=parseCSV($('pasteTxt').value);addImported(a);$('pasteMsg').textContent=`已匯入 ${a.length} 個商品`;$('pasteTxt').value=''}catch(err){$('pasteMsg').textContent=err.message}});
 const TPL='商品名稱,類別,售價,生產成本,月銷量,包材,運費,平台抽成%,廣告費%,退貨率%,重量g,單件碳排kg,材質,特殊屬性,每件工時分鐘,開模打樣費,一批件數\n竹纖維毛巾組,紡織,890,300,520,,,,,,,,竹漿嫘縈70% 棉30%,宣稱天然環保,,,\n手拉坏茶杯,文創商品,680,120,60,,,,,,,,陶土,,40,3000,50\n';
 $('tplBtn').addEventListener('click',async()=>{
+  if(!window.claude){await saveFile('crossgreen-商品範本.csv',new Blob(['\uFEFF'+TPL],{type:'text/csv'}),{set textContent(v){toast(v,3500)}});return}
   const dl=await window.claude?.use?.('downloads').catch(()=>null);
   if(dl){try{await dl.save({filename:'crossgreen-商品範本.csv',data:new Blob(['\uFEFF'+TPL],{type:'text/csv'})});return}catch(e){}}
   copy(TPL,'範本已複製，貼到 Excel 或試算表即可');
@@ -1835,12 +1836,14 @@ const CPT={
   EN:{sep:': ',dot:'• ',or:' / ',mat:'Material',ing:'Ingredients',ingC:'Full ingredients',size:'Size',vol:'Net contents',care:'Care',use:'How to use',keep:'Storage',best:'Best before',spec:'Specifications',power:'Voltage & plug',story:'Design story',fit:'Great for',ship:'Made in Taiwan, ships from Taiwan'}
 };
 const CPH={mat:'【材質】',ing:'【成分】',ingC:'【全成分】',size:'【尺寸】',vol:'【容量或重量】',care:'【清洗或保養方式】',use:'【使用方式】',keep:'【常溫／冷藏／冷凍】',best:'【保存期限】',spec:'【主要規格】',power:'【電壓、插頭規格】',story:'【設計理念或創作故事】',fit:'【適合誰、什麼場合】'};
-const CPS={紡織:['mat','size','care'],保養品:['ingC','vol','use'],食品:['ing','vol','bk'],文創商品:['story','mat','size'],居家:['mat','size','use'],電子:['spec','power','size'],其他:['mat','size','fit']};
+/* 範本留給賣家補的【】還在不在：只認範本自己的【】，品牌和其他【】不算 */
+const hasPH=s=>/【(把「|這個商品的主要特色)/.test(s)||Object.values(CPH).some(x=>s.includes(x));
+const CPS={紡織:['mat','size','care'],保養品:['ingC','vs','use'],食品:['ing','vs','bk'],文創商品:['story','mat','size'],居家:['mat','size','use'],電子:['spec','power','size'],其他:['mat','size','fit']};
 function fallbackCopy(p){
   const c=S.cty,be=S.brandEn.trim(),T=CPT[c]||CPT.EN,raw=P(p.id)||p,feat=String(raw.feat||'').trim();
   const t=c==='JP'?`${be?`【${be}】`:''}${p.name}｜台湾製`:c==='TW'?`${be?`【${be}】`:''}${p.name}｜台灣製造`:c==='KR'?`${be?`[${be}] `:''}${p.name} | 대만산`:c==='CN'?`${be?be+' ':''}${p.name}｜台湾制造`:`${be?be+' ':''}${p.name} | Made in Taiwan`;
   const val={mat:raw.mat,ing:raw.ing,ingC:raw.ing},
-    line=k=>k==='bk'?`${T.best}${T.sep}${CPH.best}${T.or}${T.keep}${T.sep}${CPH.keep}`:`${T[k]}${T.sep}${String(val[k]||'').trim()||CPH[k]}`,
+    line=k=>k==='vs'?`${T.vol}${T.sep}${CPH.vol}${T.or}${T.size}${T.sep}${CPH.size}`:k==='bk'?`${T.best}${T.sep}${CPH.best}${T.or}${T.keep}${T.sep}${CPH.keep}`:`${T[k]}${T.sep}${String(val[k]||'').trim()||CPH[k]}`,
     lead=feat?(c==='TW'||c==='CN'?feat:`【把「${feat}」翻成${LANG[c]}】`):'【這個商品的主要特色】';
   return {t,b:[lead,...(CPS[raw.cat]||CPS.其他).map(line),T.ship].map(x=>T.dot+x).join('\n')};
 }
@@ -1888,13 +1891,12 @@ function renderS4(){
   ${m.src?`<p class="small" style="margin:8px 0 0">${srcA(...m.src)}</p>`:''}
   ${(p.tags.includes('易燃')||p.tags.includes('電池'))&&['epac','ems','airp','cn-epac','cn-ems'].includes(m.id)?`<p class="warn">含${p.tags.includes('易燃')?'易燃液體':'鋰電池'}，空運可能被拒收，請先問郵局。</p>`:''}</div>`).join('')+(M.some(m=>m.co2!=null)?`<p class="small mute" style="grid-column:1/-1;margin:0">空運碳排＝重量 × 桃園到${S.cty==='EU'?'法蘭克福':'洛杉磯'}機場的直線距離 ${AIRKM[S.cty].toLocaleString()} 公里 × 英國政府公布的長程航空貨運係數，不含兩端的陸運。${srcA('co2','air')}</p>`:'')+(S.cty==='US'?`<p class="small mute" style="grid-column:1/-1;margin:0">寄美國時，郵局還會收代辦報關費，金額請洽郵局。${srcA('ship','us-duty')}</p>`:'');
 }
-function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?(/【/.test((c.t||'')+(c.b||''))?'還有【】要補':'已有文案'):'還沒寫'}
-for(const id of['outTitle','outBullets'])$(id).addEventListener('input',copySumUpd);
+function copySumUpd(){const c=P(curP()?.id)?.copy?.[S.cty];$('copySum').textContent=c&&(c.t||c.b)?(hasPH((c.t||'')+(c.b||''))?'還有【】要補':'已有文案'):'還沒寫'}
 const has=(p,t)=>(p.tags||[]).includes(t)||(SUBTAG[subOf(p)]||[]).includes(t)||(t==='食品接觸'&&p.cat==='文創商品'&&/杯|碗|盤|碟|壺|筷|餐具|茶具|酒器/.test((p.name||'').replace(/杯墊|杯套/g,'')));
 $('qty').addEventListener('input',()=>{S.qty=+$('qty').value;renderS4();save()});
 $('brandEn').addEventListener('input',()=>{S.brandEn=$('brandEn').value;save()});
 $('feat').addEventListener('input',()=>{const r=P(curP().id);r.feat=$('feat').value;save();dbPush(r)});
-for(const id of['outTitle','outBullets'])$(id).addEventListener('input',()=>{const r=P(curP().id);r.copy=r.copy||{};r.copy[S.cty]={t:$('outTitle').value,b:$('outBullets').value};save();dbPush(r)});
+for(const id of['outTitle','outBullets'])$(id).addEventListener('input',()=>{const r=P(curP().id);r.copy=r.copy||{};r.copy[S.cty]={t:$('outTitle').value,b:$('outBullets').value};save();dbPush(r);copySumUpd()});
 $('cpTitle').addEventListener('click',()=>copy($('outTitle').value||$('outTitle').placeholder,'標題已複製'));
 $('cpBullets').addEventListener('click',()=>copy($('outBullets').value,'賣點已複製'));
 
@@ -1956,7 +1958,7 @@ function aiPrompt(p){
     `請用${LANG[c]}寫 1 個商品標題和 4 到 5 個賣點。`,
     '',
     '規則：',
-    '- 只用下面的資料，不要加上我沒給的認證、檢測結果、尺寸、數字或成分。缺少的重要資料，寫成讓我自己補的句子，缺的部分用【】標出來。',
+    '- 只用下面的資料，不要加上我沒給的認證、檢測結果、尺寸、數字或成分。缺少的重要資料（例如尺寸、容量或重量），寫成讓我自己補的句子，缺的部分用【】標出來。',
     '- 除非下面寫了取得的認證，不要用「天然」「環保」「eco-friendly」「エコ」「친환경」這類籠統的環保說法。',
     ...(c==='CN'?['- 中國大陸的廣告法禁止「最」「第一」「國家級」這類絕對用語，不要用。']:[]),
     ...(/竹/.test((p.mat||'')+(raw.feat||''))?['- 如果材質是竹子做的黏液纖維，英文寫 rayon made from bamboo，日文寫「竹由来レーヨン」，中文寫「竹纤维（粘胶）」，韓文寫「대나무 레이온」。']:[]),
@@ -2068,7 +2070,7 @@ function todoItems(p,c){
   items.push({k:`${p.id}|${c}|price`,s:'todo',g:'4. 定價與物流',t:best?`設定${c==='TW'?'':CTY[c]}售價：至少 ${locFmt(best.loc,c)}（目標毛利 ${S.tm}%）`:`設定${c==='TW'?'':CTY[c]}售價`,d:''});
   items.push({k:`${p.id}|${c}|ship`,s:'todo',g:'4. 定價與物流',t:best?`決定寄法：${best.m.n}`:'決定寄法',d:best?`每件運費 NT$${Math.round(best.m.ship)}；量大可以向物流商詢價，再把報價填到第 1 步`:'在第 1 步填重量，就會算出郵局和宅配的運費'});
   const cp=P(p.id)?.copy?.[c];
-  items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在第 4 步用按鈕產生，或自己輸入',auto:!!(cp&&cp.t&&!/【/.test(cp.t+(cp.b||'')))});
+  items.push({k:`${p.id}|${c}|copy`,s:'todo',g:'5. 上架',t:`完成${LANG[c]}上架文案`,d:'在第 4 步用按鈕產生，或自己輸入',auto:!!(cp&&cp.t&&!hasPH(cp.t+(cp.b||'')))});
   items.push({k:`${p.id}|${c}|list`,s:'todo',g:'5. 上架',t:c==='TW'?'選好通路，上架或鋪貨第一批':`在${MKT[c][1]}開店並上架第一批`,d:''});
   return items.map((x,i)=>[x,i]).sort((a,b)=>a[0].g<b[0].g?-1:a[0].g>b[0].g?1:a[1]-b[1]).map(x=>x[0]);
 }
@@ -2089,7 +2091,7 @@ let db=null,dbReady=false,dbWritable=true,pendingRemote=null,PCOL='';
 const col=()=>db.collection(PCOL);
 const wq={},wt={};
 function setSync(s){
-  const m={local:['自動儲存在這台裝置','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這台裝置','p-amb'],ok:['☁ 已存到你的 Claude 帳號，只有你看得到','p-grn'],readonly:['雲端無法儲存，資料先存在這台裝置','p-amb']}[s];
+  const m={local:['關掉分頁就會清除，要留資料請先匯出 Excel','p-gry'],loading:['連線雲端中…','p-gry'],slow:['雲端暫時連不上，先存在這個分頁','p-amb'],ok:['☁ 已存到你的 Claude 帳號，只有你看得到','p-grn'],readonly:['雲端無法儲存，資料先存在這個分頁','p-amb']}[s];
   const t=$('syncTag');if(t){t.textContent=m[0];t.className='pill '+m[1]}
 }
 const hasData=p=>!!(p.name&&p.name.trim())||Object.values(p.mk||{}).some(m=>numOf(m,'price')!=null);
@@ -2101,7 +2103,7 @@ function dbPush(p){
     const id=p.id;
     wq[id]=(wq[id]||Promise.resolve()).then(()=>{const cur=S.products.find(x=>x.id===id);if(!cur)return;return col().doc(id).set(clean(cur))}).catch(e=>{
       if(e?.code==='invalid_argument'){dbWritable=false;setSync('readonly')}
-      else if(e?.code==='quota_exceeded')toast('雲端空間已滿，新的資料只存在這台裝置',4000);
+      else if(e?.code==='quota_exceeded')toast('雲端空間已滿，新的資料只存在這個分頁',4000);
     });
   },700);
 }
@@ -2147,7 +2149,13 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const LVT={red:'紅燈',amb:'黃燈',grn:'綠燈'};
 async function saveFile(name,data,msgEl){
   const dl=await window.claude?.use?.('downloads').catch(()=>null);
-  if(!dl)return false;
+  if(!dl){
+    /* 一般瀏覽器（公開網站）：用下載連結存到「下載」資料夾。在 Claude 裡但沒有下載權限時才回傳 false */
+    if(window.claude)return false;
+    const u=URL.createObjectURL(data),a=document.createElement('a');
+    a.href=u;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    msgEl&&(msgEl.textContent=`已下載 ${name}。沒看到檔案的話，請改用 Chrome 或 Safari 開啟本網站。`);return true;
+  }
   try{await dl.save({filename:name,data});msgEl&&(msgEl.textContent='已存檔：'+name);return true}
   catch(e){msgEl&&(msgEl.textContent=e?.code==='declined'?'已取消下載。':'下載失敗，請再試一次。');return true}
 }
@@ -2252,7 +2260,7 @@ async function exportPdf(msgEl){
   const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;z-index:-1';box.innerHTML=summaryHtml()+reportHtml();document.body.appendChild(box);
   try{
     const dl=await window.claude?.use?.('downloads').catch(()=>null);
-    if(!dl){$('repView').innerHTML=box.innerHTML;$('repDlg').showModal();msgEl.textContent='這個檢視不能下載檔案，已開啟報告預覽。';return}
+    if(!dl&&window.claude){$('repView').innerHTML=box.innerHTML;$('repDlg').showModal();msgEl.textContent='這個檢視不能下載檔案，已開啟報告預覽。';return}
     await Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
     try{await document.fonts?.ready}catch{}
     const cs=await window.html2canvas(box.children[0],{scale:2,backgroundColor:'#ffffff',useCORS:true});
@@ -2643,10 +2651,12 @@ function homeBoot(){
 }
 
 const KEY='crossgreen-bi-v2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}try{renderSide()}catch{}try{if(document.body.dataset.view==='home')renderResume()}catch{}}
+/* 商品資料只存在這個分頁（sessionStorage）：重新整理還在，關掉分頁就清除。舊版存在 localStorage 的商品資料，打開時一律刪掉 */
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}try{renderSide()}catch{}try{if(document.body.dataset.view==='home')renderResume()}catch{}}
 function start(data){
   let d=data&&data.v===2?data:null;
-  if(!d){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.v===2)d=x}catch{}}
+  try{localStorage.removeItem(KEY)}catch{}
+  if(!d){try{const x=JSON.parse(sessionStorage.getItem(KEY)||'null');if(x&&x.v===2)d=x}catch{}}
   if(d&&Array.isArray(d.products)&&d.products.length){S={...S,...d,sc:{...S.sc,...d.sc}};S.products.forEach(mig)}
   syncInputs();syncMode();
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
