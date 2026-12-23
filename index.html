@@ -428,6 +428,10 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
 .pres>.hd{margin:0;padding:14px 20px 2px}.pres>.hd h3{font-size:17px}
 .res .lnk{margin-left:auto}
 .kpi .lnk{display:block;margin-top:2px}
+/* 頁尾的團隊和聯絡方式：比上面的說明大一點、顏色深一點 */
+.fteam{display:block;margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.fteam b{font-weight:700}
+footer a{color:var(--g);text-underline-offset:3px}
 .lnk{background:none;border:0;padding:4px 0;min-height:0;color:var(--g);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.lnk{min-height:44px}}
 /* 放寬間距 */
@@ -581,7 +585,7 @@ details.sec>summary{padding:16px 20px}
     <button class="pri" id="endStart">開始體檢</button>
   </section>
 </main>
-<footer class="hfoot">CrossGreen BI · 國內銷售與跨境合規體檢 · 計算結果僅供參考。 <a href="privacy.html">隱私權政策</a> · <a href="disclaimer.html">免責聲明</a><br>聯絡我們：CrossGreen BI 團隊　Shinshiang0228@gmail.com</footer>
+<footer class="hfoot">CrossGreen BI · 國內銷售與跨境合規體檢 · 計算結果僅供參考。 <a href="privacy.html">隱私權政策</a> · <a href="disclaimer.html">免責聲明</a><span class="fteam">聯絡我們：<b>CrossGreen BI 團隊</b>　<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a></span></footer>
 </div>
 
 <div class="app">
@@ -791,7 +795,7 @@ details.sec>summary{padding:16px 20px}
 </main>
 
 <dialog id="repDlg" style="max-width:min(860px,96vw);padding:0"><div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b>報告預覽</b><span class="small mute">這個檢視不能下載檔案，可以截圖，或用 Claude 開啟後再下載。</span><button id="repClose">關閉</button></div><div id="repView" style="overflow:auto;max-height:75vh;background:#e9efe9;padding:10px"></div></dialog>
-<footer>CrossGreen BI · 國內銷售與跨境合規體檢 · 計算結果僅供參考。 <a href="privacy.html">隱私權政策</a> · <a href="disclaimer.html">免責聲明</a><br>聯絡我們：CrossGreen BI 團隊　Shinshiang0228@gmail.com</footer>
+<footer>CrossGreen BI · 國內銷售與跨境合規體檢 · 計算結果僅供參考。 <a href="privacy.html">隱私權政策</a> · <a href="disclaimer.html">免責聲明</a><span class="fteam">聯絡我們：<b>CrossGreen BI 團隊</b>　<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a></span></footer>
 </div>
 </div>
 
@@ -1518,7 +1522,7 @@ const LABELS=[
 {t:'F',id:'hcs',name:'Healthier Choice Symbol',mk:['SG'],cats:['食品'],desc:'新加坡保健促進局（HPB）的「較健康選擇」標誌，低糖、低鈉、高纖等符合營養基準的產品可以申請，在超市很顯眼。',docs:['營養成分檢驗報告','符合該食品類別的營養基準','向 HPB 申請授權使用'],fit:p=>/無糖|低糖|減糖|全穀|高纖|低鈉|無添加/.test(p.name+(p.ing||''))?3:1,why:p=>'新加坡消費者常用來挑健康食品，費用低'},
 {t:'F',id:'nongmo',name:'Non-GMO Project Verified',mk:['US'],cats:['食品','保養品'],desc:'美國最普及的非基改驗證，蝴蝶標誌在美國天然食品通路（例如 Whole Foods）很常見。',docs:['所有原料的非基改證明與供應商聲明','高風險原料（大豆、玉米、油菜等）的檢測','技術管理機構（TA）審查與年費'],fit:p=>/大豆|黃豆|玉米|油菜|甜菜|棉籽|豆漿|豆腐|醬油/.test(p.name+(p.ing||''))?3:1,why:p=>/大豆|黃豆|玉米|油菜|甜菜|棉籽|豆漿|豆腐|醬油/.test(p.name+(p.ing||''))?'含大豆或玉米等高風險原料，美國天然食品通路很看重':'美國天然食品通路常見的標誌'},
 {t:'F',id:'nutri',name:'Nutri-Score 營養評分',mk:['EU'],cats:['食品'],desc:'法國、比利時、德國、荷蘭等國採用的 A 到 E 營養分級標示，自願使用，向主管機關登記後免費使用。',docs:['營養成分檢驗報告','依官方公式計算分數','向法國公共衛生署等機關登記'],fit:p=>1,why:p=>'免費又容易做，分數好時在歐洲超市很加分'},
-{t:'F',id:'pdo',name:'歐盟 PDO／PGI 地理標示',mk:['EU'],cats:['食品'],desc:'歐盟的原產地名稱保護（PDO）和地理標示保護（PGI），非歐盟國家的產品也可以申請，但要先在原產國受保護，審查約需 1 到 2 年。',docs:['原產國的地理標示保護證明（如台灣產地證明標章）','產品規格書與產地關聯說明','向歐盟執委會提出申請'],fit:p=>/阿里山|梨山|池上|關廟|大湖|三星|文山|東方美人|凍頂/.test(p.name+p.mat)?2:0,why:p=>'已有台灣產地標章的商品，可以考慮爭取歐盟保護'},
+{t:'F',id:'pdo',name:'歐盟 PDO／PGI 地理標示',mk:['EU'],cats:['食品'],desc:'歐盟的原產地名稱保護（PDO）和地理標示保護（PGI），非歐盟國家的產品也可以申請，但要先在原產國受保護。',docs:['原產國的地理標示保護證明（如台灣產地證明標章）','產品規格書與產地關聯說明','向歐盟執委會提出申請'],fit:p=>/阿里山|梨山|池上|關廟|大湖|三星|文山|東方美人|凍頂/.test(p.name+p.mat)?2:0,why:p=>'已有台灣產地標章的商品，可以考慮爭取歐盟保護'},
 {t:'G',id:'cns',name:'正字標記（CNS）',mk:['TW'],cats:['紡織','居家','電子','文創商品','其他'],desc:'經濟部標準檢驗局的產品驗證，證明商品長期符合國家標準（CNS），工廠品管也要通過評鑑。政府採購和大型通路很認得。',docs:['適用的 CNS 國家標準與產品型式試驗報告','工廠品質管理系統評鑑','標準檢驗局追查檢驗'],fit:p=>1,why:p=>'台灣歷史最久的品質標章，適合要進政府採購或量販通路的商品'},
 {t:'E',id:'tweco2',name:'第二類環保標章',mk:['TW'],cats:['紡織','保養品','居家','電子','文創商品','其他'],desc:'環境部核發，證明商品有可驗證的單項環保特性，例如使用回收料、省水、省能源、可回收、減少包裝。沒有第一類環保標章規格的商品也能申請。',docs:['環保特性宣告與佐證資料（如回收料比例）','第三方檢測或查核報告','申請表與產品照片'],fit:p=>/回收|再生|減塑|省水|可分解/.test(p.name+' '+(p.mat||'')+' '+(p.ing||''))?3:1,why:p=>'比第一類環保標章容易申請，適合有回收料或減量包裝的商品'},
 {t:'E',id:'twcr',name:'減碳標籤',mk:['TW'],cats:CATS,desc:'取得台灣碳足跡標籤後，若產品碳排比前一次查證明顯減少，可以再申請減碳標籤，證明有實際減碳成果。2025 年的新辦法沒有提到這種標籤，申請前請先向環境部確認。',docs:['已取得的碳足跡標籤與查證聲明','減碳措施與新一輪碳足跡查證','減碳承諾書'],fit:p=>1,why:p=>'先有碳足跡標籤，之後用來證明減碳成果'},
@@ -2108,7 +2112,7 @@ $('fx').addEventListener('input',()=>{const v=parseFloat($('fx').value);S.fx=S.f
 
 /* ---------- 台灣國內通路比較 ---------- */
 /* 由使用者填的條件：[欄位, 名稱, 灰字提示]。提示裡的行情來源在 data/sources.js 的 channel；沒填就不算那個通路 */
-const CHD=[['stall','市集攤位費（元，一天）','行情 500–5,000'],['sold','市集一天賣幾件','你的經驗值'],['hrs','市集顧攤幾小時（含搭攤）','常見 8–10'],['con','寄賣店家抽幾 %','常見 30–50'],['who','批發價是售價的幾 %','定價教學用 50']];
+const CHD=[['stall','市集攤位費（元，一天）','行情 500–5,000'],['sold','市集一天賣幾件','你的經驗值'],['hrs','市集顧攤幾小時（含搭攤）','常見 8–10'],['con','寄賣店家抽幾 %','公立館所 30–40'],['who','批發價是售價的幾 %','定價教學用 50']];
 const chv=k=>{const v=S.ch?.[k];return v===''||v==null||isNaN(+v)?null:Math.max(0,+v)};
 function chans(p0){
   const p=E(P(p0.id)||p0,'TW'),pr=p.price,sub=guessSub(p),n20=p.wOk?Math.max(1,Math.floor(20000/p.w)):0,box=n20?145/n20:0,base=[[p.lab?'材料、外包與工錢':'生產成本',mkc(p)],...(p.miss.includes('pack')?[]:[['包材耗材',p.pack]])];
