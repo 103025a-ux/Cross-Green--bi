@@ -779,6 +779,8 @@ function gcStep(){
   gc(TWM()?'在台灣賣':`賣到國外：${CTY[S.cty]||'其他'}`,1);
   list().forEach(p=>gc(`商品類別：${CATS.includes(p.cat)?p.cat:'其他'}`,1));
 }
+/* 點標章卡片看詳細資料時，記下看了哪個標章 */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]'),l=b&&LABELS.find(x=>x.id===b.dataset.lab);if(l)gc('看標章：'+l.name,1)});
 gcSend({p:location.pathname.replace(/index\.html$/,''),t:document.title,r:document.referrer,q:location.search});
 if(GC_ON&&lsGet('cg-gcnote')!=='1'){
   $('gcNote').hidden=false;
@@ -1586,7 +1588,7 @@ ${who}
 ${co}`;
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){S.ltype=t.dataset.lt;S.label=null;renderS3();save()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save();$('labBack').scrollIntoView({block:'start'});const l=LABELS.find(x=>x.id===b.dataset.lab);if(l)gc('看標章：'+l.name,1)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab]');if(b){S.label=b.dataset.lab;renderS3();save();$('labBack').scrollIntoView({block:'start'})}});
 $('labUp').addEventListener('click',()=>$('labTop').scrollIntoView({block:'start'}));
 
 /* ---------- step 4 ---------- */
