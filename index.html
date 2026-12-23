@@ -417,11 +417,19 @@ details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32
 .cce{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--card)}.cce span{flex:1;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}.cce button{flex:none;padding:6px 14px}
 @media(max-width:700px){.claimc{padding:18px 16px}.ccf{padding:14px}.cce{flex-direction:column;align-items:stretch}}
 /* 七個步驟：手機版步驟列只顯示號碼，目前這一步才顯示名稱 */
-@media(max-width:900px){.steps button b{display:none}.steps button{padding:8px 10px!important}.steps button:not(.on) .st{display:none}.steps{scrollbar-width:none}}
+@media(max-width:900px){.steps button b{display:none}.steps button{position:relative;min-height:44px;padding:8px 10px!important}.steps button:not(.on) .st{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.steps{scrollbar-width:none}}
+/* 筆電螢幕比較矮時，側欄步驟只留名稱，讓下面的「目標市場」看得到 */
+@media(min-width:901px) and (max-height:860px){.steps small{display:none}.steps button{padding:8px 12px!important}.steps{gap:2px!important}}
+@media(min-width:901px) and (max-height:700px){.side .lbl{padding:12px 22px 6px}.steps button{padding:5px 12px!important}.side .tgt{margin-top:10px}}
+@media(min-width:901px) and (max-height:600px){.side>.lbl{display:none}}
+.prod{scroll-margin-top:84px}
+@media(max-width:900px){.prod{scroll-margin-top:128px}}
 /* 第 2 步的商品結果卡 */
 .pres>.hd{margin:0;padding:14px 20px 2px}.pres>.hd h3{font-size:17px}
 .res .lnk{margin-left:auto}
+.kpi .lnk{display:block;margin-top:2px}
 .lnk{background:none;border:0;padding:4px 0;min-height:0;color:var(--g);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.lnk{min-height:44px}}
 /* 放寬間距 */
 .plist{gap:18px;margin-top:14px}
 .erow{gap:16px 14px;padding:20px 20px 14px}
@@ -634,14 +642,6 @@ details.sec>summary{padding:16px 20px}
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="grid kpis" id="kpis"></div>
-
-  <div class="hd"><h3>每個商品賺多少</h3><span class="small mute">要改數字，按「改資料」回第 1 步</span></div>
-  <div class="plist" id="pres"></div>
-  <div class="card cmp" id="cmp" hidden>
-    <div class="hd"><h3>賣到哪裡每件賺最多</h3><select id="cmpSel" aria-label="選擇要比較的商品"></select></div>
-    <p class="small mute" style="margin:4px 0 10px">台灣通路和六個國外市場放在一起排名。點一列就會切到那個市場，帶你看這個商品在那裡賺多少。</p>
-    <div id="cmpOut"></div>
-  </div>
   <details class="sec scen" style="margin-top:18px" id="scenBox">
     <summary><h3>如果這樣調整，會差多少？</h3><span class="sv">試算售價、廣告費、運費和停賣</span></summary>
     <div class="in">
@@ -656,6 +656,14 @@ details.sec>summary{padding:16px 20px}
     <div class="row" style="margin-top:10px"><button id="scReset">回到現況</button></div>
     </div>
   </details>
+
+  <div class="hd"><h3>每個商品賺多少</h3><span class="small mute">要改數字，按「改資料」回第 1 步</span></div>
+  <div class="plist" id="pres"></div>
+  <div class="card cmp" id="cmp" hidden>
+    <div class="hd"><h3>賣到哪裡每件賺最多</h3><select id="cmpSel" aria-label="選擇要比較的商品"></select></div>
+    <p class="small mute" style="margin:4px 0 10px">台灣通路和六個國外市場放在一起排名。點一列就會切到那個市場，帶你看這個商品在那裡賺多少。</p>
+    <div id="cmpOut"></div>
+  </div>
 
   <details class="how">
     <summary>怎麼算的？</summary>
@@ -1047,7 +1055,7 @@ function renderKpis(){
   const k=[['一個月賣多少錢（營收）',q?nt(n.rev):'—',!q?NO:act?deltaTxt(n.rev,b.rev):'',''],
     ['一個月實際賺多少',q?nt(n.prof):'—',!q?NO:act?deltaTxt(n.prof,b.prof):`<span>營收的 ${pct(b.margin)}</span>`,'hot'],
     ['平均毛利率',q?pct(n.margin):'—',!q?NO:act?deltaTxt(n.margin,b.margin,'pct'):'',''],
-    ['一個月碳排',cq?`${kg(n.co2)} CO₂e`:'—',!cq?'<span class="mute">有盤查過的單件碳排再填</span>':act?deltaTxt(n.co2,b.co2,'co2'):'','']];
+    ['一個月碳排',cq?`${kg(n.co2)} CO₂e`:'—',!cq?'<span class="mute">有盤查過的單件碳排再填。</span><button type="button" class="lnk" data-co2go>到第 1 步填 →</button>':act?deltaTxt(n.co2,b.co2,'co2'):'','']];
   const IC=['<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1b7fa6" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 16V9M11 16V5M16 16v-6"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6c445" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.6M12 6v2M12 16v2"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#1E977C" stroke-width="2" stroke-linecap="round"><path d="M4 18l6-6 4 4 6-8"/></svg>','<svg class="ic" viewBox="0 0 24 24" fill="#3fbf7a"><path d="M20 3C9 3 4 9 4 16c0 1.7.4 3.3 1 4.6l1.7-1C8.5 14 12 10.5 17 9c-4 2.3-7 5.7-8.6 10.2 1.2.5 2.4.8 3.6.8 7 0 9-7 8-17z"/></svg>'];
   k[3][3]='co2';
   $('kpis').innerHTML=k.map(([l,v,d,c],i)=>`<div class="kpi ${c}">${IC[i]}<div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||'<span class="mute">拖動下方試算可比較</span>'}</div></div>`).join('');
@@ -1111,7 +1119,7 @@ function cardHtml(p,i){
   <div class="erow">
    <div class="full"><label for="f-${p.id}-name">商品名稱</label><input id="f-${p.id}-name" data-k="name" data-id="${p.id}" value="${esc(p.name)}" placeholder="例如：竹纖維毛巾組"></div>
    <div class="full"><label for="f-${p.id}-cat">類別</label><select id="f-${p.id}-cat" data-k="cat" data-id="${p.id}">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></div>
-   <div class="full"><label for="f-${p.id}-sub">細類（選了法規和標章會更準）</label><select id="f-${p.id}-sub" data-k="sub" data-id="${p.id}"><option value="">還沒選</option>${(SUBC[p.cat]||[]).map(s=>`<option ${s===p.sub?'selected':''}>${s}</option>`).join('')}</select>${p.autoCat?`<span class="small mute" style="display:block;margin-top:4px"><b class="estb">自動判斷</b> 依商品名稱判斷為「${esc(p.cat)}／${esc(p.sub)}」，不對請直接改。</span>`:''}</div>
+   <div class="full"><label for="f-${p.id}-sub">細類（選填）</label><select id="f-${p.id}-sub" data-k="sub" data-id="${p.id}"><option value="">還沒選（選了法規和標章會更準）</option>${(SUBC[p.cat]||[]).map(s=>`<option ${s===p.sub?'selected':''}>${s}</option>`).join('')}</select>${p.autoCat?`<span class="small mute" style="display:block;margin-top:4px"><b class="estb">自動判斷</b> 依商品名稱判斷為「${esc(p.cat)}／${esc(p.sub)}」，不對請直接改。</span>`:''}</div>
    <div class="n3">
     <div><label for="f-${p.id}-price">${cn}售價</label><input id="f-${p.id}-price" data-k="price" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(v.price)}" placeholder="${mainPh('price',d)}"></div>
     <div><label for="f-${p.id}-cogs">生產成本</label><input id="f-${p.id}-cogs" data-k="cogs" data-id="${p.id}" type="number" inputmode="decimal" min="0" value="${esc(p.cogs)}" placeholder="${mainPh('cogs',d)}"></div>
@@ -1170,13 +1178,15 @@ function resLine(raw){
   const p=E(raw);
   if(!p.ok) return `<span class="mute small">還差<b>${[p.hasPrice?'':'售價',p.hasCogs?'':'生產成本'].filter(Boolean).join('和')}</b>，填好就會算出每件賺多少。法規和標章不用等，第 3、4 步現在就能看。</span>`;
   const r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p),M=(p.miss||[]).map(k=>MISSN[k]).filter(Boolean);
-  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${scenActive()?'<span class="small mute">含第 2 步的情境試算</span>':''}${M.length?`<span class="small mute" style="width:100%">還沒算進去：${M.join('、')}</span>`:''}<button type="button" class="lnk" data-go="2">看完整分析 →</button>`;
+  return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${scenActive()?'<span class="small mute">含第 2 步的情境試算</span>':''}${M.length?`<span class="small mute" style="width:100%">還沒算進去：${M.join('、')}</span>`:''}<button type="button" class="lnk" data-ana="${raw.id}">看完整分析 →</button>`;
 }
 /* 第 2 步：全店總覽、每個商品的完整分析、賣到哪裡最賺 */
 function renderProfit(){
   $('pres').innerHTML=S.products.filter(ready).map(raw=>`<div id="pr-${raw.id}" class="prod pres${isPoison(E(raw))?' poison':''}"><div class="hd"><h3>${esc(raw.name)}</h3><button type="button" class="lnk" data-edit="${raw.id}">改資料（第 1 步）</button></div><div class="res">${resHtml(raw)}</div></div>`).join('');
   renderKpis();renderCmp();
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ana]');if(!b)return;go(2);setTimeout(()=>$('pr-'+b.dataset.ana)?.scrollIntoView({block:'start'}),60)});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-co2go]'))return;const p=curP();if(!p)return;OPEN.add('attr-'+p.id);go(1);setTimeout(()=>{const f=$(`f-${p.id}-co2`);if(f){f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}},60)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;go(1);setTimeout(()=>$('c-'+b.dataset.edit)?.scrollIntoView({block:'start'}),60)});
 const P=id=>S.products.find(p=>p.id===id);
 /* 寫入一個欄位：每個市場分開的欄位寫進現在選的市場 */
