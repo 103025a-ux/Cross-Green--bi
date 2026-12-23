@@ -3,7 +3,7 @@
  * 每月檢查流程見 docs/資料來源與查證.md
  */
 window.CG_SOURCES={
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "checkEvery": "每月第一個工作天",
  "items": [
   {
@@ -2912,6 +2912,33 @@ window.CG_SOURCES={
    "verified": "2026-12-22",
    "by": "新聞報導（引用勞動部公告）",
    "note": "2026 年每小時 196 元，2027-01-01 起 205 元"
+  },
+  {
+   "type": "labeluse",
+   "id": "cpf",
+   "name": "拿到 Amazon Climate Pledge Friendly 之後能做什麼",
+   "source": "https://press.aboutamazon.com/jp/2024/10/amazon-launches-climate-pledge-friendly-program-in-japan",
+   "verified": "2026-12-23",
+   "by": "Amazon 日本官方新聞稿：2024 年 10 月 23 日在 Amazon.co.jp 和 Amazon ビジネス開始",
+   "note": "綠葉圖示顯示在商品詳細頁；依 40 多個第三方認證機構的標準認定，例如雨林聯盟、エコマーク"
+  },
+  {
+   "type": "labeluse",
+   "id": "ra",
+   "name": "拿到雨林聯盟認證之後能做什麼",
+   "source": "https://knowledge.rainforest-alliance.org/docs/labeling-and-claims-policy",
+   "verified": "2026-12-23",
+   "by": "雨林聯盟 Labeling and Claims Policy 1.3 版（2026-12-09 生效）、雨林聯盟常見問題（認證原料比例）、Amazon 日本官方新聞稿",
+   "note": "單一原料商品要有 90% 以上認證原料才能在包裝上用標章；使用前要登記、簽授權合約，並經審核核准"
+  },
+  {
+   "type": "labeluse",
+   "id": "iso14064",
+   "name": "拿到 ISO 14064-1 查證之後能做什麼",
+   "source": "https://www.nsai.ie/certification/carbon-accounting/",
+   "verified": "2026-12-23",
+   "by": "愛爾蘭國家標準局（NSAI）：碳盤查查證說明",
+   "note": "ISO 官網拒絕自動讀取，沒有直接對照 ISO 原文"
   }
  ]
 };
