@@ -389,13 +389,27 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .hardnote{font-size:12.5px;color:var(--amb);margin:6px 0 0}
 .vtag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--mute);margin-left:4px;vertical-align:1px}
 .vtag.ok{color:var(--g2)}
+/* 環保文案檢查 */
+#claim,#fClaim{scroll-margin-top:88px}@media(max-width:900px){#fClaim{scroll-margin-top:124px}}.claimc{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:24px 26px}
+textarea.ccin{min-height:130px;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}.ccbtn{margin-top:10px}.ccbtn button,.claimc .chips button,#fClaim .chips button{padding:6px 16px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ccr{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.ccsum{display:block;font-size:19px;line-height:1.4}
+.cct{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:17px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}
+.ccw{display:inline;min-height:0;padding:3px 5px;border:0;border-bottom:2px solid;border-radius:5px;font:inherit;font-weight:700;line-height:1.5;text-align:left;white-space:normal}
+.w-red{background:var(--redbg);color:var(--red)}.w-amb{background:var(--ambbg);color:var(--amb)}.w-ok{background:var(--grnbg);color:var(--grn)}
+.ccf{margin-top:10px;padding:12px 18px;border:1px solid var(--line);border-left:5px solid var(--amb);border-radius:12px;background:var(--card);scroll-margin:130px 0 20px}.ccf.f-red{border-left-color:var(--red)}.ccf.f-ok{border-left-color:var(--grn)}
+details.ccf>summary{display:flex;align-items:center;cursor:pointer;min-height:32px}.ccf p{margin:8px 0 0;font-size:15.5px;line-height:1.7}.ccf p.small{font-size:13.5px}
+.cch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.cch b{font-size:17.5px;font-weight:800;overflow-wrap:anywhere;margin-left:-.4em}
+.ccs{font-size:14px!important;margin-top:4px!important}.ccx{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--grnbg)}.ccx p{margin-top:2px}
+.cce{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--card)}.cce span{flex:1;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}.cce button{flex:none;padding:6px 14px}
+@media(max-width:700px){.claimc{padding:18px 16px}.ccf{padding:14px}.cce{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body data-view="home" data-mode="ex">
 <div class="home" id="home">
 <div class="hnav" role="banner">
   <a class="brand" href="#top" id="hTop"><img src="assets/logo.png" width="59" height="34" alt=""><span>CrossGreen</span></a>
-  <nav class="hlinks" aria-label="首頁內容"><a href="#how">四個步驟</a><a href="#report">報告內容</a><a href="#limits">資料與限制</a></nav>
+  <nav class="hlinks" aria-label="首頁內容"><a href="#claim">文案檢查</a><a href="#how">四個步驟</a><a href="#report">報告內容</a><a href="#limits">資料與限制</a></nav>
   <button class="pri" id="navStart">開始體檢</button>
 </div>
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="CrossGreen 功能介紹">
@@ -448,7 +462,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
         <button class="pri go" type="submit">產生我的體檢報告 →</button>
       </form>
       <p class="herr" id="hErr" role="alert" hidden>請先填商品名稱，再按「產生我的體檢報告」。</p>
-      <p class="hint"><span data-only="ex">可選日本、韓國、中國、新加坡、歐盟、美國・</span>不用註冊・你填的商品只有你自己看得到・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button></p>
+      <p class="hint"><span data-only="ex">可選日本、韓國、中國、新加坡、歐盟、美國・</span>不用註冊・你填的商品只有你自己看得到・<button type="button" class="lnk" id="hImport">商品很多？從 Excel／CSV 匯入</button>・<button type="button" class="lnk" data-ccgo="home">只想檢查環保文案</button></p>
       <div class="resume" id="hResume" hidden><span>上次的體檢：<b id="hResumeTxt"></b></span><button type="button" id="hContinue">繼續體檢</button></div>
     </div>
     <div class="rule"></div>
@@ -460,6 +474,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <h2>第 2 頁起的詳細內容</h2>
       <ol><li>一、全店毛利</li><li data-only="ex">二、各市場合規分數</li><li data-only="ex">三、法規檢查與官方來源</li><li data-only="ex">四、推薦認證</li><li data-only="ex">五、運費比較</li><li data-only="ex">六、定價建議</li><li data-only="ex">七、出口待辦清單</li><li data-only="ex">八、上架文案</li><li data-only="tw">二、台灣法規檢查與官方來源</li><li data-only="tw">三、推薦認證與標章</li><li data-only="tw">四、國內運費比較</li><li data-only="tw">五、定價建議</li><li data-only="tw">六、各種通路每件賺多少</li><li data-only="tw">七、上架待辦清單</li><li data-only="tw">八、上架文案</li></ol>
     </div>
+  </section>
+
+  <section class="hsec" id="claim" aria-labelledby="claimT">
+    <h2 id="claimT">環保文案檢查：這樣寫會不會有問題？</h2>
+    <p class="sub">貼上商品介紹，標出「天然無毒」「零碳」這類容易被罰的字，告訴你為什麼、可以改成什麼。不用先填商品。</p>
+    <div class="claimc" data-cc="home"></div>
   </section>
 
   <section class="hsec" id="how" aria-labelledby="howT">
@@ -650,6 +670,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="hd"><h3>商品賣點（<span class="lang"></span>）</h3><button id="cpBullets">複製賣點</button></div>
   <textarea class="out" id="outBullets" rows="7"></textarea>
   <p class="small mute" id="copyNote"></p>
+  <div class="row"><button type="button" data-ccgo="s4">檢查這份文案的環保用語</button></div>
+  </div></details>
+  <details class="sec" id="fClaim"><summary><h3>環保文案檢查</h3><span class="sv" id="claimSum"></span></summary><div class="in">
+    <p class="mute small">標出容易出問題的環保用語，說明原因，並給可以改用的寫法。</p>
+    <div data-cc="s4"></div>
   </div></details>
 
   <details class="sec" id="fShip"><summary><h3>怎麼寄最划算？三種寄法比一比</h3><span class="sv" id="shipSum"></span></summary><div class="in">
@@ -722,7 +747,7 @@ const EXC=Object.entries(CTY).filter(([k])=>k!=='TW');
 const TWM=()=>S.cty==='TW';
 const mkts=()=>TWM()?['TW']:EXC.map(([k])=>k);
 function syncMode(){document.body.dataset.mode=TWM()?'tw':'ex';if(!TWM())S.exc=S.cty;document.querySelectorAll('[data-mset]').forEach(b=>{const on=b.dataset.mset===document.body.dataset.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function setCty(c){S.cty=c;S.label=null;S.ltype='all';syncMode();renderSteps();render(true);try{renderDemo()}catch{}save()}
+function setCty(c){S.cty=c;S.ccm=null;S.label=null;S.ltype='all';syncMode();renderSteps();render(true);try{renderDemo()}catch{}renderClaim();save()}
 const LANG={TW:'繁體中文',JP:'日文',KR:'韓文',CN:'簡體中文',SG:'英文',EU:'英文',US:'英文'};
 const MKT={TW:['Traditional Chinese (Taiwan)','momo / Shopee Taiwan / PChome','Taiwan'],JP:['Japanese','Amazon.co.jp / Rakuten','Japan'],KR:['Korean','Coupang / Naver Smart Store','South Korea'],CN:['Simplified Chinese','Tmall Global / JD Worldwide','mainland China'],SG:['English','Shopee / Lazada Singapore','Singapore'],EU:['English','Amazon EU','the European Union'],US:['English','Amazon.com','the United States']};
 /* 類別預設值：使用者沒填的欄位用這些 */
@@ -1267,7 +1292,7 @@ function rules(p,c){
     if(cat==='保養品') add('sg-cos','red','HSA 化妝品通報','化妝品上市前要由製造商或進口商向衛生科學局（HSA）通報，通報需要新加坡當地公司的登記。','委託新加坡當地進口商完成 HSA 通報，準備成分表。',20000,3);
     if(cat==='食品') add('sg-food','amb','SFA 食品進口執照與許可證','進口商要先向新加坡食品局（SFA）登記（加工食品）或取得執照（肉品、水產等），每一批進口都要申請許可，標示要符合 SFA 規定。','找已向 SFA 登記或有執照的進口商，準備英文標籤與成分資料。',15000,3);
     if(cat==='電子'&&wl) add('sg-imda','amb','IMDA 無線設備註冊','藍牙、Wi-Fi 等無線產品販售前，要由持有電信設備經銷商執照的新加坡業者，向資訊通信媒體發展局（IMDA）登記。','準備 FCC 或 CE 測試報告，申請 IMDA 註冊。',25000,3);
-    if(has(p,'宣稱天然環保')) add('sg-claim','amb','消費者保護（公平交易）法','誤導性的綠色宣稱可能構成不公平交易行為，主管機關正在制定環保宣稱指引。','改成具體可證明的說法，例如材質比例、包材回收率。',0,1);
+    if(has(p,'宣稱天然環保')) add('sg-claim','amb','消費者保護（公平交易）法','誤導性的綠色宣稱可能構成不公平交易行為，主管機關 CCS 2025 年 10 月發布了商品品質宣稱指南，列出環保說法的反例。','改成具體可證明的說法，例如材質比例、包材回收率。',0,1);
   }
   return R;
 }
@@ -1290,7 +1315,7 @@ const SRC={
  'us-duty':'https://www.cbp.gov/trade/basic-import-export/e-commerce','us-tex':'https://www.ftc.gov/bamboo-textiles','us-mocra':'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/modernization-cosmetics-regulation-act-2022-mocra','us-fda':'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H','us-fcc':'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15','us-fc':'https://www.p65warnings.ca.gov/business-resources/frequently-asked-questions-businesses','us-claim':'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260/section-260.4',
  'kr-pccc':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html','kr-kc':'https://www.jetro.go.jp/world/qa/04A-000A21.html','kr-cos':'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=1301&ccfNo=4&cciNo=1&cnpClsNo=2','kr-food':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2','kr-tex':'https://kats.go.kr/content.do?cmsid=553','kr-fc':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2','kr-epr':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1452/1-2-1-19/parsed/content.view.html','kr-claim':'https://www.bkl.co.kr/law/insight/newsletter/6879',
  'cn-cbec':'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html','cn-ccc':'https://tuv.com/ae-en/market-access-services/regulations-and-standards/china-2026-version-ccc-implementation-rules-for-power-bank-lithium-ion-cells-and-20394','cn-cos':'https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5447414.htm','cn-food':'https://www.gov.cn/gongbao/2025/issue_12426/202511/content_7049741.html','cn-tex':'https://ticmall.sgs.com/en/service_details/sl-gb-18401-national-general-safety-technical-code-for-textile-products','cn-fc':'https://codeofchina.com/standard/GB4806.4-2016.html','cn-claim':'https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm',
- 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/-/media/imda/files/regulations-and-licensing/regulations/frameworks-and-policies/dealer-and-equipment-registration/equipment-registration-framework/eqrguide-june2024.pdf','sg-claim':'https://www.ccs.gov.sg/media-and-events/newsroom/announcements-and-media-releases/study-on-greenwashing-in-online-marketing-funded-by-cccs-finds-use-of-vague-environmental-claims-and-confusing-technical-jargon/'};
+ 'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/-/media/imda/files/regulations-and-licensing/regulations/frameworks-and-policies/dealer-and-equipment-registration/equipment-registration-framework/eqrguide-june2024.pdf','sg-claim':'https://www.ccs.gov.sg/consumer-protection/legislation-and-guidelines/guide-on-quality-related-claims/'};
 const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
  食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
 const SRC_ALG={TW:'https://www.mohw.gov.tw/cp-16-43376-1.html',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_10.pdf',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=302&ccfNo=4&cciNo=1&cnpClsNo=2',CN:'https://scjgj.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/ywgz/202605/P020260507404214105782.pdf',SG:'https://www.sfa.gov.sg/api/assets/6d49f810-e43c-4cef-a990-18a6f95dc969/a-guide-to-food-labelling-and-advertisements.pdf'};
@@ -1311,7 +1336,7 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)}${TWM()?' 在台灣賣':` → ${CTY[S.cty]}`}</b>：合規分數</div><div class="row" style="margin:6px 0"><span class="big">${Ev.score}</span><span class="mute">/ 100</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.score}%"></i></div><p style="margin:0">${verdict}${Ev.cost||Ev.wk?` 把剩下的問題補好，估計要花 ${nt(Ev.cost)} 起、約 ${Ev.wk} 週。`:''}</p>`;
-  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id)}`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
+  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id)}`:''}${r.cost||r.wk?`<p class="small mute" style="margin:2px 0">估計 ${r.cost?nt(r.cost):'不需費用'}・約 ${r.wk} 週</p>`:''}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
   const bad=Ev.R.filter(r=>Ev.lv(r)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)),good=Ev.R.filter(r=>Ev.lv(r)==='grn');
   $('checks').innerHTML=(bad.length?bad.map(item).join(''):`<p style="margin:14px 0 0">沒有紅燈和黃燈，下面的項目都沒問題。</p>`)+(good.length?fold('grn',`綠燈 ${good.length} 項：目前沒問題（點開看）`,good.map(item).join(''),'fold chkg'):'');
 }
@@ -2092,6 +2117,243 @@ function render(full){
   if(S.step===2)renderS2();if(S.step===3)renderS3();if(S.step===4)renderS4();
   renderSide();
 }
+/* ---------- 環保文案檢查 ----------
+   貼上文案，比對各國容易出問題的環保用語。每組：
+   k 代號、n 名稱、re 要找的字、no 先排除的字（例如天然氣、有機會）、why 為什麼有問題、
+   lv 各市場燈號（沒寫的是 amb）、m 各市場的規定 [說明, 來源代號...]（沒寫的用 CB 一般規定）、
+   num 寫了百分比就算比較具體（1＝降一級，2＝直接算具體）、fix 怎麼改、ex 各語言範例（【】留給賣家填）
+   來源登記在 data/sources.js 的 type "claim" */
+const CW='(?:(?:100|１００)\\s*[%％]\\s*(?:的)?|百分之百|百分百|完全|絕對|绝对|純|纯|全)?\\s*';
+const CB={
+ TW:['公平交易法第 21 條：廣告不能不實或讓人誤會，違反可罰 5 萬到 2,500 萬元。','tw-ftc'],
+ JP:['環境省《環境表示ガイドライン》：環保說法要具體、清楚，而且拿得出可以驗證的根據。','jp-moe'],
+ KR:['韓國氣候能源環境部和公平交易委員會的聯合指引：要講清楚是商品的哪個部分、範圍多大、依據是什麼。','kr-guide'],
+ CN:['廣告法第 4、11、28 條：廣告不能虛假或讓人誤解，引用的數據要真實並標出處。','cn-ad'],
+ SG:['新加坡 CCS《商品品質宣稱指南》：說法要真實、清楚，附上重要條件，而且有證據。','sg-ccs'],
+ EU:['歐盟 2024/825 指令（2026 年 9 月 27 日起適用）：讓買家以為對環境比較好，卻拿不出公認的優良環境表現，就可能被當成籠統環保宣稱。','eu-ecgt'],
+ US:['FTC 綠色指南 16 CFR 260.2：廣告刊出前就要有合理依據，環保宣稱常需要可靠的科學證據。','us-green']};
+const CLG={TW:'zh',JP:'ja',KR:'ko',CN:'cn',SG:'en',EU:'en',US:'en'};
+const CLM=[
+{k:'neutral',n:'零碳、碳中和',re:CW+'(?:零碳排?|零排放|零碳足跡|碳中和|碳中性|淨零(?:碳排|排放)?|净零(?:排放)?|負碳|负碳)|(?:certified\\s+)?\\b(?:carbon|climate|co2)[-\\s]?(?:neutral|positive|negative|free|zero|compensated)\\b|\\b(?:climate\\s+)?net[-\\s]?zero\\b|\\bzero[-\\s](?:carbon|emissions?)\\b|カーボン・?ニュートラル|カーボン・?ゼロ|ゼロ・?カーボン|炭素中立|脱炭素|탄소\\s?중립|넷\\s?제로|탄소\\s?제로',
+ why:'商品從原料、製造到運送都會排碳，寫「零碳」買家會以為完全沒有排放。如果是買碳權抵換的，更要講清楚。',
+ lv:{EU:'red'},
+ m:{TW:['環境部 2026 年 11 月的反漂綠指引草案：宣告碳中和要符合國際標準，交代盤查、減量和抵換；沒有根據也可能是公平法的不實廣告，可罰 5 萬到 2,500 萬元。','tw-moenv','tw-ftc'],
+  EU:['歐盟 2024/825 指令附件第 4c 點：靠碳抵換宣稱商品碳中和、零碳，一律禁止。','eu-ecgt'],
+  JP:['環境省指引：用碳抵換的，要照環境省抵換指引或 ISO 14068-1 的做法，並說明內容。','jp-moe'],
+  US:['16 CFR 260.5：碳抵換要有可靠的科學和會計方法；減量要兩年以後才發生的，必須清楚寫出來。','us-green']},
+ fix:'改寫成算出來的碳足跡數字，並寫出計算範圍、年份和查證機構。',
+ ex:{zh:'每件碳足跡【　】公斤 CO₂e，計算範圍從原料到出廠，由【機構】於【年份】查證。',cn:'每件产品碳足迹为【　】千克CO₂e，核算范围为原料到出厂，由【机构】于【年份】核查。',ja:'1個あたりのカーボンフットプリントは【　】kg-CO₂e（原材料調達から出荷まで、【年】に【機関】が検証）。',ko:'제품 1개당 탄소발자국 【　】kg CO₂e (원료부터 출고까지, 【연도】 【기관】 검증).',en:'Carbon footprint: 【 】 kg CO₂e per unit, from raw materials to factory gate, verified by 【body】 in 【year】.'},
+ lab:['twcfp','ct']},
+{k:'low',n:'低碳、減碳',re:'低碳|減碳|减碳|減少碳排|减少碳排放|\\b(?:low|lower|reduced)[-\\s]carbon(?:\\s+footprint)?\\b|低炭素|저탄소',no:'低碳水|低碳飲食|低碳饮食|低碳鋼|低碳钢|減碳標籤|低碳標籤|low[-\\s]carbon\\s+(?:steel|diet)|低炭素鋼',num:2,
+ why:'「低」是跟誰比？沒寫比較對象、減少多少，買家看不出意思。',
+ m:{TW:['環境部 2026 年 11 月的反漂綠指引草案：減碳宣稱要有證據，並說清楚範圍；沒有根據也可能是公平法的不實廣告。','tw-moenv','tw-ftc'],
+  EU:['歐盟 2024/825 指令：靠碳抵換算出來的「降低氣候影響」一律禁止，只能講商品本身真的減少多少。','eu-ecgt'],
+  US:['16 CFR 260.2：每一種合理的解讀都要有依據。寫清楚跟什麼比、減少多少。','us-green']},
+ fix:'寫出跟什麼比、減少幾 %、怎麼算的。',
+ ex:{zh:'和【舊款包裝】相比，每件碳排減少【　】%（【年份】依【計算標準】計算）。',cn:'与【旧款包装】相比，每件碳排放减少【　】%（【年份】按【核算标准】计算）。',ja:'【従来品】と比べて1個あたりのCO₂排出量を【　】%削減（【年】、【算定基準】による）。',ko:'【기존 제품】 대비 1개당 탄소 배출량 【　】% 감소 (【연도】, 【산정 기준】 적용).',en:'【 】% less CO₂ per unit than 【our previous packaging】, calculated in 【year】 using 【standard】.'},
+ lab:['twcfp','ct']},
+{k:'cert',n:'只寫「認證」',re:'(?:環保|环保|綠色|绿色|生態|生态|永續|無毒|天然|國際|国际|歐盟|欧盟|SGS|權威|权威)\\s*(?:認證|认证)|(?:通過|通过|獲得|获得)(?:多項|多项|專業|专业|權威|权威)?(?:認證|认证)|\\b(?:eco|green|planet|sustainability)[-\\s]?certified\\b|\\bcertified\\s+(?:eco|green|sustainable)(?:[-\\s]friendly)?\\b|(?:環境|エコ|国際)認証|(?:친환경|환경|국제)\\s?인증',
+ why:'只寫「認證」，看不出是哪個機構、用什麼標準、驗了哪一部分。自己設計的環保圖章也是同樣的問題。',
+ lv:{EU:'red'},
+ m:{EU:['歐盟 2024/825 指令附件第 2a 點：永續標章不是依驗證制度或由公家機關設立的，禁止使用。','eu-ecgt'],
+  KR:['韓國聯合指引：放標章要寫出來源、對象和範圍。農產品和食品沒有親環境認證，不能標「친환경」。','kr-guide','kr-org'],
+  JP:['環境省指引：不能讓人誤以為有第三方認證。','jp-moe'],
+  SG:['CCS 指南：避免自己宣告的標章，並讓買家查得到驗證機構和標準。','sg-ccs'],
+  US:['16 CFR 260.6：標章看不出依據，就等於籠統環保宣稱；自己頒給自己的要清楚說明。','us-green']},
+ fix:'寫出標章全名、發證機構、證書號和適用範圍；只做過檢測的，就寫檢測項目和報告編號。',
+ ex:{zh:'【布料】通過【標章全名】驗證，發證機構【　】，證書字號【　】。',cn:'【面料】通过【标准全称】认证，发证机构【　】，证书编号【　】。',ja:'【生地】は【認証名】を取得（認証機関：【　】、認証番号：【　】）。',ko:'【원단】은 【인증명】 인증 취득 (인증기관 【　】, 인증번호 【　】).',en:'The 【fabric】 is certified to 【standard】 by 【body】, certificate no. 【 】.'},
+ ok:'證書字號|證書號|证书编号|認証番号|인증번호|certificate\\s+no|報告編號|报告编号'},
+{k:'mark',n:'提到標章名稱',re:'環保標章|碳足跡標籤|減碳標籤|產銷履歷|\\b(?:EU\\s+Ecolabel|OEKO-TEX|GOTS|FSC|GRS|Cradle\\s+to\\s+Cradle|OK\\s+Compost)\\b|エコマーク|환경표지|中国环境标志',lab_:['有證書才能寫'],
+ why:'標章名稱和圖案要先取得證書或授權。還在申請、只有原料廠有證書，都不能寫成商品有認證。',
+ fix:'確認證書涵蓋這個商品，並附上證書號；只有原料有認證，就寫清楚是原料。',
+ ex:{zh:'【紙盒】取得【標章全名】，證書字號【　】。',cn:'【纸盒】获得【标志全称】，证书编号【　】。',ja:'【紙箱】は【認証名】を取得（認証番号：【　】）。',ko:'【종이 상자】 【인증명】 취득 (인증번호 【　】).',en:'The 【paper box】 carries 【label name】, certificate no. 【 】.'},
+ ok:'證書字號|證書號|证书编号|認証番号|인증번호|certificate\\s+no'},
+{k:'organic',n:'有機',re:CW+'(?:有機|有机)|\\borganic(?:ally)?\\b|\\bbio\\b|オーガニック|유기농',no:'有機會|有机会|有機物|有机物|有機肥|有机肥|有機化|有机化|有機溶劑|有机溶剂|有機玻璃|有机玻璃|有機矽|有机硅|organic\\s+(?:shape|form|chemistry|waste)',lab_:['有驗證才能寫'],
+ why:'「有機」不是形容詞，是要驗證的。農產品和食品沒有通過驗證就寫，多數市場都會罰。',
+ lv:{TW:'red',JP:'red',KR:'red',CN:'red',SG:'red',EU:'red',US:'red'},
+ m:{TW:['有機農業促進法第 16、31 條：農產品沒通過驗證不能用「有機」名義，可罰 6 萬到 60 萬元。','tw-org'],
+  JP:['農林水產省：沒有有機 JAS 標誌的農產品、畜產品和加工食品，不能標「有機」「オーガニック」或容易混淆的說法。','jp-org'],
+  KR:['親環境農漁業法第 30、60 條：沒有認證就標유기、무농약、친환경，可處 3 年以下徒刑或 3,000 萬韓元以下罰金。','kr-org'],
+  CN:['《有機產品認證管理辦法》第 35、50 條：沒有有機產品認證不能標「有機」「ORGANIC」，可罰 3 萬人民幣以下。','cn-org'],
+  SG:['食品規例 9B(5)：食品寫「organic」要有有效的有機證書，驗證制度要符合 Codex 有機準則或同等制度。','sg-org'],
+  EU:['歐盟 2018/848 規則第 30 條：農產品和食品沒有符合有機規則，不能用「organic」，連縮寫「bio」「eco」都不行。','eu-org'],
+  US:['USDA 有機規則：沒有驗證的農產品，包裝正面不能寫 organic。一年有機銷售 5,000 美元以下的可免驗證，但不能用 USDA 標誌。','us-org']},
+ fix:'有證書就寫驗證機構和證書號；沒有的話，寫實際的種植方式。',
+ ex:{zh:'有證書：經【驗證機構】驗證，證書字號【　】。沒有證書：栽培期間沒有使用【化學農藥】，附【檢驗單位】檢驗報告。',cn:'有证书：获得【认证机构】认证，证书编号【　】。没有证书：写明种植方式和检测报告编号【　】。',ja:'認証あり：【認証機関】の認証を取得（認証番号：【　】）。認証なし：【農薬名】を栽培期間中不使用。',ko:'인증이 있을 때: 【인증기관】 인증 (인증번호 【　】). 없을 때: 재배 방법과 검사 결과만 적습니다.',en:'If certified: certified by 【body】, certificate no. 【 】. If not: describe how it is grown, e.g. "grown without 【synthetic fertiliser】".'},
+ ok:'證書字號|證書號|证书编号|認証番号|인증번호|certificate\\s+no',lab:['twog','tap']},
+{k:'nopest',n:'無農藥',re:'(?:無|零|不用|沒有|无)(?:化學)?(?:農藥|农药)|無農薬|減農薬|\\bpesticide[-\\s]free\\b|\\bno\\s+pesticides?\\b|무농약',lab_:['容易被罰','red'],
+ why:'買家會以為完全沒有農藥殘留，但鄰田飄散和土壤殘留很難保證是零。',
+ lv:{JP:'red',KR:'red'},
+ m:{JP:['農林水產省特別栽培農產物指引：「無農薬」「減農薬」是禁止使用的標示。','jp-nopest'],
+  KR:['「무농약」是認證名稱，沒有認證不能標，可處 3 年以下徒刑或 3,000 萬韓元以下罰金。','kr-org'],
+  US:['16 CFR 260.9：寫「不含某物質」，殘留不能超過微量或背景值，而且要有證據。','us-green']},
+ fix:'寫出栽培期間做了什麼，並附檢驗報告的項目和日期。',
+ ex:{zh:'栽培期間未使用【化學農藥】；【檢驗單位】於【日期】檢驗【　】項農藥，結果未檢出。',cn:'种植期间未使用【化学合成杀虫剂】；【检测机构】于【日期】检测【　】项，结果未检出。',ja:'農薬：栽培期間中不使用。',ko:'재배 기간 중 【농약명】 미사용, 【검사기관】 【날짜】 검사 【　】개 항목 불검출.',en:'No 【synthetic pesticides】 used during growing. 【Lab】 tested for 【 】 residues on 【date】: none detected.'},
+ lab:['tap','twog']},
+{k:'generic',n:'籠統的環保說法',re:CW+'(?:(?:友善環境|環境友善|环境友好|友善地球|友善大地|環保|环保|愛護?地球|爱护?地球|救地球|守護地球|守护地球|生態友善|生态友好|零廢棄|零废弃|零浪費|減塑|减塑)|(?:對|对)(?:環境|环境|地球|大自然)(?:很|更)?(?:好|友善|友好|無害|无害|無負擔|无负担|零負擔|零负担)|不(?:傷|伤|破壞|破坏|污染)(?:害)?(?:環境|环境|地球|大自然)|(?:綠色|绿色|綠)(?=商品|產品|产品|包裝|包装|材質|材质|材料|生活|消費|消费|設計|设计|製程|選擇|选择|時尚|时尚|工藝|工艺))|\\b(?:eco|environmentally|environment|earth|planet|climate|ocean|nature|carbon)[-\\s]?(?:friendly|safe|conscious|responsible)\\b|\\b(?:eco|ecological(?:ly)?|biobased|bio-based|zero[-\\s]waste|energy[-\\s]efficient)\\b|\\bgood\\s+for\\s+the\\s+(?:planet|earth|environment)\\b|\\bgentle\\s+on\\s+the\\s+(?:planet|earth|environment)\\b|\\bgreen(?=\\s+(?:product|choice|packag|material|design|living|lifestyle|manufactur|energy))|(?:環境|地球|自然)に(?:やさしい|優しい|配慮した|安全な?)|エコ(?:フレンドリー|ロジー)?|グリーン(?=商品|製品|包装)|친환경(?:적인?)?|에코|그린(?=\\s?(?:제품|상품|포장|라이프))',
+ no:'環保標章|環保署|環保局|環保部|环保部|環保法規|環保意識|環保人士|環保團體|エコマーク|エコノミー|エコー|에코백',noTW:'環保(?:袋|購物袋|杯|筷|餐具|吸管|碗|飲料杯)(?!套|墊)',num:1,
+ why:'這類說法看不出是材質、包裝還是製程，也沒有比較的對象。買家會以為整件商品每個方面都對環境好。',
+ lv:{EU:'red',US:'red',JP:'red'},
+ m:{TW:['環境部 2026 年 11 月的反漂綠指引草案：避免空泛、過度技術性或自創的說法；沒有根據也可能是公平法的不實廣告，可罰 5 萬到 2,500 萬元。','tw-moenv','tw-ftc'],
+  EU:['歐盟 2024/825 指令附件第 4a 點：eco-friendly、green 這類籠統說法，沒有公認的優良環境表現就禁止使用，除非在同一個地方把具體內容寫清楚。','eu-ecgt'],
+  US:['16 CFR 260.4：不要使用沒有限定的籠統環保說法，因為幾乎不可能證明每一種解讀。','us-green'],
+  JP:['環境省指引：「環境にやさしい」「地球にやさしい」這類模糊說法不能單獨使用，要附上具體說明。','jp-moe'],
+  KR:['韓國聯合指引：「친환경」「에코」「그린」要寫出對象和範圍，不能因為用了一點再生材料就說整件商品環保。農產品和食品沒有認證，不能標「친환경」。','kr-guide','kr-org'],
+  SG:['CCS 指南：用詞越空泛越容易誤導，例如賣場直接寫「Choose Green」卻沒有根據。','sg-ccs']},
+ fix:'拿掉籠統的詞，直接寫做了什麼：哪個部分、什麼材質、比例多少。',
+ ex:{zh:'【包裝紙盒】使用【　】% 回收紙。',cn:'【包装纸盒】使用【　】%再生纸。',ja:'【外箱】に再生紙を【　】%使用しています。',ko:'【포장 상자】에 재생지 【　】% 사용.',en:'The 【outer box】 is made with 【 】% recycled paper.'},
+ lab:['twgreen','eco','kreco','eu']},
+{k:'sustain',n:'永續',re:CW+'(?:永續|永续|可持續|可持续)(?:性)?|\\bsustainabl[ey]\\b|\\bsustainability\\b|\\b(?:ethical|conscious)ly?\\s+made\\b|\\bresponsibly\\s+(?:made|sourced)\\b|サステナブル|サスティナブル|持続可能な?|지속\\s?가능(?:한|성)?',no:'永續發展目標|永續報告書|可持续发展目标',num:1,
+ why:'「永續」包含環境、勞工和社會等很多面向，一件商品很難全部做到，也很難證明。',
+ lv:{JP:'red'},
+ m:{TW:['環境部 2026 年 11 月的反漂綠指引草案：避免空泛的說法，並說清楚依據；沒有根據也可能是公平法的不實廣告。','tw-moenv','tw-ftc'],
+  JP:['環境省指引：「持続可能」這類說法不能單獨使用，要附上具體說明。','jp-moe'],
+  EU:['歐盟 2024/825 指令前言第 10 點：sustainable、responsible、conscious 還牽涉環境以外的面向，不能只靠環境表現就這樣寫。','eu-ecgt'],
+  KR:['韓國聯合指引：「지속가능」是概括說法，要寫出對象和範圍。','kr-guide'],
+  SG:['CCS 指南的反例：「committed to more sustainable cotton」，沒有說明怎樣才算更永續。','sg-ccs'],
+  US:['FTC 綠色指南沒有定義「sustainable」，買家怎麼理解，你就要拿得出那個意思的證據。','us-green']},
+ fix:'只寫你真的做到的那一件事，例如原料來源、用水量或工錢。',
+ ex:{zh:'【木料】來自【產地】，每件產品使用【　】% FSC 驗證木材，證書字號【　】。',cn:'【木料】来自【产地】，每件产品使用【　】%经FSC认证的木材，证书编号【　】。',ja:'【木材】は【産地】産で、FSC認証材を【　】%使用（認証番号：【　】）。',ko:'【목재】는 【원산지】산이며 FSC 인증 목재 【　】% 사용 (인증번호 【　】).',en:'The 【wood】 comes from 【place】 and is 【 】% FSC-certified, certificate no. 【 】.'}},
+{k:'nontoxic',n:'無毒、無害',re:CW+'(?:無毒(?:性)?|无毒(?:性)?|無害|无害|零毒素|無公害|无公害|零污染|無污染|无污染|無化學(?:物質|成分)?|无化学(?:物质|成分)?|不含化學(?:物質|成分)?|不含化学(?:物质|成分)?|零化學)|\\bnon[-\\s]?toxic\\b|\\btoxin[-\\s]free\\b|\\bchemical[-\\s]free\\b|\\bharmless\\b|化学物質(?:不使用|ゼロ|フリー)|무독성|무해(?:한)?|무공해|화학\\s?성분\\s?무첨가',
+ why:'任何東西都是化學物質，用量夠大也都可能有害。寫「無毒」等於保證對人和環境都安全，很難證明。',
+ lv:{},
+ m:{TW:['沒有根據可能是公平法的不實廣告，可罰 5 萬到 2,500 萬元。食品用洗潔劑更不能標「無毒」。','tw-ftc','tw-wash'],
+  JP:['環境省指引：「無公害」「環境に安全」這類說法不能單獨使用，要附上具體說明。','jp-moe'],
+  KR:['韓國聯合指引：「무독성」是概括說法，要寫出是哪種物質、檢驗範圍和依據。','kr-guide'],
+  US:['16 CFR 260.10：寫 non-toxic，要同時證明對人和對環境都沒有危害，否則要清楚限定。','us-green']},
+ fix:'寫出驗過哪些物質、哪個實驗室、哪一天、結果如何。',
+ ex:{zh:'經【檢驗單位】於【日期】檢驗，【鉛、鎘、甲醛】未檢出（報告編號【　】）。',cn:'经【检测机构】于【日期】检测，【铅、镉、甲醛】未检出（报告编号【　】）。',ja:'【検査機関】の検査（【日付】）で【鉛・カドミウム・ホルムアルデヒド】不検出。',ko:'【검사기관】 【날짜】 시험 결과 【납, 카드뮴, 폼알데하이드】 불검출.',en:'Tested by 【lab】 on 【date】: 【lead, cadmium, formaldehyde】 not detected (report no. 【 】).'}},
+{k:'free',n:'無添加、不含某物質',re:'(?:零|無|无|不)添加(?:物|劑|剂)?|無塑(?!膠粒)|零塑|无塑|不含(?:雙酚\\s?A|双酚\\s?A|塑化劑|塑化剂|防腐劑|防腐剂|人工色素|人工香料)|無(?:防腐劑|人工色素|人工香料|香精)|\\b(?:plastic|bpa|paraben|preservative|additive)[-\\s]?free\\b|\\bno\\s+(?:additives|preservatives)\\b|(?:プラスチック|BPA|パラベン)フリー|무첨가|플라스틱\\s?프리|(?:방부제|인공색소)\\s?무첨가',lab_:null,
+ why:'要說清楚沒有加的是什麼。本來就不會有、或法規本來就禁止的東西，拿來當賣點也會讓人誤會。',
+ lv:{CN:'red'},redLab:{CN:'食品不能寫'},
+ m:{TW:['食品依食安法第 28、45 條，標示和廣告不能不實、誇張或讓人誤會，可罰 4 萬到 400 萬元；其他商品適用公平交易法。','tw-food','tw-ftc'],
+  JP:['環境省指引：寫「〇〇を含まない」，殘留不能超過微量或背景值；同類商品本來就不含的物質，不能拿來宣稱。','jp-moe'],
+  CN:['GB 7718-2025 第 4.4.2.2 條：食品標籤不能用「不添加」「零添加」這類說法，2027 年 3 月 16 日起實施。非食品適用廣告法。','cn-noadd','cn-ad'],
+  US:['16 CFR 260.9：殘留不能超過微量或背景值，也不能換成另一種同樣有害的物質。','us-green'],
+  EU:['歐盟 2024/825 指令附件第 10a 點：法律本來就要求的事，不能當成自己商品的特色。','eu-ecgt'],
+  SG:['CCS 指南的反例：強調「不含 CFC 所以更環保」。食品也不能宣稱沒有加「本來就不准加」的添加物。','sg-ccs']},
+ fix:'直接寫出成分，或指明是哪一種物質並附檢驗結果。',
+ ex:{zh:'成分只有【糙米、海鹽】。',cn:'配料：【糙米、海盐】。',ja:'原材料：【玄米、海塩】。',ko:'원재료: 【현미, 천일염】.',en:'Ingredients: 【brown rice, sea salt】 only.'}},
+{k:'natural',n:'天然',re:CW+'(?:天然|自然派)(?:的)?|\\b(?:100\\s?%\\s*)?(?:all[-\\s])?natural(?:ly)?\\b|ナチュラル|천연',no:'天然氣|天然气|天然瓦斯|天然災害|天然灾害|天然橡膠|天然橡胶|天然乳膠|天然乳胶|天然石|天然水晶|天然珍珠|天然漆|天然礦泉|天然矿泉|天然ガス|天然ゴム|天然水|ナチュラル(?:カラー|メイク|サイズ)|천연\\s?(?:가스|고무|석)|natural\\s+(?:gas|rubber|latex|stone|pearl|colou?r)',
+ why:'天然不等於安全，也不等於環保。只要加了香精、色素、膠或塗料，寫「天然」就可能不實。',
+ m:{TW:['食藥署問答：食品要沒有額外的食材和添加物，加工也沒有明顯改變本質，才適合寫「天然」。食品不實標示可罰 4 萬到 400 萬元；其他商品適用公平交易法。','tw-nat','tw-food','tw-ftc'],
+  US:['FTC 綠色指南沒有定義「natural」，買家怎麼理解，你就要拿得出那個意思的證據。','us-green'],
+  EU:['歐盟 2024/825 指令沒有把 natural 列成例子，但如果讓買家以為對環境比較好，就可能被當成籠統環保宣稱。','eu-ecgt']},
+ fix:'寫出是哪個成分、占多少、從哪裡來。',
+ ex:{zh:'【皂體】含【　】% 【苦茶油】，產自【產地】；另含【香精】。',cn:'【皂体】含【　】%【山茶油】，产自【产地】；另含【香精】。',ja:'【　】%が【植物】由来の成分です（【産地】産）。',ko:'【식물】 유래 성분 【　】% (【원산지】산).',en:'【 】% of the ingredients come from 【plants】 grown in 【place】.'}},
+{k:'degrade',n:'可分解、可堆肥',re:CW+'(?:(?:可|能)?(?:自然|生物)(?:分解|降解)|可分解|可降解|可堆肥|(?:會|能)?回歸(?:大自然|土壤))|\\b(?:bio)?degradable\\b|\\bcompostable\\b|\\bbiodegrades?\\b|生分解性?|堆肥化(?:可能)?|土に還る|생분해성?|퇴비화',num:1,
+ why:'很多「可分解」材質要在高溫的工業堆肥廠才會分解，丟在家裡、海邊或掩埋場幾乎不會。',
+ lv:{EU:'red',US:'red'},
+ m:{EU:['歐盟 2024/825 指令前言第 9 點：biodegradable 被列為籠統環保宣稱的例子，要在同一個地方寫清楚條件。','eu-ecgt'],
+  US:['16 CFR 260.7、260.8：沒有限定的 degradable，要能在丟棄後一年內完全分解；一般家庭做不到的堆肥要寫明。','us-green'],
+  JP:['環境省指引要求可驗證的根據。2022 年 12 月消費者廳就因為「生分解性」拿不出合理根據，對多家業者下令改正。','jp-moe','jp-bio'],
+  KR:['韓國聯合指引：寫「생분해」要一起寫出在什麼條件下才會分解。','kr-guide'],
+  SG:['CCS 指南的反例：只在特定條件下才會分解，卻只寫 biodegradable。','sg-ccs']},
+ fix:'寫出哪個部分、什麼環境、多久、分解多少，以及測試標準。',
+ ex:{zh:'【袋子】在工業堆肥環境【　】天內分解【　】%，依【EN 13432】測試；家裡堆肥無法分解。',cn:'【袋子】在工业堆肥条件下【　】天内分解【　】%，按【EN 13432】检测；家庭堆肥不适用。',ja:'【袋】は産業用コンポストで【　】日以内に【　】%分解（【EN 13432】試験）。家庭用コンポストには適しません。',ko:'【봉투】는 산업용 퇴비화 조건에서 【　】일 이내 【　】% 분해 (【EN 13432】 시험). 가정에서는 분해되지 않습니다.',en:'The 【bag】 breaks down by 【 】% within 【 】 days in an industrial composting facility (tested to 【EN 13432】). Not suitable for home composting.'}},
+{k:'recyclable',n:'可回收',re:CW+'(?:可|能)(?:被)?(?:回收(?:再利用|再製)?|循環再(?:生|造|用)|循环再(?:生|造|用))|\\brecyclable\\b|リサイクル(?:可能|できます|できる)|재활용\\s?(?:이\\s?)?가능(?:한)?',no:'不可(?:被)?回收|不能(?:被)?回收',num:1,
+ why:'材質可以回收，不代表買家住的地方真的收。複合材質、貼膜或小零件常常收不了。',
+ m:{US:['16 CFR 260.12：至少六成買家住的地方有回收管道，才能直接寫 recyclable；不到就要說明。','us-green']},
+ fix:'寫出哪個部分可以回收、要怎麼分類。',
+ ex:{zh:'【紙盒】請撕掉【膠帶】後丟紙類回收；【內層鋁袋】請丟一般垃圾。',cn:'【纸盒】请撕去【胶带】后投入纸类回收；【内层铝袋】请投入其他垃圾。',ja:'【紙箱】は【テープ】をはがして古紙へ。【内袋】は自治体の分別ルールに従ってください。',ko:'【종이 상자】는 【테이프】를 제거한 뒤 종이류로 배출, 【속 봉투】는 일반 쓰레기로 배출하세요.',en:'【Paper box】: remove the 【tape】 and put it with paper. 【Inner pouch】: general waste. Check your local rules.'}},
+{k:'recycled',n:'回收材質、再生材質',re:CW+'(?:回收(?:材質|材质|材料|紙|纸|塑膠|塑料|寶特瓶|宝特瓶|纖維|纤维|料|再製|製成|制成)|再生(?:材質|材质|材料|紙|纸|塑膠|塑料|纖維|纤维|聚酯|棉|料)|環保紗)|\\brecycled\\b|再生(?:素材|紙|ポリエステル|プラスチック|原料)|リサイクル(?:素材|原料|ポリエステル)|(?:재생|재활용)\\s?(?:소재|원료|플라스틱|용지|폴리에스터|섬유)|재생지',no:'再生纖維素|再生纤维素',num:2,
+ why:'要寫比例和哪個部分。只有包裝用回收紙，卻寫「回收材質製成」，買家會以為整件商品都是。',
+ m:{EU:['歐盟 2024/825 指令附件第 4b 點：只有一部分做到，不能寫成整件商品都做到。','eu-ecgt'],
+  US:['16 CFR 260.13：除非整件都是回收材質，否則要寫出重量占比。','us-green'],
+  JP:['環境省指引：再生材料要寫百分比，並說清楚是以什麼當分母。','jp-moe'],
+  KR:['韓國聯合指引：要寫出用在哪個部分、含量多少。','kr-guide'],
+  SG:['CCS 指南的反例：只有一部分是回收材料，卻寫「made of recycled material」，要寫出材料比例。','sg-ccs']},
+ fix:'寫出哪個部分、占重量幾 %。',
+ ex:{zh:'【布面】以重量計含【　】% 回收聚酯纖維；【拉鍊】是全新材料。',cn:'【面料】按重量计含【　】%再生聚酯纤维；【拉链】为全新材料。',ja:'【生地】に再生ポリエステルを【　】%使用（重量比）。',ko:'【원단】에 재생 폴리에스터 【　】% 사용 (중량 기준).',en:'【Fabric】: 【 】% recycled polyester by weight. 【Zipper】: new material.'},
+ lab:['grs']},
+{k:'best',n:'最、第一這類絕對說法',re:'(?:最|第一)(?:環保|环保|天然|安全|純淨|纯净|健康|好的?|佳|優|优|高級|高级|頂級|顶级)|國家級|国家级|全(?:台|國|国|球|網|网)第一|第一品牌|\\b(?:the\\s+)?(?:greenest|most\\s+(?:sustainable|natural|eco-friendly|environmentally\\s+friendly))\\b|世界一|最高級|最も環境にやさしい|최고의?|가장\\s?친환경적인',no:'最好(?:先|在|用|能|是|於|不要)|最安全起見',
+ why:'要拿得出跟所有同類商品比較過的客觀數據，不然就是誇大。',
+ lv:{CN:'red'},
+ m:{CN:['廣告法第 9 條第 3 項、第 57 條：不能用「國家級」「最高級」「最佳」這類用語，可罰 20 萬到 100 萬人民幣。','cn-ad']},
+ fix:'改成你自己的數字或事實，不跟全世界比。',
+ ex:{zh:'每件比我們【上一款】少用【　】公克【塑膠】。',cn:'每件比我们【上一款】少用【　】克【塑料】。',ja:'当社【従来品】より【プラスチック】を【　】g削減。',ko:'당사 【이전 제품】보다 【플라스틱】 【　】g 감소.',en:'Uses 【 】 g less 【plastic】 per unit than our 【previous version】.'}}
+];
+for(const g of CLM){g.rx=new RegExp(g.re,'gi');g.nx=g.no?new RegExp(g.no,'gi'):null;g.nt=g.noTW?new RegExp(g.noTW,'gi'):null;g.okx=g.ok?new RegExp(g.ok,'i'):null}
+const CLN={red:['不要這樣寫','p-red'],amb:['要補說明或證明','p-amb'],ok:['寫得具體，留好證明','p-grn']};
+/* 找出文案裡的問題用語，回傳依位置排序、不重疊的清單 [{s,e,w,g,lv}] */
+function claimScan(txt,c){
+  const hide=m=>'\u0000'.repeat(m.length),raw=[];
+  CLM.forEach((g,gi)=>{
+    let t=txt;if(g.nx)t=t.replace(g.nx,hide);if(g.nt&&c==='TW')t=t.replace(g.nt,hide);
+    for(const m of t.matchAll(g.rx)){const lead=/^全/.test(m[0])&&txt[m.index-1]==='安'?1:m[0].length-m[0].trimStart().length,w=m[0].slice(lead).trim();if(w)raw.push({s:m.index+lead,e:m.index+lead+w.length,w,g,gi})}
+  });
+  raw.sort((a,b)=>a.s-b.s||b.e-a.e||a.gi-b.gi);
+  const out=[];let end=0,mk=txt;for(const h of raw)if(h.g.k!=='recycled')mk=mk.slice(0,h.s)+' '.repeat(h.e-h.s)+mk.slice(h.e);/* 「100% 天然」的 100% 是宣稱本身，不算具體數字 */
+  for(const h of raw){
+    if(h.s<end)continue;end=h.e;
+    /* 同一句有寫百分比或證書號，就算比較具體；折扣的 % 不算 */
+    let a=h.s,b=h.e;while(a>0&&!/[。！？!?\n；;]/.test(txt[a-1]))a--;while(b<txt.length&&!/[。！？!?\n；;]/.test(txt[b]))b++;
+    const rest=mk.slice(a,b),pc=/(?:\d|】)\s*[%％](?!\s*(?:off|折|優惠|回饋))/i.test(rest);
+    let lv=h.g.lv?.[c]||'amb';
+    if(h.g.okx&&h.g.okx.test(rest))lv='ok';
+    else if(h.g.num&&pc)lv=h.g.num===2?'ok':lv==='red'?'amb':h.g.k==='degrade'||h.g.k==='recyclable'?'ok':'amb';
+    out.push({...h,lv});
+  }
+  return out;
+}
+const ccM=()=>CTY[S.ccm]?S.ccm:S.cty;
+function claimSrc(ids){return ids.map(id=>{const x=vItem('claim',id);return x&&x.source?`<a class="src" href="${esc(x.source)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a> ${vtag('claim',id)}`:''}).filter(Boolean).join('　')}
+const CCO={};/* 使用者自己點開或收起的項目；沒點過的只展開第一項 */
+function claimOut(at){
+  const t=S.cct||'',c=ccM(),H=t.trim()?claimScan(t,c):[];
+  if(!t.trim())return {sum:'',html:''};
+  const G=[];for(const h of H){let x=G.find(y=>y.g===h.g);if(!x)G.push(x={g:h.g,lv:h.lv,W:[],n:0});x.n++;if(!x.W.includes(h.w))x.W.push(h.w);const o={red:0,amb:1,ok:2};if(o[h.lv]<o[x.lv])x.lv=h.lv}
+  const ord={red:0,amb:1,ok:2};G.sort((a,b)=>ord[a.lv]-ord[b.lv]);
+  const n=k=>H.filter(h=>h.lv===k).length,where=c==='TW'?'在台灣賣':'賣到'+CTY[c],blank=/【[^】]*】/.test(t);
+  const sum=H.length?[n('red')?`${n('red')} 處不要這樣寫`:'',n('amb')?`${n('amb')} 處要補說明或證明`:'',n('ok')?`${n('ok')} 處寫得具體`:''].filter(Boolean).join('，'):'沒有找到常見的問題用語';
+  let pos=0,hl='';for(const h of H){hl+=esc(t.slice(pos,h.s))+`<button type="button" class="ccw w-${h.lv}" data-ccj="cc-${at}-${h.g.k}" title="${esc(h.g.n)}">${esc(h.w)}</button>`;pos=h.e}hl+=esc(t.slice(pos));
+  const pill=x=>{const k=x.g.lab_;const s=x.lv==='red'&&x.g.redLab?.[c]||(x.lv!=='ok'&&k&&(!k[1]||k[1]===x.lv)?k[0]:CLN[x.lv][0]);return `<span class="pill ${CLN[x.lv][1]}">${s}</span>`};
+  const card=(x,i)=>{const g=x.g,m=g.m?.[c]||CB[c],zh=c!=='TW'?`<p class="small mute" style="margin:6px 0 0">中文意思：${esc(g.ex.zh)}</p>`:'',L=(g.lab||[]).map(id=>LABELS.find(l=>l.id===id)).filter(l=>l&&l.mk.includes(c)).map(l=>esc(l.name));
+    return `<details class="ccf fold f-${x.lv}" id="cc-${at}-${g.k}" ${CCO[g.k]??!i?'open':''}><summary data-cck="${g.k}"><span class="cch"><b>${x.W.map(w=>`「${esc(w)}」`).join('')}</b>${pill(x)}</span></summary>
+    <p>${g.why}</p>${x.lv==='ok'?'<p class="mute small">你已經寫出比例或證書號。確認數字正確，並留好檢驗報告或證書。</p>':''}
+    <p class="ccl"><b>${CTY[c]}的規定：</b>${m[0]}</p><p class="ccs">${claimSrc(m.slice(1))}</p>
+    ${x.lv==='ok'?'':`<div class="ccx"><b>可以這樣改</b><p>${g.fix}</p><div class="cce"><span lang="${{zh:'zh-Hant',cn:'zh-Hans',ja:'ja',ko:'ko',en:'en'}[CLG[c]]}">${esc(g.ex[CLG[c]])}</span><button type="button" data-ccc="${g.k}">複製</button></div>${zh}</div>`}
+    ${L.length&&x.lv!=='ok'?`<p class="small mute">可以幫你佐證的標章：${L.join('、')}（第 3 步有費用和申請文件）</p>`:''}</details>`};
+  return {sum,html:`<div class="ccr"><b class="ccsum">${where}：${sum}</b>
+   ${H.length?`<div class="cct" aria-label="標出問題用語的文案">${hl}</div><p class="small mute" style="margin:6px 0 0">點標色的字或下面的項目，看原因和改法。</p>`:'<p style="margin:6px 0 0">這只代表沒有比對到清單裡的字。說法沒有根據，一樣可能有問題。</p>'}
+   ${blank?'<p class="prenote">文案裡還有【】沒填，上架前記得換成你的實際資料。</p>':''}${G.map(card).join('')}</div>`};
+}
+/* 首頁和第 4 步共用同一份文字和市場 */
+const CCB=[...document.querySelectorAll('[data-cc]')];
+CCB.forEach(b=>{const at=b.dataset.cc;
+  b.innerHTML=`<label class="f" for="cc-${at}-t">貼上商品介紹、標題或包裝上的字</label><textarea id="cc-${at}-t" class="ccin" maxlength="6000" placeholder="例如：100% 天然無毒的環保杯套，可自然分解，零碳製程，愛地球首選。"></textarea>
+  <div class="row ccbtn">${at==='s4'?'<button type="button" data-cca="fill">帶入上面的文案</button>':''}<button type="button" data-cca="demo">試試範例</button><button type="button" data-cca="clear">清空</button></div>
+  <span class="f" id="cc-${at}-l" style="display:block;font-weight:700;font-size:14px;margin:14px 0 6px">要在哪裡賣</span><div class="chips" role="group" aria-labelledby="cc-${at}-l">${Object.keys(CTY).map(k=>`<button type="button" data-ccm="${k}">${CTY[k]}</button>`).join('')}</div>
+  <p class="sr" role="status"></p><div class="ccout"></div>
+  <p class="small mute" style="margin:14px 0 0">這是關鍵字比對，不是法律意見；沒有標出來，不代表沒有問題。文字只在你的瀏覽器裡比對，不會傳出去。</p>`});
+function renderClaim(from){
+  const c=ccM();
+  CCB.forEach(b=>{const ta=b.querySelector('textarea'),o=claimOut(b.dataset.cc);if(ta!==from&&ta.value!==(S.cct||''))ta.value=S.cct||'';
+    b.querySelectorAll('[data-ccm]').forEach(x=>{const on=x.dataset.ccm===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    b.querySelector('.ccout').innerHTML=o.html;const st=b.querySelector('.sr');if(st.textContent!==o.sum)st.textContent=o.sum;
+    if(b.dataset.cc==='s4')$('claimSum').textContent=o.sum||'貼上就會標出有問題的字'});
+}
+const CCD='100% 天然無毒的環保杯套，使用回收材質，可自然分解。零碳製程，通過國際認證，愛地球的永續首選！';
+let ccT=0;
+CCB.forEach(b=>{
+  b.querySelector('textarea').addEventListener('input',e=>{S.cct=e.target.value;clearTimeout(ccT);ccT=setTimeout(()=>{renderClaim(e.target);save()},250)});
+  b.addEventListener('click',e=>{
+    const q=s=>e.target.closest(s);let x;
+    if(x=q('[data-ccm]')){S.ccm=x.dataset.ccm;renderClaim();save()}
+    else if(x=q('[data-ccj]')){const f=$(x.dataset.ccj),h=f.querySelector('summary');f.open=CCO[h.dataset.cck]=true;f.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});h.focus({preventScroll:true})}
+    else if(x=q('[data-cck]'))CCO[x.dataset.cck]=!x.parentNode.open;
+    else if(x=q('[data-ccc]'))copy(CLM.find(g=>g.k===x.dataset.ccc).ex[CLG[ccM()]],'改寫範例已複製，記得把【】換成你的資料');
+    else if(x=q('[data-cca]')){const a=x.dataset.cca;
+      if(a==='fill'&&!claimFill())return toast('上面還沒有文案，先寫好或直接貼在這裡',2600);
+      if(a==='demo')S.cct=CCD;if(a==='clear'){S.cct='';b.querySelector('textarea').focus()}
+      renderClaim();save()}
+  })});
+/* 把第 4 步的標題和賣點帶進來；都沒寫就用商品特色 */
+function claimFill(){const p=curP(),r=p&&P(p.id),k=r?.copy?.[S.cty],t=[k?.t,k?.b].filter(Boolean).join('\n')||r?.feat||'';if(!t.trim())return false;S.cct=t;S.ccm=S.cty;return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ccgo]');if(!b)return;
+  if(b.dataset.ccgo==='home')return $('claim').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  if(S.step!==4)go(4);const got=claimFill();S.ccm=S.cty;renderClaim();save();const d=$('fClaim');d.open=true;d.scrollIntoView({block:'start'});if(!got&&!S.cct)toast('還沒有文案，貼上來就會檢查',2400)});
+
 /* ---------- 首頁 ---------- */
 const DEMO={o:0,id:'demo',name:'凍頂烏龍茶葉禮盒',cat:'食品',sub:'茶與咖啡',price:950,cogs:220,qty:300,mat:'',ing:'烏龍茶葉',tags:[],feat:'',copy:{},cons:{}};
 function renderDemo(){
@@ -2130,7 +2392,7 @@ $('homeForm').addEventListener('submit',e=>{
   const inp=$('hName'),name=inp.value.trim();
   if(!name){inp.setAttribute('aria-invalid','true');$('hErr').hidden=false;inp.focus();return}
   inp.removeAttribute('aria-invalid');$('hErr').hidden=true;
-  if(!TWM())S.cty=$('hCty').value;S.label=null;syncMode();
+  if(!TWM())S.cty=$('hCty').value;S.label=null;S.ccm=null;syncMode();renderClaim();
   let p=S.products.find(x=>(x.name||'').trim()===name);const dup=!!p;
   if(!p){p=S.products.find(x=>!hasData(x));if(!p){p=blank();S.products.push(p)}p.name=name;autoCat(p);dbPush(p)}
   wantSel=p.id;if(list().some(x=>x.id===p.id)){S.sel=p.id;wantSel=null}
@@ -2210,7 +2472,7 @@ function start(data){
   if(d&&Array.isArray(d.products)&&d.products.length){S={...S,...d,sc:{...S.sc,...d.sc}};S.products.forEach(mig)}
   syncInputs();syncMode();
   document.querySelectorAll('section.step').forEach(s=>s.classList.toggle('on',s.id==='s'+S.step));
-  renderSteps();render(true);homeBoot();
+  renderSteps();render(true);homeBoot();renderClaim();
   if(scenActive())$('scenBox').open=true;
 }
 window.claude?.hot?.snapshot?.(()=>S);
