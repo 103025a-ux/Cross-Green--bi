@@ -43,9 +43,9 @@ button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 1
 <h2>二、資料存在哪裡</h2>
 <h3><span class="tag">目前</span></h3>
 <ul>
-<li>直接用瀏覽器開啟本工具時，商品資料只存在<b>你這台裝置的瀏覽器</b>（localStorage），不會上傳。清除瀏覽器資料就會刪除。</li>
-<li>登入 Claude 開啟公開網頁時，商品資料除了存在瀏覽器，也會<b>存到你自己的 Claude 帳號底下</b>，方便你換裝置繼續使用。每個人的資料分開存放，其他訪客和頁面擁有者都看不到。這部分的儲存由 Anthropic 處理，並適用 Anthropic 的隱私權政策。</li>
-<li>不想存到帳號的話，可以下載 <code>index.html</code> 用瀏覽器開啟，資料就只會存在你的裝置。</li>
+<li>直接用瀏覽器開啟本工具時，商品資料只存在<b>你開啟的這個瀏覽器分頁</b>（sessionStorage），不會上傳；關掉分頁就會刪除。舊版存在瀏覽器（localStorage）裡的商品資料，打開新版時會自動刪除。</li>
+<li>登入 Claude 開啟公開網頁時，商品資料除了存在瀏覽器分頁，也會<b>存到你自己的 Claude 帳號底下</b>，方便你換裝置繼續使用。每個人的資料分開存放，其他訪客和頁面擁有者都看不到。這部分的儲存由 Anthropic 處理，並適用 Anthropic 的隱私權政策。</li>
+<li>不想存到帳號的話，可以下載 <code>index.html</code> 用瀏覽器開啟，資料就只會存在那個瀏覽器分頁，關掉就清除。</li>
 <li>Excel 與 PDF 報告是在你的瀏覽器裡產生的，不會經過我們的伺服器。</li>
 <li>在公開網站上，匿名的使用統計會送到 GoatCounter（見「四、第三方服務」），不包含你的商品資料。</li>
 </ul>
@@ -75,7 +75,7 @@ button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 1
 
 <h2>五、保存期間與刪除</h2>
 <ul>
-<li><span class="tag">目前</span>按第 1 步的「清空全部」或清除瀏覽器資料，就會刪除存在你裝置上的資料。登入 Claude 使用時，按「清空全部」或刪除商品，也會刪除存在你帳號底下的那份資料；只清除瀏覽器資料不會刪除帳號裡的資料。</li>
+<li><span class="tag">目前</span>關掉瀏覽器分頁，或按第 1 步的「清空全部」，就會刪除存在你裝置上的商品資料。登入 Claude 使用時，按「清空全部」或刪除商品，也會刪除存在你帳號底下的那份資料；只清除瀏覽器資料不會刪除帳號裡的資料。</li>
 <li><span class="tag future">開放帳號後</span>帳號存在期間保存你的資料。你可以隨時在帳號設定中刪除帳號，或寫信到<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a>要求刪除；我們會在 30 天內刪除帳號與所有商品資料，備份會在 90 天內一併清除。</li>
 <li><span class="tag">目前</span>使用統計是匿名的統計數字，沒辦法對應到個人，所以也沒辦法依個人查詢或刪除。</li>
 </ul>
@@ -94,7 +94,7 @@ button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 1
 
 <h2>九、政策更新</h2>
 <p>本政策更新時會修改上方的生效日期；有重大變更（例如開放帳號、加入使用統計）時，會在網站上明顯公告<span class="tag future">開放帳號後</span>並以 Email 通知。</p>
-<p>更新紀錄：2026 年 12 月 23 日，加入匿名的使用統計（GoatCounter），並在網站上公告；說明公開網站「複製 AI 提示詞」的資料去向。</p>
+<p>更新紀錄：2026 年 12 月 23 日，加入匿名的使用統計（GoatCounter），並在網站上公告；說明公開網站「複製 AI 提示詞」的資料去向；商品資料改成只存在瀏覽器分頁，關掉分頁就刪除，舊版存在瀏覽器裡的商品資料會自動刪除。</p>
 
 <h2>十、聯絡我們</h2>
 <p>CrossGreen BI 團隊　<a href="mailto:Shinshiang0228@gmail.com">Shinshiang0228@gmail.com</a></p>
