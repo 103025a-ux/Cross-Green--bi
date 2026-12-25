@@ -192,6 +192,8 @@ details.sec>.in{padding:16px 16px 18px}
 details.fold>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--g2)}
 .res details.fold{width:100%}
 .chkg{border-bottom:1px solid var(--line)}
+.whint{margin:0}.whint:empty{display:none}
+.lsort{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:12px}.lsort label{font-weight:700;font-size:15px}.lsort select{width:auto;max-width:100%}
 .top3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:20px}
 .top3 h3{margin:0}
 @media(max-width:600px){details.sec>summary{padding:12px 14px}details.sec>summary .sv{margin-left:21px;flex-basis:100%;text-align:left}details.sec>.in{padding:14px}}
@@ -705,6 +707,7 @@ details.sec>summary{padding:16px 20px}
   <div class="ctx" id="ctx3"></div>
   <div class="top3" id="labTop"><h3>適合的認證標章（<span id="labN"></span> 項）</h3><span class="small mute" id="labOrd">綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序</span></div>
   <div class="chips" id="ltype" style="margin-top:12px"></div>
+  <div class="lsort"><label for="labSort">排序</label><select id="labSort"><option value="">推薦順序</option><option value="asc">價格低到高</option><option value="desc">價格高到低</option></select></div>
   <div class="labels" id="labels"></div>
   <p class="small mute" style="margin-top:10px">費用只列公開資料查得到的金額，外幣用海關匯率換算；寫「檢測、稽核等另計」的，代表總費用會更高。實際金額和申請時間請以主辦單位或驗證機構的回覆為準。</p>
   <div class="row" id="labBack" style="justify-content:space-between;margin-top:18px"><b id="labPick"></b><button id="labUp">↑ 回標章清單換一個</button></div>
@@ -1077,9 +1080,19 @@ function resHtml(raw){
   ${r.unit<0?`<p class="warn" style="width:100%;margin:0">最大的開銷是「${big[0][0]}」。試試在下面的試算拉高售價或降低廣告費，看要調多少才不虧。</p>`:''}`;
 }
 const MISSN={pack:'包材',ad:'廣告費',ret:'退貨率',ship:'運費（填重量就會算）',duty:'關稅（在第 5 步選稅則號列）',die:'開模費（填一批做幾件）'};
+const missN=(p,k)=>k==='ship'&&p.wOk?'運費（超過公開資費的重量上限，請自己填）':MISSN[k];
+/* 重量欄下面的說明：現在用哪個寄法、重量到多少價格才會變。運費是分級計價，同一級內改重量不會變 */
+const WSTEP=[];for(let w=100;w<30000;w+=w<2000?100:500)WSTEP.push(w);
+function shipHint(d){
+  if(!d.wOk)return '';
+  if(d.shipOwn!=null)return `運費用你填的 NT$${Math.round(d.shipOwn).toLocaleString()}，改重量不會變。把「運費」欄清空，就會依重量用公開資費計算。`;
+  if(!d.mode)return '這個重量超過公開資費的上限，請向物流商詢價，再填到「運費」欄。';
+  const g=x=>x.toLocaleString(),at=w=>ships({...d,w},d.cty,1).find(m=>m.best),top=WSTEP.find(w=>w>=d.w&&at(w+1)?.ship!==d.ship),nx=top&&at(top+1);
+  return `<b>${d.mode.n} NT$${g(d.ship)}</b>：${d.mode.id==='c711'?'依售價收費，不看重量。':''}`+(top?`${g(top)} 公克以內都是這個價，再重就${nx?`變成 NT$${g(nx.ship)}${nx.id!==d.mode.id?`（${nx.n}）`:''}`:'要向物流商詢價'}。`:'30 公斤以內都是這個價，再重要向物流商詢價。')+(d.mode.id==='c711'?'最長邊超過 45 公分不能寄，請到第 5 步看郵局和黑貓的價格。':'');
+}
 /* 還沒算進去的項目，和沿用別的市場的數字 */
 function estNote(p){
-  const c=p.cty,conv=[p.from?`${CTY[c]}售價還沒填，先沿用你填的${CTY[p.from]}售價`:'',p.qFrom?`${CTY[c]}月銷量還沒填，先沿用${CTY[p.qFrom]}的 ${p.qty.toLocaleString()} 件`:''].filter(Boolean),M=p.miss.map(k=>MISSN[k]).filter(Boolean);
+  const c=p.cty,conv=[p.from?`${CTY[c]}售價還沒填，先沿用你填的${CTY[p.from]}售價`:'',p.qFrom?`${CTY[c]}月銷量還沒填，先沿用${CTY[p.qFrom]}的 ${p.qty.toLocaleString()} 件`:''].filter(Boolean),M=p.miss.map(k=>missN(p,k)).filter(Boolean);
   return (M.length||conv.length)?`<p class="small mute est" style="width:100%;margin:0">${M.length?`<b class="estb">還沒算進去</b> ${M.join('、')}。補上後，實際賺的會比現在少。`:''}${conv.length?` <b class="estb">沿用</b> ${conv.join('；')}。`:''}</p>`:'';
 }
 /* 用到的公開資料：運費、稅、抽成各附來源 */
@@ -1114,7 +1127,7 @@ function labHtml(raw){
 function consHtml(p){return `<label>包材耗材（${esc(p.cat)}常用；填你實際買的單價，沒用到的空著）</label><div class="cpl">${consOf(p).map(([n,k],i)=>{const r=CPR[k];return `<div><label for="cp-${p.id}-${i}">${esc(n)}</label><input id="cp-${p.id}-${i}" data-cp="${esc(n)}" data-id="${p.id}" type="number" inputmode="decimal" min="0" step="any" value="${esc(p.cp?.[n]??'')}" placeholder="${r?`參考 ${r[0]}`:'元／件'}">${r?`<span class="small mute">${r[1]} ${srcA('pack',k)}</span>`:'<span class="small mute">沒有公開單價，請問你的供應商</span>'}</div>`}).join('')}</div><div class="row" style="margin-top:8px"><button type="button" data-cpfill="${p.id}">把有來源的參考價帶入</button></div><span class="small mute">上面「包材耗材合計」有填，就以那個數字為準。</span>`}
 const labPh=(k,d)=>({mins:'例如 40',wage:`最低時薪 ${WAGE}`,die:'沒有就空白',batch:d.qty?`沿用月銷量 ${d.qty}`:'例如 50',mdis:'沒有就空白'})[k];
 /* 輸入框裡的灰字：必填、可省略，或會自動用哪個公開費率 */
-const advPh=(k,d)=>({pack:consAny(d)?`加總 ${consSum(d)}`:'沒有就空白',ship:d.mode?`自動 ${Math.round(d.ship)}`:'先填重量',fee:`自動 ${platFee(d.cat,d.cty)}`,ad:'沒有就空白',ret:'沒有就空白',w:'例如 300',co2:'沒有就空白'})[k];
+const advPh=(k,d)=>({pack:consAny(d)?`加總 ${consSum(d)}`:'沒有就空白',ship:d.mode?`自動 ${Math.round(d.ship)}`:d.wOk?'請自己填':'先填重量',fee:`自動 ${platFee(d.cat,d.cty)}`,ad:'沒有就空白',ret:'沒有就空白',w:'例如 300',co2:'沒有就空白'})[k];
 const mainPh=(k,d)=>({price:d.pEst?`沿用${CTY[d.from]} ${d.pEst}`:'必填',cogs:'必填',qty:d.qEst?`沿用${CTY[d.qFrom]} ${d.qEst}`:'可之後再填'})[k];
 function cardHtml(p,i){
   const d=E(p),v=V(p),cn=CTY[S.cty],ingCat=p.cat==='食品'||p.cat==='保養品',
@@ -1131,6 +1144,7 @@ function cardHtml(p,i){
    </div>
    <div class="full cgh"><b>其他費用</b>只填重量，運費就會用公開資費算好；抽成用平台公開費率。其他沒填的不會算進去。</div>
    <div class="n3">${advF(1)}</div>
+   <p class="full small mute whint" id="wh-${p.id}" aria-live="polite">${shipHint(d)}</p>
   </div>
   ${ingCat?`<div class="erow" style="padding-top:0"><div class="full"><label for="f-${p.id}-ing">${p.cat==='食品'?'成分（用逗號分隔，含添加物）':'全成分（用逗號分隔）'}</label><textarea id="f-${p.id}-ing" data-k="ing" data-id="${p.id}" rows="2" style="min-height:64px;font-family:inherit;font-size:16px" placeholder="${p.cat==='食品'?'例如：麥芽糖、奶粉、花生、鹽、檸檬黃':'例如：水、甘油、玫瑰花萃取、對羥基苯甲酸甲酯、香料'}">${esc(p.ing||'')}</textarea><span class="small mute">第 3 步會檢查${p.cat==='食品'?'禁用添加物和過敏原':'禁用和限用成分'}。</span></div></div>`:''}
   <div class="res" id="r-${p.id}">${resLine(p)}</div>
@@ -1181,7 +1195,7 @@ function resLine(raw){
   if(!ready(raw)) return `<span class="mute small">先填商品名稱。再填售價和生產成本，就會算出每件賺多少。</span>`;
   const p=E(raw);
   if(!p.ok) return `<span class="mute small">還差<b>${[p.hasPrice?'':'售價',p.hasCogs?'':'生產成本'].filter(Boolean).join('和')}</b>，填好就會算出每件賺多少。法規和標章不用等，第 3、4 步現在就能看。</span>`;
-  const r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p),M=(p.miss||[]).map(k=>MISSN[k]).filter(Boolean);
+  const r=calc(p,S.sc),[st,cls]=status(p,r),drop=S.sc.drop&&isPoison(p),M=(p.miss||[]).map(k=>missN(p,k)).filter(Boolean);
   return `<span>每件 <b class="${r.unit<0?'neg':''}">${nt(r.unit)}</b></span><span>毛利率 <b class="${r.unit<0?'neg':''}">${pct(r.margin)}</b></span><span class="pill ${cls}">${drop?'已停賣（試算）':st}</span>${scenActive()?'<span class="small mute">含第 2 步的情境試算</span>':''}${M.length?`<span class="small mute" style="width:100%">還沒算進去：${M.join('、')}</span>`:''}<button type="button" class="lnk" data-ana="${raw.id}">看完整分析 →</button>`;
 }
 /* 第 2 步：全店總覽、每個商品的完整分析、賣到哪裡最賺 */
@@ -1202,13 +1216,14 @@ function setF(p,k,v){
 }
 /* 打字時更新其他欄位的灰字提示 */
 function estPh(p){const d=E(p),set=(k,v)=>{const el=$(`f-${p.id}-${k}`);if(el&&el!==document.activeElement)el.placeholder=v};
-  set('batch',labPh('batch',d));for(const k of ['price','qty','cogs'])set(k,mainPh(k,d));for(const [k] of ADV)set(k,advPh(k,d))}
+  set('batch',labPh('batch',d));for(const k of ['price','qty','cogs'])set(k,mainPh(k,d));for(const [k] of ADV)set(k,advPh(k,d));
+  const h=$('wh-'+p.id);if(h)h.innerHTML=shipHint(d)}
 $('plist').addEventListener('input',e=>{
   const t=e.target;if(!t.dataset.id)return;const p=P(t.dataset.id);if(!p)return;
   if(t.dataset.cp!=null){p.cp=p.cp||{};p.cp[t.dataset.cp]=t.value;dbPush(p);estPh(p)}
   else if(t.dataset.tag){p.tags=p.tags||[];p.tags=t.checked?[...new Set([...p.tags,t.dataset.tag])]:p.tags.filter(x=>x!==t.dataset.tag);dbPush(p)}
   else if(t.dataset.k){setF(p,t.dataset.k,t.value);if(t.dataset.k==='cat'||t.dataset.k==='sub'){p.catSet=1;delete p.autoCat}if(t.dataset.k==='cat')p.sub='';dbPush(p);if(t.dataset.k==='sub'){save();renderSide();return}if(t.dataset.k==='cat'){renderS1(true);save();dbPush(p);$(`f-${p.id}-cat`)?.focus();return}
-    if(['price','name','w','qty','mins'].includes(t.dataset.k))estPh(p)}
+    if(['price','name','w','ship','qty','mins'].includes(t.dataset.k))estPh(p)}
   renderS1(false);save();
 });
 $('plist').addEventListener('change',e=>{const t=e.target;if(t.dataset.k!=='name')return;const p=P(t.dataset.id);if(p&&autoCat(p)){dbPush(p);renderS1(true);save();renderSide()}});
@@ -1598,6 +1613,12 @@ function labelsFor(p,c,all){
     return {...l,f,sc,cost:costOf(l),part:part&&quoteOf(l)==null,hard:hard?HARD[l.id]:''};
   }).filter(l=>l.f>0).sort((a,b)=>b.sc-a.sc||(pubCost(a)?.[0]??1e9)-(pubCost(b)?.[0]??1e9));
 }
+/* 依費用排序：低到高看區間的最低價，高到低看最高價；沒有公開總價的一律排最後，維持推薦順序。填了自己的報價就用報價 */
+function labSorted(L,d){
+  /* 只寫「起」的，兩頭都用畫面上那個起跳價 */
+  const s=d==='asc'?1:-1,k=s>0?[0,1]:[1,0],v=(l,i)=>l.cost[quoteOf(l)==null&&LFEE[l.id]?.p?.[3]==='min'?0:i];
+  return [...L].sort((a,b)=>!a.cost||!b.cost?!a.cost-!b.cost:s*(v(a,k[0])-v(b,k[0])||v(a,k[1])-v(b,k[1])));
+}
 const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
 /* 綠色標章（E 環保）優先：適配度中以上的綠標排最前面，其他認證接在後面，各自維持原本「適合程度→費用」的順序。食品例外：先排適配度中以上的食品相關認證（F 食品安全與有機、R 宗教與飲食），綠色標章排第二 */
@@ -1624,7 +1645,8 @@ function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b>${TWM()?'�
 function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
   const p=curP(),L=labelsRanked(p,S.cty),AL=labelsRanked(p,S.cty,1),food=isFood(p),F=food?AL.filter(FDL):[],G=AL.filter(GRN),O=AL.filter(l=>!GRN(l)&&!(food&&FDL(l))),u=calc(p).unit,q=p.qty,uOk=p.ok;
-  $('labOrd').textContent=food?'食品相關認證排在最前面，綠色標章其次；各區依適合程度、申請門檻和費用綜合排序':'綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序';$('ltype').innerHTML=[['all','全部'],...(food?['F','R','E','S','G']:Object.keys(LT)).filter(k=>AL.some(l=>l.t===k)).map(k=>[k,LT[k][0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
+  const srt=['asc','desc'].includes(S.lsort)?S.lsort:'';$('labSort').value=srt;
+  $('labOrd').textContent=srt?`依費用${srt==='asc'?'低到高排，有區間的看最低價':'高到低排，有區間的看最高價'}；沒有公開總價的排在最後。部分只含規費，檢測和稽核另計`:food?'食品相關認證排在最前面，綠色標章其次；各區依適合程度、申請門檻和費用綜合排序':'綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序';$('ltype').innerHTML=[['all','全部'],...(food?['F','R','E','S','G']:Object.keys(LT)).filter(k=>AL.some(l=>l.t===k)).map(k=>[k,LT[k][0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   ltFix();ltWatch();
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
   const subLine=l=>{const B=subsFor(l).filter(x=>x.labs!=='*'),o=B.filter(x=>!/截止/.test(x.st));if(!B.length)return '<p class="subl mute">補助：沒有專屬補助</p>';if(!o.length)return '<p class="subl mute">補助：今年已截止</p>';const x=o.find(x=>x.rate)||o[0];return `<p class="subl">${x.rate&&l.cost?`<b>補助後約</b> ${ntR(l.cost,1-x.rate)}`:`<b>補助：</b>${/不發現金/.test(x.amt(l))?'免費輔導，不發現金':esc(x.amt(l).replace(/[（；].*/,''))}`}</p>`};
@@ -1639,7 +1661,7 @@ function renderS3(){
   const top=(food?F:G).filter(l=>l.f>=2).slice(0,3).map(l=>l.id);
   /* 看「全部」時分區：綠色標章在前，其他認證在後；食品最前面多一區食品相關認證。選了某個類別就只列那一類 */
   const grp=(h,sub,A,empty)=>`<div class="lgrp"><h4>${h}（${A.length}）</h4><span class="small mute">${sub}</span></div>${A.length?A.map(card).join(''):`<p class="mute lgrp-e">${empty}</p>`}`;
-  $('labels').innerHTML=!LT[S.ltype]&&AL.length?(food?grp('食品相關認證','食品安全、有機、清真等，食品建議先看這一區',F,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的食品認證，可以先看下面的綠色標章。`):'')+grp('綠色標章',food?'環保相關的標章和認證':'環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證',food?'品質管理和社會責任等':'食品安全、品質、宗教飲食和社會責任等',O,''):''):L.map(card).join('')||none;$('labN').textContent=AL.length;
+  $('labels').innerHTML=srt&&L.length?labSorted(L,srt).map(card).join(''):!LT[S.ltype]&&AL.length?(food?grp('食品相關認證','食品安全、有機、清真等，食品建議先看這一區',F,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的食品認證，可以先看下面的綠色標章。`):'')+grp('綠色標章',food?'環保相關的標章和認證':'環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證',food?'品質管理和社會責任等':'食品安全、品質、宗教飲食和社會責任等',O,''):''):L.map(card).join('')||none;$('labN').textContent=AL.length;
   const l=L.find(x=>x.id===S.label);
   $('labBack').hidden=!l;$('labPick').textContent=l?`已選：${l.name}`:'';
   if(!l){$('labDetail').innerHTML='';return}
@@ -1708,6 +1730,7 @@ Best regards,
 ${who}
 ${co}`;
 }
+$('labSort').addEventListener('change',e=>{S.lsort=e.target.value;renderS3();save()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lt]');if(t){S.ltype=t.dataset.lt;S.label=null;renderS3();save()}});
 /* 手機版類別按鈕排成一排可以左右滑：滑到最右邊就拿掉右側的淡出提示 */
 function ltEnd(){const c=$('ltype');c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-2)}
@@ -1976,7 +1999,7 @@ function renderS4(){
   $('qty').value=S.qty;$('qtyV').textContent=`${S.qty.toLocaleString()} 件`;
   renderHs(p);
   const M=ships(p,S.cty,S.qty);
-  {const b=M.find(m=>m.best);$('shipSum').textContent=b?`${b.n}・每件 NT$${Math.round(b.ship).toLocaleString()}`:'填重量就會算'}
+  {const b=M.find(m=>m.best);$('shipSum').textContent=b?`${b.n}・每件 NT$${Math.round(b.ship).toLocaleString()}`:p.wOk?'超過公開資費的重量上限':'填重量就會算'}
   copySumUpd();
   $('boxW').hidden=!TWM();$('boxSel').value=S.box||60;
   $('shipTax').innerHTML=TWM()?'':taxTxt(p,S.cty)+'<br>包裹體積大時，快捷和包裹改用「長×寬×高（公分）÷6,000」公斤計費，運費會更高。';
@@ -2079,7 +2102,7 @@ $('copyAll').addEventListener('click',()=>{
   const txt=`CrossGreen BI 體檢摘要
 【第 2 步 毛利】${t.n?`月營收 ${nt(t.rev)}，月實賺 ${nt(t.prof)}，平均毛利率 ${pct(t.margin)}`:'還沒填月銷量'}${t.nc?`，月碳排 ${kg(t.co2)} CO2e`:''}
 毒藥商品：${list().filter(isPoison).map(x=>x.name).join('、')||'無'}
-${p.name}：${p.ok?`每件 ${nt(r.unit)}，毛利率 ${pct(r.margin)}`:'還沒填售價或生產成本'}${p.ok&&p.miss.length?`（還沒算進去：${p.miss.map(k=>MISSN[k]).filter(Boolean).join('、')}）`:''}
+${p.name}：${p.ok?`每件 ${nt(r.unit)}，毛利率 ${pct(r.margin)}`:'還沒填售價或生產成本'}${p.ok&&p.miss.length?`（還沒算進去：${p.miss.map(k=>missN(p,k)).filter(Boolean).join('、')}）`:''}
 【第 3 步 法規】${p.name}（${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}）：符合 ${Ev.cnt.grn}/${Ev.n} 項（紅 ${Ev.cnt.red}、黃 ${Ev.cnt.amb}、綠 ${Ev.cnt.grn}）
 ${Ev.R.filter(x=>Ev.lv(x)!=='grn').map(x=>`- ${x.name}：${x.fix}`).join('\n')}
 【第 4 步 綠標】${l?`${l.name}，${costTxt(l)}${costSub(l)?`（${costSub(l)}）`:''}`:'未選'}
@@ -2309,7 +2332,7 @@ function summaryHtml(){
    ${box('4','要花多少？',v(1,0,'只列查得到的費用'),
      (l0?kv(`第一張認證：${l0.name}`,`${costTxt(l0)}${costSub(l0)?`（${costSub(l0)}）`:''}`):'')+
      (TWM()&&p.ok?(x=>kv('每件最賺的通路',x.unit>0?`${x.n}，每件賺 ${nt(x.unit)}`:'目前每種通路都虧'))(chans(p).C[0]):'')+
-     (ship?kv(`運費（${ship.n}，每件）`,`NT$${Math.round(ship.ship).toLocaleString()}`):kv('運費','填重量就會算'))+
+     (ship?kv(`運費（${ship.n}，每件）`,`NT$${Math.round(ship.ship).toLocaleString()}`):kv('運費',p.wOk?'超過公開資費的重量上限，請向物流商詢價':'填重量就會算'))+
      (TWM()||!p.hasPrice||p.miss.includes('duty')?'':kv('關稅與進口稅（每件）',nt(p.tax)))+
      `<div style="font-size:11.5px;color:#5b6b63;margin-top:6px">檢驗、登記和代理人的費用沒有統一的公開行情，請直接詢價，這裡不列猜測的金額。</div>`)}
   </div>
