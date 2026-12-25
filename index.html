@@ -703,7 +703,7 @@ details.sec>summary{padding:16px 20px}
   <div class="need empty" hidden>還沒有商品。<br><button class="pri" data-go="1" style="margin-top:10px">回第 1 步新增商品</button></div>
   <div class="body">
   <div class="ctx" id="ctx3"></div>
-  <div class="top3" id="labTop"><h3>適合的認證標章（<span id="labN"></span> 項）</h3><span class="small mute">綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序</span></div>
+  <div class="top3" id="labTop"><h3>適合的認證標章（<span id="labN"></span> 項）</h3><span class="small mute" id="labOrd">綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序</span></div>
   <div class="chips" id="ltype" style="margin-top:12px"></div>
   <div class="labels" id="labels"></div>
   <p class="small mute" style="margin-top:10px">費用只列公開資料查得到的金額，外幣用海關匯率換算；寫「檢測、稽核等另計」的，代表總費用會更高。實際金額和申請時間請以主辦單位或驗證機構的回覆為準。</p>
@@ -965,7 +965,7 @@ function vatOf(p,c){const v=VAT[c];if(!v)return 0;if(p.cat==='食品'){if(v.fres
 /* 中國：跨境電商零售進口單次 5,000 元人民幣以內關稅 0%、增值稅打七折；超過就照一般進口課稅 */
 /* 小額免稅：日本課稅價格 1 萬日圓以下（針織衣物、皮革包袋和鞋類除外）、韓國 150 美元以下自用品 */
 function taxFree(b,c){
-  if(c==='JP'&&b.price*fxOf('JP')<=10000&&!/^61/.test(hsOf(b)?.c||'')&&!/皮革|牛皮|羊皮|真皮|皮件|皮包|皮鞋/.test((b.name||'')+(b.mat||'')))return {t:'日本 1 萬日圓以下免關稅和消費稅',s:['tax','jp-min']};
+  if(c==='JP'&&b.price*fxOf('JP')<=10000&&!/^61/.test(hsOf(b)?.c||'')&&!/皮革|牛皮|羊皮|真皮|皮件|皮包|皮鞋/.test((b.name||'')+(b.mat||'')))return {t:'日本 1 萬日圓以下免關稅和消費稅',s:['tax','jp-min'],n:'2028 年 4 月 1 日起，跨境網購每件 1 萬日圓以下的商品，改由賣家或平台繳日本消費稅',ns:['tax','jp-2028']};
   if(c==='KR'&&b.price/FXR.USD<=150)return {t:'韓國 150 美元以下的自用商品免稅',s:['tax','kr-min']};
   return null;
 }
@@ -1085,7 +1085,7 @@ function estNote(p){
 /* 用到的公開資料：運費、稅、抽成各附來源 */
 function taxTxt(p,c){
   const t=taxOf(p,c),v=VAT[c];if(c==='TW'||!v)return '';
-  if(t.free)return `稅：${t.free.t}，所以沒有加稅。${srcA(...t.free.s)}`;
+  if(t.free)return `稅：${t.free.t}，所以沒有加稅。${srcA(...t.free.s)}${t.free.n?`<br>${t.free.n}。${srcA(...t.free.ns)}`:''}`;
   if(t.cbec)return `稅：跨境電商零售進口單次 5,000 元人民幣以內，關稅 0% ${srcA('rule','cn-cbec')}；增值稅 ${+(t.vat*100).toFixed(1)}%（一般稅率的 70%）${srcA('tax','cn-vat')}。消費稅沒有算進去。用售價當課稅價格。${srcA('tax','wto')}`;
   return `稅：${t.over?'超過跨境電商單次 5,000 元人民幣的限額，照一般進口算；':''}${t.flat?`關稅每項 3 歐元 ${srcA('rule','eu-duty')}`:t.unk?'關稅還沒算（沒有對應的稅則號列）':`關稅 ${+(t.d*100).toFixed(1)}%`}${v.r?`；${t.over?'增值稅':v.n} ${+(t.vat*100).toFixed(1)}% ${srcA(...v.s)}`:''}。用售價當課稅價格。${srcA('tax','wto')}`;
 }
@@ -1273,39 +1273,40 @@ $('tplBtn').addEventListener('click',async()=>{
 });
 
 /* ---------- step 2 ---------- */
-/* 成分檢查資料：k=關鍵字，lv=各國燈號（all=其餘國家） */
+const NOTDAIRY='乳化|乳酸|乳木果|乳香|(豆|椰|杏仁|燕麥|米|花生)(乳|奶)|椰漿|(coconut|soy|almond|oat|rice|cashew)milk|(peanut|cocoa|cacao|shea|almond|apple|nut)butter';
+/* 成分檢查資料：k=關鍵字，lv=各國燈號（all=其餘國家），x=比對前先拿掉的字（避免誤判，例如鯨蠟硬脂醇不是酒精），dc／fc=個別國家的說明和建議，src=個別國家的官方來源 */
 const ING=[
- {cat:'保養品',k:['汞','水銀','mercury'],n:'汞（水銀）',lv:{all:'red'},d:'各國化妝品全面禁用。',f:'不得使用，改配方。'},
- {cat:'保養品',k:['鉛','lead'],n:'鉛',lv:{all:'red'},d:'各國化妝品禁止添加。',f:'改配方，並檢驗重金屬殘留。'},
+ {cat:'保養品',k:['汞','水銀','mercury'],n:'汞（水銀）',lv:{all:'red'},d:'各國化妝品禁止添加（水俁公約），只有部分國家允許眼部產品用含汞防腐劑；台灣規定無法避免的微量殘留不能超過 1 ppm。',f:'不得使用，改配方，並檢驗重金屬殘留。'},
+ {cat:'保養品',k:['鉛','lead'],n:'鉛',lv:{all:'red'},d:'各國化妝品禁止添加；台灣規定無法避免的微量殘留不能超過 10 ppm。',f:'改配方，並檢驗重金屬殘留。'},
  {cat:'保養品',k:['類固醇','皮質醇','steroid','hydrocortisone'],n:'類固醇',lv:{all:'red'},d:'屬藥品成分，化妝品禁用。',f:'移除，或改以藥品申請。'},
- {cat:'保養品',k:['對苯二酚','氫醌','hydroquinone'],n:'對苯二酚（氫醌）',lv:{TW:'red',EU:'red',US:'red',CN:'red',KR:'red',SG:'red',JP:'amb'},d:'多數國家化妝品禁用；日本可用但有限制。',f:'改用熊果素、維他命 C 衍生物等替代美白成分。'},
- {cat:'保養品',k:['塑膠微粒','微珠','聚乙烯微粒','microbead'],n:'塑膠微粒',lv:{TW:'red',US:'red',KR:'red',EU:'red',all:'amb'},d:'美國、韓國、歐盟已禁止或逐步禁止。',f:'改用核桃殼粉、二氧化矽等可分解的磨砂顆粒。'},
- {cat:'保養品',k:['甲醛','formaldehyde','福馬林'],n:'甲醛／甲醛釋放劑',lv:{EU:'red',all:'amb'},d:'歐盟禁用甲醛，釋放劑超過門檻要加警語；其他國家限量。',f:'改用其他防腐系統。'},
- {cat:'保養品',k:['異丙基對羥基苯甲酸酯','異丁基對羥基苯甲酸酯','isopropylparaben','isobutylparaben'],n:'異丙基／異丁基防腐劑（Paraben）',lv:{EU:'red',SG:'red',all:'amb'},d:'歐盟與東協化妝品禁用。',f:'改用苯氧乙醇等允許的防腐劑。'},
- {cat:'保養品',k:['對羥基苯甲酸','羥苯','paraben'],n:'對羥基苯甲酸酯類（Paraben）',lv:{EU:'amb',all:'grn'},d:'歐盟對丙酯、丁酯有濃度上限。',f:'確認各酯類濃度在上限內。'},
- {cat:'保養品',k:['三氯沙','triclosan'],n:'三氯沙',lv:{all:'amb'},d:'多國限制使用範圍與濃度，美國洗手產品已禁用。',f:'改用其他抗菌成分或移除。'},
+ {cat:'保養品',k:['對苯二酚','氫醌','hydroquinone'],n:'對苯二酚（氫醌）',lv:{TW:'red',EU:'red',US:'red',CN:'red',KR:'red',SG:'red',JP:'grn'},d:'台灣列為藥品成分；美國 2020 年起不准非處方美白產品使用；歐盟和東協只准用在專業人工指甲產品。日本只禁用氫醌單苄醚，氫醌本身沒有列入禁用。',f:'改用熊果素、維他命 C 衍生物等替代美白成分。'},
+ {cat:'保養品',k:['塑膠微粒','微珠','聚乙烯微粒','microbead'],n:'塑膠微粒',lv:{TW:'red',US:'red',KR:'red',EU:'red',CN:'red',all:'amb'},d:'台灣、美國、韓國、中國和歐盟已禁止或逐步禁止；其他市場的通路也常要求不含。',f:'改用核桃殼粉、二氧化矽等可分解的磨砂顆粒。',src:{CN:'https://www.ndrc.gov.cn/xxgk/zcfb/tz/202001/t20200119_1219275.html'}},
+ {cat:'保養品',k:['甲醛','formaldehyde','福馬林'],n:'甲醛／甲醛釋放劑',lv:{EU:'red',JP:'red',SG:'red',TW:'red',all:'amb'},d:'歐盟、日本、東協（新加坡）和台灣化妝品禁止添加甲醛；歐盟對會釋放甲醛的防腐劑另有警語規定。其他國家有限量。',f:'改用其他防腐系統。',src:{JP:'https://www.mhlw.go.jp/web/t_doc?dataId=81aa1263'}},
+ {cat:'保養品',k:['異丙基對羥基苯甲酸酯','異丁基對羥基苯甲酸酯','isopropylparaben','isobutylparaben'],n:'異丙基／異丁基防腐劑（Paraben）',lv:{EU:'red',SG:'red',TW:'red',all:'amb'},d:'歐盟、東協（新加坡）和台灣化妝品不准使用。',f:'改用苯氧乙醇等允許的防腐劑。',src:{SG:'https://asean.org/wp-content/uploads/2012/05/Appendix-25-JOS-Parabens-Final.pdf'}},
+ {cat:'保養品',k:['對羥基苯甲酸','羥苯','paraben'],n:'對羥基苯甲酸酯類（Paraben）',lv:{EU:'amb',TW:'amb',all:'grn'},d:'歐盟和台灣對丙酯、丁酯有 0.14% 的上限，三歲以下尿布區的免沖洗產品不能用；日本對羥苯酯類總量上限 1%。',f:'確認各酯類濃度在上限內。'},
+ {cat:'保養品',k:['三氯沙','triclosan'],n:'三氯沙',lv:{all:'amb'},d:'多國限制使用範圍與濃度（例如日本上限 0.1%），美國洗手產品已禁用。',f:'改用其他抗菌成分或移除。'},
  {cat:'保養品',k:['視黃醇','維他命a','維生素a','retinol','retinyl'],n:'視黃醇（維他命 A）',lv:{EU:'amb',all:'grn'},d:'歐盟限制臉部產品的視黃醇濃度。',f:'確認濃度在上限內。'},
- {cat:'保養品',k:['芳樟醇','檸檬烯','香茅醇','香葉醇','香豆素','苯甲醇','linalool','limonene','citronellol','geraniol','coumarin'],n:'香料過敏原',lv:{EU:'amb',all:'grn'},d:'歐盟要求超過門檻的香料過敏原要逐一標示在成分表。',f:'向香料廠索取過敏原含量，標示在外包裝。'},
- {cat:'保養品',k:['豬','明膠','酒精','乙醇','alcohol','ethanol'],n:'豬來源或酒精成分',lv:{SG:'amb',all:'grn'},d:'對穆斯林消費者是敏感成分，會影響清真認證。',f:'標示來源，或改用植物來源替代。'},
- {cat:'食品',k:['豬肉','牛肉','雞肉','肉鬆','肉乾','豬油','肉燥','火腿','香腸','lard','pork','beef'],n:'肉類成分',lv:{TW:'grn',SG:'amb',all:'red'},d:'含肉製品要有動物檢疫證明，台灣肉品能出口的國家和工廠很少。',f:'先向目標國家確認是否開放台灣該類肉品，或改用素料配方。'},
+ {cat:'保養品',k:['芳樟醇','檸檬烯','香茅醇','香葉醇','香豆素','苯甲醇','linalool','limonene','citronellol','geraniol','coumarin'],n:'香料過敏原',lv:{EU:'amb',KR:'amb',all:'grn'},d:'歐盟和韓國規定，香料過敏原超過門檻（免沖洗產品 0.001%、沖洗產品 0.01%）要逐一標示在成分表。',f:'向香料廠索取過敏原含量，標示在外包裝。',src:{KR:'https://www.mfds.go.kr/eng/brd/m_75/view.do?seq=13'}},
+ {cat:'保養品',k:['豬','明膠','酒精','乙醇','alcohol','ethanol'],x:'(cetearyl|cetyl|stearyl|behenyl|lanolin|myristyl|lauryl|oleyl|arachidyl|benzyl|phenethyl|isostearyl|octyldodecyl|cetostearyl|decyl|polyvinyl|coco|caprylyl|batyl)alcohol|alcohol-?free|phenoxyethanol|ethanolamine|苯氧乙醇|苯乙醇|乙醇胺|無酒精|不含酒精',n:'豬來源或酒精成分',lv:{SG:'amb',all:'grn'},d:'對穆斯林消費者是敏感成分，會影響清真認證。',f:'標示來源，或改用植物來源替代。'},
+ {cat:'食品',k:['豬肉','牛肉','雞肉','鴨肉','羊肉','肉鬆','肉乾','肉脯','肉酥','豬油','肉燥','火腿','香腸','培根','lard','pork','beef','chicken','bacon','sausage','jerky'],x:'素(肉|香腸|火腿|肉鬆|肉乾|肉燥|肉酥|肉脯)',n:'肉類成分',lv:{TW:'grn',SG:'amb',all:'red'},d:'含肉製品要有輸出國政府開的動物檢疫證明，而且只有輸入國核可的工廠能出口；台灣肉品能出口的國家和工廠很少。',f:'先向動植物防疫檢疫署確認目標國家是否開放台灣這類肉品，或改用素料配方。',dc:{SG:'新加坡只接受食品局（SFA）核可工廠生產的肉品。台灣 2026 年 4 月重回非洲豬瘟非疫區後，新加坡已恢復台灣豬肉輸入。',JP:'日本規定肉乾、香腸等加工肉品，都要有輸出國政府開的檢查證明書，郵寄和送禮也一樣，沒有證明就不能輸入。'},fc:{SG:'先向動植物防疫檢疫署確認你的代工廠在新加坡的核可名單上，再申請輸出檢疫證明。'},src:{SG:'https://www.aphia.gov.tw/theme_data.php?theme=NewInfoListWS&id=21544',JP:'https://www.maff.go.jp/aqs/tetuzuki/product/post.html'}},
  {cat:'食品',k:['二氧化鈦','e171','titaniumdioxide'],n:'二氧化鈦（E171）',lv:{EU:'red',all:'grn'},d:'歐盟已禁止用於食品。',f:'改用其他白色著色劑，如碳酸鈣。'},
- {cat:'食品',k:['溴酸鉀','potassiumbromate'],n:'溴酸鉀',lv:{TW:'red',EU:'red',CN:'red',KR:'red',all:'amb'},d:'歐盟、中國、韓國等禁止用於麵粉改良。',f:'改用維生素 C 等麵粉改良劑。'},
- {cat:'食品',k:['甜蜜素','環己基胺基磺酸','cyclamate'],n:'甜蜜素',lv:{US:'red',all:'amb'},d:'美國禁止用於食品，其他國家有用量上限。',f:'改用其他甜味劑。'},
- {cat:'食品',k:['紅色2號','莧菜紅','amaranth'],n:'紅色 2 號（莧菜紅）',lv:{US:'red',all:'amb'},d:'美國禁止用於食品。',f:'改用其他紅色色素。'},
- {cat:'食品',k:['紅色3號','赤蘚紅','erythrosine'],n:'紅色 3 號（赤蘚紅）',lv:{US:'amb',EU:'amb',all:'grn'},d:'美國將於 2027 年起禁止用於食品；歐盟只限特定用途。',f:'改用甜菜紅等天然色素。'},
+ {cat:'食品',k:['溴酸鉀','potassiumbromate'],n:'溴酸鉀',lv:{TW:'red',EU:'red',CN:'red',KR:'red',SG:'red',all:'amb'},d:'台灣、歐盟、中國、韓國和新加坡不准使用；日本限量而且成品不能殘留；美國加州 2027 年 1 月 1 日起禁用。',f:'改用維生素 C 等麵粉改良劑。',src:{SG:'https://sfa.gov.sg/docs/default-source/tools-and-resources/list-of-food-additives-permitted-under-food-regulations.pdf',US:'https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB418'}},
+ {cat:'食品',k:['甜蜜素','環己基胺基磺酸','cyclamate'],n:'甜蜜素',lv:{US:'red',JP:'red',all:'amb'},d:'美國和日本不准用於食品；其他國家有使用範圍和用量上限。',f:'改用其他甜味劑。',src:{JP:'https://www.mhlw.go.jp/topics/yunyu/1-4/0305.html'}},
+ {cat:'食品',k:['紅色2號','莧菜紅','amaranth'],n:'紅色 2 號（莧菜紅）',lv:{US:'red',TW:'red',all:'amb'},d:'美國和台灣不准用於食品；其他國家限定食品種類和用量。',f:'改用其他紅色色素。'},
+ {cat:'食品',k:['紅色3號','赤蘚紅','erythrosine'],n:'紅色 3 號（赤蘚紅）',lv:{US:'red',EU:'amb',all:'grn'},d:'美國 2027 年 1 月 15 日起禁止用於食品，加州 2027 年 1 月 1 日起禁用；歐盟只准用在雞尾酒櫻桃等少數食品。',f:'改用甜菜紅等天然色素。',src:{US:'https://www.fda.gov/food/food-ingredients-packaging/fda-encourages-food-manufacturers-accelerate-phasing-out-use-fdc-red-no-3-foods-2027-deadline'}},
  {cat:'食品',k:['檸檬黃','日落黃','誘惑紅','喹啉黃','tartrazine','sunsetyellow','allurared'],n:'偶氮合成色素',lv:{EU:'amb',all:'grn'},d:'歐盟要求加註「可能影響兒童活動力與注意力」警語。',f:'加註警語，或改用天然色素。'},
  {cat:'食品',k:['大麻','cbd','罌粟'],n:'大麻或罌粟成分',lv:{all:'red'},d:'多數國家食品禁用或嚴格管制。',f:'移除該成分。'},
- {cat:'食品',k:['奶粉','牛奶','乳','奶油','起司','乳清','milk','butter'],n:'乳製品成分（歐盟複合食品）',lv:{EU:'amb',all:'grn'},d:'含乳的複合食品進口歐盟，要附官方健康證明或符合例外條件。',f:'確認是否屬於可免證明的耐儲存複合食品。'},
- {cat:'食品',k:['豬','酒','明膠','lard','gelatin'],n:'豬來源或酒精成分',lv:{SG:'amb',all:'grn'},d:'對穆斯林消費者是敏感成分。',f:'在標籤註明，或改用其他來源。'}
+ {cat:'食品',k:['奶粉','牛奶','乳','奶油','起司','乳清','酪蛋白','milk','butter','cream','cheese','casein','whey'],x:NOTDAIRY,n:'乳製品成分（歐盟複合食品）',lv:{EU:'amb',all:'grn'},d:'含乳的複合食品進口歐盟，要附官方健康證明或符合例外條件。',f:'確認是否屬於可免證明的耐儲存複合食品。'},
+ {cat:'食品',k:['豬','酒','明膠','lard','gelatin'],x:'酒石酸|無酒精|不含酒精|零酒精|啤酒酵母',n:'豬來源或酒精成分',lv:{SG:'amb',all:'grn'},d:'對穆斯林消費者是敏感成分。',f:'在標籤註明，或改用其他來源。'}
 ];
 /* 各國規定（或建議）要標示的過敏原 */
 const ALG=[
- ['花生',['花生','peanut'],ALL],['乳',['乳','奶','起司','乳清','milk','butter','cheese'],ALL],['蛋',['蛋','egg'],ALL],
+ ['花生',['花生','peanut'],ALL],['乳',['乳','奶','起司','乳清','酪蛋白','milk','butter','cream','cheese','casein','whey'],ALL,NOTDAIRY],['蛋',['蛋','egg'],ALL,'(膠原|乳清|大豆|豌豆|植物|米|小麥|水解)蛋白'],
  ['小麥（麩質）',['小麥','麵粉','麩質','wheat','gluten'],ALL],['甲殼類（蝦、蟹）',['蝦','蟹','shrimp','crab'],ALL],
  ['大豆',['大豆','黃豆','醬油','豆漿','味噌','soy'],ALL],['核桃',['核桃','胡桃','walnut'],ALL],['堅果（杏仁、腰果等）',['杏仁','腰果','開心果','夏威夷豆','almond','cashew','pistachio','macadamia'],['TW','JP','CN','SG','EU','US']],['榛果',['榛果','hazelnut'],['TW','CN','SG','EU','US']],
- ['魚',['魚','鮭','鮪','鯖','fish'],['TW','CN','SG','EU','US']],['鮭魚、鯖魚',['鮭','鯖','salmon','mackerel'],['JP']],['鯖魚',['鯖','mackerel'],['KR']],['芝麻',['芝麻','sesame'],['TW','US','EU','JP']],['松子',['松子','pine nut'],['KR']],
+ ['魚',['魚','鮭','鮪','鯖','fish'],['TW','CN','SG','EU','US'],'(魷|章|墨|鮑|甲|鱿)魚|shellfish'],['鮭魚、鯖魚',['鮭','鯖','salmon','mackerel'],['JP']],['鯖魚',['鯖','mackerel'],['KR']],['芝麻',['芝麻','sesame'],['TW','US','EU','JP']],['松子',['松子','pine nut'],['KR']],
  ['蕎麥',['蕎麥','buckwheat'],['JP','KR']],['芹菜、芥末、羽扇豆',['芹菜','芥末','羽扇豆','celery','mustard','lupin'],['EU']],
- ['軟體動物（魷魚、貝類）',['魷魚','花枝','章魚','蛤','牡蠣','蚵','干貝','貝','squid','oyster'],['EU','KR','SG']],['魷魚、鮑魚',['魷魚','花枝','鮑魚','squid','abalone'],['JP']],
+ ['軟體動物（魷魚、貝類）',['魷魚','花枝','章魚','蛤','牡蠣','蚵','干貝','貝','squid','oyster'],['EU','KR','SG'],'貝果|寶貝'],['魷魚、鮑魚',['魷魚','花枝','鮑魚','squid','abalone'],['JP']],
  ['亞硫酸鹽',['亞硫酸','二氧化硫','sulfite'],['TW','EU','KR','US','SG']],
  ['芒果',['芒果','mango'],['TW']],
  ['水果與山藥（柳橙、奇異果、香蕉、桃、蘋果）',['柳橙','橙汁','奇異果','香蕉','桃子','水蜜桃','蘋果','山藥'],['JP']],['牛肉、豬肉、雞肉、明膠',['牛肉','豬肉','雞肉','明膠','吉利丁','gelatin'],['JP']],
@@ -1318,12 +1319,12 @@ function ingRules(p,c,add){
   let n=0;
   ING.forEach((x,i)=>{
     if(x.cat!==p.cat)return;
-    const hit=x.k.filter(k=>t.includes(k.toLowerCase()));if(!hit.length)return;
+    const tt=x.x?t.replace(new RegExp(x.x,'g'),''):t,hit=x.k.filter(k=>tt.includes(k.toLowerCase()));if(!hit.length)return;
     const lv=x.lv[c]||x.lv.all||'grn';if(lv==='grn')return;n++;
-    add('ing-'+i,lv,`成分：${x.n}`,`在成分中找到「${hit.join('、')}」。${x.d}`,x.f);
+    add('ing-'+i,lv,`成分：${x.n}`,`在成分中找到「${hit.join('、')}」。${x.dc?.[c]||x.d}`,x.fc?.[c]||x.f);
   });
   if(p.cat==='食品'){
-    const ta=t.replace(/(膠原|乳清|大豆|豌豆|植物|米|小麥|水解)蛋白/g,''),al=ALG.filter(([nm,k,m])=>m.includes(c)&&k.some(x=>(nm==='蛋'?ta:t).includes(x.toLowerCase())));
+    const al=ALG.filter(([nm,k,m,xr])=>{if(!m.includes(c))return false;const tx=xr?t.replace(new RegExp(xr,'g'),''):t;return k.some(x=>tx.includes(x.toLowerCase()))});
     if(al.length)add('ing-alg','amb',`過敏原標示：${al.map(a=>a[0]).join('、')}`,c==='JP'?'日本必標 9 項：蝦、蟹、小麥、蕎麥、蛋、乳、花生、核桃、腰果（腰果有兩年過渡期）。上面列出的其他項目屬於建議標示。':`${CTY[c]}規定要在包裝上清楚標示這些過敏原。`,`在${LANG[c]}標籤的成分欄下方另列「過敏原」，並確認產線有沒有交叉污染要加註。`);
     else add('ing-alg','grn','過敏原標示',`沒有找到${CTY[c]}規定要標示的過敏原。`,'請確認成分表完整，調味料、添加物的成分也要列出。');
   }
@@ -1341,6 +1342,15 @@ function rules(p,c){
   if(eudr)add('eu-eudr','amb','歐盟零毀林法規（EUDR）','咖啡、可可與巧克力、大豆、棕櫚油、木製品、紙製品和天然橡膠製品，要提出原料產地座標與零毀林的盡職調查聲明。2026 年 12 月 30 日起適用；2024 年底前成立的微型與小型業者延到 2027 年 6 月 30 日。即溶咖啡和含棕櫚油的香皂從 2027 年 12 月 30 日起納入。','向原料供應商取得產地地理座標與合法性文件，委託歐盟進口商提交盡職調查聲明。');
   if(sub==='飾品與金工'&&c==='EU')add('eu-nickel','amb','REACH 鎳釋出量限制','耳環、項鍊、手鍊、戒指等會長時間接觸皮膚的飾品，鎳釋出量每週每平方公分不能超過 0.5 微克；穿耳洞的耳針要低於 0.2 微克。','向金屬配件供應商索取鎳釋出量檢測報告，或改用不含鎳的耳針和鍊條。');
   if(sub==='生鮮農產'&&c!=='TW')add('phyto','amb','植物檢疫證明',`生鮮蔬果、茶菁、穀物等出口到${CTY[c]}，如果${CTY[c]}要求檢疫證明，要先向動植物防疫檢疫署申請輸出檢疫；部分品項${CTY[c]}另有禁止或限制輸入規定。`,'查詢動植物防疫檢疫署的各國輸入檢疫條件，出貨前申請輸出檢疫。');
+  if(cat==='食品'&&(sub==='茶與咖啡'||sub==='生鮮農產'))add('mrl','amb','農藥殘留容許量',{
+    TW:'台灣採正面表列：農藥要登記在這種作物上才能用；沒有訂容許量的農藥，驗出就違規。',
+    JP:'日本採正面表列（ポジティブリスト制度）：日本沒有訂上限的農藥，一律不能超過 0.01 ppm。台灣合法使用的農藥，在日本也可能超標。',
+    KR:'韓國 2019 年起全面實施正面表列（PLS）：韓國沒有訂上限的農藥，一律不能超過 0.01 mg/kg。',
+    CN:'中國 2026 年 3 月 1 日起實施新版標準 GB 2763-2026，訂了 585 種農藥、10,749 項上限。',
+    SG:'新加坡依食品法規第九附表訂上限；附表沒有的農藥，採用國際食品法典（Codex）的標準。',
+    EU:'歐盟法規 396/2005 訂有每種農藥在每種作物的上限，沒有訂的預設 0.01 mg/kg。',
+    US:'美國由環保署（EPA）訂農藥容許量（40 CFR 180）；沒有訂容許量的農藥，驗出就屬違規食品。'}[c],
+    c==='TW'?'只用登記在這種作物的農藥，遵守安全採收期，上市前送驗。':`出貨前把同一批樣品送 TAF 認證的實驗室，照${CTY[c]}的標準驗多重農藥殘留；用藥前先查${CTY[c]}有沒有訂標準。外銷農產品要同時符合台灣和${CTY[c]}的標準。`);
   if(sub==='特定用途化粧品（防曬、染髮、美白等）'){
     const SP={TW:['tw-spcos','red','特定用途化粧品：查驗登記','防曬、染髮、燙髮、止汗制臭、美白牙齒等特定用途化粧品，上市前要向 TFDA 申請查驗登記取得許可證。','準備成分、安定性與功效資料，向 TFDA 申請查驗登記。'],
      JP:['jp-quasi','red','醫藥部外品承認','要宣稱「抑制黑色素生成」這類藥用美白效果，須以醫藥部外品取得承認。一般防曬可以化妝品上市，只能寫「防止日曬」「防止日曬造成的斑點、雀斑」。','確認宣稱屬化妝品或醫藥部外品，必要時由日本製造販賣業者申請承認。'],
@@ -1355,7 +1365,7 @@ function rules(p,c){
   if(sub==='家具與木製品'&&c==='US')add('us-lacey','amb','雷斯法案（Lacey Act）申報','木製品進口美國，要申報木材的樹種學名與採伐國家。','向木材供應商取得樹種與產地資料，報關時用 ACE 或 LAWGS 系統線上申報（2026 年起不收紙本 PPQ 505）。');
   // prohibited / dangerous goods
   if(has(p,'易燃')) add('dg','amb','危險品運輸：易燃液體',`含精油或酒精等易燃液體，空運屬限制品，部分快遞拒收。`,'向供應商取得 SDS（安全資料表），確認閃點與 UN 編號；量大改走海運。');
-  else if(has(p,'電池')) add('dg','amb','危險品運輸：鋰電池','含鋰電池的商品，空運需符合 UN38.3 測試與包裝規定。','準備 UN38.3 測試摘要與 SDS，外箱貼鋰電池標示。');
+  else if(has(p,'電池')) add('dg','amb','危險品運輸：鋰電池','含鋰電池的商品，空運要符合 UN38.3 測試與包裝規定；裝在產品裡的鋰電池屬 UN3481，單獨的電池（例如行動電源）限制更嚴。郵局國際郵件對鋰電池另有數量和國家限制。','準備 UN38.3 測試摘要與 SDS，外箱貼鋰電池標示；寄郵局前先問能不能收，快遞要先申報危險品。');
   else add('dg-ok','grn',c==='TW'?'寄送限制檢查':'禁運品檢查',c==='TW'?`一般${cat}商品可以用宅配或超商正常寄送。`:`一般${cat}商品，不在${CTY[c]}常見的禁運品類。`,'出貨前仍核對材質是否含瀕危物種（CITES）或管制成分。');
   if(c==='JP'){
     if(cat==='紡織') add('jp-fiber','amb','家庭用品品質表示法：纖維組成標示','紡織品要用日文標示纖維組成百分比、洗滌符號，以及標示者名稱與聯絡方式。竹漿（黏膠法）纖維要寫「レーヨン」，不能只寫「竹」。','製作日文洗標與組成標示，比例要和檢測報告一致。');
@@ -1373,7 +1383,9 @@ function rules(p,c){
     if(cat==='保養品') add('eu-cos','red','化妝品法規 1223/2009','需有歐盟責任人、安全評估報告（CPSR），並在 CPNP 通報後才能販售。','委託歐盟化妝品責任人與安全評估師，準備配方與穩定性資料。');
     if(cat==='食品') add('eu-food','amb','食品資訊法規 1169/2011','要有當地語言的成分、過敏原、營養標示；含乳等動物性成分的複合食品另有進口條件。','確認配方是否屬「複合食品」，準備成分與營養檢驗，製作標示。');
     if(cat==='電子'&&!wl) add('eu-ce','red','CE（LVD／EMC 指令）＋WEEE','電子產品要符合電磁相容指令，接市電（交流 50–1000 V）的還要符合低電壓指令，才能貼 CE；並在每個販售國做電子廢棄物（WEEE）註冊。','送檢 LVD／EMC，準備技術文件與符合性聲明，完成 WEEE 註冊。');
-    if(cat==='電子'&&wl) add('eu-ce','red','CE（RED 無線設備指令）＋WEEE','無線充電器要符合 RED 指令取得 CE，並在販售國做電子廢棄物（WEEE）註冊。','送檢 RED／EMC／安規，取得 CE 技術文件；向德國等販售國做 WEEE 註冊。');
+    if(cat==='電子'&&wl) add('eu-ce','red','CE（RED 無線設備指令）＋WEEE','藍牙、Wi-Fi、無線充電等會發射電波的產品，要符合無線設備指令（RED）才能貼 CE，並在販售國做電子廢棄物（WEEE）註冊。','送檢 RED／EMC／安規，取得 CE 技術文件；向德國等販售國做 WEEE 註冊。');
+    if(cat==='電子'&&has(p,'無線')) add('eu-usbc','amb','共用充電器規定（USB-C）','耳機、藍牙喇叭、鍵盤、滑鼠、手機、平板等可以充電的無線產品，用線充電的要用 USB-C 接孔；充電功率超過 15W 的還要支援 USB PD 快充。包裝要標示有沒有附充電器。2024 年 12 月 28 日起適用。','確認充電孔是 USB-C，包裝加上「有沒有附充電器」的標示圖案和充電功率標籤。');
+    if(has(p,'電池')) add('eu-batt','amb','電池法規 2023/1542：生產者註冊','含電池的產品賣到歐盟，2025 年 8 月 18 日起，賣家要在每個販售國登記為電池生產者，並負擔回收費用；電池要印分類回收標誌（打叉的垃圾桶）。','在主要販售國完成電池生產者註冊（德國向 stiftung ear 登記），或委託當地代辦服務。');
     if(has(p,'食品接觸')) add('eu-fc','amb','食品接觸材料法規 1935/2004','會接觸食物的商品需有符合性聲明（DoC）。','送檢鉛鎘溶出，取得符合性聲明。');
     add('eu-epr','amb','包裝 EPR 註冊','歐盟各國要求賣家登記包材回收並付費，平台會檢查登記證明。德國要在 LUCID 登記，歐盟以外的賣家還要指定當地授權代表。','在主要販售國做包裝 EPR 註冊，或交給平台的代辦服務。');
     if(has(p,'宣稱天然環保')) add('eu-claim','amb','反漂綠規定（ECGT 指令）','「環保」「eco-friendly」這類籠統綠色宣稱，沒有公認的優良環境表現佐證就不能使用，2026 年 9 月 27 日起適用。','改寫為具體、可證明的說法，或先取得第三方標章。');
@@ -1384,7 +1396,7 @@ function rules(p,c){
     if(cat==='保養品') add('us-mocra','amb','化妝品法規現代化法（MoCRA）','化妝品需向 FDA 登錄工廠（每兩年更新）與產品清單（每年更新），並保存安全佐證資料。部分小型業者可免登錄，但眼部產品、停留超過 24 小時等產品除外。','向 FDA 登錄，準備成分清單與安全資料，英文標示符合 FDA 格式。');
     if(cat==='食品') add('us-fda','amb','FDA 食品工廠登錄＋事前通報','食品工廠要向 FDA 登錄（免費，要有美國代理人，每逢雙數年的 10–12 月更新），每批進口要事前通報（Prior Notice），標示要有英文營養標示。','完成 FDA 登錄、指定美國代理人，製作 Nutrition Facts 標示。');
     if(cat==='電子'&&!wl) add('us-fcc','amb','FCC Part 15B（SDoC）','不發射電波的電子產品也要符合 FCC 電磁干擾規定，用供應商符合性聲明（SDoC）即可。','送檢 Part 15B 電磁干擾測試，準備 SDoC 文件。');
-    if(cat==='電子'&&wl) add('us-fcc','red','FCC 認證','無線充電器屬 FCC 管制的射頻設備，需取得認證才能進口販售。','送 FCC 認可實驗室測試，取得 FCC ID 或 SDoC。');
+    if(cat==='電子'&&wl) add('us-fcc','red','FCC 認證','藍牙、Wi-Fi、無線充電等會發射電波的產品，屬 FCC 管制的射頻設備，要取得認證才能進口販售。','送 FCC 認可實驗室測試，取得 FCC ID 或 SDoC。');
     if(has(p,'食品接觸')) add('us-fc','amb','FDA 食品接觸＋加州 Prop 65','陶瓷食器的鉛、鎘溶出要符合 FDA 標準；賣到加州、員工 10 人以上的業者，商品含列管物質時要加 Prop 65 警語。','送檢鉛鎘溶出，視結果加註警語。');
     if(has(p,'宣稱天然環保')) add('us-claim','amb','FTC 綠色指南（Green Guides）','「eco-friendly」「natural」等籠統說法容易被認定誤導。','改成具體說法，例如「包材 80% 為再生紙」，並保留證明。');
   }
@@ -1437,7 +1449,7 @@ function evalRules(p,c){
 
 /* 法規檢查項目的官方來源 */
 const SRC={
- 'eu-nickel':'https://webgate.ec.europa.eu/reqs2/public/v2/requirement/auxi/eu/32006R1907_cherest_annex_17_nickel_27.pdf','eu-eudr':'https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng','eu-duty':'https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng','phyto':'https://kmweb.moa.gov.tw/knowledgebase.php?id=20838','tw-spcos':'https://www.fda.gov.tw/','jp-quasi':'https://www.jcia.org/user/common/download/business/advertising/JCIA20200615_ADguide.pdf','kr-func':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=3&cciNo=3&cnpClsNo=1','cn-spcos':'https://www.gov.cn/gongbao/content/2020/content_5525087.htm?eqid=9da476960004480b00000004646315a0','us-otc':'https://www.fda.gov/media/122882/download','eu-cosclaim':'https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng','sg-cosclaim':'https://www.hsa.gov.sg/cosmetic-products/overview/','hf-claim':'','us-lacey':'https://www.aphis.usda.gov/plant-imports/lacey-act',
+ 'eu-usbc':'https://eur-lex.europa.eu/eli/dir/2022/2380/oj','eu-batt':'https://eur-lex.europa.eu/eli/reg/2023/1542/oj','eu-nickel':'https://webgate.ec.europa.eu/reqs2/public/v2/requirement/auxi/eu/32006R1907_cherest_annex_17_nickel_27.pdf','eu-eudr':'https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng','eu-duty':'https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng','phyto':'https://kmweb.moa.gov.tw/knowledgebase.php?id=20838','tw-spcos':'https://www.fda.gov.tw/','jp-quasi':'https://www.jcia.org/user/common/download/business/advertising/JCIA20200615_ADguide.pdf','kr-func':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1301&ccfNo=3&cciNo=3&cnpClsNo=1','cn-spcos':'https://www.gov.cn/gongbao/content/2020/content_5525087.htm?eqid=9da476960004480b00000004646315a0','us-otc':'https://www.fda.gov/media/122882/download','eu-cosclaim':'https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng','sg-cosclaim':'https://www.hsa.gov.sg/cosmetic-products/overview/','hf-claim':'','us-lacey':'https://www.aphis.usda.gov/plant-imports/lacey-act',
  'tw-label':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080011','tw-tex':'https://law.moea.gov.tw/LawContent.aspx?id=GL000482','tw-cos':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030013','tw-food':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040001','tw-bsmi':'https://www.bsmi.gov.tw/wSite/public/Data/f1480570439326.pdf','tw-ncc':'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060137','tw-fc':'https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636995812243874164','tw-bat':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-epr':'https://oaout.moenv.gov.tw/Law/LawContent.aspx?id=GL007123','tw-claim':'https://www.ftc.gov.tw/upload/promo/5-1140815.pdf',
  'dg':'https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf',
  'jp-fiber':'https://www.caa.go.jp/policies/policy/representation/household_goods/faq/faq_02.html','jp-pmd':'https://www.jetro.go.jp/world/qa/04M-010768.html','jp-food':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000144562.html','jp-pse':'https://www.meti.go.jp/product_safety/tokuteiyunyu/tokuteiyunyu.html','jp-fc':'https://www.caa.go.jp/policies/policy/standards_evaluation/appliance/assets/standards_cms101_260605_04.pdf','jp-epr':'https://www.jcpra.or.jp/law/duty/specified/','jp-claim':'https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation',
@@ -1446,15 +1458,16 @@ const SRC={
  'kr-pccc':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1504/2-1-1-9/parsed/content.view.html','kr-kc':'https://www.jetro.go.jp/world/qa/04A-000A21.html','kr-cos':'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=1301&ccfNo=4&cciNo=1&cnpClsNo=2','kr-food':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2','kr-tex':'https://kats.go.kr/content.do?cmsid=553','kr-fc':'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=2034&ccfNo=1&cciNo=1&cnpClsNo=2','kr-epr':'https://www.easylaw.go.kr/CSA/template/hwp/csm/1452/1-2-1-19/parsed/content.view.html','kr-claim':'https://www.bkl.co.kr/law/insight/newsletter/6879',
  'cn-cbec':'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203746/content.html','cn-ccc':'https://tuv.com/ae-en/market-access-services/regulations-and-standards/china-2026-version-ccc-implementation-rules-for-power-bank-lithium-ion-cells-and-20394','cn-cos':'https://www.gov.cn/zhengce/zhengceku/2018-12/31/content_5447414.htm','cn-food':'https://www.gov.cn/gongbao/2025/issue_12426/202511/content_7049741.html','cn-tex':'https://ticmall.sgs.com/en/service_details/sl-gb-18401-national-general-safety-technical-code-for-textile-products','cn-fc':'https://codeofchina.com/standard/GB4806.4-2016.html','cn-claim':'https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm',
  'sg-gst':'https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses','sg-cos':'https://www.hsa.gov.sg/cosmetic-products/notification/submit','sg-food':'https://www.sfa.gov.sg/food-import-export/commercial-imports/what-you-need-to-know-for-import-of-food','sg-imda':'https://www.imda.gov.sg/-/media/imda/files/regulations-and-licensing/regulations/frameworks-and-policies/dealer-and-equipment-registration/equipment-registration-framework/eqrguide-june2024.pdf','sg-claim':'https://www.ccs.gov.sg/consumer-protection/legislation-and-guidelines/guide-on-quality-related-claims/'};
-const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.mfds.go.kr/',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products'},
- 食品:{TW:'https://www.fda.gov.tw/',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.mfds.go.kr/',CN:'https://www.samr.gov.cn/',SG:'https://www.sfa.gov.sg/'}};
+const SRC_ING={保養品:{TW:'https://www.fda.gov.tw/TC/siteListContent.aspx?id=46365',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/',EU:'https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en',US:'https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics',KR:'https://www.law.go.kr/행정규칙/화장품안전기준등에관한규정',CN:'https://www.nmpa.gov.cn/',SG:'https://www.hsa.gov.sg/cosmetic-products/asean-cosmetic-directive'},
+ 食品:{TW:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040084',JP:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuhin_tenkabutsu/index.html',EU:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives_en',US:'https://www.fda.gov/food/food-ingredients-packaging',KR:'https://www.law.go.kr/행정규칙/식품첨가물의기준및규격',CN:'https://www.gov.cn/zhengce/zhengceku/202403/content_7001729.htm',SG:'https://sso.agc.gov.sg/SL/SFA1973-RG1'}};
 const SRC_ALG={TW:'https://www.mohw.gov.tw/cp-16-43376-1.html',JP:'https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_10.pdf',EU:'https://eur-lex.europa.eu/eli/reg/2011/1169/oj',US:'https://www.fda.gov/food/food-labeling-nutrition/food-allergies',KR:'https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=302&ccfNo=4&cciNo=1&cnpClsNo=2',CN:'https://scjgj.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/ywgz/202605/P020260507404214105782.pdf',SG:'https://www.sfa.gov.sg/api/assets/6d49f810-e43c-4cef-a990-18a6f95dc969/a-guide-to-food-labelling-and-advertisements.pdf'};
 /* 查證日期：data/sources.js 有載入就顯示「最後查證 日期」或「尚未查證」 */
 function vItem(type,id,name){const L=window.CG_SOURCES?.items;if(!L)return null;return L.find(x=>x.type===type&&x.id===id)||(name?L.find(x=>x.type===type&&x.name===name):null)}
-function vtag(type,id,name){const x=vItem(type,id,name);if(!window.CG_SOURCES)return '';const t=x&&x.verified?`最後查證 ${x.verified}`:type==='labelfee'?'無公開價格':'尚未查證';return `<span class="vtag ${x&&x.verified?'ok':''}" title="${esc(x&&x.verified?(x.by||'')+(x.note?'：'+x.note:''):(x?.note||'還沒有逐筆對照官方來源'))}">${t}</span>`}
+function vtag(type,id,name,c){const x=vItem(type,id,name);if(!window.CG_SOURCES)return '';const cd=!x?.verified&&c&&x?.checked?.[c];const t=x&&x.verified?`最後查證 ${x.verified}`:cd?`最後查證 ${cd}`:type==='labelfee'?'無公開價格':'尚未查證';return `<span class="vtag ${x&&(x.verified||cd)?'ok':''}" title="${esc(x&&x.verified?(x.by||'')+(x.note?'：'+x.note:''):(x?.note||'還沒有逐筆對照官方來源'))}">${t}</span>`}
 /* 同一筆規則在各國或各情況的來源不同 */
 const SRC_HF={TW:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0040012',JP:'https://www.caa.go.jp/policies/policy/food_labeling/foods_with_health_claims',KR:'https://www.easylaw.go.kr/CSA/template/hwp/csm/1006/1-1-1-7/parsed/content.view.html',CN:'https://www.gov.cn/zhengce/2015-04/25/content_2853643.htm',US:'https://www.fda.gov/food/information-industry-dietary-supplements/notifications-structurefunction-and-related-claims-dietary-supplement-labeling',EU:'https://eur-lex.europa.eu/eli/reg/2006/1924/oj',SG:'https://www.sfa.gov.sg/api/assets/6d49f810-e43c-4cef-a990-18a6f95dc969/a-guide-to-food-labelling-and-advertisements.pdf'};
-const srcOf=(r,c,p)=>r.id==='hf-claim'?SRC_HF[c]:r.id==='dg-ok'?'':r.id==='dg'&&/易燃/.test(r.name)?'https://www.dhl.com/discover/en-au/logistics-advice/import-export-advice/sending-perfume-overseas-from-australia-2025':r.id==='ing-alg'?SRC_ALG[c]:r.id.startsWith('ing-')?SRC_ING[p.cat]?.[c]:SRC[r.id];
+const SRC_MRL={TW:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040083',JP:'https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/dl/pamph01f.pdf',KR:'https://mfds.go.kr/brd/m_74/view.do?seq=36124',CN:'https://www.moa.gov.cn/govpublic/ncpzlaq/202602/t20260225_6481696.htm',SG:'https://www.sfa.gov.sg/docs/default-source/circulars/trade/2020/circular-maximum-residue-limits-for-pesticides-and-veterinary-drugs-in-food.pdf',EU:'https://eur-lex.europa.eu/eli/reg/2005/396/oj',US:'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-E/part-180'};
+const srcOf=(r,c,p)=>r.id==='mrl'?SRC_MRL[c]:r.id==='hf-claim'?SRC_HF[c]:r.id==='dg-ok'?'':r.id==='dg'&&/易燃/.test(r.name)?'https://www.dhl.com/discover/en-au/logistics-advice/import-export-advice/sending-perfume-overseas-from-australia-2025':r.id==='ing-alg'?SRC_ALG[c]:r.id.startsWith('ing-')?(ING[+r.id.slice(4)]?.src?.[c]||SRC_ING[p.cat]?.[c]):SRC[r.id];
 function curP(){const L=list();return L.find(p=>p.id===S.sel)||L[0]}
 function fixSel(){const L=list();if(!L.some(p=>p.id===S.sel))S.sel=L[0]?.id||null}
 function renderS2(){
@@ -1466,7 +1479,7 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)}${TWM()?' 在台灣賣':` → ${CTY[S.cty]}`}</b>：已符合的項目</div><div class="row" style="margin:6px 0"><span class="big">${Ev.cnt.grn}</span><span class="mute">/ ${Ev.n} 項</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.cnt.grn/Ev.n*100}%"></i></div><p style="margin:0">${verdict}${Ev.n>Ev.cnt.grn?' 檢驗和登記的費用、時間沒有統一的公開行情，請直接向檢驗機構或代理人詢價。':''}</p>`;
-  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id)}`:''}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
+  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id,undefined,S.cty)}`:''}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
   const bad=Ev.R.filter(r=>Ev.lv(r)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)),good=Ev.R.filter(r=>Ev.lv(r)==='grn');
   $('checks').innerHTML=(bad.length?bad.map(item).join(''):`<p style="margin:14px 0 0">沒有紅燈和黃燈，下面的項目都沒問題。</p>`)+(good.length?fold('grn',`綠燈 ${good.length} 項：目前沒問題（點開看）`,good.map(item).join(''),'fold chkg'):'');
 }
@@ -1587,9 +1600,9 @@ function labelsFor(p,c,all){
 }
 const LT={E:['E 環保','p-grn'],S:['S 社會','p-sky'],G:['G 品質治理','p-amb'],F:['食品安全與有機','p-grn'],R:['宗教與飲食','p-gry']};
 const FIT={3:['適配度 高','p-grn'],2:['適配度 中','p-amb'],1:['適配度 低','p-gry']};
-/* 綠色標章（E 環保）優先：適配度中以上的綠標排最前面，其他認證接在後面，各自維持原本「適合程度→費用」的順序 */
-const GRN=l=>l.t==='E';
-function labelsRanked(p,c,all){const A=labelsFor(p,c,all),g=l=>GRN(l)&&l.f>=2;return [...A.filter(g),...A.filter(l=>!g(l))]}
+/* 綠色標章（E 環保）優先：適配度中以上的綠標排最前面，其他認證接在後面，各自維持原本「適合程度→費用」的順序。食品例外：先排適配度中以上的食品相關認證（F 食品安全與有機、R 宗教與飲食），綠色標章排第二 */
+const GRN=l=>l.t==='E',FDL=l=>l.t==='F'||l.t==='R',isFood=p=>p?.cat==='食品';
+function labelsRanked(p,c,all){const A=labelsFor(p,c,all),fd=l=>isFood(p)&&FDL(l)&&l.f>=2,g=l=>GRN(l)&&l.f>=2;return [...A.filter(fd),...A.filter(l=>!fd(l)&&g(l)),...A.filter(l=>!fd(l)&&!g(l))]}
 /* 標章費用只用公開資料裡的金額：LFEE 的 p＝[最低, 最高, 幣別, 'max' 表示官方上限／'min' 表示起跳價]，外幣用海關匯率換算。x 為真代表公開資料只有規費，檢測或稽核另計 */
 const quoteOf=l=>numOf(S.lq||{},l.id);
 const feePart=l=>{const n=LFEE[l.id]?.n||'';return LFEE[l.id]?.p?.[3]==='min'||/另計|另付|另加|自理|另有/.test(n)};
@@ -1599,7 +1612,7 @@ const m1=v=>v>=1000?r100(v):Math.round(v);
 function costTxt(l){
   const q=quoteOf(l),c=costOf(l),k=LFEE[l.id]?.p?.[3];
   if(!c)return LFEE[l.id]?LFEE[l.id].t:'無公開價格';
-  if(!c[1])return '免費';
+  if(!c[1])return LFEE[l.id]?.free||'免費';
   const t=m1(c[0])===m1(c[1])?`NT$${m1(c[0]).toLocaleString()}`:`NT$${m1(c[0]).toLocaleString()}–${m1(c[1]).toLocaleString()}`;
   return q!=null?t:k==='max'?`最多 ${t}`:k==='min'?`NT$${m1(c[0]).toLocaleString()} 起`:t;
 }
@@ -1610,8 +1623,8 @@ const payN=(cost,u)=>cost&&u>0?[Math.ceil(cost[0]/u),Math.ceil(cost[1]/u)]:null;
 function ctxHtml(){const p=curP();return `商品 <b>${esc(p.name)}</b>${TWM()?'，在台灣賣':` → <b>${CTY[S.cty]}</b>`}<button data-go="3">換商品${TWM()?'':'或國家'}（第 3 步）</button>`}
 function renderS3(){
   $('ctx3').innerHTML=ctxHtml();
-  const p=curP(),L=labelsRanked(p,S.cty),AL=labelsRanked(p,S.cty,1),G=AL.filter(GRN),O=AL.filter(l=>!GRN(l)),u=calc(p).unit,q=p.qty,uOk=p.ok;
-  $('ltype').innerHTML=[['all','全部'],...Object.entries(LT).filter(([k])=>AL.some(l=>l.t===k)).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
+  const p=curP(),L=labelsRanked(p,S.cty),AL=labelsRanked(p,S.cty,1),food=isFood(p),F=food?AL.filter(FDL):[],G=AL.filter(GRN),O=AL.filter(l=>!GRN(l)&&!(food&&FDL(l))),u=calc(p).unit,q=p.qty,uOk=p.ok;
+  $('labOrd').textContent=food?'食品相關認證排在最前面，綠色標章其次；各區依適合程度、申請門檻和費用綜合排序':'綠色標章排在最前面；各區依適合程度、申請門檻和費用綜合排序';$('ltype').innerHTML=[['all','全部'],...(food?['F','R','E','S','G']:Object.keys(LT)).filter(k=>AL.some(l=>l.t===k)).map(k=>[k,LT[k][0]])].map(([k,v])=>`<button data-lt="${k}" class="${(S.ltype||'all')===k?'on':''}" aria-pressed="${(S.ltype||'all')===k}">${v}（${k==='all'?AL.length:AL.filter(l=>l.t===k).length}）</button>`).join('');
   ltFix();ltWatch();
   if(!AL.some(l=>l.id===S.label))S.label=(L[0]||AL[0])?.id||null;
   const subLine=l=>{const B=subsFor(l).filter(x=>x.labs!=='*'),o=B.filter(x=>!/截止/.test(x.st));if(!B.length)return '<p class="subl mute">補助：沒有專屬補助</p>';if(!o.length)return '<p class="subl mute">補助：今年已截止</p>';const x=o.find(x=>x.rate)||o[0];return `<p class="subl">${x.rate&&l.cost?`<b>補助後約</b> ${ntR(l.cost,1-x.rate)}`:`<b>補助：</b>${/不發現金/.test(x.amt(l))?'免費輔導，不發現金':esc(x.amt(l).replace(/[（；].*/,''))}`}</p>`};
@@ -1623,10 +1636,10 @@ function renderS3(){
     return `${cost[0]?'要多賣約':'最多要多賣約'} ${rng?`${nf(n[0])}–${nf(n[1])}`:nf(n[1])} 件${mt}`};
   const payLine=l=>{if(!l.cost||!l.cost[1])return '';const t=payTxt(l.cost);return `<p class="subl pay${t?'':' neg'}"><b>回本${l.part?'（只算上面的公開費用）':''}：</b>${t||(uOk?'目前每件不賺錢，先回第 1 步調整售價或成本':'第 1 步填好售價和成本就會算')}</p>`};
   const card=l=>`<div class="card lab ${l.id===S.label?'on':''}"><h3>${esc(l.name)}</h3><div class="row" style="gap:6px"><span class="pill ${LT[l.t][1]}">${LT[l.t][0]}</span><span class="pill ${FIT[l.f][1]}">${FIT[l.f][0]}</span>${top.includes(l.id)?'<span class="pill p-grn">最推薦</span>':''}</div>${l.hard?`<p class="hardnote">⚠ ${l.hard}</p>`:''}<div class="lk one"><div><small>${quoteOf(l)!=null?'你填的報價':feeOf(l).b}</small><b>${costTxt(l)}</b>${costSub(l)&&quoteOf(l)==null?`<small>${costSub(l)}</small>`:''}</div></div>${payLine(l)}${subLine(l)}<button class="${l.id===S.label?'pri':''}" data-lab="${l.id}">${l.id===S.label?'✓ 已選這個':'選這個，看怎麼申請'}</button></div>`,none='<p class="mute">這個類別在這個市場沒有找到合適的標章。</p>';
-  const top=G.filter(l=>l.f>=2).slice(0,3).map(l=>l.id);
-  /* 看「全部」時分兩區：綠色標章在前，其他認證在後；選了某個類別就只列那一類 */
+  const top=(food?F:G).filter(l=>l.f>=2).slice(0,3).map(l=>l.id);
+  /* 看「全部」時分區：綠色標章在前，其他認證在後；食品最前面多一區食品相關認證。選了某個類別就只列那一類 */
   const grp=(h,sub,A,empty)=>`<div class="lgrp"><h4>${h}（${A.length}）</h4><span class="small mute">${sub}</span></div>${A.length?A.map(card).join(''):`<p class="mute lgrp-e">${empty}</p>`}`;
-  $('labels').innerHTML=!LT[S.ltype]&&AL.length?grp('綠色標章','環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證','食品安全、品質、宗教飲食和社會責任等',O,''):''):L.map(card).join('')||none;$('labN').textContent=AL.length;
+  $('labels').innerHTML=!LT[S.ltype]&&AL.length?(food?grp('食品相關認證','食品安全、有機、清真等，食品建議先看這一區',F,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的食品認證，可以先看下面的綠色標章。`):'')+grp('綠色標章',food?'環保相關的標章和認證':'環保相關的標章和認證，建議先看這一區',G,`這個商品${TWM()?'在台灣賣':'賣到'+CTY[S.cty]}，目前沒有找到合適的綠色標章，可以先看下面的其他認證。`)+(O.length?grp('其他認證',food?'品質管理和社會責任等':'食品安全、品質、宗教飲食和社會責任等',O,''):''):L.map(card).join('')||none;$('labN').textContent=AL.length;
   const l=L.find(x=>x.id===S.label);
   $('labBack').hidden=!l;$('labPick').textContent=l?`已選：${l.name}`:'';
   if(!l){$('labDetail').innerHTML='';return}
@@ -1824,7 +1837,7 @@ const LFEE={
  gots:{p:[1380,3180,'EUR'],b:'官方收費標準',n:'單一工廠每年約 €1,200–3,000，加上 GOTS 年費每廠 €180；檢測與輔導費另計',u:'https://global-standards.org/resources/q-a'},
  fsc:{p:[103,103,'USD','min'],b:'官方收費標準',n:'FSC 年費依林產品營業額計算，最低每年 US$103；驗證機構的稽核費另計',u:'https://www.fsc-deutschland.de/wp-content/uploads/FSC-POL-20-005-V3-6-EN-AAF-Policy.pdf'},
  grs:{p:[7000,9000,'USD'],b:'官方收費標準',n:'一般約 US$7,000–9,000，由驗證機構報價',u:'https://textileexchange.org/faq/what-is-the-cost-of-grs-or-rcs-certification/'},
- cosmos:{p:[8,8,'EUR'],b:'官方收費標準',n:'COSMOS 年費每項產品 €8；驗證機構的稽核費另計',u:'https://icea.bio/wp-content/uploads/documenti/M6.04.09-LIST-OF-FEES-COSMOS-Ed.02-Rev.00-09.06.2022.pdf'},
+ cosmos:{p:[8,8,'EUR','min'],b:'官方收費標準',n:'COSMOS 年費每項產品 €8；驗證機構的稽核費另計',u:'https://icea.bio/wp-content/uploads/documenti/M6.04.09-LIST-OF-FEES-COSMOS-Ed.02-Rev.00-09.06.2022.pdf'},
  jas:{p:[96500,132000,'JPY'],b:'官方收費標準',n:'以長野縣農林研究財團為例：有機加工食品認證 ¥132,000、分裝業者 ¥96,500；差旅費另計，海外工廠會更高',u:'https://nourin.iijan.or.jp/hubfs/nourin/info/certification-fees.pdf'},
  cn10:{p:[13000,13000,'CNY'],b:'官方收費標準',n:'申請費 ¥2,000、檢查費每人日 ¥3,000、審定註冊 ¥3,000、年金 ¥5,000（人民幣）；檢測費另計',u:'https://mepcec.com/rzfw/hjbz/ixhjbz/gkwj/2021/2899.shtml'},
  cnorg:{p:[20000,20000,'CNY','min'],b:'官方收費標準',n:'以中綠華夏為例：申請費 ¥2,000、文審 ¥2,000、檢查每人日 ¥3,000、報告與審核 ¥5,000、註冊 ¥3,000、年度管理費 ¥5,000 起（人民幣）；檢測費另計',u:'https://www.ofcc.org.cn/file/File/1426589646.pdf'},
@@ -1847,7 +1860,7 @@ const LFEE={
  vegan:{p:[250,3100,'USD'],b:'官方收費標準',n:'以 Vegan Action 為例：申請費 US$100，年費依營業額 US$150–3,000',u:'https://vegan.org/certification'},
  cngreen:{p:[6400,6400,'CNY'],b:'公開資料',n:'認證審核費每項產品 ¥6,400（人民幣），標誌使用費與檢測費另計',u:'https://news.cnhnb.com/rdzx/detail/424496/'},
  oeko:{p:[1600,7800,'USD'],b:'市場行情',n:'每年約 US$1,600–7,800，依材料是否已有認證而定',u:'https://www.millscout.com/answers/oeko-tex-standard-100-cost'},
- cpf:{p:[0,0],b:'公開資料',n:'加入 Amazon 計畫免費；費用是背後的第三方認證',u:'https://evolveamz.com/climate-pledge-friendly-certification-guide/'},
+ cpf:{p:[0,0],free:'免費（要先有認可的認證）',b:'公開資料',n:'加入 Amazon 計畫免費；費用是背後的第三方認證',u:'https://evolveamz.com/climate-pledge-friendly-certification-guide/'},
  ifs:{p:[2500,25900,'EUR'],b:'市場行情',n:'中小廠行情：輔導 €4,000–18,000、首次稽核 €1,800–4,500、檢驗 €500–3,000、資料庫費 €200–400',u:'https://summumcalidad.es/blog/2026-03-10-cuanto-cuesta-preparar-la-certificacion-ifs-food'},
  bluesign:{p:[5000,35000,'CHF'],b:'公開資料',n:'依服務內容約 CHF 5,000–35,000',u:'https://www.sts2030.ch/project/bluesign-system/?lang=en'},
  iso14064:{p:[80000,500000],b:'市場行情',n:'行情：輔導約 NT$6–28 萬、第三方查證約 NT$8–22 萬，依廠區數和範圍而定',u:'https://www.isodiary.com/services/iso-14064.html'},
@@ -1966,7 +1979,7 @@ function renderS4(){
   {const b=M.find(m=>m.best);$('shipSum').textContent=b?`${b.n}・每件 NT$${Math.round(b.ship).toLocaleString()}`:'填重量就會算'}
   copySumUpd();
   $('boxW').hidden=!TWM();$('boxSel').value=S.box||60;
-  $('shipTax').innerHTML=TWM()?'':taxTxt(p,S.cty)+' 包裹體積大時，快捷和包裹改用「長×寬×高（公分）÷6,000」公斤計費，運費會更高。';
+  $('shipTax').innerHTML=TWM()?'':taxTxt(p,S.cty)+'<br>包裹體積大時，快捷和包裹改用「長×寬×高（公分）÷6,000」公斤計費，運費會更高。';
   $('ships').innerHTML=!M.length?`<div class="empty" style="grid-column:1/-1">${p.wOk?'這個重量超過郵局和宅配的上限，請向物流商詢價，再把每件運費填到第 1 步。':'回第 1 步填「重量」，這裡就會用公開資費算出每種寄法。'}<br><button type="button" class="pri" data-go="1" style="margin-top:10px">回第 1 步</button></div>`:M.map(m=>`<div class="card ship ${m.best?'best':''}"><h3>${m.n}</h3><div class="row" style="gap:6px;margin:8px 0">${m.tags.map(t=>`<span class="pill p-gry">${t}</span>`).join('')}</div><p class="small mute" style="margin:0">${m.sub}</p>
   <div class="price">NT$${Math.round(m.unit).toLocaleString()}<span class="small" style="font-weight:700">／件</span></div>
   <div class="kv"><span>運費（每件）</span><b>NT$${Math.round(m.ship).toLocaleString()}</b></div>${TWM()?'':`<div class="kv"><span>關稅＋進口稅（每件）</span><b>${p.hasPrice?'NT$'+Math.round(m.tax).toLocaleString():'填售價就會算'}</b></div>`}
@@ -2667,7 +2680,7 @@ $('homeForm').addEventListener('submit',e=>{
   wantSel=p.id;if(list().some(x=>x.id===p.id)){S.sel=p.id;wantSel=null}
   inp.value='';
   const k=homeStep;homeStep=1;$('hNote').hidden=true;
-  setView('tool',true);go(k);
+  if(k===4&&isFood(p))S.ltype='E';setView('tool',true);go(k);
   if(k>1)return;
   if(dup){$(`c-${p.id}`)?.scrollIntoView({block:'center'});toast('這個商品已經在清單裡了',2600)}
   else $(`f-${p.id}-cat`)?.focus();
@@ -2718,13 +2731,13 @@ for(const id of['tHome','toHome'])$(id).addEventListener('click',e=>{e.preventDe
     else if(k==='farm')toStep1('食品');
     else if(k==='craft')toStep1('文創商品',true);
     else{const s=k==='label'?4:3;/* 綠標那張到第 4 步，法規那張到第 3 步；還沒有商品就先填名稱，送出後直接帶到那一步 */
-      if(list().length){setView('tool',true);go(s)}
+      if(list().length){if(s===4&&isFood(curP()))S.ltype='E';setView('tool',true);go(s)}
       else{homeStep=s;$('hNote').textContent=`先填一個商品名稱，按「產生我的體檢報告」就會直接帶你看${s===4?'適合的綠色標章':'法規檢查'}。`;$('hNote').hidden=false;toForm()}}});
   sync();
 }
 addEventListener('popstate',e=>{const v=e.state?.cg==='tool'?'tool':'home';if(document.body.dataset.view!==v)setView(v,false)});
 /* 資料整理日期與已查證筆數 */
-{const R=window.CG_SOURCES;if(R){const n=R.items.filter(x=>x.verified).length,e2=R.items.filter(x=>!x.verified&&x.type==='labelfee').length,u=R.items.length-n-e2;document.querySelectorAll('.srcStat').forEach(e=>e.textContent=`法規、稅率、運費和費用資料更新於 ${R.updated}，${R.items.length} 筆中 ${n} 筆已對照來源查證${e2?`，${e2} 筆標章查不到公開價格`:''}${u?`，${u} 筆標示「尚未查證」`:''}。`)}}
+{const R=window.CG_SOURCES;if(R){const n=R.items.filter(x=>x.verified).length,e2=R.items.filter(x=>!x.verified&&x.type==='labelfee').length,u=R.items.length-n-e2,pc=R.items.filter(x=>!x.verified&&x.checked&&Object.keys(x.checked).length).length;document.querySelectorAll('.srcStat').forEach(e=>e.textContent=`法規、稅率、運費和費用資料更新於 ${R.updated}，${R.items.length} 筆中 ${n} 筆已對照來源查證${e2?`，${e2} 筆標章查不到公開價格`:''}${u?`，${u} 筆標示「尚未查證」${pc?`（其中 ${pc} 筆已查證部分國家，畫面上會標日期）`:''}`:''}。`)}}
 function homeBoot(){
   $('hCty').innerHTML=EXC.map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   document.querySelectorAll('.hsteps .ic').forEach((el,i)=>el.innerHTML=SI[i+1]);
