@@ -29,6 +29,8 @@
 | 綠標與認證清單 | `const LABELS=` |
 | 環保文案檢查的用語、規定和改寫範例 | `const CLM=`、`const CB=`、`function claimScan(`（來源在 `data/sources.js` 的 `claim`） |
 | 運費 | `const EPAC=`、`const EMS=`、`const AIRP=`、`const SEAP=`、`const CNEMS=`、`const domPost=`、`const c711=`、`const BOX=` |
+| 重量欄下面的運費說明 | `function shipHint(` |
+| 標章的價格排序 | `function labSorted(` |
 | 進口稅、免稅門檻 | `const VAT=`、`function taxFree(`、`function taxOf(` |
 | 匯率（海關每旬更新） | `const FXR=` |
 | 空運碳排係數、航線距離 | `const AIRKM=`（同一行有 `AIRF`） |
