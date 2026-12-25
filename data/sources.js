@@ -1,9 +1,10 @@
 /* CrossGreen BI 資料來源與最後查證日期
  * verified 為 null 代表還沒有逐筆對照官方來源，畫面上請顯示「尚未查證」。
+ * checked 列出已經對照過官方來源的國家和日期（成分規則逐國查證時用），畫面上這些國家會顯示查證日期。
  * 每月檢查流程見 docs/資料來源與查證.md
  */
 window.CG_SOURCES={
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "checkEvery": "每月第一個工作天",
  "items": [
   {
@@ -37,10 +38,11 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "ing-0",
    "name": "成分：汞（水銀）",
-   "source": "",
+   "source": "https://minamataconvention.org/en/topics/mercury-cosmetics",
    "verified": null,
+   "checked": {"TW": "2026-12-25", "SG": "2026-12-25", "JP": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：水俁公約、台灣（微量殘留 1 ppm）、東協、日本；其他國家待逐條核對"
   },
   {
    "type": "rule",
@@ -48,8 +50,9 @@ window.CG_SOURCES={
    "name": "成分：鉛",
    "source": "",
    "verified": null,
+   "checked": {"TW": "2026-12-25", "SG": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：台灣（微量殘留 10 ppm）、東協；其他國家待逐條核對"
   },
   {
    "type": "rule",
@@ -57,8 +60,9 @@ window.CG_SOURCES={
    "name": "成分：類固醇",
    "source": "",
    "verified": null,
+   "checked": {"SG": "2026-12-25", "JP": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：東協、日本（醫藥品成分、荷爾蒙）；其他國家待逐條核對"
   },
   {
    "type": "rule",
@@ -66,35 +70,39 @@ window.CG_SOURCES={
    "name": "成分：對苯二酚（氫醌）",
    "source": "",
    "verified": null,
+   "checked": {"TW": "2026-12-25", "US": "2026-12-25", "JP": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：台灣（藥品成分）、美國（2020 年起非處方美白產品不准用）、日本（只禁用氫醌單苄醚）；歐盟、東協、韓國、中國待逐條核對"
   },
   {
    "type": "rule",
    "id": "ing-4",
    "name": "成分：塑膠微粒",
-   "source": "",
+   "source": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202001/t20200119_1219275.html",
    "verified": null,
+   "checked": {"CN": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：中國（發改環資〔2020〕80 號）；台灣、美國、韓國、歐盟待逐條核對"
   },
   {
    "type": "rule",
    "id": "ing-5",
    "name": "成分：甲醛／甲醛釋放劑",
-   "source": "",
+   "source": "https://www.mhlw.go.jp/web/t_doc?dataId=81aa1263",
    "verified": null,
+   "checked": {"JP": "2026-12-25", "SG": "2026-12-25", "TW": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：日本（化粧品基準別表第 1）、東協（2022 年 3 月 8 日起禁用）、台灣（2025 年起禁用）；韓國、中國、美國待核對"
   },
   {
    "type": "rule",
    "id": "ing-6",
    "name": "成分：異丙基／異丁基防腐劑（Paraben）",
-   "source": "",
+   "source": "https://asean.org/wp-content/uploads/2012/05/Appendix-25-JOS-Parabens-Final.pdf",
    "verified": null,
+   "checked": {"SG": "2026-12-25", "TW": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：東協、台灣防腐劑表（只列甲酯、乙酯、丙酯、丁酯）；其他國家待核對"
   },
   {
    "type": "rule",
@@ -102,8 +110,9 @@ window.CG_SOURCES={
    "name": "成分：對羥基苯甲酸酯類（Paraben）",
    "source": "",
    "verified": null,
+   "checked": {"TW": "2026-12-25", "JP": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：台灣防腐劑表、日本（總量 1%）；其他國家待核對"
   },
   {
    "type": "rule",
@@ -111,8 +120,9 @@ window.CG_SOURCES={
    "name": "成分：三氯沙",
    "source": "",
    "verified": null,
+   "checked": {"JP": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：日本（上限 0.1%）；其他國家待逐條核對"
   },
   {
    "type": "rule",
@@ -121,16 +131,17 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "歐盟 2024/996 的濃度數字待核對"
   },
   {
    "type": "rule",
    "id": "ing-10",
    "name": "成分：香料過敏原",
-   "source": "",
+   "source": "https://www.mfds.go.kr/eng/brd/m_75/view.do?seq=13",
    "verified": null,
+   "checked": {"KR": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：韓國食藥處（香料過敏原 25 種，門檻 0.001%／0.01%）；其他國家待核對"
   },
   {
    "type": "rule",
@@ -139,16 +150,17 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "這是清真提醒，不是禁令；比對前會先排除鯨蠟硬脂醇等脂肪醇和苯氧乙醇"
   },
   {
    "type": "rule",
    "id": "ing-12",
    "name": "成分：肉類成分",
-   "source": "",
+   "source": "https://www.maff.go.jp/aqs/tetuzuki/product/post.html",
    "verified": null,
+   "checked": {"JP": "2026-12-25", "SG": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：日本動物檢疫所（肉製品郵寄也要檢查證明書）、新加坡（防檢署 2026 年 4 月 10 日新聞稿）；其他國家待核對"
   },
   {
    "type": "rule",
@@ -163,19 +175,21 @@ window.CG_SOURCES={
    "type": "rule",
    "id": "ing-14",
    "name": "成分：溴酸鉀",
-   "source": "",
+   "source": "https://sfa.gov.sg/docs/default-source/tools-and-resources/list-of-food-additives-permitted-under-food-regulations.pdf",
    "verified": null,
+   "checked": {"SG": "2026-12-25", "JP": "2026-12-25", "US": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：新加坡准用添加物清單（沒有溴酸鉀）、日本（限量、成品不能殘留）、美國加州 AB 418（2027 年 1 月 1 日起）；台灣、韓國待核對"
   },
   {
    "type": "rule",
    "id": "ing-15",
    "name": "成分：甜蜜素",
-   "source": "",
+   "source": "https://www.mhlw.go.jp/topics/yunyu/1-4/0305.html",
    "verified": null,
+   "checked": {"JP": "2026-12-25", "SG": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：日本厚生勞動省（指定外添加物）、新加坡（准用）；韓國待核對"
   },
   {
    "type": "rule",
@@ -183,17 +197,19 @@ window.CG_SOURCES={
    "name": "成分：紅色 2 號（莧菜紅）",
    "source": "",
    "verified": null,
+   "checked": {"TW": "2026-12-25", "SG": "2026-12-25", "JP": "2026-12-25", "CN": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：台灣（不在 8 種准用色素內）、新加坡、日本、中國（准用）；韓國待核對"
   },
   {
    "type": "rule",
    "id": "ing-17",
    "name": "成分：紅色 3 號（赤蘚紅）",
-   "source": "",
+   "source": "https://www.fda.gov/food/food-ingredients-packaging/fda-encourages-food-manufacturers-accelerate-phasing-out-use-fdc-red-no-3-foods-2027-deadline",
    "verified": null,
+   "checked": {"US": "2026-12-25", "SG": "2026-12-25"},
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "已核對：美國 FDA（2027 年 1 月 15 日起）、加州 AB 418（2027 年 1 月 1 日起）、新加坡（准用）；其他國家待核對"
   },
   {
    "type": "rule",
@@ -211,7 +227,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "大麻籽、罌粟籽在部分國家可以當食品，待逐國核對"
   },
   {
    "type": "rule",
@@ -220,7 +236,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "比對前會先排除乳化劑、乳酸、豆乳、椰奶等不是乳製品的字"
   },
   {
    "type": "rule",
@@ -229,7 +245,7 @@ window.CG_SOURCES={
    "source": "",
    "verified": null,
    "by": "",
-   "note": "成分規則還沒逐條對照各國法規原文；畫面上的來源連結是各國主管機關的成分規定頁或首頁"
+   "note": "這是清真提醒，不是禁令；比對前會先排除酒石酸"
   },
   {
    "type": "rule",
@@ -383,6 +399,33 @@ window.CG_SOURCES={
    "verified": "2026-12-22",
    "by": "歐盟公報：2014/53（無線）、2014/35（低電壓）、2014/30（電磁相容）、2012/19（WEEE）第 16–17 條",
    "note": ""
+  },
+  {
+   "type": "rule",
+   "id": "mrl",
+   "name": "農藥殘留容許量",
+   "source": "https://eur-lex.europa.eu/eli/reg/2005/396/oj",
+   "verified": "2026-12-25",
+   "by": "七國各自核對：台灣農藥殘留容許量標準（115 年 4 月 21 日修正）、日本厚生勞動省ポジティブリスト制度（一律基準 0.01 ppm）、韓國食藥處 PLS（0.01 mg/kg）、中國國家衛健委等公告 2026 年第 2 號與深圳市市場監管局說明（GB 2763-2026：585 種農藥、10,749 項，2026 年 3 月 1 日實施）、新加坡食品局 2020 年通函（第九附表，沒有的採 Codex）、歐盟法規 396/2005（預設 0.01 mg/kg）、美國 40 CFR 180",
+   "note": "農業部外銷資訊：外銷農產品要同時符合台灣和輸入國的標準"
+  },
+  {
+   "type": "rule",
+   "id": "eu-usbc",
+   "name": "共用充電器規定（USB-C）",
+   "source": "https://eur-lex.europa.eu/eli/dir/2022/2380/oj",
+   "verified": "2026-12-25",
+   "by": "歐盟指令 (EU) 2022/2380；歐盟執委會 2024 年 12 月 28 日公告（適用產品和日期）",
+   "note": "筆電從 2026 年 4 月 28 日起適用"
+  },
+  {
+   "type": "rule",
+   "id": "eu-batt",
+   "name": "電池法規 2023/1542：生產者註冊",
+   "source": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj",
+   "verified": "2026-12-25",
+   "by": "歐盟法規 (EU) 2023/1542（2025 年 8 月 18 日起全面適用）；德國聯邦環境部 BattDG 說明（stiftung ear 負責生產者註冊）",
+   "note": "德國現有註冊要在 2026 年 1 月 15 日前補齊資料（科隆工商會）"
   },
   {
    "type": "rule",
@@ -3452,6 +3495,15 @@ window.CG_SOURCES={
    "verified": "2026-12-23",
    "by": "日本海關：課稅價格 1 萬日圓以下的免稅說明",
    "note": "針織衣物、皮革包袋和鞋類等不適用"
+  },
+  {
+   "type": "tax",
+   "id": "jp-2028",
+   "name": "日本 2028 年起跨境網購小額商品課消費稅",
+   "source": "https://www.nta.go.jp/publication/pamph/shohi/denshisho/index.htm",
+   "verified": "2026-12-25",
+   "by": "日本國稅廳「國境を越えた電子商取引に係る課税」：令和 10 年 4 月 1 日以後的通信販售適用",
+   "note": "從國外寄到日本、每件 1 萬日圓（未稅）以下的網購商品，視為日本國內交易課消費稅；透過國稅廳指定的平台賣的由平台繳；賣家可自願登記，登記後進口時不再重複課稅"
   },
   {
    "type": "tax",
