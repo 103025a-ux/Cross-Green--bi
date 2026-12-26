@@ -115,6 +115,7 @@ pre.copy{white-space:pre-wrap;background:var(--soft);border-radius:14px;padding:
 .nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
 details.how{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
 details.how summary{font-weight:800;cursor:pointer}
+.nutw{overflow-x:auto;margin-top:10px}table.nutt{border-collapse:collapse;font-size:15px;line-height:1.5}table.nutt td{padding:5px 14px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}table.nutt tr:first-child td[colspan]{font-weight:800;font-size:16px}table.nutt td[colspan]{white-space:normal}table.nutt td.v,table.nutt td:first-child:not([colspan]){white-space:nowrap}table.nutt:lang(zh-Hans){font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}table.nutt:lang(ja){font-family:"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif}table.nutt:lang(ko){font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.on{opacity:1}
 dialog{border:0;border-radius:22px;padding:26px;max-width:min(520px,92vw);background:var(--card);color:var(--ink)}
@@ -1347,6 +1348,69 @@ function ingRules(p,c,add){
   if(!n)add('ing-ok','grn','成分檢查',`沒有找到${CTY[c]}常見的禁用或限用成分。`,c==='TW'?'這是關鍵字比對，正式上市前請原料商提供符合台灣法規的聲明。':'這是關鍵字比對，正式出口前請原料商提供各國法規符合性聲明。');
 }
 
+/* 營養標示：7 國必標項目、可以免標的情況和範本。2026-12-26 逐國對照官方條文，來源見 SRC_NUT 和 data/sources.js 的 nut */
+const NCLM=/低糖|無糖|零糖|減糖|少糖|低脂|零脂|無脂|脫脂|低卡|零卡|低熱量|低鈉|減鈉|低鹽|減鹽|高纖|高蛋白|高鈣|富含|sugar[- ]?free|low[- ]?(?:fat|sugar|sodium|calorie)|high[- ]?(?:protein|fiber)/i;
+const OILN=/(?:苦茶|茶籽|芝麻|胡麻|黑麻|花生|橄欖|椰子|酪梨|紫蘇|亞麻仁|葵花|玄米|米糠|麻|豬|牛)油(?:禮盒|組|$|[\s\d])/,SSSN=/醬|調味|鹽|泡麵|速食麵|拌麵/,SGBV=/三合一|二合一|奶茶|拿鐵|可可|飲品|飲料|果汁|汽水|濃縮/;
+const SRC_NUT={TW:['https://www.mohw.gov.tw/cp-16-70142-1.html','https://www.mohw.gov.tw/cp-16-40173-1.html'],JP:'https://www.caa.go.jp/policies/policy/food_labeling/nutrient_declearation/business/assets/food_labeling_cms206_261001_01.pdf',KR:'https://www.easylaw.go.kr/CSA/template/hwp/csm/1007/3-1-2-18/parsed/content.view.html',CN:'https://www.cifst.org.cn/a/news/fagui/20251008/3419.html',SG:['https://www.hpb.gov.sg/healthy-living/food-beverage/nutrition-labelling-and-claims','https://www.hpb.gov.sg/healthy-living/food-and-beverage/nutri-grade/'],EU:'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20250401',US:'https://www.govinfo.gov/content/pkg/CFR-2026-title21-vol2/pdf/CFR-2026-title21-vol2-sec101-9.pdf'};
+/* tc：只有茶葉或咖啡；tc?：茶或咖啡但還沒填成分；raw：沒加工的生鮮；bev：飲料；sup：保健食品；pk：其他包裝食品 */
+function nutKind(p){
+  const sub=subOf(p),n=p.name||'',ing=(p.ing||'').trim();
+  if(sub==='保健食品')return 'sup';
+  if(sub==='茶與咖啡')return !ing?'tc?':ing.replace(/[^、,，;；\/／\s()（）]*?(?:茶葉|茶包|茶|咖啡豆|咖啡粉|咖啡)/g,'').replace(/[、,，;；\/／\s()（）]+/g,'')?'pk':'tc';
+  if(sub==='生鮮農產'||sub==='肉品與水產')return /乾|脯|鬆|醬|酥|片|粉|漬|醃|燻|滷|蜜餞|罐|丸|腸|調味|即食|熟|魚子|蝦米|蝦皮|干貝/.test(n)||/[、,，;；]/.test(ing)?'pk':'raw';
+  return sub==='飲料'?'bev':'pk';
+}
+const NUT_TPL={
+ TW:L=>{const u=L?'毫升':'公克';return [['營養標示'],['每一份量',`【　】${u}`],['本包裝含','【　】份'],['','每份',`每 100 ${u}`],['熱量','【　】大卡','【　】大卡'],['蛋白質','【　】公克','【　】公克'],['脂肪','【　】公克','【　】公克'],['飽和脂肪','【　】公克','【　】公克'],['反式脂肪','【　】公克','【　】公克'],['碳水化合物','【　】公克','【　】公克'],['糖','【　】公克','【　】公克'],['鈉','【　】毫克','【　】毫克']]},
+ JP:L=>[['栄養成分表示'],[L?'100ml当たり':'100g当たり'],['熱量','【　】kcal'],['たんぱく質','【　】g'],['脂質','【　】g'],['炭水化物','【　】g'],['食塩相当量','【　】g']],
+ US:()=>[['Nutrition Facts'],['【　】 servings per container'],['Serving size','【　】（【　】g）'],['Amount per serving'],['Calories','【　】'],['','','% Daily Value*'],['Total Fat','【　】g','【　】%'],['　Saturated Fat','【　】g','【　】%'],['　Trans Fat','【　】g',''],['Cholesterol','【　】mg','【　】%'],['Sodium','【　】mg','【　】%'],['Total Carbohydrate','【　】g','【　】%'],['　Dietary Fiber','【　】g','【　】%'],['　Total Sugars','【　】g',''],['　　Includes 【　】g Added Sugars','','【　】%'],['Protein','【　】g',''],['Vitamin D','【　】mcg','【　】%'],['Calcium','【　】mg','【　】%'],['Iron','【　】mg','【　】%'],['Potassium','【　】mg','【　】%'],['*The % Daily Value tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.']],
+ EU:L=>[['Nutrition declaration'],['',L?'per 100 ml':'per 100 g'],['Energy','【　】kJ / 【　】kcal'],['Fat','【　】g'],['　of which saturates','【　】g'],['Carbohydrate','【　】g'],['　of which sugars','【　】g'],['Protein','【　】g'],['Salt','【　】g']],
+ CN:L=>[['营养成分表'],['项目',L?'每100毫升（mL）':'每100克（g）','营养素参考值%'],['能量','【　】千焦（kJ）','【　】%'],['蛋白质','【　】克（g）','【　】%'],['脂肪','【　】克（g）','【　】%'],['饱和脂肪','【　】克（g）','【　】%'],['碳水化合物','【　】克（g）','【　】%'],['糖','【　】克（g）','【　】%'],['钠','【　】毫克（mg）','【　】%'],['儿童青少年应避免过量摄入盐油糖']],
+ KR:()=>[['열량','【　】kcal'],['나트륨','【　】mg'],['탄수화물','【　】g'],['당류','【　】g'],['지방','【　】g'],['트랜스지방','【　】g'],['포화지방','【　】g'],['콜레스테롤','【　】mg'],['단백질','【　】g']],
+ SG:L=>[['Servings per package','【　】'],['Serving size',L?'【　】ml':'【　】g'],['','Per serving',L?'Per 100 ml':'Per 100 g'],['Energy','【　】kcal','【　】kcal'],['Protein','【　】g','【　】g'],['Fat','【　】g','【　】g'],['Carbohydrate','【　】g','【　】g']]};
+const NUT_TN={TW:'熱量用大卡、鈉用毫克，其他用公克；數值以整數或小數點後一位標示。「每 100 公克」也可以換成「每日參考值百分比」。',
+ JP:'「100g当たり」可以換成 1 食分（要寫 1 食多少公克）、1 包裝或 1 個；項目順序不能改。',
+ US:'這是項目和文字清單；字體大小、粗細線和版面要照 FDA 的 Nutrition Facts 格式排。',
+ EU:'要翻成銷售國的語言；空間不夠時可以改成一行接一行的寫法。',
+ CN:'2027 年 3 月 16 日起生產的食品用這個新版格式。能量要用千焦（kJ），可以另外補充千卡；鈉可以補充說明換算成鹽（1 公克鹽相當於 400 毫克鈉）。',
+ KR:'韓文項目清單，照這個順序標；版面請照韓國《食品等的標示基準》的格式。',
+ SG:'需要標的時候用。可以只標每 100 公克或只標每份；用每份就要寫份量和每包份數。'};
+function nutInfo(p,c){
+  const k=nutKind(p),L=k==='bev',n=p.name||'',clm=NCLM.test(`${n} ${p.feat||''}`),grain=/米$|白米|糙米|胚芽米|穀|麥|紅豆|綠豆|黃豆|黑豆|雜糧/.test(n),ex=!clm&&(k==='tc'||k==='raw'&&!(grain&&/TW|US|EU/.test(c)));
+  const sea=/魚|蝦|蟹|貝|蚵|蛤|花枝|魷|章魚|海參|鮑/.test(n),egg=/蛋/.test(n),meat=subOf(p)==='肉品與水產'&&!sea;
+  const pre=k==='tc?'?'如果只有茶葉或咖啡、沒加糖或奶精等其他原料，可以免標；有加就要標。':'',cl=clm?' 商品名稱或特色寫了營養宣稱（例如低糖、高纖），所以要標。':'';
+  const g=(desc,fix)=>({lv:'grn',desc,fix}),a=(desc,fix)=>({lv:'amb',desc:pre+desc+cl,fix}),own=(desc,fix)=>({lv:'amb',desc,fix,noT:1});
+  let x;
+  if(c==='TW')x=ex?g(k==='tc'?'沖泡用、沒加其他原料或添加物的茶葉和咖啡，可以免營養標示。':'沒加任何東西的生鮮、冷藏或冷凍蔬果、肉、蛋和水產，可以免營養標示。','包裝上不要寫營養宣稱；想自願標示，也要照規定的格式。')
+    :a(`要有「營養標示」表格：每一份量、本包裝含幾份，加上每份和每 100 ${L?'毫升':'公克'}（或每日參考值百分比）的熱量、蛋白質、脂肪、飽和脂肪、反式脂肪、碳水化合物、糖、鈉。${k==='sup'?'膠囊、錠狀食品的每一份量可以用顆、粒、錠當單位。':''}可以免標的有：飲用水、礦泉水；沒加任何東西的生鮮或冷凍蔬果、肉、蛋、水產；沖泡用、沒加其他原料的茶葉、咖啡、乾豆、麥和花草茶；調味香辛料和滷包；鹽。`,'把商品送檢驗拿到營養成分數值，照下面的範本做中文營養標示。');
+  else if(c==='JP')x=ex?g(k==='tc'?'咖啡豆、茶葉和它們的萃取物營養貢獻很小，可以省略營養成分表示。':'生鮮食品不強制營養成分表示；要標的話，5 項都要照規定格式標。','包裝上不要寫營養宣稱；要標的話，照規定格式標 5 項。')
+    :a('日文「栄養成分表示」要依序標熱量、たんぱく質、脂質、炭水化物、食塩相当量（鈉要換算成食鹽相當量），以每 100 公克、每 100 毫升、每 1 份或每 1 包裝計。可以省略的有：可標示面積大約 30 平方公分以下、酒類、營養貢獻很小的（例如咖啡豆、茶葉、香草和香料）、小規模業者（免繳消費稅，或員工 20 人以下，商業和服務業 5 人以下）自己賣的；交給不是小規模的進口商或通路賣時就不能省，可以由對方標。','數值可以送驗，也可以用食品成分資料庫照配方計算（要寫低卡、減鹽這類宣稱時不能用推估值）。先和日本進口商確認由誰標示，再照範本做日文標示貼紙。');
+  else if(c==='US')x=k==='sup'?own('保健食品如果以膳食補充品（dietary supplement）在美國賣，要用英文 Supplement Facts 標示（21 CFR 101.36），格式和一般食品的 Nutrition Facts 不同。','先確認商品在美國算一般食品還是膳食補充品，再照對應的格式標示。')
+    :meat?own('豬、牛、雞等肉品和禽肉製品歸美國農業部（USDA）管，不適用這裡的 FDA 營養標示規定；要先確認這項肉品能不能輸入美國。','向美國農業部食品安全檢驗局（FSIS）或進口商確認輸入資格和標示規定。')
+    :ex&&k==='tc'?g('咖啡豆（整顆或磨粉）、茶葉、無糖的純即溶咖啡和茶，營養素少到可以不用營養標示。','標示和廣告不要放營養資訊或宣稱，否則就要標。')
+    :ex&&!egg?g(`${sea?'生的魚和水產':'生鮮蔬果'}不用強制營養標示（可以自願標）。`,'標示和廣告不要放營養資訊或宣稱，否則就要標。')
+    :a('包裝要有英文 Nutrition Facts，以每份計，依序標熱量、總脂肪、飽和脂肪、反式脂肪、膽固醇、鈉、總碳水化合物、膳食纖維、總糖、添加糖、蛋白質、維生素 D、鈣、鐵、鉀。小品牌可以申請免標：員工平均不到 100 人、這個商品在美國 12 個月內賣不到 10 萬件，而且標示和廣告都沒有營養資訊或宣稱；要在免標期間開始前向 FDA 送通知（不是進口商、員工不到 10 人、一年不到 1 萬件的不用送）。','先看能不能用小量免標（記得送 FDA 通知）；要標的話，把商品送檢驗拿到數值，照 FDA 的 Nutrition Facts 格式排版。');
+  else if(c==='EU')x=k==='sup'?own('食品補充劑（膠囊、錠劑等）不適用法規 1169/2011 的營養標示（第 29 條），要照食品補充劑指令 2002/46/EC 標示。','照食品補充劑指令 2002/46/EC 準備標示。')
+    :ex?g(k==='tc'?'咖啡豆、咖啡粉、茶葉和花草茶（沒加其他原料，只加不影響營養的香料也算）不用營養標示。':'沒加工的單一原料食品不用營養標示。','包裝上如果要寫營養宣稱，先確認是否要補上營養標示。')
+    :a(`每 100 ${L?'毫升':'公克'}要標能量（kJ 和 kcal）、脂肪、飽和脂肪、碳水化合物、糖、蛋白質、鹽，順序固定，空間夠要用表格；要用銷售國消費者看得懂的語言，各國可以指定用官方語言。可以免標的有：沒加工的單一原料、香草和香料、鹽、咖啡豆和咖啡粉、茶葉和花草茶、包裝最大面小於 25 平方公分的食品。`,'數值可以送驗，也可以用原料的已知數值或公認資料計算。翻成銷售國的語言，照範本做營養標示。');
+  else if(c==='CN'){if(k==='sup')return null;
+    x=ex?g(k==='tc'?'茶葉（包括茶包、花果茶）、咖啡豆和研磨咖啡粉，可以豁免營養標籤。':'生鮮食品（沒煮過、沒加其他配料的生肉、生魚、鮮蛋、蔬果）可以豁免營養標籤。','標籤上不要放任何營養資訊或宣稱；想自願標示，也要照新版格式。')
+    :a('2027 年 3 月 16 日起生產的，要有簡體中文「营养成分表」：每 100 公克（或每份）的能量、蛋白質、脂肪、飽和脂肪、碳水化合物、糖、鈉含量和占營養素參考值百分比（NRV%），表格下方加「儿童青少年应避免过量摄入盐油糖」；之前生產的可以照舊版賣到保存期限結束。可以豁免的有：生鮮食品、沒加配料的單一原料乾貨（例如果乾、乾香菇）、包裝飲用水、茶葉、酒精度超過 0.5% 的酒、咖啡豆和咖啡粉、鹽、糖、蜂蜜、香辛料、包裝最大面 40 平方公分以下；醬油、醬料、豆腐乳、醃漬菜和複合調味料不能豁免。有營養宣稱或任何營養資訊、用了營養強化劑或氫化油，也不能豁免。','數值可以送驗，也可以用原料數據或食物成分資料庫照配方計算（企業要負責數值正確）。進口食品可以用加貼的方式，照範本做簡體中文營養成分表。');}
+  else if(c==='KR')x=ex?g(k==='tc'?'泡的茶葉（침출차）、烘焙咖啡豆和即溶咖啡不在韓國營養標示範圍內。':'農產品、水產品、生肉和蛋不在韓國營養標示範圍內。','包裝上如果要寫營養宣稱，先確認是否要補上營養標示。')
+    :a(`要用韓文標熱量、鈉、碳水化合物、糖類、脂肪、反式脂肪、飽和脂肪、膽固醇、蛋白質 9 項${k==='sup'?'（膠囊、錠劑、丸、粉末形態的健康機能食品不用標糖類）':''}，由製造或進口的業者負責。餅乾、麵包、年糕、醬料、麵、飲料、果乾等大部分加工食品都要標；2026 年起新加入的品項（例如蜂蜜、奶油、固體茶），2022 年營業額 120 億韓元以下的業者 2028 年 1 月 1 日起才要。不用標的有：泡的茶葉、即溶咖啡和烘焙咖啡豆、天然香辛料、鹽、酒、農水產品、生肉、蛋，以及主要展示面 30 平方公分以下的包裝。`,'和韓國進口商確認這個品項從什麼時候開始要標，準備檢驗數值，照範本做韓文營養標示。');
+  else if(c==='SG'){if(k==='sup')return null;
+    const bv=L||SGBV.test(n),oil=OILN.test(n),sss=oil||SSSN.test(n);
+    const base='新加坡一般食品不用營養標示；包裝或廣告上有營養或健康宣稱、食用油脂、飲料（包括三合一咖啡這類沖泡粉和濃縮飲料）、特殊用途食品才要標英文營養標示（熱量、蛋白質、脂肪、碳水化合物，加上宣稱的營養素）。',ng=sss?' 2028 年起醬料、調味料、鹽、泡麵和食用油也要依鈉或飽和脂肪分級（Nutri-Grade），C、D 級要在包裝正面和網路商品頁標分級標誌。':'';
+    x=bv?{lv:'amb',desc:base+' 飲料還要依糖和飽和脂肪分 A 到 D 級（Nutri-Grade），C、D 級要在包裝正面和網路商品頁標分級標誌。'+cl,fix:'照範本做英文營養標示，用衛生促進局（HPB）的 Nutri-Grade 計算工具算出等級。'}
+     :oil||clm?{lv:'amb',desc:base+ng+cl,fix:'照範本做英文營養標示。'}
+     :g(base+ng,'包裝和廣告上不要寫營養或健康宣稱；要寫的話，就要加上英文營養標示。');
+    x.src=SRC_NUT.SG[bv||sss?1:0];}
+  if(!x)return null;
+  if(!x.noT)x.tpl=NUT_TPL[c](L);
+  x.tn=NUT_TN[c];x.src=x.src||(c==='TW'?SRC_NUT.TW[x.lv==='grn'?1:0]:SRC_NUT[c]);
+  return x;
+}
+const nutTpl=r=>`<details class="how nutt"><summary>看${CTY[S.cty]}營養標示範本</summary><div class="nutw"><table class="nutt" lang="${{TW:'zh-Hant',JP:'ja',KR:'ko',CN:'zh-Hans'}[S.cty]||'en'}">${r.tpl.map(w=>`<tr>${w.map(v=>`<td${w.length===1?' colspan="3"':v.includes('【')?' class="v"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div><p class="small mute" style="margin:8px 0">${esc(r.tn)}</p><button type="button" class="lnk" data-nutcp>複製範本（可以貼到 Excel 或 Word）</button></details>`;
 function rules(p,c){
   const R=[],add=(id,lv,name,desc,fix)=>R.push({id,lv,name,desc,fix});
   const cat=p.cat;
@@ -1397,7 +1461,7 @@ function rules(p,c){
     if(cat!=='食品') add('eu-gpsr','red','一般產品安全法規（GPSR）：歐盟負責人',`非歐盟賣家要有一位在歐盟境內的負責人，商品或包裝上，以及網路賣場頁面，都要列出名稱、地址和電子信箱。${cat==='保養品'?'化妝品的歐盟責任人可以同時擔任。':''}`,'委託歐盟代表（EU Responsible Person）服務，並在包裝和賣場頁面加註名稱與地址。',cat==='保養品'?0:30000,3);
     if(cat==='紡織') add('eu-tex','amb','紡織品標示規則 1007/2011＋REACH','要用當地語言標示纖維組成；染料不能含 REACH 限用的偶氮染料。','做偶氮與甲醛檢測，製作多語洗標。');
     if(cat==='保養品') add('eu-cos','red','化妝品法規 1223/2009','需有歐盟責任人、安全評估報告（CPSR），並在 CPNP 通報後才能販售。','委託歐盟化妝品責任人與安全評估師，準備配方與穩定性資料。');
-    if(cat==='食品') add('eu-food','amb','食品資訊法規 1169/2011','要有當地語言的成分、過敏原、營養標示；含乳等動物性成分的複合食品另有進口條件。','確認配方是否屬「複合食品」，準備成分與營養檢驗，製作標示。');
+    if(cat==='食品') add('eu-food','amb','食品資訊法規 1169/2011','要有當地語言的成分、過敏原等標示（營養標示另列一項）；含乳等動物性成分的複合食品另有進口條件。','確認配方是否屬「複合食品」，準備成分資料，製作標示。');
     if(cat==='電子'&&!wl) add('eu-ce','red','CE（LVD／EMC 指令）＋WEEE','電子產品要符合電磁相容指令，接市電（交流 50–1000 V）的還要符合低電壓指令，才能貼 CE；並在每個販售國做電子廢棄物（WEEE）註冊。','送檢 LVD／EMC，準備技術文件與符合性聲明，完成 WEEE 註冊。');
     if(cat==='電子'&&wl) add('eu-ce','red','CE（RED 無線設備指令）＋WEEE','藍牙、Wi-Fi、無線充電等會發射電波的產品，要符合無線設備指令（RED）才能貼 CE，並在販售國做電子廢棄物（WEEE）註冊。','送檢 RED／EMC／安規，取得 CE 技術文件；向德國等販售國做 WEEE 註冊。');
     if(cat==='電子'&&has(p,'無線')) add('eu-usbc','amb','共用充電器規定（USB-C）','耳機、藍牙喇叭、鍵盤、滑鼠、手機、平板等可以充電的無線產品，用線充電的要用 USB-C 接孔；充電功率超過 15W 的還要支援 USB PD 快充。包裝要標示有沒有附充電器。2024 年 12 月 28 日起適用。','確認充電孔是 USB-C，包裝加上「有沒有附充電器」的標示圖案和充電功率標籤。');
@@ -1410,7 +1474,7 @@ function rules(p,c){
     add('us-duty','amb','關稅：小額免稅已取消','美國已取消 800 美元以下包裹的免稅（de minimis），每件包裹都要報關繳稅。','用 DDP（賣家先付稅）讓買家不必另外付費，並把稅費算進售價。');
     if(cat==='紡織') add('us-tex','amb','紡織纖維標示法（FTC）','要標示纖維組成、原產國與製造商識別。竹漿纖維要寫「rayon (or viscose) made from bamboo」，不能只寫 bamboo。','製作英文洗標與原產地標示（Made in Taiwan）。');
     if(cat==='保養品') add('us-mocra','amb','化妝品法規現代化法（MoCRA）','化妝品需向 FDA 登錄工廠（每兩年更新）與產品清單（每年更新），並保存安全佐證資料。部分小型業者可免登錄，但眼部產品、停留超過 24 小時等產品除外。','向 FDA 登錄，準備成分清單與安全資料，英文標示符合 FDA 格式。');
-    if(cat==='食品') add('us-fda','amb','FDA 食品工廠登錄＋事前通報','食品工廠要向 FDA 登錄（免費，要有美國代理人，每逢雙數年的 10–12 月更新），每批進口要事前通報（Prior Notice），標示要有英文營養標示。','完成 FDA 登錄、指定美國代理人，製作 Nutrition Facts 標示。');
+    if(cat==='食品') add('us-fda','amb','FDA 食品工廠登錄＋事前通報','食品工廠要向 FDA 登錄（免費，要有美國代理人，每逢雙數年的 10–12 月更新），每批進口要事前通報（Prior Notice），標示要用英文（營養標示另列一項）。','完成 FDA 登錄、指定美國代理人，製作英文標示。');
     if(cat==='電子'&&!wl) add('us-fcc','amb','FCC Part 15B（SDoC）','不發射電波的電子產品也要符合 FCC 電磁干擾規定，用供應商符合性聲明（SDoC）即可。','送檢 Part 15B 電磁干擾測試，準備 SDoC 文件。');
     if(cat==='電子'&&wl) add('us-fcc','red','FCC 認證','藍牙、Wi-Fi、無線充電等會發射電波的產品，屬 FCC 管制的射頻設備，要取得認證才能進口販售。','送 FCC 認可實驗室測試，取得 FCC ID 或 SDoC。');
     if(has(p,'食品接觸')) add('us-fc','amb','FDA 食品接觸＋加州 Prop 65','陶瓷食器的鉛、鎘溶出要符合 FDA 標準；賣到加州、員工 10 人以上的業者，商品含列管物質時要加 Prop 65 警語。','送檢鉛鎘溶出，視結果加註警語。');
@@ -1439,7 +1503,7 @@ function rules(p,c){
     add('tw-label','amb','商品標示法：中文標示','在台灣販售的商品要有中文標示：商品名稱、廠商名稱地址電話、原產地、主要成分或材料、淨重或數量、製造年月；進口商品還要標國外製造商名稱。','製作中文標籤，進口原料商品要標示原產地。');
     if(cat==='紡織') add('tw-tex','amb','服飾與織品標示基準','服飾和毛巾、寢具等織品要標示廠商名稱地址電話、原產地、纖維成分、尺寸和洗燙方法；產地、成分和洗燙方法原則上要縫在商品上。','依服飾或織品標示基準製作洗標。');
     if(cat==='保養品') add('tw-cos','amb','化粧品衛生安全管理法：產品登錄＋PIF','一般化粧品上市前要在 TFDA 系統完成產品登錄，並建立產品資訊檔案（PIF），製造廠要符合化粧品 GMP。','完成產品登錄，委託安全資料簽署人員建立 PIF。');
-    if(cat==='食品') add('tw-food','amb','食品安全衛生管理法：標示與業者登錄','包裝食品要有中文品名、內容物、淨重、有效日期、過敏原與營養標示；食品業者要在非登不可完成登錄。','完成食品業者登錄，製作符合規定的中文標示與營養標示。');
+    if(cat==='食品') add('tw-food','amb','食品安全衛生管理法：標示與業者登錄','包裝食品要有中文品名、內容物、淨重、有效日期和過敏原等標示（營養標示另列一項）；食品業者要在非登不可完成登錄。','完成食品業者登錄，製作符合規定的中文標示。');
     if(cat==='電子') add('tw-bsmi','red','BSMI 商品檢驗','列入應施檢驗品目的電子產品（如充電器、電源供應器）要先取得 BSMI 驗證登錄，標示商品檢驗標識才能販售。','送標準檢驗局認可實驗室測試，申請驗證登錄。');
     if(cat==='電子'&&wl) add('tw-ncc','amb','NCC 低功率射頻器材審驗','無線充電、藍牙等會發射電波的產品，要先通過 NCC 審驗（型式認證，公告項目可用符合性聲明），標示合格標籤和型號才能販賣；網路販售也要在網頁上標示。','送 NCC 認可的驗證機構測試，取得審驗合格標籤。');
     if(has(p,'食品接觸')) add('tw-fc','amb','食品器具容器包裝衛生標準','接觸食物的杯子、餐具要符合溶出試驗標準，並標示材質、耐熱溫度。','送檢溶出試驗，在包裝標示材質與耐熱溫度。');
@@ -1454,6 +1518,7 @@ function rules(p,c){
     if(cat==='電子'&&wl) add('sg-imda','amb','IMDA 無線設備註冊','藍牙、Wi-Fi 等無線產品販售前，要由持有電信設備經銷商執照的新加坡業者，向資訊通信媒體發展局（IMDA）登記。','準備 FCC 或 CE 測試報告，申請 IMDA 註冊。');
     if(has(p,'宣稱天然環保')) add('sg-claim','amb','消費者保護（公平交易）法','誤導性的綠色宣稱可能構成不公平交易行為，主管機關 CCS 2025 年 10 月發布了商品品質宣稱指南，列出環保說法的反例。','改成具體可證明的說法，例如材質比例、包材回收率。');
   }
+  if(cat==='食品'){const x=nutInfo(p,c);if(x){add('nut',x.lv,'營養標示',x.desc,x.fix);Object.assign(R[R.length-1],{tpl:x.tpl,tn:x.tn,src:x.src})}}
   return R;
 }
 function evalRules(p,c){
@@ -1483,7 +1548,7 @@ function vtag(type,id,name,c){const x=vItem(type,id,name);if(!window.CG_SOURCES)
 /* 同一筆規則在各國或各情況的來源不同 */
 const SRC_HF={TW:'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0040012',JP:'https://www.caa.go.jp/policies/policy/food_labeling/foods_with_health_claims',KR:'https://www.easylaw.go.kr/CSA/template/hwp/csm/1006/1-1-1-7/parsed/content.view.html',CN:'https://www.gov.cn/zhengce/2015-04/25/content_2853643.htm',US:'https://www.fda.gov/food/information-industry-dietary-supplements/notifications-structurefunction-and-related-claims-dietary-supplement-labeling',EU:'https://eur-lex.europa.eu/eli/reg/2006/1924/oj',SG:'https://www.sfa.gov.sg/api/assets/6d49f810-e43c-4cef-a990-18a6f95dc969/a-guide-to-food-labelling-and-advertisements.pdf'};
 const SRC_MRL={TW:'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040083',JP:'https://www.mhlw.go.jp/topics/bukyoku/iyaku/syoku-anzen/dl/pamph01f.pdf',KR:'https://mfds.go.kr/brd/m_74/view.do?seq=36124',CN:'https://www.moa.gov.cn/govpublic/ncpzlaq/202602/t20260225_6481696.htm',SG:'https://www.sfa.gov.sg/docs/default-source/circulars/trade/2020/circular-maximum-residue-limits-for-pesticides-and-veterinary-drugs-in-food.pdf',EU:'https://eur-lex.europa.eu/eli/reg/2005/396/oj',US:'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-E/part-180'};
-const srcOf=(r,c,p)=>r.id==='mrl'?SRC_MRL[c]:r.id==='hf-claim'?SRC_HF[c]:r.id==='dg-ok'?'':r.id==='dg'&&/易燃/.test(r.name)?'https://www.dhl.com/discover/en-au/logistics-advice/import-export-advice/sending-perfume-overseas-from-australia-2025':r.id==='ing-alg'?SRC_ALG[c]:r.id.startsWith('ing-')?(ING[+r.id.slice(4)]?.src?.[c]||SRC_ING[p.cat]?.[c]):SRC[r.id];
+const srcOf=(r,c,p)=>r.src?r.src:r.id==='mrl'?SRC_MRL[c]:r.id==='hf-claim'?SRC_HF[c]:r.id==='dg-ok'?'':r.id==='dg'&&/易燃/.test(r.name)?'https://www.dhl.com/discover/en-au/logistics-advice/import-export-advice/sending-perfume-overseas-from-australia-2025':r.id==='ing-alg'?SRC_ALG[c]:r.id.startsWith('ing-')?(ING[+r.id.slice(4)]?.src?.[c]||SRC_ING[p.cat]?.[c]):SRC[r.id];
 function curP(){const L=list();return L.find(p=>p.id===S.sel)||L[0]}
 function fixSel(){const L=list();if(!L.some(p=>p.id===S.sel))S.sel=L[0]?.id||null}
 function renderS2(){
@@ -1495,12 +1560,13 @@ function renderS2(){
   $('score').innerHTML=`<div><b>${esc(p.name)}${TWM()?' 在台灣賣':` → ${CTY[S.cty]}`}</b>：已符合的項目</div><div class="row" style="margin:6px 0"><span class="big">${Ev.cnt.grn}</span><span class="mute">/ ${Ev.n} 項</span>
   <span class="pill p-red">紅燈 ${Ev.cnt.red}</span><span class="pill p-amb">黃燈 ${Ev.cnt.amb}</span><span class="pill p-grn">綠燈 ${Ev.cnt.grn}</span></div>
   <div class="meter"><i style="width:${Ev.cnt.grn/Ev.n*100}%"></i></div><p style="margin:0">${verdict}${Ev.n>Ev.cnt.grn?' 檢驗和登記的費用、時間沒有統一的公開行情，請直接向檢驗機構或代理人詢價。':''}</p>`;
-  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id,undefined,S.cty)}`:''}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
+  const item=r=>{const l=Ev.lv(r);return `<div class="chk"><span class="dot d-${l}"></span><div><h3>${esc(r.name)}${r.fixed?' <span class="pill p-grn">已處理</span>':''}</h3><p class="mute" style="margin:4px 0">${esc(r.desc)}</p><p class="fix">改善建議：<span style="font-weight:400">${esc(r.fix)}</span></p>${r.tpl?nutTpl(r):''}${srcOf(r,S.cty,p)&&r.id!=='ing-none'?`<a class="src" href="${srcOf(r,S.cty,p)}" target="_blank" rel="noopener">官方來源 ↗</a> ${vtag('rule',r.id,undefined,S.cty)}`:''}${r.id===S.cty.toLowerCase()+'-claim'?'<button type="button" class="lnk" data-ccgo="s4">檢查我的文案</button>':''}${r.lv!=='grn'?`<label class="tick"><input type="checkbox" data-ok="${p.id}|${S.cty}|${r.id}" ${r.fixed?'checked':''}> 這項我已經處理好了</label>`:''}</div></div>`};
   const bad=Ev.R.filter(r=>Ev.lv(r)!=='grn').sort((a,b)=>(Ev.lv(a)==='red'?0:1)-(Ev.lv(b)==='red'?0:1)),good=Ev.R.filter(r=>Ev.lv(r)==='grn');
   $('checks').innerHTML=(bad.length?bad.map(item).join(''):`<p style="margin:14px 0 0">沒有紅燈和黃燈，下面的項目都沒問題。</p>`)+(good.length?fold('grn',`綠燈 ${good.length} 項：目前沒問題（點開看）`,good.map(item).join(''),'fold chkg'):'');
 }
 $('prodSel').addEventListener('change',()=>{S.sel=$('prodSel').value;S.label=null;renderS2();save()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cty]');if(b)setCty(b.dataset.cty)});
+$('checks').addEventListener('click',e=>{const b=e.target.closest('[data-nutcp]');if(!b)return;const T=b.closest('details').querySelector('table');copy([...T.rows].map(tr=>[...tr.cells].map(td=>td.textContent).join('\t')).join('\n'),'營養標示範本已複製')});
 $('checks').addEventListener('change',e=>{const t=e.target.closest('[data-ok]');if(!t)return;S.ok[t.dataset.ok]=t.checked;renderS2();save()});
 
 /* ---------- step 3 ---------- */
