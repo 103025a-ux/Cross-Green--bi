@@ -807,6 +807,15 @@ window.CG_SOURCES={
   },
   {
    "type": "rule",
+   "id": "eu-uhf",
+   "name": "歐盟處理費：每項 2 歐元",
+   "source": "https://eur-lex.europa.eu/eli/reg/2026/2152/oj/eng",
+   "verified": "2026-12-26",
+   "by": "歐盟公報：授權規則 2026/2152 第 1、2 條；愛爾蘭稅務局說明（和 3 歐元關稅分開、不限金額、退貨不退費）",
+   "note": "2026-11-01 起；每項是指同一種商品，不是每一件。計算時沒有對處理費再加增值稅"
+  },
+  {
+   "type": "rule",
    "id": "eu-duty",
    "name": "關稅：小額包裹每項 3 歐元",
    "source": "https://eur-lex.europa.eu/eli/reg/2026/382/oj/eng",
@@ -3470,6 +3479,51 @@ window.CG_SOURCES={
    "note": "代辦報關費的金額報導沒有寫"
   },
   {
+   "type": "ship",
+   "id": "vol",
+   "name": "郵局材積重（÷6,000）與尺寸上限",
+   "source": "https://www.post.gov.tw/post/internet/Postal/index_list_all.jsp?ID=2030205",
+   "verified": "2026-12-26",
+   "by": "中華郵政：國際包裹、國際快捷、兩岸郵政 e 小包資費頁和國際 e 小包說明頁",
+   "note": "國際包裹、快捷和兩岸 e 小包用材積重和實際重量取大的；國際 e 小包只看實際重量，最長邊 60 公分、三邊合計 90 公分。航空包裹尺寸：日韓星 150／300、德國 105／200、美國 152／274 公分。兩岸快捷的頁面沒有寫材積重"
+  },
+  {
+   "type": "ship",
+   "id": "us-mpf",
+   "name": "寄美國郵件的進口處理費",
+   "source": "https://www.cna.com.tw/news/ahel/202607230093.aspx",
+   "verified": "2026-12-26",
+   "by": "中央社引用中華郵政公告",
+   "note": "2026-07-24 起，每件商品類郵件 2 美元，不論有沒有關稅；換算用海關匯率"
+  },
+  {
+   "type": "ship",
+   "id": "exp-div",
+   "name": "國際快遞材積重（÷5,000）與進位",
+   "source": "https://mydhl.express.dhl/content/dam/downloads/tw/zh/rate-guide/service_and_rate_guide_tw_zh_2025.pdf.coredownload.pdf",
+   "verified": "2026-12-26",
+   "by": "DHL Express 台灣服務與價格指南（2025）；UPS 台灣指南（2024）同為 5,000",
+   "note": "30 公斤以內進位到 0.5 公斤，以上進位到 1 公斤。FedEx 台灣沒有查到，請看報價單"
+  },
+  {
+   "type": "ship",
+   "id": "exp-fuel",
+   "name": "DHL 國際快遞燃油附加費",
+   "source": "https://www.dhl.com/tw-en/home/express/products-and-solutions/products-and-services-overview/surcharges/fuel-surcharge.html",
+   "verified": "2026-12-26",
+   "by": "DHL Express 台灣官網，每週更新",
+   "note": "只給參考連結，不放預設值；2026-12-28 到 2027-01-03 為 39.25%"
+  },
+  {
+   "type": "ship",
+   "id": "lcl",
+   "name": "海運併櫃計費方式（重量或體積取大）",
+   "source": "https://www.dhl.com/tw-en/home/global-forwarding/freight-forwarding-education-center/the-cost-drivers-of-lcl-rates.html",
+   "verified": "2026-12-26",
+   "by": "DHL Global Forwarding：LCL 費用說明",
+   "note": "重量用公噸、體積用立方公尺，同一個單價取大的計費；單價沒有公開資料，由使用者填"
+  },
+  {
    "type": "fx",
    "id": "gc331",
    "name": "海關報關匯率",
@@ -3477,6 +3531,15 @@ window.CG_SOURCES={
    "verified": "2026-12-23",
    "by": "第三方轉載海關每旬匯率（GC331）",
    "note": "適用 2026-12-21 到 12-31，每旬更新；海關原始頁面無法自動開啟"
+  },
+  {
+   "type": "tax",
+   "id": "us-301",
+   "name": "美國 Section 301 附加稅（台灣 10%）與豁免清單",
+   "source": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/FLIP%20301%20Investigation%20Final%20Action%20FRN%207-23-26%20FINAL.pdf",
+   "verified": "2026-12-26",
+   "by": "USTR 2026-07-23 公告：台灣適用一般稅率加附加稅合計 10%，一般稅率已達 10% 就不加；豁免清單 U.S. note 52(b)",
+   "note": "2026-07-24 起。清單裡有烘焙咖啡 0901.21、綠茶 0902.10、烏龍茶與紅茶 0902.30。第二案（產能過剩）2027 年 1 月開聽證會，稅率可能再變"
   },
   {
    "type": "tax",
